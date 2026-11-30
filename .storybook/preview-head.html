@@ -18,15 +18,15 @@
   }
   .sbdocs a { color: #d97757; }
   .sbdocs a:hover { color: #c4633e; }
-  .sbdocs.sbdocs-content h2 {
+  .sbdocs.sbdocs-content h2:where(:not(.layout-library *)) {
     font-weight: 650;
     font-size: 21px;
     letter-spacing: -0.01em;
     color: #1a1f2b;
     margin: 40px 0 14px;
   }
-  .sbdocs.sbdocs-content p,
-  .sbdocs.sbdocs-content li { line-height: 1.75; }
+  .sbdocs.sbdocs-content p:where(:not(.layout-library *)),
+  .sbdocs.sbdocs-content li:where(:not(.layout-library *)) { line-height: 1.75; }
 
   /* 마크다운 본문 표 */
   .sbdocs.sbdocs-content > table {
@@ -430,6 +430,8 @@
     max-width: 960px !important;
     margin: 0 auto !important;
   }
+  .sbdocs.sbdocs-wrapper:has(.layout-library) { padding: 0 !important; }
+  .sbdocs.sbdocs-content:has(.layout-library) { max-width: none !important; }
   .sbdocs.sbdocs-content > .ispark-hero {
     max-width: none;
   }
@@ -715,8 +717,8 @@
   }
 
   /* ── bullet list 줄간격 ─────────── */
-  .sbdocs.sbdocs-content ul li,
-  .sbdocs.sbdocs-content ol li {
+  .sbdocs.sbdocs-content ul li:where(:not(.layout-library *)),
+  .sbdocs.sbdocs-content ol li:where(:not(.layout-library *)) {
     line-height: 1.85;
     margin-bottom: 4px;
   }
@@ -724,7 +726,7 @@
   .sbdocs.sbdocs-content ol li > code {
     margin: 0 1px;
   }
-  .sbdocs.sbdocs-content ul ul li {
+  .sbdocs.sbdocs-content ul ul li:where(:not(.layout-library *)) {
     line-height: 1.75;
   }
 

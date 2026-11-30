@@ -1,9 +1,11 @@
+import { deck } from './jdc-deck'
+import JdcBatdamDeck from './JdcBatdamDeck.vue'
 import type {Meta,StoryObj} from '@storybook/vue3'
 import ProposalDiagramSlide from './ProposalDiagramSlide.vue'
 import CourseAgendaSlide from './CourseAgendaSlide.vue'
 import './system.css'
 import './jdc-opening.css'
-const meta={title:'Presentation/Process Flow Review',component:ProposalDiagramSlide,parameters:{layout:'fullscreen'}} satisfies Meta<typeof ProposalDiagramSlide>
+const meta={title:'Presentation/Process Flow Review',component:ProposalDiagramSlide,tags:['!autodocs'],parameters:{layout:'fullscreen'}} satisfies Meta<typeof ProposalDiagramSlide>
 export default meta
 type Story=StoryObj<typeof meta>
 // Source of truth: FigJam selected theme 548:118 and 30-slide outline 556:304.
@@ -20,3 +22,17 @@ export const Agenda:StoryObj<typeof CourseAgendaSlide>={name:'02 목차',args:{t
 {section:'전략 4 · 성과',title:'개인의 성과를\n경영목표로 이어 두르다',description:'4계층 성과 연계'},
 {section:'사업관리·검증',title:'함께 쌓고 검증해\n밭담을 단단히 완성하다',description:'일정·품질·보안·운영 인계'},
 {section:'마무리',title:'차곡차곡 쌓은 기록을\n경력 선택과 경영 판단으로',description:'직원과 JDC의 다음 선택'}]},render:(args)=>({components:{CourseAgendaSlide},setup:()=>({args}),template:'<CourseAgendaSlide v-bind="args" class="jdc-batdam-agenda"/>'}),parameters:{controls:{disable:true}}}
+
+export const BatdamDeck: StoryObj<typeof JdcBatdamDeck> = {
+  name: '제주 밭담 · 전체 제안발표',
+  render: () => ({ components: { JdcBatdamDeck }, template: '<JdcBatdamDeck />' }),
+}
+
+export const BatdamSequence: StoryObj<typeof JdcBatdamDeck> = {
+  name: '제주 밭담 · 전체 장표 이어보기',
+  render: () => ({
+    components: { JdcBatdamDeck },
+    setup: () => ({ deck }),
+    template: '<div style="display:grid;gap:28px"><JdcBatdamDeck v-for="(slide,i) in deck" :key="slide.id" :page-index="i" style="width:100%" /></div>',
+  }),
+}

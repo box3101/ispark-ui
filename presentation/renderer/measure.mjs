@@ -12,6 +12,7 @@ import * as fontkit from 'fontkit'
 import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const WEIGHTS = { regular: 'Pretendard-Regular.otf', bold: 'Pretendard-SemiBold.otf' }
 
@@ -35,6 +36,13 @@ function load(weight) {
       cache.set(weight, f)
       return f
     }
+  }
+  const bundledName = weight === 'bold' ? 'Pretendard-Bold.otf' : 'Pretendard-Regular.otf'
+  const bundledPath = fileURLToPath(new URL('../../src/presentation/fonts/' + bundledName, import.meta.url))
+  if (existsSync(bundledPath)) {
+    const font = fontkit.openSync(bundledPath)
+    cache.set(weight, font)
+    return font
   }
   cache.set(weight, null)
   return null

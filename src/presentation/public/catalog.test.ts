@@ -15,8 +15,8 @@ describe('public presentation catalog',()=>{
   it('reports issues instead of throwing',()=>{
     expect(checkSlideContent('unknown',{})).toEqual(['지원하지 않는 레이아웃입니다: unknown'])
     const tooMany=structuredClone(presentationLayoutById['parallel-message-cards'].sample) as {data:{items:unknown[]}}
-    tooMany.data.items.push(tooMany.data.items[0])
-    expect(checkSlideContent('parallel-message-cards',tooMany).join()).toContain('3–3개')
+    tooMany.data.items=Array(7).fill(tooMany.data.items[0])
+    expect(checkSlideContent('parallel-message-cards',tooMany).join()).toContain('2–6개')
     const longTitle=structuredClone(presentationLayoutById['focus-process'].sample) as {data:{title:string}}
     longTitle.data.title='가'.repeat(49)
     expect(checkSlideContent('focus-process',longTitle).join()).toContain('48자 이내')

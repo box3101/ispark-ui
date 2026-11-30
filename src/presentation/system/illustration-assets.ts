@@ -21,11 +21,12 @@ const allIllustrationAssets = [
  {id:'api-connection',label:'API 연계',concept:'integration',tags:["API","연계","인터페이스","연결","통합"],file:'api-connection.png'},
  {id:'document-search',label:'문서 검색',concept:'understanding',tags:["문서","검색","조회","분석","탐색"],file:'document-search.png'},
  {id:'approval-workflow',label:'결재 승인',concept:'verified',tags:["결재","승인","검토","확인","완료"],file:'approval-workflow.png'},
+ {id:'calendar-notice',label:'일정 안내 · 통지',concept:'schedule',tags:['일정','통지','안내'],file:'calendar-notice.webp'},
 ] as const
-// All presentation icons use the approved JDC palette glass asset set.
+const studioIcons = new Set<string>(['schedule','training','quality','performance-target','people','evaluation-criteria','calendar-notice','deliverable','analytics-review'])
 export const illustrationAssets = allIllustrationAssets.map(asset => ({
   ...asset,
-  file: 'jdc-glass/' + asset.file,
+  file: studioIcons.has(asset.id) ? `studio/${asset.id}.webp` : 'jdc-glass/' + asset.file,
 }))
 export type IllustrationId = typeof illustrationAssets[number]['id']
 export const illustrationById = Object.fromEntries(illustrationAssets.map(a=>[a.id,a])) as Record<IllustrationId,typeof illustrationAssets[number]>

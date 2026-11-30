@@ -65,11 +65,15 @@ export const presentationLayouts:PresentationLayout[]=[
   define('parallel-message-cards',[
     ...heading(),
     {path:'data.criteriaLabel',label:'하단 라벨',type:'text',maxLength:10},
-    {path:'data.items',label:'항목',type:'list',required:true,minItems:3,maxItems:3,fields:[
+    {path:'data.items',label:'항목',type:'list',required:true,minItems:2,maxItems:6,fields:[
       {path:'title',label:'항목명',type:'text',required:true,maxLength:20},
+      {path:'badge',label:'구분 표시',type:'text'},
       {path:'category',label:'분류',type:'text',maxLength:10},
-      {path:'detail',label:'핵심 문구',type:'textarea',required:true,maxLength:35,hint:'두 줄 이내'},
+      {path:'detail',label:'핵심 문구',type:'textarea',maxLength:35,hint:'두 줄 이내'},
       {path:'body',label:'설명',type:'textarea',required:true,maxLength:60},
+      {path:'phrases',label:'세부 구절',type:'list',maxItems:4,hint:'문자열 목록'},
+      {path:'highlight',label:'강조 구절',type:'text'},
+      {path:'footerLabel',label:'하단 라벨',type:'text'},
       {path:'outcome',label:'하단 문구',type:'text',maxLength:20},
       {path:'icon',label:'아이콘',type:'icon'},
     ]},
@@ -80,6 +84,7 @@ export const presentationLayouts:PresentationLayout[]=[
     {path:'data.highlightLast',label:'마지막 단계 강조',type:'boolean',hint:'마지막 단계가 실제 최종 판단·승인일 때만'},
     {path:'data.items',label:'단계',type:'list',required:true,minItems:3,maxItems:4,fields:[
       {path:'title',label:'단계명',type:'text',required:true,maxLength:20},
+      {path:'badge',label:'구분 표시',type:'text'},
       {path:'stageLabel',label:'단계 라벨',type:'text',maxLength:12},
       {path:'body',label:'본문',type:'textarea',required:true,maxLength:60},
       {path:'detail',label:'산출물',type:'text',maxLength:35},

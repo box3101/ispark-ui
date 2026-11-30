@@ -1,0 +1,55 @@
+/* Shared by the downloadable layout examples and their Storybook previews. */
+[data-proposal-family] {
+  --chapter-ink: #0c507b;
+  --chapter-accent: #ed9c36;
+  --chapter-tint: #e9f3fa;
+}
+[data-proposal-family="수행 방법"] { --chapter-ink:#00666c; --chapter-tint:#e5f5f3 }
+[data-proposal-family="수행 관리"] { --chapter-ink:#343d76; --chapter-tint:#eeeff9 }
+[data-proposal-family="근거 제시"] { --chapter-ink:#68412c; --chapter-tint:#f7efe5 }
+
+.pl-slide[data-proposal-family]:not(.pl-dark) .pl-wash,
+.detail-slide[data-proposal-family]:not(.dark) .wash,
+[data-proposal-family] .iv-background-wash,
+[data-proposal-family] .ic-wash { background: transparent }
+.detail-slide[data-proposal-family]:not(.dark) .scenery,
+.chapter-slide[data-proposal-family] .chapter-background { opacity:1 }
+.pl-slide[data-proposal-family]:not(.pl-dark):not(.pl-kind-closing) .pl-background {height:100%;object-position:center}
+[data-proposal-family] :is(.pl-heading,.iv-header,.ic-heading),
+.detail-slide[data-proposal-family]>header {padding-left:17px;border-left:5px solid var(--chapter-accent)}
+[data-proposal-family] :is(.pl-heading,.iv-header,.ic-heading) h1,
+.detail-slide[data-proposal-family]>header h1 {font-weight:800}
+.pl-slide[data-proposal-family]:not(.pl-dark)::after,
+.detail-slide[data-proposal-family]:not(.dark)::after,
+.chapter-slide[data-proposal-family]::after,
+[data-proposal-family] :is(.iv-slide,.ic-slide)::after {
+  content:'';position:absolute;inset:0 auto auto 0;width:24%;height:6px;
+  background:var(--chapter-ink);border-right:48px solid var(--chapter-accent);pointer-events:none
+}
+[data-proposal-family] :is(.source-card,.process-card,.organization-team,.metric-card,.iv-card,.system,.split-feature,.role-screens article) {
+  box-shadow:0 5px 0 var(--chapter-tint),0 9px 18px #0a324218;
+}
+[data-proposal-family] :is(.source-card,.organization-team,.role-screens article,.iv-card) {border-top:5px solid var(--chapter-ink)}
+[data-proposal-family] :is(.source-card,.organization-team,.role-screens article,.iv-card):nth-child(even) {border-top-color:#c17b2e}
+[data-proposal-family] :is(.trace-row,.risk-row,.gantt-row,.compare-row,.content-row,.step):nth-of-type(even) {background-color:var(--chapter-tint)}
+[data-proposal-family] :is(.trace-head,.risk-head,.compare-head,.row-head) {
+  box-shadow:inset 0 -3px var(--chapter-ink);
+}
+[data-proposal-family] .risk-response,
+[data-proposal-family] .trace-flow .trace-verification {background:#e1f2ec;border-left:4px solid #33775e}
+[data-proposal-family] .hierarchy .node {background:#fff;border:2px solid var(--chapter-ink);box-shadow:0 4px 0 #bbd7df}
+[data-proposal-family] .role-screens article h2 {color:white;font-weight:800}
+[data-proposal-family] .cycle-core {outline:6px double #97d3cd;outline-offset:4px}
+[data-proposal-family] .pl-layer {box-shadow:0 3px 0 #cadde6}
+[data-proposal-family] .pl-screen figure {box-shadow:0 6px 18px #17374623}
+[data-proposal-family] :is(.ic-current,.ic-result,.stage,.module,.panel) {box-shadow:0 3px 0 var(--chapter-tint)}
+.pl-slide.pl-kind-closing[data-proposal-family] .pl-wash {background:#091e3d59}
+.pl-slide.pl-kind-closing[data-proposal-family] .pl-heading :is(h1,p),
+.pl-slide.pl-kind-closing[data-proposal-family] .pl-footer {color:white}
+.pl-slide.pl-kind-closing[data-proposal-family] .pl-takeaway {background:#fff}
+.pl-slide.pl-dark[data-proposal-family] .pl-heading {border-left-width:7px;padding-left:26px}
+.section-cover[data-proposal-family] header {border-left:6px solid #ffba62;padding-left:24px}
+.section-cover[data-proposal-family] .watermark {color:#9ccfe84a}
+.section-cover[data-proposal-family] .node {box-shadow:0 0 0 4px #ffffff29}
+.ds-kind-course-agenda[data-proposal-family] .ds-course-item {box-shadow:inset 0 -1px #accdd666}
+.ds-kind-course-agenda[data-proposal-family] .ds-course-index {color:#f9c381}

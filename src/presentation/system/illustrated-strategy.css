@@ -25,3 +25,19 @@
 .iv-takeaway>strong{border-left:1px solid #83b0c5;padding-left:28px;font-size:calc(var(--type-heading) * var(--type-scale));line-height:1.4;letter-spacing:-1.5px;font-weight:var(--weight-bold);white-space:nowrap}
 .iv-footer{position:absolute;left:64px;right:62px;bottom:26px;border-top:1px solid #cddfe7;padding-top:12px;display:flex;justify-content:space-between;font-size:calc(var(--type-source) * var(--type-scale));color:#52647d;line-height:1.3}
 .iv-hero-icon.iv-transparent-icon{width:290px;height:240px;right:-8px;top:-14px;mask-image:none;mix-blend-mode:normal}
+
+.iv-cards{bottom:218px;grid-auto-rows:minmax(0,1fr)}.iv-slide:not(:has(.iv-takeaway)) .iv-cards{bottom:96px}.iv-card{height:auto}
+.iv-cards.dense{gap:14px}.dense .iv-card{display:grid;grid-template-columns:68px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;align-content:center;column-gap:12px;padding:13px 18px;background:#fff}
+.dense .iv-card .iv-wave,.dense .iv-number-rule{display:none}.dense .iv-card>*{position:static}
+.dense .iv-number{grid-column:1;grid-row:1;font-size:30px;letter-spacing:0}.dense .iv-card .iv-hero-icon{grid-column:1;grid-row:2/5;width:68px;height:72px}
+.dense .iv-card :is(.iv-category,.iv-headline,.iv-body,.iv-outcome){grid-column:2;white-space:normal!important;letter-spacing:0}
+.dense .iv-category{grid-row:1;font-size:21px}.dense .iv-headline{grid-row:2;font-size:28px}.dense .iv-body{grid-row:3;font-size:23px}.dense .iv-outcome{grid-row:4;min-height:0;gap:8px}.dense .iv-outcome strong{font-size:21px}.dense .iv-outcome .ds-icon{width:30px;height:30px}.dense .iv-outcome svg{max-width:20px}
+
+.iv-slide:has(.slide-support) .iv-cards{bottom:340px}.iv-slide:not(:has(.iv-takeaway)):has(.slide-support) .iv-cards{bottom:215px}
+.iv-slide>.slide-support{position:absolute;left:62px;right:62px;bottom:197px;font-size:20px}.iv-slide:not(:has(.iv-takeaway))>.slide-support{bottom:83px}
+.iv-slide:has(.slide-support) .iv-cards:not(.dense) .iv-card{zoom:.82}
+.iv-slide:has(.slide-support) .iv-cards.dense{zoom:.88;left:70px;right:70px;top:348px;bottom:386px}.iv-slide:not(:has(.iv-takeaway)):has(.slide-support) .iv-cards.dense{bottom:244px}
+
+.iv-cards.five-strategies {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.iv-cards.five-strategies .iv-card{grid-column:span 2}
+.iv-cards.five-strategies .iv-card:nth-child(n+4){grid-column:span 3}
