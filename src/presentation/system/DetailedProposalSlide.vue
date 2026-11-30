@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import PresentationBadge from './PresentationBadge.vue'
+import {computed} from 'vue'
+import SlideSupport from './SlideSupport.vue'
+import type {DiagramData} from './layout-library-model'
 import CoursePosition from './CoursePosition.vue'
 import SplitExplanationCards from './SplitExplanationCards.vue'
 import RouteRibbon from './RouteRibbon.vue'
@@ -7,13 +11,18 @@ import ProposalIcon from '../ProposalIcon.vue'
 import IllustrationIcon from './IllustrationIcon.vue'
 import {presentationAssetUrl} from './asset-url'
 import type {IllustrationId} from './illustration-assets'
-interface Item {highlightTone?:'marker'|'bold';highlight?:string;title:string;body?:string;detail?:string;label?:string;eyebrow?:string;icon?:IllustrationId;items?:string[]}
-interface Data {course?:{label:string;heading:string;active:number};takeawayHighlight?:string;variant?:'course'|'split';featureMessage?:string;featureCaption?:string;kind:string;section:string;title:string;subtitle?:string;items?:Item[];takeaway?:string;takeawayLabel?:string;badge?:string;logos?:string[];nav?:string[];panels?:Item[];steps?:Item[];assurances?:Item[];months?:string[];tracks?:Item[];stages?:Item[];users?:Item[];access?:string[];systems?:{title:string;groups:Item[]}[];exchange?:string;common?:Item;integrations?:{title:string;groups:Item[]}[]}
-defineProps<{data:Data;page?:number;source?:string}>()
+interface Item {badge?:string;highlightTone?:'marker'|'bold';highlight?:string;title:string;body?:string;detail?:string;label?:string;eyebrow?:string;icon?:IllustrationId;items?:string[]}
+interface Data {support?:DiagramData['support'];course?:{label:string;heading:string;active:number};takeawayHighlight?:string;variant?:'course'|'split';featureArt?:string;featureMessage?:string;featureCaption?:string;kind:string;section:string;title:string;subtitle?:string;items?:Item[];takeaway?:string;takeawayLabel?:string;badge?:string;logos?:string[];nav?:string[];panels?:Item[];steps?:Item[];assurances?:Item[];startLabel?:string;mergeLabel?:string;notes?:Item[];months?:string[];tracks?:Item[];stages?:Item[];users?:Item[];access?:string[];systems?:{title:string;groups:Item[]}[];exchange?:string;common?:Item;integrations?:{title:string;groups:Item[]}[]}
+const props = defineProps<{background?:string;data:Data;page?:number;source?:string}>()
+// Earlier roadmap examples stored the merge caption and notes together in items.
+const legacyCaption = computed(() => props.data.items?.[0]?.title)
+const startCaption = computed(() => props.data.startLabel ?? (legacyCaption.value === '동시 착수' ? legacyCaption.value : ''))
+const mergeCaption = computed(() => props.data.mergeLabel ?? (legacyCaption.value === '동시 착수' ? '' : legacyCaption.value))
+const roadNotes = computed(() => props.data.notes ?? props.data.items?.slice(1) ?? [])
 </script>
 <template>
  <article class="detail-slide" :class="['kind-'+data.kind,data.variant&&'variant-'+data.variant,{dark:['cover','section'].includes(data.kind)}]">
-  <img class="scenery" :src="presentationAssetUrl('/presentation/illustrated/jeju-background.png')" alt=""/>
+  <img class="scenery" :src="presentationAssetUrl(background ?? '/presentation/illustrated/jeju-background.png')" alt=""/>
   <div class="wash"/>
   <header><div class="section" :class="{'with-badge':data.course}" data-fit><template v-if="data.course"><span class="course-badge">{{data.course.label}}</span><span class="section-heading">{{data.course.heading}}</span></template><template v-else>{{data.section}}</template></div><CoursePosition v-if="data.course" class="position-ui" :active="data.course.active"/><h1 v-if="data.title" data-fit>{{data.title}}</h1><p v-if="data.subtitle" class="subtitle" data-fit>{{data.subtitle}}</p></header>
   <template v-if="['cover','section'].includes(data.kind)">
@@ -21,15 +30,15 @@ defineProps<{data:Data;page?:number;source?:string}>()
    <div class="cover-rule"/><div class="logos"><img v-for="logo in data.logos" :key="logo" :src="logo" alt=""/></div>
    <nav v-if="data.nav"><span v-for="(n,i) in data.nav" :class="{active:i===1}" :key="n">{{n}}</span></nav>
   </template>
-  <SplitExplanationCards v-else-if="data.kind==='cards'&&data.variant==='split'" :items="data.items||[]" :message="data.featureMessage||data.title" :caption="data.featureCaption"/>
+  <SplitExplanationCards :art="data.featureArt" v-else-if="data.kind==='cards'&&data.variant==='split'" :items="data.items||[]" :message="data.featureMessage||data.title" :caption="data.featureCaption"/>
   <main v-else-if="data.kind==='cards'" class="cards" :style="{'--count':data.items?.length}">
-   <RouteRibbon v-if="data.variant==='course'" class="course-route" :count="data.items?.length" :labels="data.items?.map(x=>x.eyebrow||'')"/><section v-for="(item,i) in data.items" :key="i" class="card" data-fit><div class="card-top"><b>{{String(i+1).padStart(2,'0')}}</b><small>{{item.eyebrow}}</small></div><IllustrationIcon v-if="item.icon" :name="item.icon" :size="data.items!.length>3?94:112"/><h2>{{item.title}}</h2><h3 v-if="item.label">{{item.label?.replace(/ ([–—-])$/, '\u00a0$1')}}</h3><p><EmphasisText :text="item.body" :highlight="item.highlight" :tone="item.highlightTone||'marker'"/></p><strong v-if="item.detail" class="detail">{{item.detail}}</strong></section>
+   <RouteRibbon v-if="data.variant==='course'" class="course-route" :count="data.items?.length" :labels="data.items?.map(x=>x.eyebrow||'')"/><section v-for="(item,i) in data.items" :key="i" class="card" data-fit><div class="card-top"><b>{{String(i+1).padStart(2,'0')}}</b><small>{{item.eyebrow}}</small></div><IllustrationIcon v-if="item.icon" :name="item.icon" :size="data.items!.length>3?94:112"/><h2>{{item.title}}<PresentationBadge :text="item.badge"/></h2><h3 v-if="item.label">{{item.label?.replace(/ ([–—-])$/, '\u00a0$1')}}</h3><p><EmphasisText :text="item.body" :highlight="item.highlight" :tone="item.highlightTone||'bold'"/></p><strong v-if="item.detail" class="detail">{{item.detail}}</strong></section>
   </main>
-  <main v-else-if="data.kind==='comparison'" class="comparison"><div class="compare-head"><span/><b>AS-IS | 현재의 모습</b><b>TO-BE | 재구축을 통한 변화</b></div><section v-for="(item,i) in data.items" :key="i" class="compare-row" data-fit><div class="identity"><small>PATH {{String(i+1).padStart(2,'0')}}</small><IllustrationIcon v-if="item.icon" :name="item.icon" :size="70"/><h2>{{item.title}}</h2><p>{{item.eyebrow}}</p></div><div class="current"><small>현재</small><p>{{item.body}}</p></div><div class="result"><small>재구축의 목표</small><h2><EmphasisText :text="item.label" :highlight="item.highlight" :tone="item.highlightTone||'marker'"/></h2><p>{{item.detail}}</p></div><span class="arrow">→</span></section></main>
-  <main v-else-if="data.kind==='migration'" class="migration"><div class="migration-main"><aside><section v-for="panel in data.panels" :key="panel.title" class="panel"><h2>{{panel.title}}</h2><IllustrationIcon v-if="panel.icon" :name="panel.icon" :size="58"/><p>{{panel.body}}</p><ul v-if="panel.items"><li v-for="s in panel.items" :key="s">{{s}}</li></ul><strong>{{panel.detail}}</strong></section></aside><section class="steps"><h2>{{data.items?.[0]?.title}}</h2><div v-for="(step,i) in data.steps" :key="step.title" class="step" data-fit><b>{{String(i+1).padStart(2,'0')}}</b><IllustrationIcon :name="step.icon||'data-migration'" :size="44"/><h3>{{step.title}}</h3><p><EmphasisText :text="step.body" :highlight="step.highlight" :tone="step.highlightTone||'marker'"/></p></div></section></div><div class="assurances"><section v-for="item in data.assurances" :key="item.title" data-fit><IllustrationIcon :name="item.icon||'quality'" :size="55"/><div><h3>{{item.title}}</h3><p>{{item.body}}</p></div></section></div></main>
-  <main v-else-if="data.kind==='roadmap'" class="roadmap"><div class="months"><span v-for="m in data.months" :key="m">{{m}}</span></div><div class="road"><RouteRibbon variant="merge"/><div class="tracks"><section v-for="t in data.tracks" :key="t.title"><IllustrationIcon :name="t.icon||'understanding'" :size="65"/><h3>{{t.title}}</h3><p>{{t.body}}</p></section></div><div class="join">{{data.items?.[0]?.title}}<b>→</b></div><section v-for="(s,i) in data.stages" :key="s.title" class="stage"><div class="stage-dot"><IllustrationIcon :name="s.icon||'data-migration'" :size="76"/></div><h3>{{s.title}}</h3><p>{{s.body}}</p></section></div><div class="road-notes"><section v-for="item in data.items?.slice(1)" :key="item.title" class="panel" data-fit><div class="note-heading"><IllustrationIcon :name="item.icon||'schedule'" :size="55"/><h2>{{item.title}}</h2></div><p>{{item.body}}</p></section></div></main>
-  <main v-else-if="data.kind==='portal'" class="portal"><div class="user-groups"><section v-for="u in data.users" :key="u.title"><h2>{{u.title}}</h2><div><span v-for="s in u.items" :key="s"><ProposalIcon v-if="s!=='…'" :concept="u===data.users?.[0]?'people':'staffing'" variant="inline" :size="26"/>{{s}}</span></div></section></div><div class="down">↓</div><div class="access"><span v-for="(s,i) in data.access" :key="s"><ProposalIcon :concept="['platform','security','quality'][i]" variant="inline" :size="29"/>{{s}}</span></div><div class="down dual">↓ <span>↓</span></div><div class="systems"><section v-for="system in data.systems" :key="system.title" class="system"><h2>{{system.title}}</h2><div class="modules"><div v-for="g in system.groups" :key="g.title" class="module"><h3>{{g.title}}</h3><div><span v-for="s in g.items" :key="s" data-fit>{{s}}</span></div></div></div></section><div class="exchange">↔<p>{{data.exchange}}</p>↔</div></div><div class="down dual">↑ <span>↑</span></div><section class="common"><h2>{{data.common?.title}}</h2><div><span v-for="s in data.common?.items" :key="s">{{s}}</span></div></section><div class="down dual">↑ <span>↑</span></div><div class="integrations"><section v-for="g in data.integrations" :key="g.title"><h2>{{g.title}}</h2><div class="integration-pair"><div v-for="item in g.groups" :key="item.title"><h3><ProposalIcon :concept="g===data.integrations?.[0]?'integration':'deliverable'" variant="inline" :size="17"/>{{item.title}}</h3><p>{{item.body}}</p></div></div></section></div></main>
-  <div v-if="data.takeaway" class="takeaway" data-fit><strong v-if="data.takeawayLabel">{{data.takeawayLabel}}</strong><EmphasisText :text="data.takeaway" :highlight="data.takeawayHighlight" tone="inverse"/></div>
+  <main v-else-if="data.kind==='comparison'" class="comparison" :class="{dense:(data.items?.length??0)>3}"><div class="compare-head"><span/><b>AS-IS | 현재의 모습</b><b>TO-BE | 재구축을 통한 변화</b></div><section v-for="(item,i) in data.items" :key="i" class="compare-row" data-fit><div class="identity"><small>PATH {{String(i+1).padStart(2,'0')}}</small><IllustrationIcon v-if="item.icon" :name="item.icon" :size="70"/><h2>{{item.title}}<PresentationBadge :text="item.badge"/></h2><p>{{item.eyebrow}}</p></div><div class="current"><small>현재</small><p>{{item.body}}</p></div><div class="result"><small>재구축의 목표</small><h2><EmphasisText :text="item.label" :highlight="item.highlight" :tone="item.highlightTone||'bold'"/></h2><p>{{item.detail}}</p></div><span class="arrow">→</span></section></main>
+  <main v-else-if="data.kind==='migration'" class="migration"><div class="migration-main"><aside v-if="data.panels?.length"><section v-for="panel in data.panels" :key="panel.title" class="panel"><h2>{{panel.title}}</h2><IllustrationIcon v-if="panel.icon" :name="panel.icon" :size="58"/><p>{{panel.body}}</p><ul v-if="panel.items"><li v-for="s in panel.items" :key="s">{{s}}</li></ul><strong v-if="panel.detail">{{panel.detail}}</strong></section></aside><section class="steps"><h2 v-if="data.items?.[0]?.title">{{data.items[0].title}}</h2><div v-for="(step,i) in data.steps" :key="step.title" class="step" data-fit><b>{{String(i+1).padStart(2,'0')}}</b><IllustrationIcon :name="step.icon||'data-migration'" :size="44"/><h3>{{step.title}}<PresentationBadge :text="step.badge"/></h3><p><EmphasisText :text="step.body" :highlight="step.highlight" :tone="step.highlightTone||'bold'"/></p></div></section></div><div v-if="data.assurances?.length" class="assurances"><section v-for="item in data.assurances" :key="item.title" data-fit><IllustrationIcon :name="item.icon||'quality'" :size="55"/><div><h3>{{item.title}}<PresentationBadge :text="item.badge"/></h3><p>{{item.body}}</p></div></section></div></main>
+  <main v-else-if="data.kind==='roadmap'" class="roadmap"><div v-if="data.months?.length" class="months" :style="{gridTemplateColumns:`repeat(${data.months.length},1fr)`}"><span v-for="m in data.months" :key="m">{{m}}</span></div><div class="road-space"><div class="road"><RouteRibbon variant="merge"/><div class="tracks"><section v-for="t in data.tracks" :key="t.title"><IllustrationIcon :name="t.icon||'understanding'" :size="65"/><h3>{{t.title}}</h3><p>{{t.body}}</p></section></div><strong v-if="startCaption" class="road-start">{{startCaption}}</strong><div v-if="mergeCaption" class="join">{{mergeCaption}}</div><section v-for="(s,i) in data.stages" :key="s.title" class="stage" :style="{left:(40 + (i + 0.5) * 60 / data.stages!.length) + '%', width:`min(180px, ${60 / data.stages!.length}%)`}"><div class="stage-dot"><IllustrationIcon :name="s.icon||'data-migration'" :size="76"/></div><h3>{{s.title}}</h3><p>{{s.body}}</p></section></div></div><div v-if="roadNotes.length" class="road-notes"><section v-for="item in roadNotes" :key="item.title" class="panel" data-fit><div class="note-heading"><IllustrationIcon :name="item.icon||'schedule'" :size="55"/><h2>{{item.title}}<PresentationBadge :text="item.badge"/></h2></div><p>{{item.body}}</p></section></div></main>
+  <main v-else-if="data.kind==='portal'" class="portal"><div class="user-groups"><section v-for="u in data.users" :key="u.title"><h2>{{u.title}}</h2><div><span v-for="s in u.items" :key="s"><ProposalIcon v-if="s!=='…'" :concept="u===data.users?.[0]?'people':'staffing'" variant="inline" :size="26"/>{{s}}</span></div></section></div><div class="down">↓</div><div class="access"><span v-for="(s,i) in data.access" :key="s"><ProposalIcon :concept="['platform','security','quality'][i]" variant="inline" :size="29"/>{{s}}</span></div><div class="down dual">↓ <span>↓</span></div><div class="systems"><section v-for="system in data.systems" :key="system.title" class="system"><h2>{{system.title}}</h2><div class="modules"><div v-for="g in system.groups" :key="g.title" class="module"><h3>{{g.title}}</h3><div><span v-for="s in g.items" :key="s" data-fit>{{s}}</span></div></div></div></section><div class="exchange">↔<p>{{data.exchange}}</p>↔</div></div><div class="down dual">↑ <span>↑</span></div><section class="common"><h2>{{data.common?.title}}</h2><div><span v-for="s in data.common?.items" :key="s">{{s}}</span></div></section><div class="down dual">↑ <span>↑</span></div><div class="integrations"><section v-for="g in data.integrations" :key="g.title"><h2>{{g.title}}</h2><div class="integration-pair"><div v-for="item in g.groups" :key="item.title"><h3><ProposalIcon :concept="g===data.integrations?.[0]?'integration':'deliverable'" variant="inline" :size="17"/>{{item.title}}<PresentationBadge :text="item.badge"/></h3><p>{{item.body}}</p></div></div></section></div></main>
+  <SlideSupport :support="data.support"/><div v-if="data.takeaway" class="takeaway" data-fit><strong v-if="data.takeawayLabel">{{data.takeawayLabel}}</strong><EmphasisText :text="data.takeaway" :highlight="data.takeawayHighlight" tone="inverse"/></div>
   <footer v-if="!['cover','section'].includes(data.kind)"><span>JEJU FREE INTERNATIONAL CITY DEVELOPMENT CENTER</span><span>PEOPLE · SYSTEM · SUSTAINABLE TOMORROW</span><b>{{String(page||1).padStart(2,'0')}}</b></footer>
  </article>
 </template>
@@ -43,15 +52,100 @@ defineProps<{data:Data;page?:number;source?:string}>()
 .card>.proposal-illustration-icon{margin-left:auto;margin-right:auto}.card>h2{text-align:center}
 
 /* Shared alignment and semantic emphasis rules; fixed slots preserve row baselines. */
-.card>h2{height:58px;display:flex;align-items:center;justify-content:center;margin:8px 0 12px}.card>h3{min-height:60px}.card p{line-height:1.5}.cards:has(.card:nth-child(5)) h2{font-size:var(--type-supporting)}.identity{display:grid;grid-template-columns:64px 1fr;column-gap:9px;align-content:center;padding:12px}.identity>img{grid-column:1;grid-row:1/4;float:none;width:64px;height:64px;align-self:center;margin:0}.identity>small,.identity>h2,.identity>p{grid-column:2}.identity h2{font-size:var(--type-body);margin:5px 0}.identity p{font-size:var(--type-micro)}.variant-course .cards{padding-top:80px;position:relative;height:464px}.course-route{position:absolute;top:0;left:0}.variant-course .card{padding:18px 16px!important;background:radial-gradient(ellipse at 100% 125%,#76b1e150 0 35%,transparent 36%),radial-gradient(ellipse at 0 125%,#dfedf6 0 45%,transparent 46%),#fffffff5}.variant-course .card-top small{display:none}.variant-course .card-top{margin:0}.variant-course .card-top b{font-size:var(--type-heading);color:#6b8798}.variant-course .card h2{font-size:var(--type-supporting)!important;height:55px;margin:3px 0 9px}.variant-course .card h3{text-align:center;font-size:var(--type-label);min-height:54px;color:#006fbd;margin:0 0 14px}.variant-course .card p{font-size:var(--type-label)}.variant-course .card img{height:85px;width:85px}
+.card>h2{height:58px;display:flex;align-items:center;justify-content:center;margin:8px 0 12px}.card>h3{min-height:60px}.card p{line-height:1.5}.cards:has(.card:nth-child(5)) h2{font-size:var(--type-supporting)}.identity{display:grid;grid-template-columns:64px 1fr;column-gap:9px;align-content:center;padding:12px}.identity>img{grid-column:1;grid-row:1/4;float:none;width:64px;height:64px;align-self:center;margin:0}.identity>small,.identity>h2,.identity>p{grid-column:2}.identity h2{font-size:var(--type-body);margin:5px 0}.identity p{font-size:var(--type-micro)}.variant-course .cards{padding-top:80px;position:relative;height:464px}.course-route{position:absolute;top:0;left:0}.variant-course .card{padding:18px 16px!important;background:white}.variant-course .card-top small{display:none}.variant-course .card-top{margin:0}.variant-course .card-top b{font-size:var(--type-heading);color:#6b8798}.variant-course .card h2{font-size:var(--type-supporting)!important;height:55px;margin:3px 0 9px}.variant-course .card h3{text-align:center;font-size:var(--type-label);min-height:54px;color:#006fbd;margin:0 0 14px}.variant-course .card p{font-size:var(--type-label)}.variant-course .card img{height:85px;width:85px}
 .migration aside .panel:first-child{background:linear-gradient(120deg,#092e49,#124568);color:white}.migration aside .panel:first-child h2{color:#fbb979}.migration aside .panel:first-child>img{float:left;margin:0 8px 2px -5px}.migration aside .panel:first-child strong{clear:both;background:#062033;color:#ffd2a8;padding:6px 8px;border-radius:5px}.migration .panel{padding:12px 15px}.migration .panel h2{font-size:var(--type-label)}.migration .panel p{font-size:var(--type-micro)}.migration .panel strong{font-size:var(--type-source)}.migration-main{gap:18px!important}.step{grid-template-columns:27px 44px 132px 1fr;gap:8px;border:1px solid #cce0ee;border-radius:8px;margin-bottom:6px;min-height:54px;padding:3px 8px;position:relative}.step>b{background:#006fbd;color:white;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;font-size:var(--type-micro)}.step h3{font-size:var(--type-detail)}.step p{font-size:var(--type-micro);line-height:1.55}.assurances section{display:flex;align-items:center;gap:8px;padding:9px 12px!important}.assurances section>img{flex-shrink:0}.assurances h3{font-size:var(--type-label)}.kind-migration .assurances p{font-size:var(--type-micro)}.kind-migration .migration-main{height:342px}
 .road{position:relative;display:block;height:270px}.road>.merge-ribbon{position:absolute;left:0;top:8px}.tracks{position:absolute;width:285px;top:26px;left:0}.tracks section{position:relative;background:none!important;border:0;margin:0;height:129px;padding:8px 8px 0 76px}.tracks img{position:absolute;left:2px;top:-7px}.tracks h3{color:white;font-size:var(--type-label)}.tracks p{display:inline-block;background:#fff;border:1px solid #dfedf6;border-radius:10px;padding:6px 8px;font-size:var(--type-source);line-height:1.4;margin-top:8px}.join{position:absolute;left:32%;top:100px;width:56px;height:56px;background:white;border:3px solid #76b1e1;border-radius:50%;font-size:var(--type-micro);display:grid;place-items:center;color:#092e49;white-space:pre-line;padding:6px;line-height:1.2}.join b{display:none}.stage{position:absolute;top:81px;width:180px;padding:0;transform:translateX(-50%)}.stage:nth-last-child(3){left:50%}.stage:nth-last-child(2){left:70%}.stage:nth-last-child(1){left:90%}.stage-dot{width:80px;height:80px;border:2px solid #76b1e1;background:linear-gradient(#f3fbff,#b7dff7);box-shadow:0 3px 10px #006fbd44;margin:0 auto 12px}.stage h3{background:#006fbd;color:white;border-radius:18px;padding:6px;font-size:var(--type-detail)}.stage p{font-size:var(--type-micro);margin-top:7px}.road-notes .panel{padding:12px 16px;min-height:167px}.note-heading{display:flex;gap:8px;align-items:center;margin-bottom:10px}.note-heading h2{font-size:var(--type-label);margin:0}.note-heading img{flex-shrink:0}.road-notes .panel p{font-size:var(--type-detail)}
 .kind-portal{padding-top:24px}.kind-portal header{height:51px}.user-groups section>div{padding:5px 5px;font-size:var(--type-micro)}.user-groups section>div>span{display:flex;flex-direction:column;align-items:center;gap:4px;color:#092e49}.user-groups svg,.access svg,.integration-pair svg{color:#006fbd;flex-shrink:0}.access{padding:6px;font-size:var(--type-micro)}.access>span{display:flex;align-items:center;gap:8px}.access span+span:before{display:none}.systems{gap:76px}.exchange{width:72px;left:calc(50% - 36px)}.module span{min-height:30px;padding:3px 1px}.portal .down{height:14px;line-height:14px;font-size:var(--type-label)}.common>div{padding:7px}.integration-pair h3{display:flex;align-items:center;justify-content:center;gap:6px}.integration-pair p{font-size:var(--type-source)}.integration-pair{padding:4px}.kind-portal footer{bottom:14px}
 
-.variant-course .card{background:linear-gradient(165deg,#ffffff 50%,#eaf5fc)!important}.variant-course .card:after{content:'';position:absolute;left:0;right:0;height:90px;bottom:-50px;background:#76b1e122;border-radius:50%;pointer-events:none}.tracks{top:43px}.tracks section{height:129px}.tracks p{margin-top:11px}.road-notes{position:relative}.compare-row{height:144px;min-height:0}.current,.result{padding-top:16px;padding-bottom:16px}.current p{font-size:var(--type-supporting)}.result h2{font-size:var(--type-supporting);line-height:1.3}.result p{font-size:var(--type-detail)}.identity h2{font-size:var(--type-supporting)}.months span{position:relative}.months span:after{content:'';position:absolute;left:50%;top:38px;height:250px;border-left:1px dashed #b7d7ea;z-index:0}.road{z-index:1}.card>h2{text-wrap:balance}
+.tracks{top:43px}.tracks section{height:129px}.tracks p{margin-top:11px}.road-notes{position:relative}.compare-row{height:144px;min-height:0}.current,.result{padding-top:16px;padding-bottom:16px}.current p{font-size:var(--type-supporting)}.result h2{font-size:var(--type-supporting);line-height:1.3}.result p{font-size:var(--type-detail)}.identity h2{font-size:var(--type-supporting)}.months span{position:relative}.months span:after{content:'';position:absolute;left:50%;top:38px;height:250px;border-left:1px dashed #b7d7ea;z-index:0}.road{z-index:1}.card>h2{text-wrap:balance}
 
 /* Navigation and emphasis are semantic UI, independent of customer content. */
 .section.with-badge{display:flex;align-items:center;gap:11px;border:0;padding:0;min-height:32px;font-size:var(--type-detail)}.course-badge{background:#006fbd;color:#fff;border-radius:7px;padding:6px 12px;font-size:var(--type-micro);line-height:1.3}.section-heading{color:#092e49;font-weight:var(--weight-bold)}.position-ui{position:absolute;right:0;top:0}.kind-portal .section.with-badge{font-size:var(--type-supporting)}.kind-portal .position-ui{top:3px}.takeaway{font-weight:var(--weight-regular);color:#dcebf5}.takeaway>strong{font-weight:var(--weight-bold)}.card h3{font-weight:var(--weight-bold)}.variant-course .card h2:after{content:'';position:absolute;width:32px;height:2px;background:#76b1e1;bottom:0;left:calc(50% - 16px)}.variant-course .card h2{position:relative;padding-bottom:9px}
 
 .detail-slide header h1{font-size:var(--type-title)}.detail-slide.dark header h1{font-size:var(--type-display)}.card-top b{font-size:var(--type-step)}.card h2{font-size:var(--type-heading)}.cards:has(.card:nth-child(4)) h2{font-size:var(--type-body)}.cards:has(.card:nth-child(5)) h2{font-size:var(--type-supporting)}.kind-portal .module span{font-size:var(--type-source)}.kind-portal .module h3{font-size:var(--type-micro)}
+
+.detail-slide:is(.kind-migration,.kind-roadmap){display:flex;flex-direction:column;padding-bottom:58px}
+.detail-slide:is(.kind-migration,.kind-roadmap)>header{flex:none}
+.migration,.roadmap{flex:1;min-height:0;display:flex;flex-direction:column}
+.kind-migration .migration-main{height:auto;flex:1;min-height:0}
+.migration-main:not(:has(aside)){grid-template-columns:minmax(0,1fr)}
+.steps{display:flex;flex-direction:column;min-height:0;gap:6px}
+.steps>h2{margin:0 0 4px}
+.steps>.step{flex:1;margin:0}
+.assurances,.road-notes{grid-template-columns:none;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+.road-space{display:grid;align-items:center;flex:1;min-height:0}
+.road-space>.road{width:100%;height:260px}
+.migration-main:not(:has(aside)) .step h3{font-size:var(--type-supporting)}
+.migration-main:not(:has(aside)) .step p{font-size:var(--type-label)}
+.roadmap:not(:has(.road-notes)) .road{height:min(350px,100%)}
+.roadmap:not(:has(.road-notes)) .merge-ribbon{height:calc(100% - 30px)}
+.roadmap:not(:has(.road-notes)) .tracks{top:calc(24% - 8px);height:100%}
+.roadmap:not(:has(.road-notes)) .tracks section{height:51%}
+.roadmap:not(:has(.road-notes)) .stage{top:calc(52% - 48px)}
+.roadmap:not(:has(.road-notes)) .join{top:calc(52% - 35px)}
+.roadmap:not(:has(.road-notes)) .road-start{top:calc(52% - 18px)}
+.roadmap:not(:has(.road-notes)) .stage p{font-size:var(--type-detail)}
+.road-start{position:absolute;left:0;top:112px;padding-left:10px;color:#092e49;border-left:3px solid #006fbd;font-size:var(--type-label);line-height:1.4}
+.road-notes .panel{min-height:0}
+
+.kind-comparison{display:flex;flex-direction:column;padding-bottom:56px}.kind-comparison>header{flex:none}
+.kind-comparison .comparison{flex:1;min-height:0;display:grid;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);gap:6px}
+.comparison .compare-row{height:auto;min-height:0;margin:0}.comparison.dense .identity,.comparison.dense .current,.comparison.dense .result{padding:4px 10px}
+.comparison.dense .identity{grid-template-columns:38px 1fr}.comparison.dense .identity img{width:38px;height:38px}
+.comparison.dense .identity h2,.comparison.dense .current p,.comparison.dense .result h2{font-size:16px;line-height:1.25;margin:0}
+.comparison.dense .result p,.comparison.dense .identity p{font-size:13px;margin:0}.comparison.dense .identity small{display:none}
+
+
+.detail-slide:not(.dark){display:flex;flex-direction:column;padding-bottom:58px}.detail-slide:not(.dark)>header{flex:none}
+.detail-slide>.slide-support{margin-top:6px}.detail-slide>.takeaway{flex:none}
+.detail-slide.kind-cards>:is(.cards,.split-explanation),.detail-slide.kind-portal .portal{flex:1;min-height:0}
+.kind-cards:has(.slide-support) .cards .card,.kind-cards:has(.takeaway) .cards .card{padding:10px!important}
+.kind-cards:has(.slide-support) .cards .card>img,.kind-cards:has(.takeaway) .cards .card>img{height:48px;width:48px}
+.kind-cards:has(.slide-support) .card>h2,.kind-cards:has(.takeaway) .card>h2{height:auto;margin:4px 0}
+.kind-cards:has(.slide-support) .card>h3,.kind-cards:has(.takeaway) .card>h3{min-height:0}
+.kind-portal .portal{display:flex;flex-direction:column;justify-content:space-between}
+.kind-portal:has(.slide-support) .portal,.kind-portal:has(.takeaway) .portal{zoom:.86}
+
+
+.kind-comparison:has(.comparison.dense)>header{height:105px}
+.comparison.dense .current>small,.comparison.dense .result>small{display:none}
+.comparison.dense .result,.comparison.dense .current{display:flex;flex-direction:column;justify-content:center;gap:2px}
+.comparison.dense .identity{align-content:center;grid-template-rows:auto auto}
+.kind-portal:has(.slide-support):has(.takeaway) .portal{zoom:.78}
+.kind-portal .portal>*{flex-shrink:0}
+.kind-cards:has(.split-explanation):is(:has(.slide-support),:has(.takeaway)) .split-explanation{zoom:.88}
+.kind-cards:has(.split-explanation):has(.slide-support):has(.takeaway) .split-explanation{zoom:.77}
+
+
+.kind-comparison .comparison {gap:8px;grid-auto-rows:minmax(min-content,1fr)}
+.comparison .compare-head,.comparison .compare-row {grid-template-columns:21% minmax(0,.94fr) 34px minmax(0,1.12fr);gap:6px}
+.comparison .compare-head>b:last-child {grid-column:4;color:#a9480c}
+.comparison .compare-row {border:0;border-radius:0;background:transparent;overflow:visible}
+.comparison .identity,.comparison .current,.comparison .result {min-width:0;border-radius:8px}
+.comparison .identity {grid-column:1;grid-row:1;background:#08364b}
+.comparison .identity img {padding:7px;border-radius:50%;background:#e7a35c;box-shadow:inset 0 0 0 2px #ffd396}
+.comparison .current,.comparison .result {display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 12px}
+.comparison .current {grid-column:2;grid-row:1;background:white;border:1px solid #abc1df}
+.comparison .result {grid-column:4;grid-row:1;background:#fff2e3;border:1px solid #e9b480}
+.comparison .result small {color:#9d460f}
+.comparison .result h2,.comparison .current p {font-size:18px;line-height:1.28;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.comparison .result p,.comparison .identity p {margin:0}
+.comparison .result p:empty,.comparison .identity p:empty {display:none}
+.comparison .arrow {position:static;grid-column:3;grid-row:1;align-self:center;justify-self:center;transform:none;padding:0;color:#cc5d0e;background:transparent;font-size:29px}
+.comparison.dense .result h2,.comparison.dense .current p {font-size:16px}
+.detail-slide:has(.slide-support) .roadmap:has(.road-notes) .stage {top:70px}
+.detail-slide:has(.slide-support) .roadmap:has(.road-notes) .tracks section {height:100px}
+
+
+.kind-comparison .comparison.dense {grid-auto-rows:minmax(0,1fr);gap:4px}
+.comparison.dense .result,.comparison.dense .current {gap:1px}
+
+
+.detail-slide:has(.slide-support) .roadmap:has(.road-notes) .stage-dot {width:48px;height:48px;margin:0 auto 5px}
+.detail-slide:has(.slide-support) .roadmap:has(.road-notes) .stage-dot img {width:44px;height:44px}
+
+.kind-comparison:has(.slide-support)>header {height:105px}
+.kind-comparison:has(.slide-support) .compare-row :is(.current,.result) {padding-block:3px;gap:2px}
+.kind-comparison:has(.slide-support) .compare-row .identity img {max-width:46px;max-height:46px}
+.kind-comparison:has(.slide-support) .compare-row .result h2,.kind-comparison:has(.slide-support) .compare-row .current p {font-size:16px;line-height:1.22}
 </style>

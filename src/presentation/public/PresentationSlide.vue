@@ -42,7 +42,7 @@ onBeforeUnmount(()=>observer?.disconnect())
 <template>
  <div ref="host" class="presentation-slide" :style="{'--presentation-accent':accent,'--cover-gradient-mid':accent ? 'color-mix(in srgb, var(--presentation-accent), #031328 55%)' : undefined,aspectRatio:`${presentationCanvas.width}/${height}`}" :data-layout="layoutId">
   <div v-if="renderer&&!issues.length" class="presentation-slide-canvas" :class="{'is-static':!interactive}" :style="{width:`${presentationCanvas.width}px`,height:`${height}px`,transform:`scale(${width/presentationCanvas.width})`}">
-   <component :is="renderer" v-bind="bound"/>
+   <component :is="renderer" v-bind="bound" :data-proposal-family="layout?.group"/>
   </div>
   <div v-else class="presentation-slide-issues" role="alert">
    <strong>장표를 그릴 수 없습니다</strong>

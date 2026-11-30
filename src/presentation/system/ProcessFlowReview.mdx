@@ -1,0 +1,12 @@
+import { Meta, Story } from '@storybook/blocks'
+import * as Review from './ProcessFlowReview.stories'
+
+<Meta of={Review} name="Docs" />
+
+<Story of={Review.BatdamSequence} />
+
+<details>
+  <summary>기존 테마와 목차 시안</summary>
+  <Story of={Review.Theme} />
+  <Story of={Review.Agenda} />
+</details>

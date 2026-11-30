@@ -129,11 +129,17 @@ export declare const illustrationAssets: ({
     label: "결재 승인";
     concept: "verified";
     tags: readonly ["결재", "승인", "검토", "확인", "완료"];
+} | {
+    file: string;
+    id: "calendar-notice";
+    label: "일정 안내 · 통지";
+    concept: "schedule";
+    tags: readonly ["일정", "통지", "안내"];
 })[];
 
 export declare type IllustrationId = typeof illustrationAssets[number]['id'];
 
-export declare const illustrationIds: ("next" | "organization" | "data-migration" | "people" | "quality" | "schedule" | "verified" | "converted-data" | "understanding" | "strategy" | "staffing" | "risk" | "security" | "training" | "deliverable" | "stabilization" | "maintenance" | "integration" | "infrastructure" | "testing" | "requirements-traceability" | "evaluation-criteria" | "budget-cost" | "data-quality" | "user-experience" | "ai-assistant" | "knowledge-search" | "operations-handover" | "legacy-server" | "system-blocks" | "analytics-review" | "workflow-design" | "performance-target" | "project-lead" | "business-design-team" | "development-integration-team" | "quality-assurance-team" | "cloud-service" | "api-connection" | "document-search" | "approval-workflow")[];
+export declare const illustrationIds: ("next" | "organization" | "data-migration" | "people" | "quality" | "schedule" | "verified" | "converted-data" | "understanding" | "strategy" | "staffing" | "risk" | "security" | "training" | "deliverable" | "stabilization" | "maintenance" | "integration" | "infrastructure" | "testing" | "requirements-traceability" | "evaluation-criteria" | "budget-cost" | "data-quality" | "user-experience" | "ai-assistant" | "knowledge-search" | "operations-handover" | "legacy-server" | "system-blocks" | "analytics-review" | "workflow-design" | "performance-target" | "project-lead" | "business-design-team" | "development-integration-team" | "quality-assurance-team" | "cloud-service" | "api-connection" | "document-search" | "approval-workflow" | "calendar-notice")[];
 
 declare interface LayoutEntry {
     id: string;

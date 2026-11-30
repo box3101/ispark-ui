@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PresentationBadge from './PresentationBadge.vue'
 import IllustrationIcon from './IllustrationIcon.vue'
 import type {DiagramItem} from './layout-library-model'
 withDefaults(defineProps<{items:DiagramItem[];highlightLast?:boolean;outputLabel?:string}>(),{highlightLast:true,outputLabel:'주요 산출물'})
@@ -8,7 +9,7 @@ withDefaults(defineProps<{items:DiagramItem[];highlightLast?:boolean;outputLabel
   <div class="row-head"><span>단계</span><span>실행 내용</span><span>{{outputLabel}}</span></div>
   <ol><li v-for="(item,i) in items" :key="i" :class="{'is-final':highlightLast&&i===items.length-1}">
    <span class="row-number">{{String(i+1).padStart(2,'0')}}</span>
-   <div class="row-identity"><IllustrationIcon v-if="item.icon" :name="item.icon" :size="items.length>4?42:56"/><div><small v-if="item.stageLabel" data-fit>{{item.stageLabel}}</small><h2 data-fit>{{item.title}}</h2></div></div>
+   <div class="row-identity"><IllustrationIcon v-if="item.icon" :name="item.icon" :size="items.length>4?42:56"/><div><small v-if="item.stageLabel" data-fit>{{item.stageLabel}}</small><h2 data-fit>{{item.title}}<PresentationBadge :text="item.badge"/></h2></div></div>
    <p data-fit>{{item.body}}</p><div class="row-output"><strong data-fit>{{item.detail}}</strong></div>
   </li></ol>
  </div>
