@@ -66,9 +66,10 @@ table {
 }
 
 // 글로벌 커스텀 스크롤바 — 트랙/화살표 없는 thin pill thumb
+// > 색은 SI 제안 에이전트와 맞춤(#e3e3e3, 호버 #d4d4d4). 반투명 검정(.15/.25)은 호버 시 너무 진해 보여 교체.
 * {
   scrollbar-width: thin; // Firefox
-  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+  scrollbar-color: #e3e3e3 transparent;
 
   &::-webkit-scrollbar {
     width: 5px;
@@ -86,11 +87,11 @@ table {
   }
 
   &::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.15);
+    background: #e3e3e3;
     border-radius: 9999px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.25);
+      background: #d4d4d4;
     }
   }
 }

@@ -15,7 +15,7 @@
 
 @mixin custom-scrollbar($width: 5px) {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+  scrollbar-color: #e3e3e3 transparent;
 
   &::-webkit-scrollbar {
     width: #{$width};
@@ -30,11 +30,11 @@
     background: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.15);
+    background: #e3e3e3;
     border-radius: 9999px;
   }
   &::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 0, 0, 0.25);
+    background: #d4d4d4;
   }
 }
 
