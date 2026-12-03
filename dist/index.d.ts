@@ -267,6 +267,7 @@ description: string;
 showClose: boolean;
 showOverlay: boolean;
 showFullscreen: boolean;
+defaultFullscreen: boolean;
 closeOnOverlayClick: boolean;
 closeOnEscape: boolean;
 customClass: string;
@@ -1138,6 +1139,8 @@ declare interface Props_16 {
     showCounter?: boolean;
     /** 우상단 전체보기 버튼 표시. 기본 true */
     expandable?: boolean;
+    /** 전체보기 버튼을 눌렀을 때 여는 방식. 'modal'(기본) = lg 모달 → 헤더 버튼으로 전체화면, 'fullscreen' = 처음부터 전체화면(헤더 버튼으로 축소 가능) */
+    expandMode?: 'modal' | 'fullscreen';
 }
 
 declare interface Props_17 {
@@ -1484,6 +1487,8 @@ declare interface Props_5 {
     showClose?: boolean;
     showOverlay?: boolean;
     showFullscreen?: boolean;
+    /** 열릴 때부터 전체화면으로 시작 (기본 false). showFullscreen과 함께 쓰면 헤더 버튼으로 축소할 수 있다 */
+    defaultFullscreen?: boolean;
     closeOnOverlayClick?: boolean;
     closeOnEscape?: boolean;
     customClass?: string;
@@ -2015,6 +2020,7 @@ radius: "sm" | "base" | "lg";
 spellcheck: boolean;
 showCounter: boolean;
 expandable: boolean;
+expandMode: "modal" | "fullscreen";
 }, {}, {}, {}, string, ComponentProvideOptions, false, {
 textareaRef: HTMLTextAreaElement;
 expandTextareaRef: HTMLTextAreaElement;

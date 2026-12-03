@@ -3,6 +3,11 @@
 본 프로젝트는 [Keep a Changelog](https://keepachangelog.com/ko/) 형식과 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
 
+## [0.15.2] - 2026-12-03
+
+### Added
+- UiTextarea expandMode·UiModal defaultFullscreen — 전체보기를 처음부터 전체화면으로 여는 옵션, 전체화면 시 textarea 높이 채움
+
 ## [0.15.1] - 2026-11-28
 
 ### Fixed

@@ -1229,6 +1229,7 @@ const J_ = {
     showClose: { type: Boolean, default: !0 },
     showOverlay: { type: Boolean, default: !0 },
     showFullscreen: { type: Boolean, default: !1 },
+    defaultFullscreen: { type: Boolean, default: !1 },
     closeOnOverlayClick: { type: Boolean, default: !0 },
     closeOnEscape: { type: Boolean, default: !0 },
     customClass: { default: "" },
@@ -1238,13 +1239,13 @@ const J_ = {
   setup(t, { emit: e }) {
     const n = t, i = e, r = $(() => !!(n.open || n.isOpen)), s = (f) => {
       i("update:open", f), f || i("close");
-    }, o = ue(!1), a = () => {
+    }, o = ue(n.defaultFullscreen), a = () => {
       o.value = !o.value;
     };
     nt(
       r,
       (f) => {
-        f || (o.value = !1);
+        f && (o.value = n.defaultFullscreen);
       }
     );
     const l = (f) => {
@@ -1991,7 +1992,7 @@ const J_ = {
       }, null, 8, ["size"])
     ], 10, $w));
   }
-}), Hw = /* @__PURE__ */ Ue(Vw, [["__scopeId", "data-v-cc175487"]]), Uw = ["role"], Ww = { class: "ui-alert-body" }, qw = { class: "ui-alert-icon-box" }, Kw = { class: "ui-alert-content" }, jw = {
+}), Hw = /* @__PURE__ */ Ue(Vw, [["__scopeId", "data-v-b8f9723e"]]), Uw = ["role"], Ww = { class: "ui-alert-body" }, qw = { class: "ui-alert-icon-box" }, Kw = { class: "ui-alert-content" }, jw = {
   key: 0,
   class: "ui-alert-title"
 }, Gw = {
@@ -2056,7 +2057,7 @@ const J_ = {
       ])
     ], 10, Uw)) : Y("", !0);
   }
-}), b7 = /* @__PURE__ */ Ue(Xw, [["__scopeId", "data-v-74c0a719"]]), Zw = ["aria-label"], Jw = ["src", "alt"], Qw = {
+}), b7 = /* @__PURE__ */ Ue(Xw, [["__scopeId", "data-v-8ee6aa50"]]), Zw = ["aria-label"], Jw = ["src", "alt"], Qw = {
   key: 1,
   class: "ui-avatar__initials"
 }, eE = {
@@ -2495,7 +2496,8 @@ const J_ = {
     desc: { default: "" },
     id: { default: void 0 },
     showCounter: { type: Boolean, default: !1 },
-    expandable: { type: Boolean, default: !0 }
+    expandable: { type: Boolean, default: !0 },
+    expandMode: { default: "modal" }
   },
   emits: ["update:modelValue"],
   setup(t, { expose: e, emit: n }) {
@@ -2612,6 +2614,8 @@ const J_ = {
         title: t.label || "전체보기",
         size: "lg",
         "show-fullscreen": "",
+        "default-fullscreen": t.expandMode === "fullscreen",
+        "custom-class": "ui-textarea-modal",
         "onUpdate:open": k[1] || (k[1] = (x) => h.value = x)
       }, {
         default: Z(() => [
@@ -2633,7 +2637,7 @@ const J_ = {
           t.showCounter && t.maxLength ? (E(), S("div", DE, j(t.modelValue.length) + " / " + j(t.maxLength), 1)) : Y("", !0)
         ]),
         _: 1
-      }, 8, ["open", "title"]),
+      }, 8, ["open", "title", "default-fullscreen"]),
       t.errorMessage ? (E(), S("p", {
         key: 1,
         id: a.value,
@@ -2646,7 +2650,7 @@ const J_ = {
       }, j(t.desc), 9, OE)) : Y("", !0)
     ], 2));
   }
-}), C7 = /* @__PURE__ */ Ue(RE, [["__scopeId", "data-v-238a6003"]]), IE = {
+}), C7 = /* @__PURE__ */ Ue(RE, [["__scopeId", "data-v-bb61c9c4"]]), IE = {
   key: 0,
   class: "ui-pagination-total"
 }, LE = { class: "ui-pagination-point" }, PE = { class: "ui-pagination-controls" }, BE = ["disabled"], FE = ["disabled"], zE = { class: "ui-pagination-pages" }, $E = {
@@ -55044,7 +55048,7 @@ const q9 = () => {
       ])
     ], 2));
   }
-}), U7 = /* @__PURE__ */ Ue(Y9, [["__scopeId", "data-v-6b6900aa"]]), X9 = {
+}), U7 = /* @__PURE__ */ Ue(Y9, [["__scopeId", "data-v-6cecd097"]]), X9 = {
   key: 0,
   class: "ui-progress__label"
 }, Z9 = {

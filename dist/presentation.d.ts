@@ -151,12 +151,12 @@ declare interface LayoutEntry {
     required: string[];
     optional: string[];
     rules: string[];
-    renderer: 'agenda' | 'strategy' | 'comparison' | 'diagram' | 'detailed' | 'chapter' | 'section-cover';
+    renderer: 'manuscript' | 'agenda' | 'strategy' | 'comparison' | 'diagram' | 'detailed' | 'chapter' | 'section-cover';
     height: number;
     props: Record<string, unknown>;
 }
 
-declare type LibraryGroup = '공통 프레임' | '시작·전환' | '핵심 설명' | '수행 방법' | '수행 관리' | '근거 제시';
+declare type LibraryGroup = '원문 템플릿' | '공통 프레임' | '시작·전환' | '핵심 설명' | '수행 방법' | '수행 관리' | '근거 제시';
 
 /**
  * 소비 앱(제안서 작성 앱 등)에 공개하는 발표 레이아웃 목록.
