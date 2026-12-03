@@ -170,4 +170,19 @@ describe('UiTextarea', () => {
     expect(modalTa.classList.contains('has-counter')).toBe(false)
     expect(modalTa.value).toBe('본문')
   })
+
+  // 15. expandMode — 기본은 일반 모달, 'fullscreen'이면 처음부터 전체화면
+  it('expandMode: 기본 modal은 일반 크기, fullscreen은 처음부터 is-fullscreen', async () => {
+    const openModal = async (props: Record<string, unknown>) => {
+      const { container, unmount } = render(UiTextarea, { props: { modelValue: '본문', label: '메모', ...props } })
+      await fireEvent.click(container.querySelector('.ui-textarea-expand') as HTMLButtonElement)
+      await nextTick()
+      const dialog = document.querySelector('.ui-modal-content.ui-textarea-modal') as HTMLElement | null
+      const full = dialog?.classList.contains('is-fullscreen')
+      unmount()
+      return full
+    }
+    expect(await openModal({})).toBe(false)
+    expect(await openModal({ expandMode: 'fullscreen' })).toBe(true)
+  })
 })

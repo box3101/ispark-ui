@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3'
-import { expect, fn, userEvent, within } from '@storybook/test'
+import { expect, fn, screen, userEvent, within } from '@storybook/test'
 import { ref } from 'vue'
 import UiTextarea from './UiTextarea.vue'
 
@@ -35,6 +35,7 @@ ispark-ui 표준 멀티라인 입력 컴포넌트. CSS 드래그 리사이즈(re
 - **\`border\`** \`boolean\` — 테두리 표시 (기본 true)
 - **\`spellcheck\`** \`boolean\` — 브라우저 맞춤법 밑줄 (기본 true)
 - **\`expandable\`** \`boolean\` — 우상단 전체보기 버튼 (기본 true). 클릭 시 모달로 큰 textarea 편집. 모달 본문은 \`.ui-textarea.type-modal\` — 필드와 같은 토큰, 전체보기 버튼(\`has-expand\`)·리사이즈·카운터 오버레이 클래스는 없음
+- **\`expandMode\`** \`'modal' | 'fullscreen'\` — 전체보기를 여는 방식. 기본 \`'modal'\`(lg 모달 → 헤더 버튼으로 전체화면), \`'fullscreen'\`은 처음부터 전체화면(헤더 버튼으로 축소 가능, textarea가 화면 높이를 채움)
 - 포커스: outline 없음 — \`border-color: primary\`만
 
 ## API — 폼 필드 (UiInput 일관성)
@@ -108,6 +109,12 @@ ispark-ui 표준 멀티라인 입력 컴포넌트. CSS 드래그 리사이즈(re
     expandable: {
       control: 'boolean',
       table: { category: 'Behavior', defaultValue: { summary: 'true' } },
+    },
+    expandMode: {
+      control: 'inline-radio',
+      options: ['modal', 'fullscreen'],
+      description: "전체보기를 여는 방식 — 'modal': lg 모달(헤더 버튼으로 전체화면), 'fullscreen': 처음부터 전체화면",
+      table: { category: 'Behavior', defaultValue: { summary: "'modal'" } },
     },
     disabled: {
       control: 'boolean',
@@ -350,6 +357,33 @@ export const Expandable: Story = {
     await expect(modalTa.classList.contains('ui-textarea')).toBe(true)
     await expect(modalTa.classList.contains('has-expand')).toBe(false)
     await expect(modalTa.classList.contains('is-resizable')).toBe(false)
+  },
+}
+
+// 전체보기를 처음부터 전체화면으로 — expandMode: 'fullscreen'
+export const ExpandFullscreen: Story = {
+  args: {
+    label: '상세 설명',
+    border: true,
+    expandable: true,
+    expandMode: 'fullscreen',
+    rows: 3,
+    resizable: false,
+  },
+  render: (args) => ({
+    components: { UiTextarea },
+    setup: () => {
+      const value = ref('우상단 전체보기 아이콘을 누르면 처음부터 전체화면으로 열립니다.\n헤더의 축소 버튼으로 일반 모달로 줄일 수 있습니다.')
+      return { args, value }
+    },
+    template: '<UiTextarea v-bind="args" v-model="value" />',
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: '전체보기' }))
+    const dialog = await screen.findByRole('dialog')
+    await expect(dialog.classList.contains('is-fullscreen')).toBe(true)
+    await expect(dialog.querySelector('.ui-textarea.type-modal')).toBeTruthy()
   },
 }
 

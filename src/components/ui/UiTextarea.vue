@@ -75,6 +75,8 @@
       :title="label || '전체보기'"
       size="lg"
       show-fullscreen
+      :default-fullscreen="expandMode === 'fullscreen'"
+      custom-class="ui-textarea-modal"
       @update:open="expandOpen = $event"
     >
       <textarea
@@ -157,6 +159,8 @@ interface Props {
   showCounter?: boolean
   /** 우상단 전체보기 버튼 표시. 기본 true */
   expandable?: boolean
+  /** 전체보기 버튼을 눌렀을 때 여는 방식. 'modal'(기본) = lg 모달 → 헤더 버튼으로 전체화면, 'fullscreen' = 처음부터 전체화면(헤더 버튼으로 축소 가능) */
+  expandMode?: 'modal' | 'fullscreen'
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -182,6 +186,7 @@ const props = withDefaults(defineProps<Props>(), {
   id: undefined,
   showCounter: false,
   expandable: true,
+  expandMode: 'modal',
 })
 
 const emit = defineEmits<{
@@ -439,6 +444,13 @@ defineExpose({
 // 전체보기 버튼용 우측 패딩 — 모달 textarea(type-modal)에는 버튼이 없으므로 제외
 .ui-textarea.has-expand:not(.type-modal) {
   padding-right: 32px;
+}
+
+// 전체보기 모달이 전체화면일 때 본문을 세로 flex로 → textarea(flex:1)가 화면 높이를 채움
+// (UiModal은 portal로 렌더링되어 scoped 밖이므로 :global, custom-class로 이 모달만 대상)
+:global(.ui-modal-content.ui-textarea-modal.is-fullscreen .ui-modal-body) {
+  display: flex;
+  flex-direction: column;
 }
 
 // 전체보기 모달 전용 — 필드와 같은 .ui-textarea 토큰을 쓰고, 레이아웃만 덮음

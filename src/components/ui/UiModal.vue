@@ -74,6 +74,8 @@ interface Props {
   showClose?: boolean
   showOverlay?: boolean
   showFullscreen?: boolean
+  /** 열릴 때부터 전체화면으로 시작 (기본 false). showFullscreen과 함께 쓰면 헤더 버튼으로 축소할 수 있다 */
+  defaultFullscreen?: boolean
   closeOnOverlayClick?: boolean
   closeOnEscape?: boolean
   customClass?: string
@@ -88,6 +90,7 @@ const props = withDefaults(defineProps<Props>(), {
   showClose: true,
   showOverlay: true,
   showFullscreen: false,
+  defaultFullscreen: false,
   closeOnOverlayClick: true,
   closeOnEscape: true,
   customClass: '',
@@ -107,18 +110,18 @@ const onUpdateOpen = (value: boolean) => {
   if (!value) emit('close')
 }
 
-// fullscreen state — 외부에서 직접 제어 안 함, 헤더 토글 버튼으로만
-const isFullscreen = ref(false)
+// fullscreen state — 외부에서 직접 제어 안 함. 시작 상태만 defaultFullscreen으로 정하고, 이후는 헤더 토글 버튼으로만
+const isFullscreen = ref(props.defaultFullscreen)
 
 const toggleFullscreen = () => {
   isFullscreen.value = !isFullscreen.value
 }
 
-// 닫힐 때 fullscreen reset — 다시 열면 원래 size로
+// 열릴 때마다 시작 상태(defaultFullscreen)로 되돌림 — 축소·확대했다 닫아도 다시 열면 처음 상태로
 watch(
   effectiveOpen,
   (open) => {
-    if (!open) isFullscreen.value = false
+    if (open) isFullscreen.value = props.defaultFullscreen
   },
 )
 

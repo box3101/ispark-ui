@@ -5,7 +5,7 @@ import { ref, defineComponent, h, nextTick } from 'vue'
 import UiModal from './UiModal.vue'
 import * as stories from './UiModal.stories'
 
-const { Default, WithTitle, WithFooter, Fullscreen } = composeStories(stories)
+const { Default, WithTitle, WithFooter, Fullscreen, DefaultFullscreen } = composeStories(stories)
 
 async function waitPortal() {
   await nextTick()
@@ -151,5 +151,10 @@ describe('UiModal', () => {
   it('Fullscreen play: 전체화면 토글', async () => {
     const { container } = render(Fullscreen())
     await Fullscreen.play?.({ canvasElement: container })
+  })
+
+  it('DefaultFullscreen play: 처음부터 전체화면, 축소 토글', async () => {
+    const { container } = render(DefaultFullscreen())
+    await DefaultFullscreen.play?.({ canvasElement: container })
   })
 })

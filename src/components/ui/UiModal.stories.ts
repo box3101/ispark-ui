@@ -46,6 +46,10 @@ const meta = {
       control: 'boolean',
       description: '헤더에 전체화면 토글 버튼 표시 (default false)',
     },
+    defaultFullscreen: {
+      control: 'boolean',
+      description: '열릴 때부터 전체화면으로 시작 (default false). 닫았다 다시 열면 매번 전체화면으로 시작',
+    },
   },
 } satisfies Meta<typeof UiModal>
 
@@ -343,6 +347,43 @@ export const Fullscreen: Story = {
     await userEvent.click(expandBtn)
     // 클릭 후 aria-label이 '축소'로 변경
     await screen.findByRole('button', { name: '축소' })
+  },
+}
+
+// 처음부터 전체화면 — defaultFullscreen. 헤더 버튼으로 축소, 닫았다 다시 열면 다시 전체화면
+export const DefaultFullscreen: Story = {
+  args: {
+    title: '처음부터 전체화면',
+    size: 'lg',
+    showFullscreen: true,
+    defaultFullscreen: true,
+  },
+  render: (args) => ({
+    components: { UiModal },
+    setup: () => {
+      const open = ref(false)
+      return { args, open }
+    },
+    template: `
+      <div>
+        <button type="button" @click="open = true" style="padding: 8px 16px; cursor: pointer;">
+          모달 열기
+        </button>
+        <UiModal v-bind="args" v-model:open="open">
+          <p>열리자마자 전체화면. 헤더의 축소 버튼으로 원래 size로 줄일 수 있고, 닫았다 다시 열면 다시 전체화면으로 시작.</p>
+        </UiModal>
+      </div>
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: '모달 열기' }))
+    const dialog = await screen.findByRole('dialog')
+    await expect(dialog.classList.contains('is-fullscreen')).toBe(true)
+    // 처음부터 전체화면이라 헤더 버튼은 '축소'
+    await userEvent.click(await screen.findByRole('button', { name: '축소' }))
+    await expect(dialog.classList.contains('is-fullscreen')).toBe(false)
+    await screen.findByRole('button', { name: '전체화면' })
   },
 }
 
