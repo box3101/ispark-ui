@@ -3,6 +3,11 @@
 본 프로젝트는 [Keep a Changelog](https://keepachangelog.com/ko/) 형식과 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
 
+## [0.15.3] - 2026-12-08
+
+### Added
+- UiTab variant="switch"(옅은 회색 사각 트랙 · 선택 칩 흰 바탕+primary 글자) · TabItem.iconName(Lucide 아이콘 이름으로 탭 아이콘)
+
 ## [0.15.2] - 2026-12-03
 
 ### Added

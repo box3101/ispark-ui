@@ -1336,8 +1336,9 @@ declare interface Props_20 {
      * - card: 브라우저 탭처럼 위만 둥근 상자. 선택 탭은 흰색으로 아래 패널과 이어짐
      * - button: 배경 없는 글자 탭, 선택만 각진 둥근 사각형으로 primary 채움
      * - ghost: button 과 같은 모양, 선택은 옅은 primary 배경 + primary 글자
+     * - switch: 옅은 회색 사각 트랙 안에서 선택 칩만 흰 바탕 + primary 글자 (보기 방식 전환 등 작은 도구용)
      */
-    variant?: 'line' | 'slide' | 'pill' | 'segment' | 'toggle' | 'card' | 'button' | 'ghost';
+    variant?: 'line' | 'slide' | 'pill' | 'segment' | 'toggle' | 'card' | 'button' | 'ghost' | 'switch';
     /** 탭 크기 — sm(약 33px·14px 글자) / md(약 38px·15px·기본) / lg(약 44px·16px) */
     size?: 'sm' | 'md' | 'lg';
     /** 정렬 — left / center / right / stretch(균등 분할) */
@@ -1582,6 +1583,8 @@ export declare interface TabItem {
     value: string;
     /** 아이콘 클래스명 (예: 'icon-edit') */
     icon?: string;
+    /** Lucide 아이콘 이름 (kebab-case, 예: 'book-open'). UiIcon 으로 그린다. icon 보다 우선 */
+    iconName?: string;
     /** 우측 카운트 배지 (예: 미확인 개수) */
     count?: number | string;
     /** 비활성 — 클릭/키보드 모두 차단 */
@@ -1906,7 +1909,7 @@ change: (value: string) => any;
 "onUpdate:modelValue"?: ((value: string) => any) | undefined;
 onChange?: ((value: string) => any) | undefined;
 }>, {
-variant: "line" | "slide" | "pill" | "segment" | "toggle" | "card" | "button" | "ghost";
+variant: "line" | "slide" | "pill" | "segment" | "toggle" | "card" | "button" | "ghost" | "switch";
 size: "sm" | "md" | "lg";
 ariaLabel: string;
 align: "left" | "center" | "right" | "stretch";

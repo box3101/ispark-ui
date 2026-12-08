@@ -40,8 +40,15 @@
         :disabled="tab.disabled"
         @click="onSelect(tab)"
       >
+        <UiIcon
+          v-if="tab.iconName"
+          :name="tab.iconName"
+          :size="iconSize"
+          class="ui-tab-item-icon"
+          aria-hidden="true"
+        />
         <i
-          v-if="tab.icon"
+          v-else-if="tab.icon"
           :class="[tab.icon, 'size-16']"
           aria-hidden="true"
         />
@@ -64,7 +71,8 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import UiIcon from './UiIcon.vue'
 
 export interface TabItem {
   /** 탭 라벨 */
@@ -73,6 +81,8 @@ export interface TabItem {
   value: string
   /** 아이콘 클래스명 (예: 'icon-edit') */
   icon?: string
+  /** Lucide 아이콘 이름 (kebab-case, 예: 'book-open'). UiIcon 으로 그린다. icon 보다 우선 */
+  iconName?: string
   /** 우측 카운트 배지 (예: 미확인 개수) */
   count?: number | string
   /** 비활성 — 클릭/키보드 모두 차단 */
@@ -92,8 +102,9 @@ interface Props {
    * - card: 브라우저 탭처럼 위만 둥근 상자. 선택 탭은 흰색으로 아래 패널과 이어짐
    * - button: 배경 없는 글자 탭, 선택만 각진 둥근 사각형으로 primary 채움
    * - ghost: button 과 같은 모양, 선택은 옅은 primary 배경 + primary 글자
+   * - switch: 옅은 회색 사각 트랙 안에서 선택 칩만 흰 바탕 + primary 글자 (보기 방식 전환 등 작은 도구용)
    */
-  variant?: 'line' | 'slide' | 'pill' | 'segment' | 'toggle' | 'card' | 'button' | 'ghost'
+  variant?: 'line' | 'slide' | 'pill' | 'segment' | 'toggle' | 'card' | 'button' | 'ghost' | 'switch'
   /** 탭 크기 — sm(약 33px·14px 글자) / md(약 38px·15px·기본) / lg(약 44px·16px) */
   size?: 'sm' | 'md' | 'lg'
   /** 정렬 — left / center / right / stretch(균등 분할) */
@@ -113,6 +124,12 @@ const props = withDefaults(defineProps<Props>(), {
   contentMaxWidth: '',
   contentPaddingX: '16px',
   ariaLabel: '',
+})
+
+// 탭 크기에 맞춘 아이콘 크기 — switch 는 글자가 작아 한 단계 작게
+const iconSize = computed(() => {
+  if (props.variant === 'switch') return props.size === 'lg' ? 16 : props.size === 'md' ? 15 : 14
+  return props.size === 'sm' ? 14 : props.size === 'lg' ? 18 : 16
 })
 
 const emit = defineEmits<{
@@ -807,6 +824,86 @@ const onKeydown = (e: KeyboardEvent) => {
   }
   .ui-tab-item.is-active .ui-tab-item-count {
     background: $color-bg-elevated;
+  }
+}
+
+// ===== variant: switch — 옅은 회색 사각 트랙, 선택 칩만 흰 바탕 + primary 글자 =====
+//  보기 방식 [읽기 | 편집 | AI 수정] 처럼 머리 줄에 들어가는 작은 전환 도구용. sm 기준 높이 약 34px(칩 26px)
+.ui-tab.variant-switch {
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  border-bottom: 0;
+
+  .ui-tab-inner {
+    gap: 0;
+    padding: 3px;
+    border: 1px solid #dfe6f4;
+    border-radius: 8px;
+    background: #f5f7fa;
+  }
+  .ui-tab-item {
+    gap: 5px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1;
+    color: #65748b;
+
+    &::after {
+      display: none;
+    }
+    @media (hover: hover) {
+      &:hover:not(:disabled):not(.is-disabled):not(.is-active) {
+        color: $color-text-heading;
+      }
+    }
+    &.is-active {
+      background: $color-bg-elevated;
+      color: var(--color-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1);
+    }
+    &.is-disabled,
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+  .ui-tab-item-label {
+    font-weight: inherit;
+  }
+  &.size-sm .ui-tab-item {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  &.size-md .ui-tab-item {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+  &.size-lg .ui-tab-item {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 14.5px;
+  }
+  &.align-stretch {
+    display: flex;
+    width: 100%;
+  }
+  &.align-center .ui-tab-item:first-child,
+  &.align-center .ui-tab-item:last-child,
+  &.align-right .ui-tab-item:first-child {
+    margin-inline: 0;
+  }
+  .ui-tab-item-count {
+    background: $color-bg-elevated;
+  }
+  .ui-tab-item.is-active .ui-tab-item-count {
+    background: rgba(var(--color-primary-rgb, 60, 105, 219), 0.12);
   }
 }
 

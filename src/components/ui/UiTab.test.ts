@@ -198,4 +198,18 @@ describe('UiTab', () => {
     const pill = render(UiTab, { props: { modelValue: 'overview', tabs, variant: 'pill' } })
     expect(pill.container.querySelector('.ui-tab')!.classList.contains('variant-pill')).toBe(true)
   })
+
+  it('iconName 지정 시 Lucide 아이콘(svg) 렌더, 없으면 아이콘 없음', () => {
+    const withIcon: TabItem[] = [
+      { label: '읽기', value: 'read', iconName: 'book-open' },
+      { label: '편집', value: 'edit' },
+    ]
+    const { container } = render(UiTab, {
+      props: { modelValue: 'read', tabs: withIcon, variant: 'switch', size: 'sm' },
+    })
+    const items = container.querySelectorAll('.ui-tab-item')
+    expect(items[0].querySelector('svg')).not.toBeNull()
+    expect(items[1].querySelector('svg')).toBeNull()
+    expect(container.querySelector('.ui-tab')!.classList.contains('variant-switch')).toBe(true)
+  })
 })

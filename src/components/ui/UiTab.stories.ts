@@ -22,7 +22,7 @@ ispark-ui 표준 탭 — 페이지/모달 내부 콘텐츠 네비게이션. unde
 ## API
 - **\`modelValue\`** \`string\` — 현재 선택된 탭 value (v-model)
 - **\`tabs\`** \`TabItem[]\` — 탭 정의 배열
-- **\`variant\`** \`'line' | 'slide' | 'pill' | 'segment' | 'toggle' | 'card' | 'button' | 'ghost'\` — line(탭마다 밑줄·기본) / slide(밑줄 하나가 선택 탭으로 미끄러짐) / pill(떨어진 알약, 선택=primary 채움) / segment(둥근 회색 트랙 안 선택 칩=진한 채움) / toggle(사각 트랙 안 같은 폭 버튼, 선택=primary 채움) / card(브라우저 탭, 선택 탭이 아래 흰 패널과 이어짐) / button(글자만, 선택=둥근 사각형 primary 채움) / ghost(글자만, 선택=옅은 primary 배경)
+- **\`variant\`** \`'line' | 'slide' | 'pill' | 'segment' | 'toggle' | 'card' | 'button' | 'ghost' | 'switch'\` — line(탭마다 밑줄·기본) / slide(밑줄 하나가 선택 탭으로 미끄러짐) / pill(떨어진 알약, 선택=primary 채움) / segment(둥근 회색 트랙 안 선택 칩=진한 채움) / toggle(사각 트랙 안 같은 폭 버튼, 선택=primary 채움) / card(브라우저 탭, 선택 탭이 아래 흰 패널과 이어짐) / button(글자만, 선택=둥근 사각형 primary 채움) / ghost(글자만, 선택=옅은 primary 배경) / switch(옅은 회색 사각 트랙, 선택 칩=흰 바탕+primary 글자 · 보기 방식 전환 같은 작은 도구용)
 - **\`size\`** \`'sm' | 'md' | 'lg'\` — sm(약 33px·14px 글자) / md(약 38px·15px·기본) / lg(약 44px·16px)
 - **\`align\`** \`'left' | 'center' | 'right' | 'stretch'\` — left/center/right/stretch(균등 분할)
 - **\`contentMaxWidth\`** \`string\` — \`.ui-tab-inner\` max-width (예: \`'800px'\`). 빈 값이면 full-width
@@ -35,6 +35,7 @@ interface TabItem {
   label: string
   value: string
   icon?: string       // ispark-ui 아이콘 클래스 (예: 'icon-edit')
+  iconName?: string   // Lucide 아이콘 이름 (예: 'book-open') — UiIcon 으로 그림, icon 보다 우선
   count?: number      // 우측 카운트 배지 (미확인 N건 등)
   disabled?: boolean
 }
@@ -88,7 +89,7 @@ interface TabItem {
     },
   },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['line', 'slide', 'pill', 'segment', 'toggle', 'card', 'button', 'ghost'] },
+    variant: { control: 'inline-radio', options: ['line', 'slide', 'pill', 'segment', 'toggle', 'card', 'button', 'ghost', 'switch'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     align: { control: 'inline-radio', options: ['left', 'center', 'right', 'stretch'] },
     contentMaxWidth: { control: 'text' },
@@ -236,6 +237,7 @@ export const AllVariants: Story = {
         <div><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">variant: toggle</h4><UiTab v-model="v5" :tabs="tabs" variant="toggle" align="left" /></div>
         <div><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">variant: button</h4><UiTab v-model="v7" :tabs="tabs" variant="button" align="left" /></div>
         <div><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">variant: ghost</h4><UiTab v-model="v8" :tabs="tabs" variant="ghost" align="left" /></div>
+        <div><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">variant: switch (size sm)</h4><UiTab v-model="v8" :tabs="tabs" variant="switch" size="sm" align="left" /></div>
         <div style="padding: 20px; background: #eceff4; border-radius: 12px;"><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">variant: card (아래 흰 패널과 이어짐)</h4><UiTab v-model="v6" :tabs="tabs" variant="card" align="left" /><div style="padding: 16px 18px; background: #fff; border-radius: 0 10px 10px 10px; color: #4d5462; font-size: 14px;">선택된 탭 내용이 여기에 표시됩니다.</div></div>
       </div>
     `,
@@ -411,6 +413,34 @@ export const ManyTabsScrollable: Story = {
         <p style="margin: 12px 0 0; font-size: 13px; color: #4d5462;">
           선택됨: <b>{{ cur }}</b>
         </p>
+      </div>
+    `,
+  }),
+}
+
+// switch + Lucide 아이콘: 보기 방식 전환 [읽기 | 편집 | AI 수정]
+export const SwitchWithIcons: Story = {
+  args: { modelValue: 'read', tabs: [], variant: 'switch', size: 'sm', align: 'left' },
+  render: (args) => ({
+    components: { UiTab },
+    setup() {
+      const view = ref('read')
+      const empty = ref('edit')
+      const tabs: TabItem[] = [
+        { label: '읽기', value: 'read', iconName: 'book-open' },
+        { label: '편집', value: 'edit', iconName: 'pencil' },
+        { label: 'AI 수정', value: 'ai', iconName: 'wand-sparkles' },
+      ]
+      // 내용이 없을 때: 읽기·AI 수정 잠금
+      const locked: TabItem[] = tabs.map((t) => ({ ...t, disabled: t.value !== 'edit' }))
+      return { args, view, empty, tabs, locked }
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">sm (기본 사용)</h4><UiTab v-model="view" :tabs="tabs" variant="switch" size="sm" align="left" aria-label="보기 방식" /></div>
+        <div><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">md</h4><UiTab v-model="view" :tabs="tabs" variant="switch" size="md" align="left" aria-label="보기 방식" /></div>
+        <div><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">lg</h4><UiTab v-model="view" :tabs="tabs" variant="switch" size="lg" align="left" aria-label="보기 방식" /></div>
+        <div><h4 style="margin: 0 0 8px; color: #6f7a93; font-size: 12px;">일부 잠금 (내용이 없을 때)</h4><UiTab v-model="empty" :tabs="locked" variant="switch" size="sm" align="left" aria-label="보기 방식" /></div>
       </div>
     `,
   }),
