@@ -3,6 +3,11 @@
 본 프로젝트는 [Keep a Changelog](https://keepachangelog.com/ko/) 형식과 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
 
+## [0.15.5] - 2026-12-09
+
+### Fixed
+- UiChart 바깥 라벨이 9시·3시 쪽에만 있으면 위아래 여백 없이 원 크기 유지
+
 ## [0.15.4] - 2026-12-09
 
 ### Added
