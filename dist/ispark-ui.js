@@ -53333,7 +53333,8 @@ const W = {
   // ===== 공통 툴팁 설정 =====
   tooltipConfig: {
     enabled: !0,
-    backgroundColor: "rgba(0, 0, 0, 0.8)",
+    // 뒤 글자·진한 조각이 비쳐 툴팁 글자가 안 읽히지 않도록 거의 불투명하게 (0.8 → 0.92)
+    backgroundColor: "rgba(0, 0, 0, 0.92)",
     titleColor: "#fff",
     bodyColor: "#fff",
     padding: 10,
@@ -53875,7 +53876,7 @@ const W = {
     }
     const F = h ? h.length : 1, P = W.getBorderRadius(F);
     let $;
-    p === "quarterly" ? $ = { ...W.barStyles.quarterly } : h ? $ = { ...W.barStyles.group } : $ = { ...W.barStyles.single }, g && ($.maxBarThickness = 60, $.barPercentage = 0.75, $.categoryPercentage = 0.8), $.borderRadius = (R) => {
+    p === "quarterly" ? $ = { ...W.barStyles.quarterly } : h ? $ = { ...W.barStyles.group } : $ = { ...W.barStyles.single }, g && ($.maxBarThickness = 60, $.barPercentage = 0.75, $.categoryPercentage = 0.8, delete $.barThickness), $.borderRadius = (R) => {
       var ae, Le, H;
       const I = (ae = R.parsed) == null ? void 0 : ae.y, L = R.raw, O = typeof R.dataIndex == "number" ? (H = (Le = R.dataset) == null ? void 0 : Le.data) == null ? void 0 : H[R.dataIndex] : void 0, V = I ?? L ?? O, se = typeof V == "number" ? V : Number(V);
       return Number.isFinite(se) && se < 0 ? { topLeft: 0, topRight: 0, bottomLeft: P, bottomRight: P } : { topLeft: P, topRight: P, bottomLeft: 0, bottomRight: 0 };
@@ -54089,7 +54090,7 @@ function ol(t, e = () => !0) {
 function q9(t, e) {
   return {
     id: "pieCenterText",
-    afterDraw(n) {
+    afterDatasetsDraw(n) {
       const i = n.getDatasetMeta(0).data[0];
       if (!i || !Number.isFinite(i.innerRadius) || i.innerRadius <= 0) return;
       const r = ol(t, (C) => n.getDataVisibility(C)), s = typeof e.centerPercent == "number" && Number.isFinite(e.centerPercent) ? e.centerPercent : r.percent, o = sl(s), { ctx: a } = n, l = n.canvas && typeof getComputedStyle == "function" ? getComputedStyle(n.canvas) : void 0, u = e.centerTextColor || (l == null ? void 0 : l.getPropertyValue("--color-text-heading").trim()) || "#1e2124", c = (l == null ? void 0 : l.getPropertyValue("--color-text-secondary").trim()) || "#64748b", d = e.centerText === "percent", f = e.centerText === "total-percent", h = d ? "%" : String(e.centerTotalSuffix ?? "개"), p = f ? [

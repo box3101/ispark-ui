@@ -3,6 +3,11 @@
 본 프로젝트는 [Keep a Changelog](https://keepachangelog.com/ko/) 형식과 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
 
+## [0.15.6] - 2026-12-09
+
+### Fixed
+- UiChart 툴팁 불투명도 0.92·원형 차트 가운데 글자가 툴팁 위로 겹치던 문제·thinBars 막대 겹침 수정
+
 ## [0.15.5] - 2026-12-09
 
 ### Fixed
