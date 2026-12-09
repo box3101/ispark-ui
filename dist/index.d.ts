@@ -1426,6 +1426,10 @@ declare interface Props_25 {
     centerText?: 'none' | 'total' | 'percent' | 'total-percent';
     /** 원형 조각 내부 표시 — 숨김 / 수량 / 실제 비율 */
     dataLabelMode?: 'none' | 'value' | 'percent';
+    /** 원형 조각 라벨 위치 — 조각 안 / 모두 원 밖(연결선) / 작은 조각만 원 밖. 기본은 조각 안 */
+    dataLabelPosition?: 'inside' | 'outside' | 'auto';
+    /** 원 밖 라벨 모양 — 연결선+세로줄 정렬 / 조각 끝 점+바로 바깥 글자. 기본은 연결선 */
+    outsideLabelStyle?: 'line' | 'dot';
     /** 원형 범례 정보 — 이름만 / 수량만 / 비율만 / 수량과 비율 */
     legendValue?: 'none' | 'value' | 'percent' | 'value-percent';
 }

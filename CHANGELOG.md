@@ -3,6 +3,11 @@
 본 프로젝트는 [Keep a Changelog](https://keepachangelog.com/ko/) 형식과 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
 
+## [0.15.4] - 2026-12-09
+
+### Added
+- UiChart 원형 차트 바깥 라벨 옵션 — dataLabelPosition(inside/outside/auto) · outsideLabelStyle(line/dot) · 작은 조각 9시 방향 자동 회전
+
 ## [0.15.3] - 2026-12-08
 
 ### Added
