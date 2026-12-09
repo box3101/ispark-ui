@@ -80,7 +80,8 @@ export const ChartConfig = {
   // ===== 공통 툴팁 설정 =====
   tooltipConfig: {
     enabled: true,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    // 뒤 글자·진한 조각이 비쳐 툴팁 글자가 안 읽히지 않도록 거의 불투명하게 (0.8 → 0.92)
+    backgroundColor: 'rgba(0, 0, 0, 0.92)',
     titleColor: '#fff',
     bodyColor: '#fff',
     padding: 10,

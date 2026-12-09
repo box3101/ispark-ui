@@ -58,7 +58,7 @@ function drawCenter(config: Record<string, any>, hidden: number[] = [], radius =
     getDataVisibility: (index: number) => !hidden.includes(index),
   } as unknown as Chart<'pie'>
   const plugin = createPieCenterTextPlugin(items, config)
-  plugin.afterDraw!(chart, {}, {})
+  plugin.afterDatasetsDraw!(chart, {}, {})
   return { texts, ctx }
 }
 
@@ -339,12 +339,12 @@ describe('PieChartModule 새 옵션과 기존 동작', () => {
     expect(info.textContent).toBe('300개 (30%)')
     expect(info.style.opacity).toBe('0.5')
     expect(info.style.textDecoration).toBe('line-through')
-    config.plugins[0].afterDraw(chart)
+    config.plugins[0].afterDatasetsDraw(chart)
     expect(drawing.texts.map(({ text }) => text)).toEqual(['700개', '(70%)'])
 
     legend.click()
     drawing.texts.length = 0
-    config.plugins[0].afterDraw(chart)
+    config.plugins[0].afterDatasetsDraw(chart)
     expect(drawing.texts.map(({ text }) => text)).toEqual(['1,000개', '(100%)'])
     expect(info.style.opacity).toBe('1')
   })

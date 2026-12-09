@@ -360,6 +360,8 @@ export const BarChartModule = {
       barStyle.maxBarThickness = 60
       barStyle.barPercentage = 0.75
       barStyle.categoryPercentage = 0.8
+      // 고정 barThickness가 남아 있으면 비율 계산이 무시돼 칸이 좁을 때 막대가 칸보다 넓어지고 겹친다 → 제거
+      delete (barStyle as { barThickness?: number }).barThickness
     }
 
     // 양수: 0축에서 맞닿는 쪽(아래) 평평·값 끝(위) 둥글게 / 음수: 0축(위) 평평·극단(아래) 둥글게

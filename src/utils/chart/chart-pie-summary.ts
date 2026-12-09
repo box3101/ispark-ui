@@ -54,11 +54,14 @@ export function getPieSummary(items: PieSummaryItem[], isVisible: (index: number
   }
 }
 
-/** 실제 도넛의 중심/반지름을 사용하여 애니메이션·리사이즈·범례 토글에 맞춰 그린다. */
+/**
+ * 실제 도넛의 중심/반지름을 사용하여 애니메이션·리사이즈·범례 토글에 맞춰 그린다.
+ * 조각 바로 뒤(afterDatasetsDraw)에 그려야 툴팁이 가운데 글자 위에 덮인다. (afterDraw면 글자가 툴팁 위로 올라와 겹쳐 보임)
+ */
 export function createPieCenterTextPlugin(items: PieSummaryItem[], config: Record<string, any>): Plugin<'pie'> {
   return {
     id: 'pieCenterText',
-    afterDraw(chart: Chart<'pie'>) {
+    afterDatasetsDraw(chart: Chart<'pie'>) {
       const arc = chart.getDatasetMeta(0).data[0] as ArcElement | undefined
       if (!arc || !Number.isFinite(arc.innerRadius) || arc.innerRadius <= 0) return
 
