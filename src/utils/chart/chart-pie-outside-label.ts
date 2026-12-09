@@ -136,16 +136,18 @@ export function getOutsideLabelRotation(values: number[], indexes: number[]): nu
 export function getPieLabelSides(values: number[], indexes: number[], style: PieOutsideLabelStyle = 'line', rotationDeg = 0) {
   const angles = getPieMidAngles(values, rotationDeg)
   const picked = indexes.map((index) => angles[index])
+  // 12시·6시 근처(위·아래) 라벨이 있을 때만 위아래 여백이 필요하다. 9시·3시 쪽 라벨은 원 높이 안에 들어간다.
+  const vertical = picked.some((angle) => Math.abs(Math.sin(angle)) > 0.8)
   if (style === 'dot') {
     // 점 스타일은 글자가 원 둘레를 따라 놓여 위·아래 라벨도 좌우로 퍼질 수 있으므로 양쪽을 연다.
-    return { left: picked.length > 0, right: picked.length > 0 }
+    return { left: picked.length > 0, right: picked.length > 0, vertical: true }
   }
   const sides = assignLabelSides(picked)
-  return { left: sides.some(Boolean), right: sides.some((side) => !side) }
+  return { left: sides.some(Boolean), right: sides.some((side) => !side), vertical }
 }
 
 /** 바깥 라벨이 들어갈 여백: 라벨이 있는 쪽만 연다. */
-export function getOutsideLabelPadding(maxTextWidth: number, fontSize: number, sides = { left: true, right: true }, style: PieOutsideLabelStyle = 'line') {
+export function getOutsideLabelPadding(maxTextWidth: number, fontSize: number, sides: { left: boolean; right: boolean; vertical?: boolean } = { left: true, right: true }, style: PieOutsideLabelStyle = 'line') {
   const base = 6
   if (style === 'dot') {
     const side = Math.ceil(DOT_TEXT_OFFSET + maxTextWidth + 4)
@@ -153,11 +155,13 @@ export function getOutsideLabelPadding(maxTextWidth: number, fontSize: number, s
     return { left: sides.left ? side : base, right: sides.right ? side : base, top: vertical, bottom: vertical }
   }
   const side = Math.ceil(ELBOW_OFFSET + HORIZONTAL_LENGTH + TEXT_GAP + maxTextWidth + 2)
+  // 위·아래 라벨이 없으면 위아래 여백을 기본값으로 둬 원 크기를 최대한 유지한다.
+  const vertical = sides.vertical === false ? base : Math.ceil(fontSize / 2 + ELBOW_OFFSET)
   return {
     left: sides.left ? side : base,
     right: sides.right ? side : base,
-    top: Math.ceil(fontSize / 2 + ELBOW_OFFSET),
-    bottom: Math.ceil(fontSize / 2 + ELBOW_OFFSET),
+    top: vertical,
+    bottom: vertical,
   }
 }
 
@@ -271,7 +275,7 @@ export function createPieOutsideLabelPlugin(
     afterDatasetsDraw(chart: Chart<'pie'>) {
       const meta = chart.getDatasetMeta(0)
       const colors = (chart.data.datasets[0]?.backgroundColor ?? []) as string[]
-      const { ctx, chartArea } = chart
+      const { ctx } = chart
       // 기본 글자색은 테마 본문 글자색 — 제목색(#1e2124)보다 차분하고 범례(#64748b)보다 또렷하다.
       const theme = chart.canvas && typeof getComputedStyle === 'function' ? getComputedStyle(chart.canvas) : undefined
       const textColor = theme?.getPropertyValue('--color-text-primary').trim() || '#4d5462'
@@ -292,17 +296,18 @@ export function createPieOutsideLabelPlugin(
       }
 
       if (options.style === 'dot') drawDotLabels(ctx, labels, colors, options, textColor)
-      else drawLineLabels(ctx, labels, chartArea, colors, options, textColor)
+      else drawLineLabels(ctx, labels, { height: chart.height }, colors, options, textColor)
       ctx.restore()
     },
   }
 }
 
 /** line: 조각 끝 → 원 둘레의 꺾임점 → 가로선 → 좌·우 세로줄에 맞춘 글자 */
-function drawLineLabels(ctx: CanvasRenderingContext2D, labels: OutsideLabel[], chartArea: { top: number; bottom: number }, colors: string[], options: PieOutsideLabelOptions, textColor: string) {
+function drawLineLabels(ctx: CanvasRenderingContext2D, labels: OutsideLabel[], area: { height: number }, colors: string[], options: PieOutsideLabelOptions, textColor: string) {
   const lineHeight = options.fontSize + 4
-  const top = chartArea.top - ELBOW_OFFSET + options.fontSize / 2
-  const bottom = chartArea.bottom + ELBOW_OFFSET - options.fontSize / 2
+  // 글자가 캔버스 밖으로 잘리지 않는 범위 안에서 세로로 펼친다.
+  const top = options.fontSize / 2 + 1
+  const bottom = area.height - options.fontSize / 2 - 1
   const sides = assignLabelSides(labels.map((label) => label.mid))
 
   ctx.textBaseline = 'middle'

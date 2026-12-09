@@ -33,12 +33,16 @@ describe('원형 차트 바깥 라벨', () => {
 
   it('12시에서 시계 방향으로 조각 중간 위치를 계산해 좌우를 정한다', () => {
     // 일반 82% 뒤 작은 조각들은 11~12시에 몰리므로, 12시 가까운 라벨은 오른쪽으로 나눠 쌓임을 줄인다
-    expect(getPieLabelSides([283, 2, 40, 17, 2, 1], [1, 3, 4, 5])).toEqual({ left: true, right: true })
-    expect(getPieLabelSides([283, 2, 40], [1])).toEqual({ left: true, right: false })
+    expect(getPieLabelSides([283, 2, 40, 17, 2, 1], [1, 3, 4, 5])).toMatchObject({ left: true, right: true, vertical: true })
+    expect(getPieLabelSides([283, 2, 40], [1])).toMatchObject({ left: true, right: false })
     // 점 스타일은 위·아래 라벨이 좌우로 퍼질 수 있어 양쪽을 연다
-    expect(getPieLabelSides([283, 2, 40], [1], 'dot')).toEqual({ left: true, right: true })
-    expect(getPieLabelSides([10, 80, 10], [0])).toEqual({ left: false, right: true })
-    expect(getPieLabelSides([10, 80, 10], [0, 2])).toEqual({ left: true, right: true })
+    expect(getPieLabelSides([283, 2, 40], [1], 'dot')).toMatchObject({ left: true, right: true })
+    // 9시 방향으로 회전하면 위·아래 라벨이 없어 위아래 여백이 필요 없다
+    const rotation = getOutsideLabelRotation([283, 2, 40, 17, 2, 1], [1, 3, 4, 5]) as number
+    expect(getPieLabelSides([283, 2, 40, 17, 2, 1], [1, 3, 4, 5], 'line', rotation).vertical).toBe(false)
+    expect(getOutsideLabelPadding(30, 13, { left: true, right: false, vertical: false }).top).toBe(6)
+    expect(getPieLabelSides([10, 80, 10], [0])).toMatchObject({ left: false, right: true })
+    expect(getPieLabelSides([10, 80, 10], [0, 2])).toMatchObject({ left: true, right: true })
   })
 
   it('점 스타일 각도는 몰린 묶음을 원래 가운데 기준으로 벌리고 떨어진 라벨은 그대로 둔다', () => {
