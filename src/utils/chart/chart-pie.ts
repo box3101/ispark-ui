@@ -8,6 +8,7 @@ import { Chart } from 'chart.js/auto'
 import { ChartColors } from './chart-colors'
 import { ChartConfig, getContrastColor } from './chart-config'
 import { createPieCenterTextPlugin, formatPieNumber, formatPiePercentage, getPieAmount, getPiePercentage, getPieSummary } from './chart-pie-summary'
+import { createPieOutsideLabelPlugin, getOutsideLabelPadding, getOutsideLabelRotation, getPieLabelSides, isOutsidePieLabel } from './chart-pie-outside-label'
 
 // Chart 인스턴스를 기준으로 보관하여 destroy 이후 별도 ID 저장소가 남지 않게 한다.
 const pieChartSources = new WeakMap<Chart, {
@@ -137,12 +138,52 @@ export const PieChartModule = {
       return value + '%'
     }
 
+    // 조각 라벨 위치 — inside(기본, 조각 안) / outside(모두 원 밖) / auto(작은 조각만 원 밖)
+    // 갱신(update) 후에도 최신 항목·합계로 판단하도록 매번 계산한다.
+    const dataLabelPosition = hasDataLabelMode && config.dataLabelMode !== 'none' ? config.dataLabelPosition : undefined
+    const outsideThreshold = Number(config.outsideLabelThreshold)
+    const isOutsideLabel = (index: number) => isOutsidePieLabel(
+      dataLabelPosition,
+      getPiePercentage(itemsWithColors[index]?.value, summary.valueTotal),
+      Number.isFinite(outsideThreshold) && outsideThreshold > 0 ? outsideThreshold : undefined,
+    )
+    const formatOutsideLabel = (index: number) => formatDataLabel(itemsWithColors[index]?.value, { dataIndex: index })
+    const outsideFontSize = Number(config.outsideLabelFontSize) > 0 ? Number(config.outsideLabelFontSize) : 13
+    const outsideFontFamily = txtStyle.fontFamily || 'Pretendard'
+    const outsideStyle = config.outsideLabelStyle === 'dot' ? 'dot' : 'line'
+    const outsideIndexes = itemsWithColors.map((_: any, index: number) => index).filter(isOutsideLabel)
+    let layoutPadding: any = 6
+    // 회전: 직접 지정한 config.rotation이 우선. 없으면 작은 조각(auto 기준) 묶음을 9시 방향으로 돌린다.
+    const amounts = itemsWithColors.map((item: any) => getPieAmount(item.value))
+    const smallIndexes = itemsWithColors.map((_: any, index: number) => index).filter((index: number) => isOutsidePieLabel(
+      'auto',
+      getPiePercentage(itemsWithColors[index]?.value, summary.valueTotal),
+      Number.isFinite(outsideThreshold) && outsideThreshold > 0 ? outsideThreshold : undefined,
+    ))
+    const rotation = Number.isFinite(Number(config.rotation)) && config.rotation !== null && config.rotation !== ''
+      ? Number(config.rotation)
+      : outsideIndexes.length && config.outsideLabelRotate !== false ? getOutsideLabelRotation(amounts, smallIndexes) : undefined
+    if (outsideIndexes.length) {
+      // 가장 긴 바깥 글자 폭만큼 좌우 여백을 잡아 글자가 캔버스 밖으로 잘리지 않게 한다.
+      const measureCtx = canvas.getContext('2d')
+      let maxTextWidth = outsideFontSize * 3
+      if (measureCtx) {
+        measureCtx.save()
+        measureCtx.font = `600 ${outsideFontSize}px ${outsideFontFamily}, sans-serif`
+        maxTextWidth = Math.max(...outsideIndexes.map((index: number) => measureCtx.measureText(formatOutsideLabel(index)).width || 0))
+        measureCtx.restore()
+      }
+      const sides = getPieLabelSides(amounts, outsideIndexes, outsideStyle, rotation ?? 0)
+      layoutPadding = getOutsideLabelPadding(maxTextWidth, outsideFontSize, sides, outsideStyle)
+    }
+
     // 차트 옵션
     const chartOptions: any = {
       responsive: true,
       maintainAspectRatio: false,
       cutout,
-      layout: { padding: 6 },
+      ...(rotation !== undefined ? { rotation } : {}),
+      layout: { padding: layoutPadding },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -164,7 +205,7 @@ export const PieChartModule = {
           ? { display: false }
           : {
               ...(hasDataLabelMode
-                ? { display: (context: any) => getPieAmount(context.dataset.data[context.dataIndex]) > 0 }
+                ? { display: (context: any) => getPieAmount(context.dataset.data[context.dataIndex]) > 0 && !isOutsideLabel(context.dataIndex) }
                 : config.showDataLabels !== undefined ? { display: config.showDataLabels } : {}),
               color(context: any) {
                 if (typeof config.dataLabelColor === 'string') return config.dataLabelColor
@@ -232,7 +273,17 @@ export const PieChartModule = {
         ],
       },
       options: chartOptions,
-      plugins: hasCenterText ? [createPieCenterTextPlugin(itemsWithColors, config)] : [],
+      plugins: [
+        ...(hasCenterText ? [createPieCenterTextPlugin(itemsWithColors, config)] : []),
+        ...(dataLabelPosition === 'outside' || dataLabelPosition === 'auto'
+          ? [createPieOutsideLabelPlugin(isOutsideLabel, formatOutsideLabel, {
+              fontSize: outsideFontSize,
+              fontFamily: outsideFontFamily,
+              color: typeof config.outsideLabelColor === 'string' ? config.outsideLabelColor : undefined,
+              style: outsideStyle,
+            })]
+          : []),
+      ],
     })
     pieChartSources.set(ChartConfig.instances[id], {
       items: itemsWithColors,

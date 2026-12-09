@@ -357,4 +357,37 @@ describe('PieChartModule 새 옵션과 기존 동작', () => {
     expect(document.querySelector('.legend-item__info')?.textContent).toBe('0%')
     expect(config.options.plugins.datalabels.formatter(0)).toBe('0%')
   })
+
+  it('dataLabelPosition=auto는 작은 조각만 바깥 라벨 플러그인으로 보내고 라벨 쪽에 여백을 만든다', () => {
+    const smallItems = [
+      { name: '일반', value: 283 },
+      { name: '산업', value: 2 },
+      { name: '대학원', value: 40 },
+      { name: '각종', value: 0 },
+    ]
+    const config = create({ items: smallItems, centerText: 'total-percent', dataLabelMode: 'percent', dataLabelPosition: 'auto' })
+    expect(config.plugins.map((plugin: any) => plugin.id)).toEqual(['pieCenterText', 'pieOutsideLabel'])
+    const display = config.options.plugins.datalabels.display
+    const ctx = (index: number) => ({ dataset: { data: smallItems.map((item) => item.value) }, dataIndex: index })
+    expect(display(ctx(0))).toBe(true)
+    expect(display(ctx(1))).toBe(false)
+    expect(display(ctx(2))).toBe(true)
+    expect(display(ctx(3))).toBe(false)
+    expect(config.options.layout.padding.left).toBeGreaterThan(20)
+    // 작은 조각(산업)은 원의 왼쪽에만 있으므로 오른쪽 여백은 기본값이다
+    expect(config.options.layout.padding.right).toBe(6)
+    // 작은 조각이 9시 방향에 오도록 자동 회전하고, rotation을 직접 주면 그 값을 쓴다
+    expect(typeof config.options.rotation).toBe('number')
+    expect(create({ items: smallItems, dataLabelMode: 'percent', dataLabelPosition: 'auto', rotation: 30 }).options.rotation).toBe(30)
+    expect(create({ items: smallItems, dataLabelMode: 'percent', dataLabelPosition: 'auto', outsideLabelRotate: false }).options.rotation).toBeUndefined()
+    expect(create({ dataLabelMode: 'percent' }).options.rotation).toBeUndefined()
+  })
+
+  it('dataLabelPosition 미지정·inside는 기존과 같이 조각 안에만 표시한다', () => {
+    const inside = create({ dataLabelMode: 'percent', dataLabelPosition: 'inside' })
+    expect(inside.plugins).toHaveLength(0)
+    expect(inside.options.layout.padding).toBe(6)
+    const none = create({ dataLabelMode: 'none', dataLabelPosition: 'outside' })
+    expect(none.plugins).toHaveLength(0)
+  })
 })

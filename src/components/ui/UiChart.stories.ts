@@ -30,6 +30,8 @@ Chart.js 기반 차트 컴포넌트. 데이터 라벨 플러그인은 차트 생
 - **\`centerText\`** \`'none' | 'total' | 'percent' | 'total-percent'\` — 원형 차트 중앙 표시. 미지정하면 \`config.centerText\`를 사용한다.
 
 - **\`dataLabelMode\`** \`'none' | 'value' | 'percent'\` — 원형 조각 내부 표시. 미지정하면 기존 config 설정을 사용한다.
+- **\`dataLabelPosition\`** \`'inside' | 'outside' | 'auto'\` — 원형 조각 라벨 위치. 기본 \`'inside'\`(조각 안). \`'auto'\`는 작은 조각만 원 밖으로 뺀다.
+- **\`outsideLabelStyle\`** \`'line' | 'dot'\` — 원 밖 라벨 모양. 기본 \`'line'\`.
 - **\`legendValue\`** \`'none' | 'value' | 'percent' | 'value-percent'\` — 원형 범례 정보. 미지정하면 기존 config 설정을 사용한다.
 
 ## config 형태 (타입별)
@@ -60,6 +62,14 @@ Chart.js 기반 차트 컴포넌트. 데이터 라벨 플러그인은 차트 생
 ## 원형 차트 중앙·범례 옵션
 - \`dataLabelMode='percent'\` — 조각 값의 실제 비율을 계산해 해당 조각 안에 표시한다. \`'value'\`는 원 수치, \`'none'\`은 숨김이다. \`config.dataLabelMode\`로도 설정할 수 있다.
 - \`config.dataLabelColor\` / \`config.dataLabelFontSize\` — 조각 라벨 색상과 기준 크기(기본 12px). 작은 조각·얇은 링은 자동 축소하며 0인 조각에는 라벨을 표시하지 않는다.
+- \`dataLabelPosition='auto'\` — 비율이 \`config.outsideLabelThreshold\`(기본 8%) 미만인 조각만 원 밖에 연결선과 함께 표시한다. \`'outside'\`는 모든 조각을 밖에 표시한다. 바깥 라벨은 좌·우로 나눠 세로 간격을 벌리므로 작은 조각이 몰려 있어도 겹치지 않는다.
+- \`outsideLabelStyle='line'\` — 조각에서 바깥으로 뺀 선(조각 색)을 직각에 가깝게 꺾어 가로선으로 잇고, 쌓인 글자는 한 세로줄에 맞춘다.
+- \`outsideLabelStyle='dot'\` — 선 없이 조각 바깥 끝에 조각 색 점을 찍고 바로 바깥에 글자를 둔다. 몰린 글자는 원 둘레를 따라 부채꼴로 벌린다.
+- 바깥 라벨이 있으면 작은 조각(\`outsideLabelThreshold\` 미만) 묶음이 9시 방향에 오도록 원을 자동 회전한다. 12시에 몰리면 선이 위로 삐죽 솟아 어수선하기 때문이다. \`config.rotation\`(도)을 주면 그 값을, \`config.outsideLabelRotate: false\`면 회전하지 않는다.
+- \`config.outsideLabelFontSize\`(기본 13px) / \`config.outsideLabelColor\` — 바깥 라벨 글자(600). 기본은 테마 본문 글자색 \`--color-text-primary\`(#4d5462) — 제목색보다 연하고 범례보다 또렷하다. \`'slice'\`를 주면 조각 색을 같은 계열로 어둡게(흰 바탕 대비 4.5:1) 만든 색을 쓴다. 바깥 라벨이 있으면 글자 폭만큼 좌우 여백이 생겨 원이 작아지므로, 캔버스 가로를 넉넉히 둔다.
+
+> 작은 조각(0.6%, 4.9% 등)이 몰리면 조각 안 글자가 서로 겹쳐 읽을 수 없어 \`auto\`를 추가했다. 큰 조각은 안쪽 표시를 유지해 원이 덜 복잡하다.
+
 - \`items[].legendValue\` — 항목별 범례 모드를 지정하면 차트 전체 모드보다 우선한다. 같은 범례 안에서 \`산업 56개\`와 \`대학원 12.8%\`를 섞을 수 있다.
 
 > 작은 카드에서도 원형 차트의 총합과 비율을 함께 읽을 수 있도록 중앙 표시와 범례 위치를 선택한다.
@@ -103,11 +113,12 @@ Chart.js 기반 차트 컴포넌트. 데이터 라벨 플러그인은 차트 생
       },
     },
   },
-  // 차트는 부모 높이 필요 — 모든 스토리를 고정 높이 박스로 감싼다
+  // 차트는 부모 높이 필요 — 모든 스토리를 고정 높이 박스로 감싼다 (parameters.chartBox로 크기 조절)
   decorators: [
-    () => ({
-      template: '<div style="width:480px; height:320px; padding:12px;"><story /></div>',
-    }),
+    (_story, context) => {
+      const box = { width: 480, height: 320, ...(context.parameters.chartBox || {}) }
+      return { template: `<div style="width:${box.width}px; height:${box.height}px; padding:12px;"><story /></div>` }
+    },
   ],
   argTypes: {
     type: {
@@ -138,6 +149,16 @@ Chart.js 기반 차트 컴포넌트. 데이터 라벨 플러그인은 차트 생
       control: 'select', options: ['none', 'value', 'percent'],
       description: '원형 조각 내부 표시 — 숨김 / 수량 / 실제 비율. config보다 우선',
       table: { defaultValue: { summary: 'config 또는 기존 설정' } },
+    },
+    dataLabelPosition: {
+      control: 'select', options: ['inside', 'outside', 'auto'],
+      description: '원형 조각 라벨 위치 — 조각 안 / 모두 원 밖(연결선) / 작은 조각만 원 밖. config보다 우선',
+      table: { defaultValue: { summary: 'inside' } },
+    },
+    outsideLabelStyle: {
+      control: 'select', options: ['line', 'dot'],
+      description: '원 밖 라벨 모양 — 연결선+세로줄 정렬 / 조각 끝 점+바로 바깥 글자. config보다 우선',
+      table: { defaultValue: { summary: 'line' } },
     },
     legendValue: {
       control: 'select', options: ['none', 'value', 'percent', 'value-percent'],
@@ -232,6 +253,59 @@ export const Pie: Story = {
   },
   play: async ({ canvasElement }) => {
     await expectSummaryLegend(canvasElement, 'right')
+  },
+}
+
+// 작은 조각이 몰린 데이터 — 조각 안 글자가 겹치는 경우
+const SMALL_SLICE_CONFIG = {
+  items: [
+    { name: '일반', value: 283 },
+    { name: '산업', value: 2 },
+    { name: '대학원', value: 40 },
+    { name: '고등법원격(학사)', value: 17 },
+    { name: '고등법원격(전문)', value: 2 },
+    { name: '각종', value: 1 },
+  ],
+  labelColor: ['#347fff', '#91c8ff', '#22b8b8', '#a87bff', '#ffb45b', '#a0a9b8'],
+  dataLabelColor: '#ffffff',
+  // KASFO 대학 통계 카드와 같은 모양: 조각 사이 흰 테두리 2px, 조각 안 숫자 14px
+  style: 'regionRatio',
+  dataLabelFontSize: 14,
+  legendValue: 'value-percent',
+}
+
+// 바깥 라벨은 원 둘레에 여백이 필요하다. 캔버스 높이 약 246px → 원 지름 약 200px(KASFO 대학 통계 카드의 기존 원 크기와 비슷).
+const WIDE_PIE_BOX = { chartBox: { width: 560, height: 270 } }
+
+export const PieOutsideLabel: Story = {
+  parameters: WIDE_PIE_BOX,
+  args: {
+    type: 'pie',
+    showLegend: true,
+    legendPosition: 'right',
+    centerText: 'total-percent',
+    dataLabelMode: 'percent',
+    dataLabelPosition: 'auto',
+    outsideLabelStyle: 'line',
+    legendValue: 'value-percent',
+    config: SMALL_SLICE_CONFIG,
+  },
+  play: async ({ canvasElement }) => {
+    await expectCanvas(canvasElement)
+    await waitFor(() => {
+      expect(canvasElement.querySelectorAll('.legend-item')).toHaveLength(6)
+    })
+  },
+}
+
+export const PieOutsideDot: Story = {
+  parameters: WIDE_PIE_BOX,
+  args: {
+    ...PieOutsideLabel.args,
+    outsideLabelStyle: 'dot',
+  },
+  play: async ({ canvasElement }) => {
+    await expectCanvas(canvasElement)
   },
 }
 
