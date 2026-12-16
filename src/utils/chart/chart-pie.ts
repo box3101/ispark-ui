@@ -226,7 +226,9 @@ export const PieChartModule = {
                 const size = Number.isFinite(requestedSize) && requestedSize > 0 ? requestedSize : 12
                 const arc = context.chart.getDatasetMeta(context.datasetIndex ?? 0).data[context.dataIndex]
                 let fittedSize = size
-                if (arc?.outerRadius > 0 && arc.innerRadius !== undefined) {
+                // dataLabelAutoFit:false 면 조각 폭에 맞춰 줄이지 않고 항상 기준 크기로 그린다.
+                // (자동 축소는 애니메이션 중에는 폭을 몰라 건너뛰고, 이후 다시 계산될 때 줄어 크기가 들쭉날쭉해 보일 수 있다)
+                if (config.dataLabelAutoFit !== false && arc?.outerRadius > 0 && arc.innerRadius !== undefined) {
                   const thickness = arc.outerRadius - arc.innerRadius
                   const angle = Math.min(Math.PI, Math.abs(arc.endAngle - arc.startAngle))
                   const arcWidth = (arc.outerRadius + arc.innerRadius) * Math.sin(angle / 2)

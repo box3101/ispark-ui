@@ -185,6 +185,23 @@ describe('PieChartModule 새 옵션과 기존 동작', () => {
     expect(create({ centerText, cutout: '65%' }).options.cutout).toBe('65%')
   })
 
+  it('좁은 조각 라벨은 자동 축소하고, dataLabelAutoFit:false면 항상 기준 크기로 그린다', () => {
+    const arc = { outerRadius: 100, innerRadius: 50, startAngle: 0, endAngle: 0.35 }
+    const context = {
+      dataIndex: 0,
+      datasetIndex: 0,
+      dataset: { data: [5.5] },
+      chart: {
+        getDatasetMeta: () => ({ data: [arc] }),
+        ctx: { save() {}, restore() {}, font: '', measureText: () => ({ width: 40 }) },
+      },
+    }
+    const fitted = create({ dataLabelMode: 'percent', dataLabelFontSize: 14 }).options.plugins.datalabels.font(context)
+    expect(fitted.size).toBeLessThan(14)
+    const fixed = create({ dataLabelMode: 'percent', dataLabelFontSize: 14, dataLabelAutoFit: false }).options.plugins.datalabels.font(context)
+    expect(fixed.size).toBe(14)
+  })
+
   it.each(['total', 'percent'])('taskStatus 스타일은 %s 중앙 모드에서도 48% 구멍을 유지한다', (centerText) => {
     expect(create({ style: 'taskStatus', centerText }).options.cutout).toBe('48%')
   })

@@ -62,6 +62,7 @@ Chart.js 기반 차트 컴포넌트. 데이터 라벨 플러그인은 차트 생
 ## 원형 차트 중앙·범례 옵션
 - \`dataLabelMode='percent'\` — 조각 값의 실제 비율을 계산해 해당 조각 안에 표시한다. \`'value'\`는 원 수치, \`'none'\`은 숨김이다. \`config.dataLabelMode\`로도 설정할 수 있다.
 - \`config.dataLabelColor\` / \`config.dataLabelFontSize\` — 조각 라벨 색상과 기준 크기(기본 12px). 작은 조각·얇은 링은 자동 축소하며 0인 조각에는 라벨을 표시하지 않는다.
+- \`config.dataLabelAutoFit\` — \`false\`면 자동 축소 없이 항상 \`dataLabelFontSize\`로 그린다. 기본 \`true\`.
 - \`dataLabelPosition='auto'\` — 비율이 \`config.outsideLabelThreshold\`(기본 8%) 미만인 조각만 원 밖에 연결선과 함께 표시한다. \`'outside'\`는 모든 조각을 밖에 표시한다. 바깥 라벨은 좌·우로 나눠 세로 간격을 벌리므로 작은 조각이 몰려 있어도 겹치지 않는다.
 - \`outsideLabelStyle='line'\` — 조각에서 바깥으로 뺀 선(조각 색)을 직각에 가깝게 꺾어 가로선으로 잇고, 쌓인 글자는 한 세로줄에 맞춘다.
 - \`outsideLabelStyle='dot'\` — 선 없이 조각 바깥 끝에 조각 색 점을 찍고 바로 바깥에 글자를 둔다. 몰린 글자는 원 둘레를 따라 부채꼴로 벌린다.
