@@ -19,6 +19,10 @@ const props = withDefaults(defineProps<{
   /** 제목에서 강조할 말 */
   accent?: string
   english?: string
+  /** bar: 상단 띠 왼쪽 회사·사업명, 오른쪽 문서명과 쪽 번호 */
+  brand?: string
+  docTitle?: string
+  page?: string
 }>(), {english: 'STRATEGY & SYSTEM', variant: 'course', tagline: 'A NEW PATH FOR A BETTER TOMORROW'})
 const parts = computed(() => {
   const a = props.accent
@@ -95,6 +99,12 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
       <h1 contenteditable="true">{{ title }}</h1>
       <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
     </template>
+    <template v-else-if="variant === 'bar'">
+      <div class="sk-title__bar">
+        <span class="sk-title__brand"><span class="sk-title__bmark" aria-hidden="true"><i /><i /></span>{{ brand || 'ISPARK' }}</span>
+        <span class="sk-title__doc">{{ docTitle }}<b>{{ page || n2 }}</b></span>
+      </div>
+    </template>
     <template v-else>
       <p class="sk-title__path"><b>{{ path || `ST-${chapterNumber.padStart(2, '0')}` }}</b><span>{{ meta || `전략 ${chapterNumber.padStart(2, '0')} · ${chapterLabel}` }}</span></p>
       <h1 contenteditable="true">{{ title }}</h1>
@@ -158,4 +168,12 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
 .sk-title--jdc h1 span{display:inline;padding:2px 14px;line-height:1.55;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-ink) 16%,white),color-mix(in srgb,var(--sk-ink) 10%,white) 85%,color-mix(in srgb,var(--sk-ink) 4%,transparent));box-shadow:0 6px 16px -6px color-mix(in srgb,var(--sk-ink) 45%,transparent);border-radius:3px;color:var(--sk-ink)}
 .sk-title__tagline--line{display:flex;align-items:center;gap:12px;margin-left:18px!important;margin-top:10px!important;color:var(--sk-muted)}
 .sk-title__tagline--line::after{content:'';width:64px;height:1px;background:var(--sk-secondary)}
+/* bar: 얇은 상단 띠 하나로 제목 영역을 대신한다 (회사 · 문서명 · 쪽) */
+.sk-title__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:38px;padding:0 16px;border-radius:9px;background:linear-gradient(90deg,var(--sk-deep),color-mix(in srgb,var(--sk-deep) 82%,var(--sk-primary)));color:#fff;box-shadow:0 8px 16px -12px var(--sk-deep)}
+.sk-title__brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.02em}
+.sk-title__bmark{position:relative;width:20px;height:16px}
+.sk-title__bmark i{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}
+.sk-title__bmark i:last-child{left:8px;border-color:color-mix(in srgb,var(--sk-secondary) 70%,white)}
+.sk-title__doc{display:flex;align-items:center;font-size:12.5px;font-weight:600;opacity:.9}
+.sk-title__doc b{margin-left:12px;padding-left:12px;border-left:1px solid rgba(255,255,255,.4);font-weight:800}
 </style>

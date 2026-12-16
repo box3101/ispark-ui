@@ -49,6 +49,7 @@ export const coverTemplates: SlideTemplateDef[] = [
   {id: 'cover-ring', kind: 'cover', name: '링 궤도형', note: '사진 원 둘레에 키워드 아이콘', bg: 'soft', photos: 1, usesIcon: true},
   {id: 'cover-icon-grid', kind: 'cover', name: '아이콘 격자형', note: '원형 격자 속 아이콘 + 아래 연락처 띠', bg: 'plain', photos: 0, usesIcon: true},
   {id: 'cover-solid', kind: 'cover', name: '진한 바탕형', note: '메인 컬러 전면 + 선 도형', bg: 'deep', photos: 0, usesIcon: false},
+  {id: 'cover-icon-circle', kind: 'cover', name: '아이콘 원형', note: '오른쪽 큰 원 안 아이콘만 바꿔 주제에 맞춤 · 위아래 흐린 원 · 알약 라벨', bg: 'soft', photos: 0, usesIcon: true},
   {id: 'cover-photo', kind: 'cover', name: '사진 배경형', note: '사진 위에 흐려지는 제목 영역', bg: 'photo', photos: 1, usesIcon: false},
 ]
 export const tocTemplates: SlideTemplateDef[] = [

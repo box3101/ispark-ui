@@ -10,7 +10,9 @@ const themeIndex = ref(0), shape = ref('전체')
 const style = computed(() => themeStyle(sectionThemes[themeIndex.value]))
 provide('sk-icon-theme', computed(() => sectionThemes[themeIndex.value].icons))
 const recent = new Set(['swot', 'nested-scope', 'venn', 'kpi-tiles', 'quadrant', 'donuts', 'org-chart', 'tier-cards', 'bar-growth', 'keyword-compare', 'qa-list', 'stairs', 'risk-response', 'center-quad', 'raci',
-  'closing-check', 'closing-split', 'closing-formula', 'closing-arrow', 'closing-stats'])
+  'closing-check', 'closing-split', 'closing-formula', 'closing-arrow', 'closing-stats',
+  'ribbon-vertical', 'arrow-stack', 'ribbon-steps',
+  'loop-band', 'hub-base', 'layer-architecture', 'issue-goal', 'needs-split', 'step-header-cards', 'measure-cards', 'table-dense', 'cycle-ring', 'value-circles', 'photo-cards', 'stair-blocks'])
 const entries = computed(() => sectionCatalog.filter(e => e.slot === props.part && (shape.value === '전체' || (shape.value === '새로 추가' ? recent.has(e.id) : e.shape === shape.value))))
 const usedShapes = computed(() => sectionShapes.filter(s => sectionCatalog.some(e => e.slot === 'body' && e.shape === s)))
 const W = 944, COLS = 3, GAP = 20, PAD = 36
@@ -30,7 +32,7 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
       <p>{{ info.note }}</p>
     </header>
     <div class="pl__bar">
-      <div v-if="part !== 'title'" class="pl__chips">
+      <div v-if="part === 'body' || part === 'closing'" class="pl__chips">
         <button v-for="s in ['전체', '새로 추가', ...(part === 'body' ? usedShapes : [])]" :key="s" type="button" :class="{on: shape === s}" @click="shape = s">{{ s }}</button>
       </div>
       <div class="pl__colors" role="radiogroup" aria-label="디자인 색">
@@ -40,11 +42,12 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
       </div>
     </div>
 
-    <div v-if="part === 'title'" class="pl__list">
+<div v-if="part === 'title'" class="pl__list">
       <article v-for="v in titleVariants" :key="v.id" class="pl__card pl__card--title">
         <div class="pl__stage pl__stage--title">
           <DeckTitle :variant="v.id" chapter-number="2" chapter-label="컨설팅과 제도의 반영" title="보고서를 해석하지 않습니다, 그 보고서를 썼습니다"
-            subtitle="직무기반 인사관리 컨설팅의 원저자가 참여하는 유일한 제안" accent="그 보고서를 썼습니다" icon="standards-book" path="ST-04 · 업무 전문성" meta="전략 02 · 컨설팅과 제도의 반영" />
+            subtitle="직무기반 인사관리 컨설팅의 원저자가 참여하는 유일한 제안" accent="그 보고서를 썼습니다" icon="standards-book" path="ST-04 · 업무 전문성" meta="전략 02 · 컨설팅과 제도의 반영"
+            brand="JDC 인사포털 재구축" doc-title="기술 제안서 · 2. 컨설팅과 제도의 반영" page="04" />
         </div>
         <div class="pl__meta"><h2>{{ v.name }} <code>{{ v.id }}</code></h2></div>
       </article>

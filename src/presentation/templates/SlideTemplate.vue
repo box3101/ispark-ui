@@ -147,6 +147,24 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         <div class="st__band"><span contenteditable="true">{{ cover.presenter }}</span><span v-for="(c, i) in cover.contacts" :key="i" contenteditable="true">{{ c }}</span></div>
       </template>
 
+      <!-- 아이콘 원형 (오른쪽 큰 원 안 아이콘만 바꿔 주제에 맞춘다) -->
+      <template v-else-if="template === 'cover-icon-circle'">
+        <div class="st__ic-art" aria-hidden="true">
+          <span class="st__ic-ghost top"><PartIcon name="goal-target" :size="150" /></span>
+          <span class="st__ic-ghost bottom"><PartIcon name="growth-chart" :size="150" /></span>
+          <span class="st__ic-halo" />
+          <span class="st__ic-circle"><span class="st__ic-disc"><PartIcon :name="icon" :size="240" /></span></span>
+        </div>
+        <div class="st__ic-head">
+          <p v-if="cover.eyebrow" class="st__ic-kicker" contenteditable="true">{{ cover.eyebrow }}</p>
+          <h1 contenteditable="true"><span v-for="(l, i) in cover.title" :key="i" class="st__line">{{ l }}</span></h1>
+        </div>
+        <dl class="st__ic-meta">
+          <div><dt>제안</dt><dd contenteditable="true">{{ cover.presenter }}</dd></div>
+          <div><dt>일자</dt><dd contenteditable="true">{{ cover.date }}</dd></div>
+        </dl>
+      </template>
+
       <!-- 진한 바탕형 -->
       <template v-else-if="template === 'cover-solid'">
         <div class="st__main st__main--left st__main--wide">
@@ -228,7 +246,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 <style scoped>
 .st{word-break:keep-all;position:relative;width:1280px;height:720px;overflow:hidden;background:#fff;color:var(--sk-ink);font-family:var(--presentation-font,'Pretendard Variable',Pretendard,sans-serif);
   --g-hero:linear-gradient(135deg,var(--sk-deep) 0%,var(--sk-primary) 62%,color-mix(in srgb,var(--sk-primary) 65%,var(--sk-secondary)) 100%);
-  --g-accent:linear-gradient(135deg,var(--sk-accent),color-mix(in srgb,var(--sk-accent) 70%,#ffd27a));
+  --g-accent:linear-gradient(135deg,var(--sk-accent),color-mix(in srgb,var(--sk-accent) 70%,var(--sk-accent-2,#ffd27a)));
   --shadow:0 24px 44px -24px color-mix(in srgb,var(--sk-deep) 60%,transparent),0 3px 8px -3px color-mix(in srgb,var(--sk-deep) 12%,transparent)}
 .st [contenteditable]{outline:none}
 .st [contenteditable]:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--sk-primary) 35%,transparent);border-radius:4px}
@@ -410,4 +428,23 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__rows .chips{display:flex;gap:8px}
 .st__rows .chips span{padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--sk-surface) 85%,white);color:var(--sk-primary);font-size:14px;font-weight:700}
 .st__rows .p{text-align:right;font-size:16px;font-weight:700;color:var(--sk-muted)}
+/* 아이콘 원형 */
+.st--cover-icon-circle .st__bg{background:radial-gradient(70% 90% at 78% 50%,color-mix(in srgb,var(--sk-surface) 90%,white),#fff 70%)}
+.st__ic-art{inset:0;z-index:0!important;pointer-events:none}
+.st__ic-art > span{position:absolute}
+.st__ic-ghost{left:790px;display:grid;place-items:center;width:308px;height:308px;border-radius:50%;background:color-mix(in srgb,var(--sk-secondary) 18%,white)}
+.st__ic-ghost :deep(img){opacity:.32;filter:saturate(.6)}
+.st__ic-ghost.top{top:-185px}.st__ic-ghost.top :deep(img){margin-top:135px}
+.st__ic-ghost.bottom{bottom:-185px}.st__ic-ghost.bottom :deep(img){margin-bottom:135px}
+.st__ic-halo{left:738px;top:138px;width:443px;height:443px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sk-secondary) 22%,white) 78%,color-mix(in srgb,var(--sk-secondary) 10%,white) 92%,transparent)}
+.st__ic-circle{left:775px;top:175px;display:grid;place-items:center;width:369px;height:369px;border-radius:50%;background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--sk-secondary) 80%,white),var(--sk-primary) 55%,var(--sk-deep));box-shadow:0 36px 60px -34px var(--sk-deep)}
+.st__ic-disc{display:grid;place-items:center;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,color-mix(in srgb,var(--sk-surface) 80%,white) 60%,color-mix(in srgb,var(--sk-secondary) 26%,white));box-shadow:inset 0 -10px 22px -10px color-mix(in srgb,var(--sk-deep) 35%,transparent)}
+.st__ic-head{left:98px;top:208px;max-width:680px}
+.st__ic-kicker{margin-bottom:14px!important;font-size:34px;font-weight:600;letter-spacing:-.02em;color:color-mix(in srgb,var(--sk-primary) 80%,var(--sk-secondary))}
+.st__ic-head h1{font-size:74px;line-height:1.18;font-weight:900;letter-spacing:-.035em}
+.st__ic-head .st__line{display:block}
+.st__ic-meta{left:98px;bottom:78px;display:grid;gap:12px;margin:0}
+.st__ic-meta div{display:flex;align-items:center;gap:16px}
+.st__ic-meta dt{min-width:72px;padding:6px 18px;border-radius:999px;background:linear-gradient(135deg,var(--sk-primary),color-mix(in srgb,var(--sk-primary) 60%,var(--sk-secondary)));color:#fff;font-size:17px;font-weight:800;text-align:center;box-shadow:0 8px 14px -10px var(--sk-deep)}
+.st__ic-meta dd{margin:0;font-size:19px;font-weight:600}
 </style>
