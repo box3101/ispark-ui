@@ -1,0 +1,98 @@
+<script setup lang="ts">
+/** 부품 모음 — 제목 / 본문 구조 / 하단 결론을 따로 모아 본다. 부품만 보여 주고 장표로 합치지 않는다. */
+import {computed, onBeforeUnmount, onMounted, provide, ref} from 'vue'
+import DeckTitle from './DeckTitle.vue'
+import SectionTemplate from './SectionTemplate.vue'
+import {partSlots, sectionCatalog, sectionShapes, sectionThemes, themeStyle, titleVariants, type PartSlot} from './section-catalog'
+const props = defineProps<{part: PartSlot}>()
+const info = computed(() => partSlots.find(p => p.id === props.part)!)
+const themeIndex = ref(0), shape = ref('전체')
+const style = computed(() => themeStyle(sectionThemes[themeIndex.value]))
+provide('sk-icon-theme', computed(() => sectionThemes[themeIndex.value].icons))
+const recent = new Set(['swot', 'nested-scope', 'venn', 'kpi-tiles', 'quadrant', 'donuts', 'org-chart', 'tier-cards', 'bar-growth', 'keyword-compare', 'qa-list', 'stairs', 'risk-response', 'center-quad', 'raci',
+  'closing-check', 'closing-split', 'closing-formula', 'closing-arrow', 'closing-stats'])
+const entries = computed(() => sectionCatalog.filter(e => e.slot === props.part && (shape.value === '전체' || (shape.value === '새로 추가' ? recent.has(e.id) : e.shape === shape.value))))
+const usedShapes = computed(() => sectionShapes.filter(s => sectionCatalog.some(e => e.slot === 'body' && e.shape === s)))
+const W = 944, COLS = 3, GAP = 20, PAD = 36
+const grid = ref<HTMLElement>()
+const gridW = ref(1400)
+let ro: ResizeObserver | undefined
+onMounted(() => { ro = new ResizeObserver(([e]) => { gridW.value = e.contentRect.width }); if (grid.value) ro.observe(grid.value) })
+onBeforeUnmount(() => ro?.disconnect())
+const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / COLS - PAD) / W))
+</script>
+
+<template>
+  <div class="pl" :style="style">
+    <header>
+      <p>발표 디자인 시스템 / 부품 (시험)</p>
+      <h1>{{ info.name }}</h1>
+      <p>{{ info.note }}</p>
+    </header>
+    <div class="pl__bar">
+      <div v-if="part !== 'title'" class="pl__chips">
+        <button v-for="s in ['전체', '새로 추가', ...(part === 'body' ? usedShapes : [])]" :key="s" type="button" :class="{on: shape === s}" @click="shape = s">{{ s }}</button>
+      </div>
+      <div class="pl__colors" role="radiogroup" aria-label="디자인 색">
+        <button v-for="(t, i) in sectionThemes" :key="t.name" type="button" role="radio" :aria-checked="themeIndex === i" :class="{on: themeIndex === i}" @click="themeIndex = i">
+          <i :style="{background: `linear-gradient(135deg, ${t.deep}, ${t.primary} 60%, ${t.secondary})`}" /><i :style="{background: t.accent}" />{{ t.name }}
+        </button>
+      </div>
+    </div>
+
+    <div v-if="part === 'title'" class="pl__list">
+      <article v-for="v in titleVariants" :key="v.id" class="pl__card pl__card--title">
+        <div class="pl__stage pl__stage--title">
+          <DeckTitle :variant="v.id" chapter-number="2" chapter-label="컨설팅과 제도의 반영" title="보고서를 해석하지 않습니다, 그 보고서를 썼습니다"
+            subtitle="직무기반 인사관리 컨설팅의 원저자가 참여하는 유일한 제안" accent="그 보고서를 썼습니다" icon="standards-book" path="ST-04 · 업무 전문성" meta="전략 02 · 컨설팅과 제도의 반영" />
+        </div>
+        <div class="pl__meta"><h2>{{ v.name }} <code>{{ v.id }}</code></h2></div>
+      </article>
+    </div>
+
+    <div v-else ref="grid" class="pl__grid">
+      <article v-for="e in entries" :key="e.id" class="pl__card">
+        <div class="pl__stage" :style="{width: W * scale + 'px', height: e.height * scale + 'px'}">
+          <div class="pl__inner" :style="{width: W + 'px', height: e.height + 'px', transform: `scale(${scale})`}">
+            <SectionTemplate :data="e.sample" />
+          </div>
+        </div>
+        <div class="pl__meta">
+          <p class="pl__shape">{{ e.shape }}<span v-if="e.fitsHalf"> · 반쪽 칸 가능</span></p>
+          <h2>{{ e.name }} <code>{{ e.id }}</code></h2>
+        </div>
+      </article>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.pl{padding:32px;background:#f5f8fb;color:#092e49;font-family:var(--presentation-font,'Pretendard Variable',Pretendard,sans-serif);min-height:100vh;box-sizing:border-box}
+.pl header p{margin:0;color:#52647d}
+.pl h1{margin:10px 0;font-size:30px}
+.pl__bar{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:22px 0}
+.pl__chips{display:flex;flex-wrap:wrap;gap:8px}
+.pl__chips button{padding:8px 16px;border-radius:999px;border:1px solid #bbd2e1;background:#fff;color:#092e49;font:inherit;font-size:14px;cursor:pointer}
+.pl__chips button.on{background:#092e49;border-color:#092e49;color:#fff}
+.pl__bar label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.pl__colors{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.pl__colors button{display:flex;align-items:center;gap:4px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid #d6e2ea;background:#fff;color:#092e49;font:inherit;font-size:13.5px;cursor:pointer}
+.pl__colors button i{width:16px;height:16px;border-radius:50%}
+.pl__colors button i + i{width:8px;height:8px;margin:0 4px 0 -2px}
+.pl__colors button.on{border-color:#092e49;box-shadow:0 0 0 1px #092e49;font-weight:700}
+.pl__list{display:grid;gap:18px;max-width:1040px}
+.pl__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pl__card{background:#fff;border:1px solid #dbe6ee;border-radius:12px;overflow:hidden}
+.pl__stage{margin:18px 18px 6px;overflow:hidden;position:relative}
+.pl__stage--title{margin:28px 36px 8px}
+.pl__inner{transform-origin:top left;position:absolute;left:0;top:0;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
+.pl__meta{padding:6px 20px 18px}
+.pl__meta h2{margin:4px 0 8px;font-size:18px}
+.pl__meta code{font-size:12px;color:#52647d;background:#f0f4f7;padding:2px 6px;border-radius:4px;font-weight:400}
+.pl__meta > p{margin:0;font-size:14px;color:#52647d}
+.pl__shape{margin:0;font-size:13px;font-weight:700;color:#c85a1e}
+.pl__shape span{color:#3b7a57}
+.pl__meta dl{display:grid;grid-template-columns:76px 1fr;gap:4px 10px;margin:0;font-size:13.5px}
+.pl__meta dt{color:#52647d}
+.pl__meta dd{margin:0}
+</style>

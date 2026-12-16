@@ -1,0 +1,301 @@
+/**
+ * 섹션 템플릿 카탈로그 (시험판, 2026-12-16)
+ *
+ * 기존 Layout Library(쓰임 기준 그룹)는 그대로 두고, AI·사용자가 "모양"으로 고를 수 있게
+ * 별도 분류를 둔다. 각 항목은 받을 수 있는 칸 수와 글자 한도를 적어 두어
+ * STEP07 레이아웃 초안의 블록(① ② ③)을 이 중 하나로 옮길 때 기준으로 쓴다.
+ *
+ * 참고: 팀장님 레이아웃 초안(JDC 인사포털 ST-01~25)과 JDC 제안요약서 완성본.
+ * 완성본은 장마다 큰 그림 한 장이라 그대로 떼어 올 수 없어, 구성만 참고해 벡터로 다시 만들었다.
+ */
+import type {IllustrationId} from '../system/illustration-assets'
+
+export type SectionShape = '흐름·단계' | '비교·전후' | '관계·구조' | '계층·순환' | '일정' | '수치 강조' | '카드·목록' | '표' | '결론 띠'
+export const sectionShapes: SectionShape[] = ['흐름·단계', '비교·전후', '관계·구조', '계층·순환', '일정', '수치 강조', '카드·목록', '표']
+
+export interface SectionTheme { name: string; primary: string; secondary: string; accent: string; ink: string; muted: string; surface: string; line: string; deep: string
+  /** 아이콘 색 버전 (icons/themed/<icons>). 없으면 기본 파랑 */
+  icons?: 'green' | 'orange' | 'teal' | 'navy' }
+export const sectionThemes: SectionTheme[] = [
+  {name: '파랑 · 제주 바다', primary: '#1F5FC4', secondary: '#58A3E8', accent: '#F07F2A', ink: '#122B49', muted: '#5B6E82', surface: '#EEF5FD', line: '#D3E3F4', deep: '#0F2E5C'},
+  {name: '초록 · 숲', primary: '#1F8A5B', secondary: '#5DBB8E', accent: '#F0A21E', ink: '#123528', muted: '#5D6F68', surface: '#EDF7F1', line: '#D2E8DB', deep: '#0F3D2B', icons: 'green'},
+  {name: '주황 · 노을', primary: '#E0711C', secondary: '#F3A65F', accent: '#1F5FC4', ink: '#3A2112', muted: '#6E5E52', surface: '#FDF3EA', line: '#F2DCC8', deep: '#5A2A0B', icons: 'orange'},
+  {name: '청록 · 바다', primary: '#0E8C8C', secondary: '#4CC2BE', accent: '#F07F2A', ink: '#0F3333', muted: '#5A6E6E', surface: '#EBF7F6', line: '#CFE8E6', deep: '#0A3B3D', icons: 'teal'},
+  {name: '남색 · 공공', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#E0711C', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
+]
+export const themeStyle = (t: SectionTheme) => ({
+  '--sk-primary': t.primary, '--sk-secondary': t.secondary, '--sk-accent': t.accent, '--sk-ink': t.ink,
+  '--sk-muted': t.muted, '--sk-surface': t.surface, '--sk-line': t.line, '--sk-deep': t.deep,
+})
+
+type Icon = IllustrationId
+type Box = {icon?: Icon; title: string; body: string}
+export type SectionData =
+  | {kind: 'step-flow'; steps: {icon: Icon; title: string; body: string}[]}
+  | {kind: 'asis-tobe'; rows: {icon: Icon; label: string; asis: string; tobe: string}[]}
+  | {kind: 'numbered-rows'; rows: {icon: Icon; title: string; points: string[]}[]}
+  | {kind: 'icon-cards'; cards: {icon: Icon; title: string; body: string}[]}
+  | {kind: 'big-metrics'; metrics: {icon: Icon; value: string; unit: string; label: string}[]}
+  | {kind: 'swimlane'; lanes: {actor: string; icon: Icon; steps: string[]}[]}
+  | {kind: 'hub-orbit'; center: {icon: Icon; title: string}; nodes: {icon: Icon; title: string; body: string}[]}
+  | {kind: 'cascade'; levels: {icon: Icon; title: string; body: string}[]}
+  | {kind: 'dual-track'; months: string[]; tracks: {label: string; bars: {start: number; end: number; label: string}[]}[]; milestones: {at: number; label: string}[]}
+  | {kind: 'table'; head: string[]; rows: string[][]; icons?: Icon[]}
+  | {kind: 'table-dark'; head: string[]; rows: string[][]}
+  | {kind: 'table-rowhead'; rows: {label: string; icon?: Icon; cells: string[]}[]; head?: string[]}
+  | {kind: 'table-compare'; head: string[]; rows: string[][]; pick: number; pickLabel?: string}
+  | {kind: 'table-matrix'; head: string[]; rows: {label: string; marks: ('full' | 'half' | 'none')[]}[]; legend?: string}
+  | {kind: 'table-grouped'; head: string[]; groups: {label: string; rows: string[][]}[]}
+  | {kind: 'fan-out'; source: {icon?: Icon; title: string; body: string}; branches: {icon?: Icon; title: string; body: string; highlight?: boolean}[]; note?: {icon?: Icon; title: string; body: string}}
+  | {kind: 'convert-flow'; source: Box; rule: Box; result: Box; exception: Box}
+  | {kind: 'gantt-phases'; months: string[]; focus?: number; focusLabel?: string; rows: {label: string; start: number; end: number; bar: string; note?: string; highlight?: boolean}[]; footer?: {label: string; text: string}}
+  | {kind: 'vertical-steps'; steps: Box[]}
+  | {kind: 'step-chips'; steps: Box[]}
+  | {kind: 'reason-columns'; columns: Box[]; effects: {title: string; items: string[]}}
+  | {kind: 'match-check'; left: {title: string; items: string[]}; right: {title: string; items: string[]}; result: Box}
+  | {kind: 'line-trend'; labels: string[]; series: {name: string; values: (number | null)[]; dashed?: boolean}[]; target?: {value: number; label: string}; unit?: string; callout?: string}
+  | {kind: 'ribbon-process'; steps: {icon: Icon; title: string}[]}
+  | {kind: 'coverage-bars'; title: string; subtitle?: string; legend: string[]; rows: {label: string; code?: string; parts: number[]}[]}
+  | {kind: 'swot'; center?: string; cells: {letter: string; title: string; items: string[]}[]}
+  | {kind: 'nested-scope'; rings: {label: string; name: string; value: string}[]; notes: {title: string; body: string}[]}
+  | {kind: 'venn'; circles: {icon: Icon; title: string; body: string}[]; result: string}
+  | {kind: 'kpi-tiles'; lead: {icon: Icon; title: string; body: string}; tiles: {value: string; unit?: string; label: string; delta?: string}[]}
+  | {kind: 'quadrant'; xAxis: [string, string]; yAxis: [string, string]; points: {label: string; x: number; y: number; size?: number; us?: boolean}[]; notes?: {title: string; body: string}[]}
+  | {kind: 'donuts'; items: {value: number; label: string; note: string}[]}
+  | {kind: 'org-chart'; top: {icon: Icon; role: string; name: string}; sides?: {role: string; name: string}[]; teams: {name: string; members: string[]}[]}
+  | {kind: 'tier-cards'; tiers: {name: string; value: string; unit?: string; note: string; features: string[]; pick?: boolean}[]; pickLabel?: string}
+  | {kind: 'bar-growth'; labels: string[]; values: number[]; unit: string; callout: string; stats: {value: string; label: string}[]}
+  | {kind: 'keyword-compare'; left: string; right: string; rows: {before: string; keyword: string; after: string}[]; summary?: string}
+  | {kind: 'qa-list'; items: {q: string; a: string}[]}
+  | {kind: 'stairs'; steps: {when: string; title: string; items: string[]}[]}
+  | {kind: 'risk-response'; rows: {risk: string; level: '상' | '중' | '하'; response: string}[]}
+  | {kind: 'center-quad'; center: {icon: Icon; title: string}; cards: {icon: Icon; title: string; body: string}[]}
+  | {kind: 'raci'; roles: string[]; tasks: {name: string; marks: ('R' | 'A' | 'C' | 'I' | '')[]}[]}
+  | {kind: 'insight-panel'; icon: Icon; title: string; labels: string[]; actual: number[]; plan: number[]; callout: string; items: {title: string; body: string}[]}
+  | {kind: 'takeaway-band'; icon: Icon; label: string; text: string; highlight?: string}
+  | {kind: 'closing-soft'; icon: Icon; label: string; text: string}
+  | {kind: 'closing-effects'; label: string; effects: {icon: Icon; title: string; body: string}[]}
+  | {kind: 'closing-quote'; text: string; highlight?: string; source?: string}
+  | {kind: 'closing-check'; text: string; highlight?: string}
+  | {kind: 'closing-split'; left: {label: string; text: string}; right: {label: string; text: string}}
+  | {kind: 'closing-formula'; items: string[]; result: string}
+  | {kind: 'closing-arrow'; icon: Icon; label: string; text: string; highlight?: string}
+  | {kind: 'closing-stats'; label: string; stats: {value: string; label: string}[]; text: string}
+
+/** 부품이 들어가는 자리 — 제목 / 본문 / 하단 결론 */
+export type PartSlot = 'title' | 'body' | 'closing'
+
+export interface SectionEntry {
+  id: SectionData['kind']; name: string; shape: SectionShape
+  /** 들어가는 자리 */
+  slot: Exclude<PartSlot, 'title'>
+  /** 좌우 2단의 반쪽 칸(약 450px)에도 들어가는가 */
+  fitsHalf: boolean
+  /** 언제 쓰는가 */
+  purpose: string
+  /** 칸 수 범위 — 넘치면 글자를 줄이지 말고 장을 나눈다 */
+  slots: string
+  /** 칸별 글자 한도 */
+  limits: string
+  /** 팀장님 레이아웃 초안에서 이 모양으로 옮길 수 있는 블록 */
+  fromDraft: string
+  /** 참고한 JDC 완성본 장면 */
+  reference: string
+  /** 섹션 영역 높이(px, 1040 폭 기준) */
+  height: number
+  sample: SectionData
+}
+
+export const sectionCatalog: SectionEntry[] = [
+  {id: 'step-flow', slot: 'body', fitsHalf: false, name: '곡선 단계 흐름', shape: '흐름·단계', purpose: '순서가 있는 3~5단계 수행 절차', slots: '단계 3~5', limits: '제목 12자 · 설명 40자', fromDraft: 'ST-02 4단계 카드, ST-12 위→아래 흐름', reference: '2코스 「제도가 화면이 되기까지」 곡선 4단계', height: 300,
+    sample: {kind: 'step-flow', steps: [
+      {icon: 'analysis-search', title: '컨설팅 결과 분석', body: '직무기반 인사관리 컨설팅 산출물을 요구사항으로 정리'},
+      {icon: 'standards-book', title: '요구사항 매핑', body: '제도 항목별로 화면·기능·데이터 기준을 연결'},
+      {icon: 'system-settings', title: '설계 반영', body: '화면 설계서와 업무 규칙에 제도 기준을 반영'},
+      {icon: 'quality-matte', title: '구현 검증', body: '테스트 시나리오로 제도 의도와 일치 여부 확인'},
+    ]}},
+  {id: 'asis-tobe', slot: 'body', fitsHalf: false, name: '현재 → 목표 대비', shape: '비교·전후', purpose: '문제와 해결을 짝으로 보여줄 때', slots: '행 2~4', limits: '구분 8자 · 현재/목표 각 34자', fromDraft: '전략 방향 개요 「선정 이유」, ST-09 개정 전/후', reference: '시점 「끊어진 세 개의 길」 AS-IS / TO-BE', height: 300,
+    sample: {kind: 'asis-tobe', rows: [
+      {icon: 'data-server', label: '데이터', asis: '10여 년 인사·평가 이력이 시스템별로 흩어짐', tobe: '단절 없는 이관으로 이력 자산화'},
+      {icon: 'standards-book', label: '제도', asis: '컨설팅 보고서 속에 머문 직무기반 제도', tobe: '화면과 업무 규칙으로 구현된 제도'},
+      {icon: 'growth-chart', label: '성과', asis: '전략·경영평가·개인 성과가 따로 관리', tobe: '목표부터 개인까지 연결된 성과체계'},
+    ]}},
+  {id: 'numbered-rows', slot: 'body', fitsHalf: false, name: '번호 행 + 세부 항목', shape: '카드·목록', purpose: '세부 추진 과제 2~4개를 근거와 함께 나열', slots: '행 2~4 · 항목 1~3', limits: '제목 14자 · 항목 36자', fromDraft: 'ST-05 사용자별 변화, 전략 방향 개요의 세부추진전략', reference: '2코스 「직무관리 운영체계 정립」 01·02·03 행', height: 320,
+    sample: {kind: 'numbered-rows', rows: [
+      {icon: 'organization-chart', title: '직무관리 운영체계', points: ['직무분류·직무기술서·직무평가 기준 정립', '직무 단위 정원·현원 관리 기준 수립']},
+      {icon: 'people-matte', title: '직무 인사제도 연계', points: ['직무 정보 기반 배치·이동 기준 적용', '경력개발(CDP)·교육 이력과 연결']},
+      {icon: 'portal-dashboard', title: '업무·시스템 요구사항', points: ['제도 운영 기준을 화면 요구사항으로 전환', '부서별 업무 흐름을 포털 기능에 반영']},
+    ]}},
+  {id: 'icon-cards', slot: 'body', fitsHalf: false, name: '아이콘 카드 나열', shape: '카드·목록', purpose: '대등한 강점·원칙 3~5개', slots: '카드 3~5', limits: '제목 10자 · 설명 36자', fromDraft: '전략 방향 5개 개요, ST 장표 ① 블록의 대등 항목', reference: '시점 「이 길을 이미 걸고 있고」 강점 5카드', height: 280,
+    sample: {kind: 'icon-cards', cards: [
+      {icon: 'roadmap-route', title: '이미 걷고 있는 자', body: '현행 성과관리시스템 구축·운영 경험'},
+      {icon: 'standards-book', title: '설계도를 그린 자', body: '직무기반 인사관리 컨설팅 수행 경험'},
+      {icon: 'collaboration', title: '가장 많이 안내한 자', body: '공공기관 성과관리 150여 기관 구축'},
+      {icon: 'operations-support', title: '끝까지 지키는 자', body: '20년 이상 유지관리 전담 조직 운영'},
+    ]}},
+  {id: 'big-metrics', slot: 'body', fitsHalf: false, name: '큰 숫자 강조', shape: '수치 강조', purpose: '실적·규모를 숫자로 증명', slots: '수치 2~4', limits: '숫자 5자 · 단위 4자 · 설명 18자', fromDraft: 'ST-21 수행 실적, 회사 소개', reference: '3코스 「공공기관 최다 구축」 15년간·150여 기관', height: 220,
+    sample: {kind: 'big-metrics', metrics: [
+      {icon: 'milestone-calendar', value: '15', unit: '년간', label: '축적된 프로젝트 경험'},
+      {icon: 'organization-chart', value: '150', unit: '여 기관', label: '성과관리 프로젝트 수행'},
+      {icon: 'operations-support', value: '70', unit: '여 기관', label: '성과관리시스템 운영 지원'},
+    ]}},
+  {id: 'swimlane', slot: 'body', fitsHalf: false, name: '역할별 처리 흐름', shape: '흐름·단계', purpose: '누가 어떤 순서로 처리하는지 (신청·승인)', slots: '역할 2~3 · 단계 2~4', limits: '역할 6자 · 단계 14자', fromDraft: 'ST-08 신청자/승인자 처리 흐름', reference: '4코스 「인사업무 통합 관리」 역할별 흐름', height: 260,
+    sample: {kind: 'swimlane', lanes: [
+      {actor: '직원', icon: 'people-matte', steps: ['휴가 유형 선택·제출', '잔여 일수 자동 확인', '승인 결과 알림 확인']},
+      {actor: '승인자', icon: 'evaluation-review', steps: ['대기 건 한 화면 확인', '규정 기준 자동 검토', '승인·반려 처리']},
+    ]}},
+  {id: 'hub-orbit', slot: 'body', fitsHalf: false, name: '중심 + 주변 연결', shape: '관계·구조', purpose: '하나의 기준이 여러 업무로 이어질 때', slots: '주변 3~6', limits: '중심 10자 · 제목 10자 · 설명 24자', fromDraft: 'ST-04·ST-10 「직무 정보」 중심 구조', reference: '2코스 「보고서를 그대로 썼습니다」 ONE TEAM 중심', height: 340,
+    sample: {kind: 'hub-orbit', center: {icon: 'people-matte', title: '직무 정보'}, nodes: [
+      {icon: 'organization-chart', title: '배치·전보', body: '직무 요건 기준 배치 검토'},
+      {icon: 'training-cap', title: '교육·경력개발', body: '직무별 필요 역량과 교육 연결'},
+      {icon: 'evaluation-review', title: '평가', body: '직무 기준 성과·역량 평가'},
+      {icon: 'deliverable-docs', title: '직무기술서', body: '직무 변경 시 이력 자동 관리'},
+    ]}},
+  {id: 'cascade', slot: 'body', fitsHalf: true, name: '계단식 계층', shape: '계층·순환', purpose: '상위 목표가 하위로 이어지는 구조', slots: '계층 3~5', limits: '제목 12자 · 설명 30자', fromDraft: 'ST-05 경영전략 → 개인성과 계층 화살표', reference: '3코스 「전략에서 개인까지」 피라미드', height: 320,
+    sample: {kind: 'cascade', levels: [
+      {icon: 'strategy-compass', title: '전사 전략목표', body: '경영목표와 전략과제 정의'},
+      {icon: 'goal-target', title: '경영평가 지표', body: '정부경영평가 대응 지표 연결'},
+      {icon: 'organization-chart', title: '부서 성과지표', body: '조직별 KPI 할당과 실적 집계'},
+      {icon: 'people-matte', title: '개인 성과목표', body: '직무 기준 개인목표 수립·평가'},
+    ]}},
+  {id: 'dual-track', slot: 'body', fitsHalf: false, name: '병행 트랙 일정', shape: '일정', purpose: '두세 갈래 작업을 같은 기간에 병행', slots: '트랙 2~3 · 월 4~12', limits: '트랙 8자 · 막대 12자', fromDraft: 'ST-23 8개월 일정, 수행 일정표', reference: '1코스 「두 갈래 길을 나란히」 M1~M8 두 트랙', height: 260,
+    sample: {kind: 'dual-track', months: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'], tracks: [
+      {label: '컨설팅·제도', bars: [{start: 1, end: 2, label: '분석·설계'}, {start: 3, end: 5, label: '제도 반영'}]},
+      {label: '시스템 구축', bars: [{start: 2, end: 4, label: '개발·데이터 이관'}, {start: 5, end: 7, label: '테스트·교육'}, {start: 8, end: 8, label: '오픈'}]},
+    ], milestones: [{at: 3, label: '통합 착수'}, {at: 8, label: '시스템 오픈'}]}},
+  {id: 'takeaway-band', slot: 'closing', fitsHalf: true, name: '진한 결론 띠', shape: '결론 띠', purpose: '장표 마지막 한 문장 (③ 블록)', slots: '1문장', limits: '라벨 8자 · 문장 60자', fromDraft: 'ST 장표 ③ 박스 (관리 산출물·고객이 얻는 효과·수행 원칙)', reference: '시점 「본 사업의 본질」 하단 띠', height: 96,
+    sample: {kind: 'takeaway-band', icon: 'insight-idea', label: '고객이 얻는 효과', text: '시스템 교체가 아니라, 직무성과 중심 제도 전환의 완성입니다.', highlight: '직무성과 중심 제도 전환의 완성'}},
+  {id: 'table', slot: 'body', fitsHalf: true, name: '기본 표 (아이콘)', shape: '표', purpose: '대상별·항목별로 비교하거나 기준을 정리', slots: '열 2~4 · 행 2~6', limits: '머리글 8자 · 칸 30자', fromDraft: 'ST 장표 ② 블록 대부분 (사용자별 변화, 실제 적용 예시)', reference: '2코스 「컨설팅 수행」 표 영역', height: 240,
+    sample: {kind: 'table', head: ['사용자', '확인할 질문'], icons: ['strategy-compass', 'organization-chart', 'people-matte'], rows: [['경영진', '어느 지표의 이행이 지연되는가'], ['부서장', '어떤 과제에 추가 지원이 필요한가'], ['직원', '내 업무가 어느 목표에 기여하는가']]}},
+  {id: 'fan-out', slot: 'body', fitsHalf: false, name: '분기 정리', shape: '관계·구조', purpose: '하나의 대상을 여러 갈래로 나눠 처리할 때', slots: '갈래 2~4 · 옆 메모 0~1', limits: '원천 제목 12자 · 갈래 제목 8자 · 설명 20자', fromDraft: 'ST-16 이관 대상 분류, ST-22 직무 통합 영향 범위', reference: '초안 ST-16 · ST-22', height: 230,
+    sample: {kind: 'fan-out', source: {icon: 'data-server', title: '기존 데이터 관계도', body: '인사기준 · 평가 결과 · 증빙\n직원–평가–첨부파일 연결 확인'}, branches: [
+      {icon: 'migration-transfer', title: '이관 대상', body: '새 포털에서 조회할 이력', highlight: true}, {icon: 'deliverable-docs', title: '별도 보관 대상', body: '포털 밖에 보존할 기록'}, {icon: 'doc-check-soft', title: '제외 대상', body: '이관하지 않는 기록'}],
+      note: {icon: 'collaboration', title: 'JDC와 범위 합의', body: '보존 연도와 판단 근거를 함께 기록'}}},
+  {id: 'convert-flow', slot: 'body', fitsHalf: true, name: '변환 흐름 + 예외', shape: '흐름·단계', purpose: '원천을 기준에 따라 바꾸고 예외는 따로 검토', slots: '원천 · 기준 · 결과 · 예외 4칸', limits: '제목 8자 · 설명 30자', fromDraft: 'ST-17 코드 변환 규칙', reference: '초안 ST-17', height: 330,
+    sample: {kind: 'convert-flow', source: {icon: 'data-server', title: '원천 기록', body: '구 조직코드 · 구 직원 식별값 · 평가등급 코드'}, rule: {icon: 'system-settings', title: '변환 기준', body: '평가 시점 조직·유효기간 · 신구 식별값 대응 · 연도별 등급 의미'},
+      result: {icon: 'data-check-soft', title: '새 기록', body: '올바른 직원과 당시 소속에 연결'}, exception: {icon: 'analysis-search', title: '예외 검토', body: '대응 코드 없음·후보 여럿 → 담당자 확인 후 반영'}}},
+  {id: 'gantt-phases', slot: 'body', fitsHalf: false, name: '단계 간트 + 설명', shape: '일정', purpose: '단계별 기간과 그 단계의 산출·판단을 함께', slots: '단계 3~5 · 월 4~12', limits: '단계 10자 · 막대 14자 · 설명 26자', fromDraft: 'ST-23 8개월 주요 일정안', reference: '초안 ST-23', height: 290,
+    sample: {kind: 'gantt-phases', months: ['1개월', '2개월', '3개월', '4개월', '5개월', '6개월', '7개월', '8개월'], focus: 3, focusLabel: '현업 검토', rows: [
+      {label: '착수~2개월 차', start: 1, end: 2, bar: '컨설팅과 분석·설계 병행', note: '우선 구현할 업무와 쟁점'},
+      {label: '3개월 차', start: 3, end: 3, bar: '시제품 검토', note: '현업 의견과 설계 보완 사항', highlight: true},
+      {label: '4~6개월 차', start: 4, end: 6, bar: '기능 개발과 모의 이관', note: '기능별 시험 결과와 전환 소요 시간'},
+      {label: '7~8개월 차', start: 7, end: 8, bar: '통합 검증·교육·개통 준비', note: '현업 검증 결과와 개통 판단 자료'}],
+      footer: {label: '평가·전환 일정', text: 'JDC 평가 개시일·실적 마감일을 확인해 표시하고, 전환 일정이 겹치지 않게 조정'}}},
+  {id: 'vertical-steps', slot: 'body', fitsHalf: true, name: '세로 단계', shape: '흐름·단계', purpose: '처리 순서를 위에서 아래로, 마지막 단계 강조', slots: '단계 3~6', limits: '제목 8자 · 설명 20자', fromDraft: 'ST-25 문의 처리 5단계, ST-19 집계 흐름', reference: '초안 ST-25', height: 350,
+    sample: {kind: 'vertical-steps', steps: [{icon: 'operations-support', title: '문의 접수', body: '반복 문의·오류 접수'}, {icon: 'doc-search-soft', title: '원인 확인', body: '권한·소속·적용일 점검'}, {icon: 'gear-play-soft', title: '조치', body: '재현 조건·담당자·후속 일정'}, {icon: 'notepad-pen-soft', title: '안내서 반영', body: '화면 위치와 처리 순서'}, {icon: 'cap-book-soft', title: '담당자 실습', body: '대표 사례 직접 처리'}]}},
+  {id: 'step-chips', slot: 'body', fitsHalf: false, name: '가로 단계 칩', shape: '흐름·단계', purpose: '짧은 단계 3~5개를 한 줄로, 마지막이 결과', slots: '단계 3~5', limits: '제목 8자 · 설명 24자', fromDraft: 'ST-02 · 11 · 13 · 14 · 24 상단 단계 (초안에 가장 많음)', reference: '초안 ST-14 「근거 조회」', height: 130,
+    sample: {kind: 'step-chips', steps: [{icon: 'evaluation-review', title: '평가 항목', body: '업적평가 · 역량평가 · 다면평가'}, {icon: 'system-settings', title: '가중치 산식', body: '목표별 가중치와 달성률 산식'}, {icon: 'bar-chart-soft', title: '최종 점수', body: '원점수 · 점수 조정 이력 포함'}, {icon: 'doc-search-soft', title: '근거 조회', body: '점수 한 칸에서 산식과 근거 확인'}]}},
+  {id: 'reason-columns', slot: 'body', fitsHalf: false, name: '이유 3단', shape: '카드·목록', purpose: '현재 상황 · 선택 이유 · 기대효과를 나란히', slots: '글 2단 + 효과 3~5', limits: '단 제목 8자 · 본문 120자 · 효과 22자', fromDraft: '전략 방향 개요 5장 (전략 내용 · 선정 이유 · 기대효과)', reference: '초안 전략 방향 01~05 개요', height: 250,
+    sample: {kind: 'reason-columns', columns: [
+      {icon: 'strategy-compass', title: '전략 내용', body: '전년도 컨설팅에서 수립한 직무체계와 성과관리 기준을 화면, 승인 흐름, 데이터 항목으로 구현합니다. 요구사항마다 근거 문서를 연결해 설계 단계에서 확인합니다.'},
+      {icon: 'insight-idea', title: '선정 이유', body: 'JDC는 컨설팅 결과를 실제 업무에 적용해야 하는 시점입니다. 제도 의도가 화면에서 달라지지 않도록 원저자가 직접 참여하는 방식이 필요합니다.'}],
+      effects: {title: '기대효과', items: ['컨설팅 결과의 현업 적용', '제도 의도와 화면의 일치', '설계 변경 근거 확보', '착수 후 재해석 비용 감소']}}},
+  {id: 'match-check', slot: 'body', fitsHalf: false, name: '두 화면 대조', shape: '비교·전후', purpose: '기존과 신규를 나란히 놓고 결과가 같은지 확인', slots: '양쪽 항목 2~4 · 결과 1', limits: '제목 10자 · 항목 16자 · 결과 30자', fromDraft: 'ST-20 기존 시스템과 신규 포털 대조', reference: '초안 ST-20', height: 200,
+    sample: {kind: 'match-check', left: {title: '기존 시스템', items: ['연도별 평가 결과', '등급·점수', '평가자 이력']}, right: {title: '신규 포털', items: ['같은 연도 이력 조회', '변환된 등급·점수', '평가자·확정일']},
+      result: {icon: 'data-check-soft', title: '불일치 조치', body: '원천 데이터 · 변환 규칙 · 적재 결과 중 원인 확인'}}},
+  {id: 'line-trend', slot: 'body', fitsHalf: true, name: '추세 선 그래프', shape: '수치 강조', purpose: '실적 추이와 예측, 목표선을 함께', slots: '계열 1~3 · 점 4~8', limits: '계열명 10자 · 목표 라벨 10자', fromDraft: 'ST-15 연말 목표 도달 예측', reference: '초안 ST-15', height: 260,
+    sample: {kind: 'line-trend', labels: ['1분기', '2분기', '3분기', '4분기(예측)'], unit: '%', target: {value: 100, label: '연말 목표'}, series: [
+      {name: '실적', values: [72, 81, 88, null]}, {name: '현재 속도 유지', values: [null, null, 88, 94], dashed: true}, {name: '보완 조치 시', values: [null, null, 88, 101], dashed: true}], callout: '연말 목표 달성 전망'}},
+  {id: 'table-dark', slot: 'body', fitsHalf: true, name: '진한 머리글 표', shape: '표', purpose: '머리글을 또렷하게, 칸 구분이 많은 표', slots: '열 2~4 · 행 2~6', limits: '머리글 8자 · 칸 30자', fromDraft: 'ST-25 사용자별 지원, 운영 인계 예시 (초안 기본 표)', reference: '초안 ST-25', height: 200,
+    sample: {kind: 'table-dark', head: ['상황', '남길 자료'], rows: [['같은 문의가 반복됨', '화면 위치와 처리 순서를 담은 안내서'], ['일부 사용자만 조회가 안 됨', '권한·소속·적용일 점검 순서'], ['추가 수정이 필요함', '재현 조건과 담당자, 후속 일정']]}},
+  {id: 'table-rowhead', slot: 'body', fitsHalf: true, name: '왼쪽 머리글 표', shape: '표', purpose: '항목 이름이 왼쪽에 오는 정의·기준 표', slots: '행 2~6 · 값 열 1~3', limits: '항목 8자 · 칸 30자', fromDraft: 'ST-14 평가 항목별 기준, ST-18 전환 시점', reference: '초안 ST-14', height: 200,
+    sample: {kind: 'table-rowhead', head: ['항목', '설정 기준', '산출 방식'], rows: [{label: '성과평가', icon: 'goal-target', cells: ['목표별 가중치와 달성률', '가중 평균']}, {label: '역량평가', icon: 'user-star-soft', cells: ['직무 공통·직무별 역량', '척도 점수']}, {label: '다면평가', icon: 'team-soft', cells: ['평가자 구분별 반영 비율', '구분별 평균']}]}},
+  {id: 'table-compare', slot: 'body', fitsHalf: false, name: '선택안 강조 비교표', shape: '표', purpose: '여러 안을 비교하고 제안안 한 열을 강조', slots: '안 2~4 · 기준 3~6', limits: '머리글 10자 · 칸 20자', fromDraft: '대안 비교, 이관 방식 비교', reference: '3코스 SFR 커버리지 비교', height: 230,
+    sample: {kind: 'table-compare', head: ['비교 기준', '일괄 전환', '단계 전환', '병행 운영 후 전환'], pick: 3, pickLabel: '제안', rows: [['평가 시즌 영향', '높음', '중간', '없음'], ['데이터 검증 기간', '1주', '2주', '4주 (실데이터)'], ['현업 부담', '전환 주간 집중', '부서별 분산', '병행 입력 최소화'], ['복구 가능성', '낮음', '중간', '높음']]}},
+  {id: 'table-matrix', slot: 'body', fitsHalf: false, name: '적용 매트릭스', shape: '표', purpose: '대상 × 항목 적용 여부를 기호로', slots: '행 3~8 · 열 3~6', limits: '머리글 6자 · 행 이름 10자', fromDraft: '요구사항 커버리지, 사용자별 기능 범위', reference: '3코스 「요구기능의 대부분」', height: 280,
+    sample: {kind: 'table-matrix', head: ['기능', '직원', '부서장', '인사팀', '경영진'], legend: '● 전체 사용 · ◐ 조회만 · ○ 해당 없음', rows: [
+      {label: '목표 등록', marks: ['full', 'full', 'half', 'none']}, {label: '실적 입력', marks: ['full', 'half', 'half', 'none']}, {label: '평가 확정', marks: ['none', 'full', 'full', 'half']}, {label: '성과 대시보드', marks: ['half', 'full', 'full', 'full']}]}},
+  {id: 'table-grouped', slot: 'body', fitsHalf: false, name: '묶음 표', shape: '표', purpose: '구분별로 행을 묶어 정리 (구분 칸 병합)', slots: '구분 2~4 · 구분당 행 1~3', limits: '구분 6자 · 칸 26자', fromDraft: 'ST-21 수행 경험 활용, 의사결정 역할', reference: '초안 ST-21', height: 250,
+    sample: {kind: 'table-grouped', head: ['구분', '역할', '맡는 일'], groups: [
+      {label: '제안사', rows: [['컨설팅 책임자', '제도 원칙 해석과 설계 검토'], ['PM', '일정·범위 조정과 보고']]},
+      {label: 'JDC', rows: [['업무 담당자', '현업 기준 확인과 시험'], ['의사결정자', '범위 변경과 개통 승인']]}]}},
+  {id: 'ribbon-process', slot: 'body', fitsHalf: false, name: '리본 프로세스', shape: '흐름·단계', purpose: '전체 업무 순서를 한 줄 리본으로 (표지형 프로세스)', slots: '단계 4~6', limits: '단계 이름 10자', fromDraft: 'ST-05·ST-12 성과관리 전체 흐름, 장 도입부 프로세스', reference: '3코스 「조직성과 관리 프로세스」 리본', height: 220,
+    sample: {kind: 'ribbon-process', steps: [{icon: 'org-tree-soft', title: '성과조직·지표설정'}, {icon: 'goal-target', title: '목표·실적관리'}, {icon: 'quality-matte', title: '비계량·지시사항'}, {icon: 'bar-chart-soft', title: '평가결과 산출'}, {icon: 'portal-dashboard', title: '성과조회·환류'}]}},
+  {id: 'coverage-bars', slot: 'body', fitsHalf: true, name: '커버리지 막대', shape: '수치 강조', purpose: '항목별 비율 구성을 막대로 (충족·변경·개발 등)', slots: '행 2~5 · 구성 2~4', limits: '행 이름 14자 · 범례 6자', fromDraft: '요구사항 충족률, 이관 대상 비율', reference: '3코스 「SFR 요구사항 커버리지」', height: 300,
+    sample: {kind: 'coverage-bars', title: 'SFR 요구사항 커버리지', subtitle: '제안서 상세 매트릭스 수록', legend: ['기본기능 충족', '설정 변경', '맞춤 개발'], rows: [{label: '성과관리', code: 'SFR-019~029', parts: [80, 15, 5]}, {label: '인사평가', code: 'SFR-007~013', parts: [75, 15, 10]}]}},
+  {id: 'insight-panel', slot: 'body', fitsHalf: true, name: '분석 패널', shape: '수치 강조', purpose: '진한 패널에 추이 그래프와 기능 설명을 함께', slots: '그래프 1 · 항목 2~4', limits: '제목 18자 · 항목 제목 12자 · 설명 34자', fromDraft: 'ST-15 연말 목표 예측, 분석 기능 소개', reference: '3코스 「통계 분석·실적 예측 시뮬레이션」', height: 330,
+    sample: {kind: 'insight-panel', icon: 'growth-arrow-soft', title: '통계 분석 · 실적 예측', labels: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월'], actual: [8, 18, 27, 33, 44, 48, 58, 72], plan: [12, 22, 31, 40, 49, 57, 65, 74], callout: '연말 달성 전망',
+      items: [{title: '목표 대비 달성 예측', body: '지표별 실적 추이로 연말 달성률 전망, 미달 위험 조기 경보'}, {title: '평가등급 분포 시뮬레이션', body: '반영비율·등급 구간 변경 시 결과 분포를 미리 확인'}, {title: '통계 기반 의사결정', body: '평가·교육·직무 데이터 교차 분석으로 기초자료 제공'}]}},
+  {id: 'swot', slot: 'body', fitsHalf: false, name: 'SWOT 4분면', shape: '관계·구조', purpose: '강점·약점·기회·위협을 네 칸에', slots: '4칸 · 칸당 2~3줄', limits: '칸 제목 10자 · 줄 22자', fromDraft: '사업 이해, 수행 환경 분석', reference: '참고 템플릿 SWOT 분석', height: 330,
+    sample: {kind: 'swot', center: '수행 환경', cells: [
+      {letter: 'S', title: '강점', items: ['컨설팅 원저자 직접 참여', '동일 제도 구축 경험']}, {letter: 'W', title: '약점', items: ['현업 일정과 평가 시즌 겹침', '레거시 이력 품질 편차']},
+      {letter: 'O', title: '기회', items: ['직무기반 제도 전환 시점', '포털 통합 요구 증가']}, {letter: 'T', title: '위협', items: ['이관 지연 시 개통 일정 영향', '사용자 적응 기간']}]}},
+  {id: 'nested-scope', slot: 'body', fitsHalf: false, name: '범위 겹원', shape: '수치 강조', purpose: '전체 → 대상 → 우선 범위를 겹친 원으로', slots: '원 3 · 설명 2~3', limits: '원 이름 8자 · 값 8자', fromDraft: '적용 대상 범위, 이관 대상 규모', reference: '참고 템플릿 TAM·SAM·SOM', height: 330,
+    sample: {kind: 'nested-scope', rings: [{label: '전체', name: '전 직원', value: '1,200명'}, {label: '1차 개통', name: '평가 대상', value: '860명'}, {label: '시범', name: '시범 부서', value: '120명'}],
+      notes: [{title: '전체 범위', body: '포털 조회·신청 기능은 전 직원 대상'}, {title: '1차 개통', body: '성과평가 대상자부터 평가 기능 적용'}, {title: '시범 운영', body: '3개 부서에서 먼저 써 보고 보완'}]}},
+  {id: 'venn', slot: 'body', fitsHalf: false, name: '세 요소 결합', shape: '관계·구조', purpose: '세 가지가 합쳐져 하나의 결과를 만든다', slots: '원 3 · 결과 1', limits: '원 제목 8자 · 설명 20자 · 결과 30자', fromDraft: '차별화 요인 결합, 성공 방정식', reference: '참고 템플릿 핵심 성공 방정식', height: 330,
+    sample: {kind: 'venn', circles: [{icon: 'standards-book', title: '제도 이해', body: '컨설팅 원저자의 해석'}, {icon: 'system-settings', title: '구축 경험', body: '같은 구조의 시스템 구축'}, {icon: 'collaboration', title: '현업 참여', body: '단계마다 담당자 검토'}], result: '처음부터 제도 그대로 동작하는 시스템'}},
+  {id: 'kpi-tiles', slot: 'body', fitsHalf: false, name: '핵심 수치 타일', shape: '수치 강조', purpose: '설명 한 칸 + 수치 타일 4개', slots: '타일 2~4', limits: '수치 6자 · 라벨 12자', fromDraft: '기대 효과 정량, 수행 실적', reference: '참고 템플릿 한 눈에 보는 주요 수치', height: 290,
+    sample: {kind: 'kpi-tiles', lead: {icon: 'growth-chart', title: '개통 후 달라지는 숫자', body: '평가 한 주기를 기준으로 시범 부서 측정값을 전체에 적용한 예상치'},
+      tiles: [{value: '70', unit: '%', label: '평가 취합 시간 단축', delta: '▼ 5일 → 1.5일'}, {value: '0', unit: '건', label: '수기 점수 재입력', delta: '전량 자동 반영'}, {value: '3', unit: '클릭', label: '근거 조회까지', delta: '▼ 기존 4화면'}, {value: '100', unit: '%', label: '평가 이력 이관', delta: '10년치'}]}},
+  {id: 'quadrant', slot: 'body', fitsHalf: false, name: '포지션 매트릭스', shape: '관계·구조', purpose: '두 기준으로 대안·경쟁의 위치를 표시', slots: '점 3~6 · 설명 0~3', limits: '점 이름 10자 · 축 이름 8자', fromDraft: '대안 비교, 구축 방식 선택', reference: '참고 템플릿 경쟁 포지션', height: 340,
+    sample: {kind: 'quadrant', xAxis: ['제도 반영 낮음', '제도 반영 높음'], yAxis: ['구축 위험 높음', '구축 위험 낮음'], points: [{label: '패키지 도입', x: 28, y: 64}, {label: '전면 신규 개발', x: 70, y: 26}, {label: '기존 시스템 보수', x: 22, y: 30}, {label: '제안 방식', x: 78, y: 76, size: 1.5, us: true}],
+      notes: [{title: '제안 방식', body: '검증된 구조 위에 제도만 반영해 위험을 낮춤'}, {title: '전면 신규 개발', body: '반영도는 높지만 일정·품질 위험이 큼'}]}},
+  {id: 'donuts', slot: 'body', fitsHalf: true, name: '비율 도넛', shape: '수치 강조', purpose: '비율 2~3개를 도넛으로', slots: '도넛 2~3', limits: '라벨 10자 · 설명 24자', fromDraft: '요구사항 충족 비율, 재사용률', reference: '참고 템플릿 비중 그래프', height: 250,
+    sample: {kind: 'donuts', items: [{value: 80, label: '기본 기능 충족', note: '설정만으로 바로 쓰는 요구사항'}, {value: 15, label: '설정 변경', note: '화면·규칙 설정으로 대응'}, {value: 5, label: '맞춤 개발', note: 'JDC 고유 제도 반영'}]}},
+  {id: 'org-chart', slot: 'body', fitsHalf: false, name: '수행 조직도', shape: '계층·순환', purpose: 'PM 아래 팀과 인력 구성', slots: '보조 0~2 · 팀 2~5 · 팀원 2~4', limits: '팀 이름 8자 · 인력 14자', fromDraft: '수행 조직, 투입 인력', reference: '참고 템플릿 인력 구성도', height: 340,
+    sample: {kind: 'org-chart', top: {icon: 'people-matte', role: '사업 책임 (PM)', name: '사업 총괄 · 일정·범위'}, sides: [{role: 'JDC 협의체', name: '의사결정 · 승인'}, {role: '품질 보증 (QA)', name: '단계별 산출물 검토'}],
+      teams: [{name: '컨설팅', members: ['제도 설계 책임', '직무 분석']}, {name: '분석·설계', members: ['업무 분석', '화면 설계', 'DB 설계']}, {name: '개발', members: ['포털 개발', '평가 개발', '연계 개발']}, {name: '이관·운영', members: ['데이터 이관', '교육·안정화']}]}},
+  {id: 'tier-cards', slot: 'body', fitsHalf: false, name: '단계형 옵션 카드', shape: '카드·목록', purpose: '지원 범위·옵션을 등급으로, 제안안 강조', slots: '옵션 2~4', limits: '이름 8자 · 기능 18자', fromDraft: '운영 지원 범위, 추가 제안', reference: '참고 템플릿 패키지 구성', height: 340,
+    sample: {kind: 'tier-cards', pickLabel: '제안', tiers: [{name: '기본 지원', value: '3', unit: '개월', note: '개통 후 하자 보수', features: ['오류 조치', '월 1회 점검']},
+      {name: '안정화 지원', value: '6', unit: '개월', note: '첫 평가 주기까지 상주', features: ['평가 시즌 상주', '담당자 실습', '운영 안내서'], pick: true}, {name: '확장 지원', value: '12', unit: '개월', note: '연간 운영 전담', features: ['기능 개선 반영', '분기 보고', '추가 교육']}]}},
+  {id: 'bar-growth', slot: 'body', fitsHalf: false, name: '성장 막대 + 수치', shape: '수치 강조', purpose: '늘어나는 추세를 막대와 화살표로', slots: '막대 4~7 · 수치 2', limits: '라벨 6자 · 말풍선 12자', fromDraft: '수행 실적 추이, 사용자 증가', reference: '참고 템플릿 연속 데이터 그래프', height: 300,
+    sample: {kind: 'bar-growth', labels: ['2021', '2022', '2023', '2024', '2025'], values: [18, 26, 34, 47, 62], unit: '건', callout: '5년간 3.4배',
+      stats: [{value: '150+', label: '공공기관 성과관리 구축'}, {value: '62건', label: '2025년 수행 프로젝트'}]}},
+  {id: 'keyword-compare', slot: 'body', fitsHalf: false, name: '키워드 대비', shape: '비교·전후', purpose: '전·후 사이에 바뀌는 핵심어를 가운데', slots: '행 3~5 · 요약 0~1', limits: '좌우 24자 · 키워드 8자', fromDraft: '개선 방향, 제도 반영 전후', reference: '참고 템플릿 2가지 비교 레이아웃', height: 300,
+    sample: {kind: 'keyword-compare', left: '지금', right: '개통 후', summary: '세 가지 변화가 모두 「한 화면에서 근거까지」로 모입니다',
+      rows: [{before: '부서마다 엑셀로 점수 취합', keyword: '자동 집계', after: '입력과 동시에 평가표 반영'}, {before: '산식은 담당자만 알고 있음', keyword: '근거 공개', after: '점수 옆에서 산식·근거 조회'}, {before: '연도별 이력이 흩어져 있음', keyword: '이력 통합', after: '10년 이력을 한 포털에서'}]}},
+  {id: 'qa-list', slot: 'body', fitsHalf: true, name: '질문과 답', shape: '카드·목록', purpose: '예상 질문에 바로 답하기', slots: '질문 2~4', limits: '질문 30자 · 답 50자', fromDraft: '평가위원 예상 질의, 우려 해소', reference: '참고 템플릿 QA형 소개', height: 380,
+    sample: {kind: 'qa-list', items: [{q: '평가 시즌과 개통이 겹치면 어떻게 하나요?', a: '병행 운영 기간을 두고 시즌이 끝난 뒤 전환합니다.'}, {q: '기존 10년 이력은 그대로 볼 수 있나요?', a: '변환 기준으로 옮기고 원본은 별도 보관합니다.'}, {q: '제도가 바뀌면 다시 개발해야 하나요?', a: '가중치·등급은 화면에서 설정으로 바꿉니다.'}]}},
+  {id: 'stairs', slot: 'body', fitsHalf: false, name: '계단 로드맵', shape: '일정', purpose: '단계가 올라가며 쌓이는 로드맵', slots: '단계 3~5 · 단계당 2~3줄', limits: '시기 8자 · 제목 12자 · 줄 16자', fromDraft: '단계별 확장 계획, 중장기 로드맵', reference: '참고 템플릿 성장 로드맵', height: 340,
+    sample: {kind: 'stairs', steps: [{when: '1단계 · 8개월', title: '통합 포털 개통', items: ['인사·성과 통합', '10년 이력 이관']}, {when: '2단계 · 1년차', title: '운영 안정화', items: ['평가 주기 지원', '사용자 교육']},
+      {when: '3단계 · 2년차', title: '분석 고도화', items: ['달성 예측', '등급 시뮬레이션']}, {when: '4단계 · 3년차', title: '경영 의사결정', items: ['교차 분석', '경영 대시보드']}]}},
+  {id: 'risk-response', slot: 'body', fitsHalf: false, name: '리스크와 대응', shape: '비교·전후', purpose: '예상 위험과 등급, 대응을 짝지어', slots: '행 3~5', limits: '리스크 24자 · 대응 30자', fromDraft: '위험 관리, 이관·일정 리스크', reference: '참고 템플릿 리스크 및 대응', height: 270,
+    sample: {kind: 'risk-response', rows: [{risk: '평가 시즌과 개통 일정 충돌', level: '상', response: '병행 운영 후 시즌 종료 시점에 전환'}, {risk: '레거시 코드 불일치', level: '중', response: '변환 기준표 + 예외 검토 단계 운영'}, {risk: '현업 검토 지연', level: '하', response: '단계별 검토 일정을 착수 때 확정'}]}},
+  {id: 'center-quad', slot: 'body', fitsHalf: false, name: '중심 + 네 칸', shape: '관계·구조', purpose: '한 주제를 둘러싼 네 가지 관점', slots: '칸 4', limits: '칸 제목 10자 · 설명 26자', fromDraft: '사업 환경 분석, 고려 요소 정리', reference: '참고 템플릿 사업 환경 분석', height: 300,
+    sample: {kind: 'center-quad', center: {icon: 'strategy-compass', title: '사업 환경'}, cards: [{icon: 'standards-book', title: '제도 변화', body: '직무기반 인사제도 전면 시행'}, {icon: 'portal-dashboard', title: '사용 환경', body: '흩어진 포털을 하나로 통합 요구'},
+      {icon: 'data-server', title: '데이터', body: '10년 이력의 품질 편차'}, {icon: 'security-shield', title: '보안·규정', body: '공공기관 보안 기준 준수'}]}},
+  {id: 'raci', slot: 'body', fitsHalf: true, name: '역할 매트릭스 (RACI)', shape: '표', purpose: '업무별 누가 실행·승인·협의·공유하는지', slots: '업무 3~7 · 역할 3~5', limits: '업무 14자 · 역할 6자', fromDraft: '추진 체계와 역할, 의사결정 구조', reference: '참고 템플릿 추진 체계 및 역할', height: 300,
+    sample: {kind: 'raci', roles: ['PM', '컨설팅', '개발', 'JDC'], tasks: [{name: '제도 해석·설계', marks: ['A', 'R', 'C', 'C']}, {name: '화면·기능 개발', marks: ['A', 'C', 'R', 'I']}, {name: '데이터 이관 검증', marks: ['A', 'I', 'R', 'C']}, {name: '개통 승인', marks: ['C', 'I', 'I', 'A']}]}},
+  {id: 'closing-soft', slot: 'closing', fitsHalf: true, name: '연한 결론 상자', shape: '결론 띠', purpose: '반쪽 칸이나 표 아래 짧은 결론 (③ 박스)', slots: '1~2문장', limits: '라벨 10자 · 문장 70자', fromDraft: 'ST-05 ③ 「고객이 체감하는 변화」 박스', reference: '1코스 「무결점 이관」 하단 한 줄', height: 120,
+    sample: {kind: 'closing-soft', icon: 'growth-chart', label: '고객이 체감하는 변화', text: '직원과 부서장은 같은 지표를 보며 목표 달성에 필요한 다음 행동을 정할 수 있습니다.'}},
+  {id: 'closing-effects', slot: 'closing', fitsHalf: false, name: '효과 3칸', shape: '결론 띠', purpose: '결론을 효과 2~3개로 나눠 보여줄 때', slots: '효과 2~3', limits: '제목 10자 · 설명 26자', fromDraft: 'ST 장표 ③ 「고객이 얻는 효과」가 여러 항목일 때', reference: '1코스 「무결점 이관」 정합성·연속성·보호 3칸', height: 130,
+    sample: {kind: 'closing-effects', label: '고객이 얻는 효과', effects: [
+      {icon: 'data-server', title: '정합성 검증', body: '원천·목표 건수와 집계값 대사'},
+      {icon: 'system-settings', title: '업무 연속성', body: '평가 시즌·실적 마감 병행 검증'},
+      {icon: 'security-shield', title: '개인정보 보호', body: '최소권한·암호화 전송·로그 관리'},
+    ]}},
+  {id: 'closing-quote', slot: 'closing', fitsHalf: true, name: '한 문장 강조', shape: '결론 띠', purpose: '장 마지막에 메시지 한 문장만 크게', slots: '1문장', limits: '문장 50자', fromDraft: '전략 방향 개요 마지막 문장, 간지 직전 장표', reference: 'Summary 「제도를 이해하고, 시스템으로 구현하며」', height: 110,
+    sample: {kind: 'closing-quote', text: '제도를 이해하고, 시스템으로 구현하며, 운영까지 책임지겠습니다.', highlight: '운영까지 책임지겠습니다', source: 'JDC 인사포털 및 성과관리시스템 재구축'}},
+  {id: 'closing-check', slot: 'closing', fitsHalf: true, name: '체크 결론 띠', shape: '결론 띠', purpose: '확인된 결론을 체크와 함께 가운데 한 줄로', slots: '1문장', limits: '문장 44자', fromDraft: '분석 장표 마무리', reference: '참고 템플릿 결론 띠', height: 90,
+    sample: {kind: 'closing-check', text: '세 가지 지표 모두 개통 후 한 화면에서 확인할 수 있습니다', highlight: '한 화면에서'}},
+  {id: 'closing-split', slot: 'closing', fitsHalf: false, name: '두 갈래 결론', shape: '결론 띠', purpose: '발주처가 얻는 것 / 사용자가 얻는 것을 나란히', slots: '2칸', limits: '라벨 8자 · 문장 34자', fromDraft: '기대 효과 마무리', reference: '참고 템플릿 기대효과 2단', height: 110,
+    sample: {kind: 'closing-split', left: {label: 'JDC가 얻는 것', text: '제도 의도 그대로 운영되는 성과관리 체계'}, right: {label: '직원이 얻는 것', text: '내 목표와 평가 근거를 한 화면에서 확인'}}},
+  {id: 'closing-formula', slot: 'closing', fitsHalf: false, name: '결합 공식', shape: '결론 띠', purpose: '요소들이 합쳐져 하나의 결론', slots: '요소 2~4 · 결과 1', limits: '요소 8자 · 결과 20자', fromDraft: '차별화 요약, 전략 요약', reference: '참고 템플릿 키워드 + 결합', height: 90,
+    sample: {kind: 'closing-formula', items: ['제도 이해', '구축 경험', '현업 참여'], result: '처음부터 제도대로 동작하는 시스템'}},
+  {id: 'closing-arrow', slot: 'closing', fitsHalf: true, name: '화살 결론', shape: '결론 띠', purpose: '왼쪽 라벨 화살에서 오른쪽 결론 문장으로', slots: '라벨 1 · 1문장', limits: '라벨 8자 · 문장 40자', fromDraft: '고객 가치, So what', reference: '참고 템플릿 화살 띠', height: 100,
+    sample: {kind: 'closing-arrow', icon: 'goal-target', label: '그래서', text: '평가 시즌에도 멈추지 않고 새 시스템으로 넘어갑니다', highlight: '멈추지 않고'}},
+  {id: 'closing-stats', slot: 'closing', fitsHalf: false, name: '수치 결론 띠', shape: '결론 띠', purpose: '결론 문장 + 작은 수치 2~3개', slots: '수치 2~3 · 1문장', limits: '수치 6자 · 문장 30자', fromDraft: '기대 효과 정량 마무리', reference: '참고 템플릿 요약 및 기대효과', height: 100,
+    sample: {kind: 'closing-stats', label: '기대 효과', text: '취합·재입력·조회 시간이 함께 줄어듭니다', stats: [{value: '70%', label: '취합 시간'}, {value: '0건', label: '재입력'}, {value: '3클릭', label: '근거 조회'}]}},
+]
+
+export const partSlots: {id: PartSlot; name: string; note: string}[] = [
+  {id: 'title', name: '제목 파츠', note: '챕터 라벨 · 제목 · 소제목. 덱 전체에 한 가지로 통일'},
+  {id: 'body', name: '본문 구조 파츠', note: '① ② 블록에 들어가는 도식·표. 모양으로 고른다'},
+  {id: 'closing', name: '하단 결론 파츠', note: '③ 블록. 장표를 한 문장으로 닫는다'},
+]
+
+export type TitleVariant = 'jdc' | 'eyebrow' | 'badge' | 'center' | 'side' | 'keyword' | 'tab' | 'course' | 'number' | 'chip' | 'stack'
+export const titleVariants: {id: TitleVariant; name: string; note: string}[] = [
+  {id: 'jdc', name: 'JDC 완성본형', note: '심볼 + 「3코스 · 챕터」 + 그라데이션 선 + 강조 상자 제목 + 영문 줄'},
+  {id: 'eyebrow', name: '영문 머리말형', note: '자간 넓은 영문 한 줄 + 강조어 그라데이션'},
+  {id: 'badge', name: '번호 배지형', note: '둥근 사각 번호 + 작은 라벨 + 제목'},
+  {id: 'center', name: '가운데 정렬형', note: '알약 라벨 + 가운데 제목, 표·도식이 넓은 장에'},
+  {id: 'side', name: '왼쪽 블록형', note: '왼쪽 색 블록에 번호·장 이름, 오른쪽 제목'},
+  {id: 'keyword', name: '형광 키워드형', note: '제목 속 핵심어에 형광펜'},
+  {id: 'tab', name: '탭 + 아이콘형', note: '위 탭 라벨·장표 코드, 아이콘 원과 제목'},
+  {id: 'course', name: '코스 라벨형', note: 'JDC 완성본 방식. 작은 아이콘 + 「1코스 · 챕터」 + 제목 + 영문 부제'},
+  {id: 'number', name: '큰 번호형', note: '챕터 번호를 크게, 제목은 오른쪽. 장 구분이 분명'},
+  {id: 'chip', name: '챕터 칩형', note: '챕터를 둥근 칩으로, 아래 핵심 메시지 한 줄'},
+  {id: 'stack', name: '초안 경로형', note: '왼쪽 「ST-05 · 고객 가치」, 오른쪽 「전략 01 · …」. 팀장님 레이아웃 초안과 1:1'},
+]

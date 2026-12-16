@@ -1,0 +1,75 @@
+{
+ "set": "soft",
+ "finish": "반광",
+ "created": "2026-12-16",
+ "model": "gpt-image-2.5-sunburst (TEAMAGENT /image_query, quality high, 1:1, 1k)",
+ "pipeline": "solid #FF00FF background -> chroma key -> fit 78% of 512px -> shared soft contact shadow in code -> webp q90",
+ "why": "JDC 완성본의 작은 입체 아이콘처럼 적당한 광. 유리·투명·크롬·반짝임은 제외.",
+ "styleTemplate": "A single clean, simple 3D icon of {subject}, in the style of a modern Korean presentation icon set. Material: smooth semi-gloss plastic with soft, subtle highlights and gentle shading. Fully opaque. Not glass, not transparent, no chrome, no mirror reflections, no sparkles, no glow, no lens flare, no pedestal or base plate. Front three-quarter view, soft studio lighting from the upper left. Palette: bright royal blue #2F6FD6, deep navy #1E3A8A, light sky blue #BFD7F5, white, and one small accent badge or detail in warm orange #F08A24. Bold, simple, rounded shapes with minimal detail, clearly readable at 40 pixels. Centered, the object fills about 75 percent of the frame. No text, no letters, no numbers, no logo. No shadow, no floor. Background: perfectly flat solid pure magenta #FF00FF over the entire image, no gradient, no vignette.",
+ "icons": [
+  {
+   "id": "doc-search-soft",
+   "subject": "a document sheet with lines and a magnifying glass in front of it"
+  },
+  {
+   "id": "data-check-soft",
+   "subject": "a stack of database cylinders with a small round orange check mark badge"
+  },
+  {
+   "id": "monitor-gear-soft",
+   "subject": "a computer monitor with a small orange gear badge in the lower corner"
+  },
+  {
+   "id": "cycle-coins-soft",
+   "subject": "two circular arrows going around a small stack of coins"
+  },
+  {
+   "id": "doc-check-soft",
+   "subject": "a document with lines and a round orange check mark badge"
+  },
+  {
+   "id": "gear-play-soft",
+   "subject": "a gear with a small round orange play button badge"
+  },
+  {
+   "id": "lock-shield-soft",
+   "subject": "a shield with a small orange padlock in front of it"
+  },
+  {
+   "id": "bar-chart-soft",
+   "subject": "a simple bar chart with three rising bars"
+  },
+  {
+   "id": "team-soft",
+   "subject": "three simple people figures standing together"
+  },
+  {
+   "id": "org-tree-soft",
+   "subject": "an organization chart of four connected boxes, one on top and three below"
+  },
+  {
+   "id": "notepad-pen-soft",
+   "subject": "a notepad with lines and a pen leaning on it"
+  },
+  {
+   "id": "growth-arrow-soft",
+   "subject": "rising bar chart with a curved arrow going up to the right"
+  },
+  {
+   "id": "user-gear-soft",
+   "subject": "a single person figure with a small orange gear badge"
+  },
+  {
+   "id": "chart-flag-soft",
+   "subject": "a bar chart with a small orange flag on the top bar"
+  },
+  {
+   "id": "cap-book-soft",
+   "subject": "a graduation cap resting on a closed book"
+  },
+  {
+   "id": "user-star-soft",
+   "subject": "a single person figure with a small orange star badge"
+  }
+ ]
+}

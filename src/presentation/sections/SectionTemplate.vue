@@ -1,0 +1,1161 @@
+<script setup lang="ts">
+/**
+ * 섹션 파츠 렌더러 — data.kind 하나로 모양을 고른다.
+ * 색은 모두 --sk-* 변수에서 오므로 디자인 색만 바꾸면 전체가 함께 바뀐다.
+ * 공통 시각 언어: 은은한 그라데이션 카드 · 원형 받침 아이콘 · 그라데이션 강조 칸 · 곡선 연결선.
+ * 장식 바(카드 상단 색 막대·왼쪽 두꺼운 바)는 쓰지 않는다.
+ */
+import {computed} from 'vue'
+import PartIcon from './PartIcon.vue'
+import type {SectionData} from './section-catalog'
+const props = defineProps<{data: SectionData}>()
+const num = (i: number) => String(i + 1).padStart(2, '0')
+const uid = 'sk' + Math.random().toString(36).slice(2, 8)
+const g = (name: string) => `url(#${uid}-${name})`
+
+const orbit = computed(() => {
+  if (props.data.kind !== 'hub-orbit') return []
+  const n = props.data.nodes.length
+  return props.data.nodes.map((node, i) => {
+    const a = (-90 + (360 / n) * i) * Math.PI / 180
+    return {...node, x: 50 + Math.cos(a) * 37, y: 50 + Math.sin(a) * 39}
+  })
+})
+const split = (text: string, highlight?: string) => {
+  if (!highlight || !text.includes(highlight)) return [{t: text, h: false}]
+  const [a, b] = text.split(highlight)
+  return [{t: a, h: false}, {t: highlight, h: true}, {t: b, h: false}]
+}
+const trend = computed(() => {
+  if (props.data.kind !== 'line-trend') return undefined
+  const d = props.data, all = d.series.flatMap(x => x.values).filter((v): v is number => v !== null)
+  if (d.target) all.push(d.target.value)
+  const lo = Math.floor((Math.min(...all) - 8) / 10) * 10, hi = Math.ceil((Math.max(...all) + 6) / 10) * 10
+  const W = 640, H = 230, x = (i: number) => 50 + (W - 90) * i / (d.labels.length - 1), y = (v: number) => 40 + (H - 76) * (1 - (v - lo) / (hi - lo))
+  const lines = d.series.map((sr, k) => {
+    const pts = sr.values.map((v, i) => v === null ? null : [x(i), y(v), v] as const).filter(Boolean) as (readonly [number, number, number])[]
+    return {name: sr.name, dashed: sr.dashed, k, pts, path: pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ',' + p[1]).join(' ')}
+  })
+  const main = lines[0], area = main.pts.length ? main.path + ` L${main.pts.at(-1)![0]},${H - 36} L${main.pts[0][0]},${H - 36} Z` : ''
+  const last = lines.flatMap(l => l.pts).reduce((m, p) => p[0] > m[0] || (p[0] === m[0] && p[1] < m[1]) ? p : m, [0, H, 0] as readonly [number, number, number])
+  return {W, H, x, y, lines, area, last, ticks: [lo, (lo + hi) / 2, hi], target: d.target ? {y: y(d.target.value), ...d.target} : undefined}
+})
+const panel = computed(() => {
+  if (props.data.kind !== 'insight-panel') return undefined
+  const d = props.data, max = Math.max(...d.actual, ...d.plan) * 1.12, W = 420, H = 150
+  const pt = (v: number, i: number, n: number) => [16 + (W - 32) * i / (n - 1), H - 14 - (H - 44) * v / max] as const
+  const line = (vs: number[]) => vs.map((v, i) => pt(v, i, vs.length)).map((p, i) => (i ? 'L' : 'M') + p[0] + ',' + p[1]).join(' ')
+  const pts = d.actual.map((v, i) => pt(v, i, d.actual.length))
+  return {W, H, actual: line(d.actual), plan: line(d.plan), pts, end: pts.at(-1)!}
+})
+const bars = computed(() => {
+  if (props.data.kind !== 'bar-growth') return undefined
+  const d = props.data, W = 560, H = 250, n = d.values.length, max = Math.max(...d.values) * 1.3, bw = (W - 40) / n * .5
+  const items = d.values.map((v, i) => {
+    const cx = 20 + (W - 40) * (i + .5) / n, h = (H - 56) * v / max
+    return {cx, x: cx - bw / 2, y: H - 30 - h, h, w: bw, v, label: d.labels[i], last: i === n - 1}
+  })
+  const arrow = items.map((b, i) => (i ? 'L' : 'M') + b.cx + ',' + (b.y - 26)).join(' ')
+  return {W, H, items, arrow, last: items[n - 1]}
+})
+const C = 2 * Math.PI * 54
+const donutColors = ['var(--sk-primary)', 'var(--sk-accent)', 'var(--sk-secondary)']
+const levelClass = {상: 'hi', 중: 'mid', 하: 'lo'} as const
+const raciText = {R: '실행', A: '승인', C: '협의', I: '공유'} as const
+const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'var(--sk-secondary)']
+</script>
+
+<template>
+  <!-- ───── 곡선 단계 흐름 ───── -->
+  <div v-if="data.kind === 'step-flow'" class="sk sk-steps" :style="{'--n': data.steps.length}">
+    <svg class="sk-steps__wave" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient :id="`${uid}-wave`" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sk-accent)" /><stop offset=".5" style="stop-color:var(--sk-secondary)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient></defs>
+      <path d="M-10,100 C160,30 330,30 500,80 S830,140 1010,50" fill="none" :stroke="g('wave')" stroke-width="16" stroke-linecap="round" opacity=".22" />
+      <path d="M-10,100 C160,30 330,30 500,80 S830,140 1010,50" fill="none" :stroke="g('wave')" stroke-width="5" stroke-linecap="round" />
+    </svg>
+    <article v-for="(s, i) in data.steps" :key="i" class="sk-steps__item">
+      <span class="disc disc--l"><PartIcon :name="s.icon" :size="76" /></span>
+      <span class="pill" :class="{'pill--accent': i === data.steps.length - 1}">{{ num(i) }}</span>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.body }}</p>
+    </article>
+  </div>
+
+  <!-- ───── 현재 → 목표 ───── -->
+  <div v-else-if="data.kind === 'asis-tobe'" class="sk sk-compare">
+    <div class="sk-compare__head"><span /><span class="tag">AS-IS · 현재</span><span /><span class="tag tag--hero">TO-BE · 목표</span></div>
+    <div v-for="(r, i) in data.rows" :key="i" class="sk-compare__row">
+      <div class="sk-compare__label"><span class="disc disc--m"><PartIcon :name="r.icon" :size="46" /></span><b>{{ r.label }}</b></div>
+      <p class="card sk-compare__asis">{{ r.asis }}</p>
+      <span class="chev" aria-hidden="true"><i /><i /></span>
+      <p class="card hero sk-compare__tobe"><span class="check" aria-hidden="true">✓</span>{{ r.tobe }}</p>
+    </div>
+  </div>
+
+  <!-- ───── 번호 행 ───── -->
+  <div v-else-if="data.kind === 'numbered-rows'" class="sk sk-rows">
+    <div v-for="(r, i) in data.rows" :key="i" class="card sk-rows__row">
+      <span class="sk-rows__num" :class="{alt: i % 2}">{{ num(i) }}</span>
+      <div class="sk-rows__title"><span class="disc disc--s"><PartIcon :name="r.icon" :size="34" /></span><h3>{{ r.title }}</h3></div>
+      <ul><li v-for="(p, j) in r.points" :key="j">{{ p }}</li></ul>
+    </div>
+  </div>
+
+  <!-- ───── 아이콘 카드 ───── -->
+  <div v-else-if="data.kind === 'icon-cards'" class="sk sk-cards" :style="{'--n': data.cards.length}">
+    <article v-for="(c, i) in data.cards" :key="i" class="card">
+      <span class="sk-cards__glow" aria-hidden="true" />
+      <span class="disc disc--l"><PartIcon :name="c.icon" :size="72" /></span>
+      <span class="pill">{{ num(i) }}</span>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.body }}</p>
+    </article>
+  </div>
+
+  <!-- ───── 큰 숫자 ───── -->
+  <div v-else-if="data.kind === 'big-metrics'" class="sk sk-metrics" :style="{'--n': data.metrics.length}">
+    <article v-for="(m, i) in data.metrics" :key="i" class="card">
+      <span class="disc disc--m"><PartIcon :name="m.icon" :size="46" /></span>
+      <div><p class="sk-metrics__value"><b>{{ m.value }}</b>{{ m.unit }}</p><p class="sk-metrics__label">{{ m.label }}</p></div>
+    </article>
+  </div>
+
+  <!-- ───── 역할별 처리 흐름 ───── -->
+  <div v-else-if="data.kind === 'swimlane'" class="sk sk-lanes">
+    <div v-for="(l, i) in data.lanes" :key="i" class="card sk-lanes__lane">
+      <div class="sk-lanes__actor" :class="{alt: i % 2}"><span class="disc disc--s"><PartIcon :name="l.icon" :size="34" /></span><b>{{ l.actor }}</b></div>
+      <ol>
+        <li v-for="(s, j) in l.steps" :key="j"><span class="dot" :class="{alt: i % 2}">{{ j + 1 }}</span>{{ s }}<span v-if="j < l.steps.length - 1" class="chev chev--s" aria-hidden="true"><i /><i /></span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ───── 중심 + 주변 ───── -->
+  <div v-else-if="data.kind === 'hub-orbit'" class="sk sk-hub">
+    <svg class="sk-hub__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="50" cy="50" rx="37" ry="39" fill="none" style="stroke:var(--sk-secondary)" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 6" vector-effect="non-scaling-stroke" />
+      <line v-for="(n, i) in orbit" :key="i" x1="50" y1="50" :x2="n.x" :y2="n.y" style="stroke:var(--sk-secondary)" stroke-opacity=".5" stroke-width="2" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="sk-hub__center"><PartIcon :name="data.center.icon" :size="70" /><b>{{ data.center.title }}</b></div>
+    <article v-for="(n, i) in orbit" :key="i" class="card sk-hub__node" :style="{left: n.x + '%', top: n.y + '%'}">
+      <span class="disc disc--s"><PartIcon :name="n.icon" :size="34" /></span>
+      <div><h3>{{ n.title }}</h3><p>{{ n.body }}</p></div>
+    </article>
+  </div>
+
+  <!-- ───── 계단식 계층 ───── -->
+  <div v-else-if="data.kind === 'cascade'" class="sk sk-cascade" :style="{'--n': data.levels.length}">
+    <div class="sk-cascade__levels">
+      <div v-for="(l, i) in data.levels" :key="i" class="sk-cascade__level" :style="{'--i': i}">
+        <span class="disc disc--s"><PartIcon :name="l.icon" :size="32" /></span>
+        <h3>{{ l.title }}</h3>
+        <p>{{ l.body }}</p>
+      </div>
+    </div>
+    <div class="sk-cascade__axis" aria-hidden="true"><span class="down">목표 하향</span><span class="up">실적 상향</span></div>
+  </div>
+
+  <!-- ───── 병행 트랙 일정 ───── -->
+  <div v-else-if="data.kind === 'dual-track'" class="sk sk-track" :style="{'--m': data.months.length}">
+    <div class="sk-track__grid">
+      <span />
+      <span v-for="m in data.months" :key="m" class="sk-track__month">{{ m }}</span>
+      <template v-for="(t, i) in data.tracks" :key="i">
+        <b class="sk-track__label">{{ t.label }}</b>
+        <div class="sk-track__lane" :style="{gridColumn: `2 / span ${data.months.length}`}">
+          <span v-for="(b, j) in t.bars" :key="j" class="sk-track__bar" :class="{alt: i % 2}"
+            :style="{left: ((b.start - 1) / data.months.length * 100) + '%', width: ((b.end - b.start + 1) / data.months.length * 100) + '%'}">{{ b.label }}</span>
+        </div>
+      </template>
+    </div>
+    <div class="sk-track__marks" :style="{gridTemplateColumns: `120px repeat(${data.months.length}, 1fr)`}">
+      <span v-for="(m, i) in data.milestones" :key="i" class="sk-track__mark" :style="{gridColumn: m.at + 1}"><i />{{ m.label }}</span>
+    </div>
+  </div>
+
+  <!-- ───── 기본 표 (아이콘) ───── -->
+  <div v-else-if="data.kind === 'table'" class="sk tbl tbl--hero">
+    <table>
+      <thead><tr><th v-for="(h, i) in data.head" :key="i">{{ h }}</th></tr></thead>
+      <tbody><tr v-for="(r, i) in data.rows" :key="i"><td v-for="(c, j) in r" :key="j"><span v-if="j === 0" class="tbl__first"><span v-if="data.icons?.[i]" class="disc disc--xs"><PartIcon :name="data.icons[i]" :size="26" /></span>{{ c }}</span><template v-else>{{ c }}</template></td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- ───── 진한 머리글 표 ───── -->
+  <div v-else-if="data.kind === 'table-dark'" class="sk tbl tbl--dark">
+    <table><thead><tr><th v-for="(h, i) in data.head" :key="i">{{ h }}</th></tr></thead>
+      <tbody><tr v-for="(r, i) in data.rows" :key="i"><td v-for="(c, j) in r" :key="j">{{ c }}</td></tr></tbody></table>
+  </div>
+
+  <!-- ───── 왼쪽 머리글 표 ───── -->
+  <div v-else-if="data.kind === 'table-rowhead'" class="sk tbl tbl--rowhead">
+    <table><thead v-if="data.head"><tr><th v-for="(h, i) in data.head" :key="i">{{ h }}</th></tr></thead>
+      <tbody><tr v-for="(r, i) in data.rows" :key="i"><th scope="row"><span class="tbl__first"><span v-if="r.icon" class="disc disc--xs"><PartIcon :name="r.icon" :size="26" /></span>{{ r.label }}</span></th><td v-for="(c, j) in r.cells" :key="j">{{ c }}</td></tr></tbody></table>
+  </div>
+
+  <!-- ───── 선택안 강조 비교표 ───── -->
+  <div v-else-if="data.kind === 'table-compare'" class="sk tbl tbl--compare">
+    <table><thead><tr><th v-for="(h, i) in data.head" :key="i" :class="{pick: i === data.pick}"><span v-if="i === data.pick && data.pickLabel" class="pill pill--accent">{{ data.pickLabel }}</span>{{ h }}</th></tr></thead>
+      <tbody><tr v-for="(r, i) in data.rows" :key="i"><td v-for="(c, j) in r" :key="j" :class="{pick: j === data.pick}">{{ c }}</td></tr></tbody></table>
+  </div>
+
+  <!-- ───── 적용 매트릭스 ───── -->
+  <div v-else-if="data.kind === 'table-matrix'" class="sk tbl tbl--matrix">
+    <table><thead><tr><th v-for="(h, i) in data.head" :key="i">{{ h }}</th></tr></thead>
+      <tbody><tr v-for="(r, i) in data.rows" :key="i"><th scope="row">{{ r.label }}</th><td v-for="(m, j) in r.marks" :key="j"><i class="mk" :class="`mk--${m}`" /></td></tr></tbody></table>
+    <p v-if="data.legend" class="tbl__legend"><span><i class="mk mk--full" />전체 사용</span><span><i class="mk mk--half" />조회만</span><span><i class="mk mk--none" />해당 없음</span></p>
+  </div>
+
+  <!-- ───── 묶음 표 ───── -->
+  <div v-else-if="data.kind === 'table-grouped'" class="sk tbl tbl--grouped">
+    <table><thead><tr><th v-for="(h, i) in data.head" :key="i">{{ h }}</th></tr></thead>
+      <tbody v-for="(gr, gi) in data.groups" :key="gi" :class="{alt: gi % 2}"><tr v-for="(r, i) in gr.rows" :key="i"><th v-if="i === 0" scope="rowgroup" :rowspan="gr.rows.length">{{ gr.label }}</th><td v-for="(c, j) in r" :key="j">{{ c }}</td></tr></tbody></table>
+  </div>
+
+  <!-- ───── 분기 정리 ───── -->
+  <div v-else-if="data.kind === 'fan-out'" class="sk sk-fan" :class="{'sk-fan--note': data.note}" :style="{'--n': data.branches.length}">
+    <div class="card hero sk-fan__source">
+      <span v-if="data.source.icon" class="disc disc--m"><PartIcon :name="data.source.icon" :size="46" /></span>
+      <h3>{{ data.source.title }}</h3><p>{{ data.source.body }}</p>
+    </div>
+    <svg class="sk-fan__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient :id="`${uid}-fan`" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sk-primary)" /><stop offset="1" style="stop-color:var(--sk-secondary)" /></linearGradient></defs>
+      <path v-for="(b, i) in data.branches" :key="i" :d="`M0,50 C50,50 50,${(i + .5) / data.branches.length * 100} 100,${(i + .5) / data.branches.length * 100}`" fill="none" :stroke="g('fan')" stroke-width="3" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="sk-fan__branches">
+      <div v-for="(b, i) in data.branches" :key="i" class="card sk-fan__branch" :class="{hero: b.highlight}">
+        <span v-if="b.icon" class="disc disc--s"><PartIcon :name="b.icon" :size="32" /></span>
+        <b>{{ b.title }}</b><span class="sk-fan__body">{{ b.body }}</span>
+      </div>
+    </div>
+    <div v-if="data.note" class="sk-fan__note">
+      <span v-if="data.note.icon" class="disc disc--s"><PartIcon :name="data.note.icon" :size="32" /></span>
+      <b>{{ data.note.title }}</b><p>{{ data.note.body }}</p>
+    </div>
+  </div>
+
+  <!-- ───── 변환 흐름 + 예외 ───── -->
+  <div v-else-if="data.kind === 'convert-flow'" class="sk sk-conv">
+    <div class="card sk-conv__box"><span v-if="data.source.icon" class="disc disc--s"><PartIcon :name="data.source.icon" :size="32" /></span><div><h3>{{ data.source.title }}</h3><p>{{ data.source.body }}</p></div></div>
+    <span class="sk-conv__down" aria-hidden="true" />
+    <div class="card sk-conv__box sk-conv__rule"><span v-if="data.rule.icon" class="disc disc--s"><PartIcon :name="data.rule.icon" :size="32" /></span><div><h3>{{ data.rule.title }}</h3><p>{{ data.rule.body }}</p></div></div>
+    <svg class="sk-conv__fork" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 14 25 10 25 24 M50 0 C50 14 75 10 75 24" fill="none" style="stroke:var(--sk-secondary)" stroke-width="2.5" vector-effect="non-scaling-stroke" /></svg>
+    <div class="sk-conv__pair">
+      <div class="card hero sk-conv__box"><span v-if="data.result.icon" class="disc disc--s"><PartIcon :name="data.result.icon" :size="32" /></span><div><h3>{{ data.result.title }}</h3><p>{{ data.result.body }}</p></div></div>
+      <span class="sk-conv__back" aria-hidden="true"><i />반영</span>
+      <div class="card sk-conv__box sk-conv__exc"><span v-if="data.exception.icon" class="disc disc--s"><PartIcon :name="data.exception.icon" :size="32" /></span><div><h3>{{ data.exception.title }}</h3><p>{{ data.exception.body }}</p></div></div>
+    </div>
+  </div>
+
+  <!-- ───── 단계 간트 + 설명 ───── -->
+  <div v-else-if="data.kind === 'gantt-phases'" class="sk sk-gp" :style="{'--m': data.months.length}">
+    <div class="sk-gp__grid">
+      <span v-if="data.focus" class="sk-gp__focus" :style="{gridColumn: data.focus + 1, gridRow: `1 / span ${data.rows.length + 1}`}"><em v-if="data.focusLabel">{{ data.focusLabel }}</em></span>
+      <span class="sk-gp__corner" />
+      <span v-for="(m, i) in data.months" :key="m" class="sk-gp__month" :class="{on: data.focus === i + 1}">{{ m }}</span>
+      <template v-for="(r, i) in data.rows" :key="i">
+        <b class="sk-gp__label" :style="{gridRow: i + 2}"><span class="dot">{{ i + 1 }}</span>{{ r.label }}</b>
+        <div class="sk-gp__lane" :style="{gridRow: i + 2}">
+          <span class="sk-gp__bar" :class="{on: r.highlight}" :style="{left: ((r.start - 1) / data.months.length * 100) + '%', width: ((r.end - r.start + 1) / data.months.length * 100) + '%'}">{{ r.bar }}</span>
+          <span v-if="r.note" class="sk-gp__note"
+            :style="r.end / data.months.length > .75 ? {right: ((data.months.length - r.start + 1) / data.months.length * 100) + '%'} : {left: (r.end / data.months.length * 100) + '%'}">{{ r.end / data.months.length > .75 ? r.note + ' ◂' : '▸ ' + r.note }}</span>
+        </div>
+      </template>
+    </div>
+    <div v-if="data.footer" class="sk-gp__footer"><b>{{ data.footer.label }}</b><span>{{ data.footer.text }}</span></div>
+  </div>
+
+  <!-- ───── 세로 단계 (아이콘 타임라인) ───── -->
+  <ol v-else-if="data.kind === 'vertical-steps'" class="sk sk-vsteps">
+    <li v-for="(st, i) in data.steps" :key="i">
+      <span class="sk-vsteps__node"><span class="disc disc--m"><PartIcon v-if="st.icon" :name="st.icon" :size="42" /><b v-else>{{ num(i) }}</b></span></span>
+      <div class="card" :class="{hero: i === data.steps.length - 1}"><span class="pill" :class="{'pill--accent': i === data.steps.length - 1}">{{ num(i) }}</span><b>{{ st.title }}</b><em>{{ st.body }}</em></div>
+    </li>
+  </ol>
+
+  <!-- ───── 가로 단계 칩 ───── -->
+  <ol v-else-if="data.kind === 'step-chips'" class="sk sk-chips" :style="{'--n': data.steps.length}">
+    <li v-for="(st, i) in data.steps" :key="i" class="card" :class="{hero: i === data.steps.length - 1}">
+      <span v-if="st.icon" class="disc disc--s"><PartIcon :name="st.icon" :size="34" /></span>
+      <div><p><span class="pill" :class="{'pill--accent': i === data.steps.length - 1}">{{ num(i) }}</span><b>{{ st.title }}</b></p><em>{{ st.body }}</em></div>
+    </li>
+  </ol>
+
+  <!-- ───── 이유 3단 ───── -->
+  <div v-else-if="data.kind === 'reason-columns'" class="sk sk-reason" :style="{'--n': data.columns.length}">
+    <article v-for="(c, i) in data.columns" :key="i" class="card">
+      <header><span v-if="c.icon" class="disc disc--s"><PartIcon :name="c.icon" :size="32" /></span><h3>{{ c.title }}</h3></header>
+      <p>{{ c.body }}</p>
+    </article>
+    <article class="card hero sk-reason__effects"><h3>{{ data.effects.title }}</h3><ul><li v-for="(e, i) in data.effects.items" :key="i"><span class="check">✓</span>{{ e }}</li></ul></article>
+  </div>
+
+  <!-- ───── 두 화면 대조 ───── -->
+  <div v-else-if="data.kind === 'match-check'" class="sk sk-match">
+    <div class="card sk-match__win"><header><i /><i /><i /><b>{{ data.left.title }}</b></header><ul><li v-for="(t, i) in data.left.items" :key="i">{{ t }}</li></ul></div>
+    <span class="sk-match__eq" aria-hidden="true">=</span>
+    <div class="card sk-match__win sk-match__win--new"><header><i /><i /><i /><b>{{ data.right.title }}</b></header><ul><li v-for="(t, i) in data.right.items" :key="i"><span class="check">✓</span>{{ t }}</li></ul></div>
+    <span class="chev" aria-hidden="true"><i /><i /></span>
+    <div class="card hero sk-match__result"><span v-if="data.result.icon" class="disc disc--s"><PartIcon :name="data.result.icon" :size="32" /></span><h3>{{ data.result.title }}</h3><p>{{ data.result.body }}</p></div>
+  </div>
+
+  <!-- ───── 추세 선 그래프 ───── -->
+  <div v-else-if="data.kind === 'line-trend' && trend" class="sk card sk-trend">
+    <svg :viewBox="`0 0 ${trend.W} ${trend.H}`" role="img" :aria-label="data.series.map(x => x.name).join(', ')">
+      <defs>
+        <linearGradient :id="`${uid}-area`" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk-primary)" stop-opacity=".28" /><stop offset="1" style="stop-color:var(--sk-primary)" stop-opacity="0" /></linearGradient>
+      </defs>
+      <g v-for="t in trend.ticks" :key="t"><line x1="50" :x2="trend.W - 40" :y1="trend.y(t)" :y2="trend.y(t)" style="stroke:var(--sk-line)" /><text x="40" :y="trend.y(t) + 4" text-anchor="end" class="ax">{{ t }}</text></g>
+      <path :d="trend.area" :fill="g('area')" />
+      <g v-if="trend.target"><line x1="50" :x2="trend.W - 40" :y1="trend.target.y" :y2="trend.target.y" style="stroke:var(--sk-accent)" stroke-dasharray="6 5" stroke-width="1.5" /><text x="54" :y="trend.target.y - 7" class="tg">{{ trend.target.label }} {{ trend.target.value }}{{ data.unit }}</text></g>
+      <text v-for="(l, i) in data.labels" :key="l" :x="trend.x(i)" :y="trend.H - 12" text-anchor="middle" class="ax">{{ l }}</text>
+      <g v-for="ln in trend.lines" :key="ln.k" :class="`s${ln.k}`">
+        <path :d="ln.path" fill="none" stroke-width="3.5" :stroke-dasharray="ln.dashed ? '7 6' : undefined" stroke-linecap="round" />
+        <g v-for="(pt, i) in ln.pts" :key="i"><circle :cx="pt[0]" :cy="pt[1]" r="5.5" /><text v-if="!(ln.k && i === 0)" :x="pt[0]" :y="pt[1] + 20" text-anchor="middle" class="val">{{ pt[2] }}</text></g>
+      </g>
+      <g v-if="data.callout" :transform="`translate(${trend.last[0]},${trend.last[1]})`"><rect x="-136" y="-40" width="128" height="26" rx="13" class="co" /><text x="-72" y="-22" text-anchor="middle" class="cot">{{ data.callout }}</text></g>
+    </svg>
+    <p class="sk-trend__legend"><span v-for="ln in trend.lines" :key="ln.k" :class="`s${ln.k}`"><i :class="{dash: ln.dashed}" />{{ ln.name }}</span></p>
+  </div>
+
+  <!-- ───── 리본 프로세스 ───── -->
+  <div v-else-if="data.kind === 'ribbon-process'" class="sk sk-ribbon" :style="{'--n': data.steps.length}">
+    <svg class="sk-ribbon__band" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient :id="`${uid}-rb`" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sk-accent)" stop-opacity=".1" /><stop offset=".14" style="stop-color:var(--sk-accent)" /><stop offset=".5" style="stop-color:var(--sk-secondary)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient></defs>
+      <path d="M0,16 H955 L955,2 L1000,30 L955,58 L955,44 H0 Z" :fill="g('rb')" />
+    </svg>
+    <div v-for="(s, i) in data.steps" :key="i" class="sk-ribbon__step">
+      <span class="sk-ribbon__num">{{ num(i) }}</span>
+      <span class="sk-ribbon__bubble"><PartIcon :name="s.icon" :size="74" /></span>
+      <span class="sk-ribbon__label">{{ s.title }}</span>
+      <span v-if="i < data.steps.length - 1" class="sk-ribbon__chev" aria-hidden="true">»</span>
+    </div>
+  </div>
+
+  <!-- ───── 커버리지 막대 ───── -->
+  <div v-else-if="data.kind === 'coverage-bars'" class="sk card sk-cov">
+    <h3 class="sk-cov__title">{{ data.title }}</h3><p v-if="data.subtitle" class="sk-cov__sub">{{ data.subtitle }}</p>
+    <div v-for="(r, i) in data.rows" :key="i" class="sk-cov__row">
+      <b>{{ r.label }} <small v-if="r.code">({{ r.code }})</small></b>
+      <div class="sk-cov__track">
+        <div class="sk-cov__bar"><span v-for="(p, j) in r.parts" :key="j" :style="{flexGrow: p, background: segColors[j]}">{{ p }}%</span></div>
+        <span class="sk-cov__ok">✓</span>
+      </div>
+    </div>
+    <p class="sk-cov__legend"><span v-for="(l, j) in data.legend" :key="l"><i :style="{background: segColors[j]}" />{{ l }}</span></p>
+  </div>
+
+  <!-- ───── 분석 패널 ───── -->
+  <div v-else-if="data.kind === 'insight-panel' && panel" class="sk sk-panel">
+    <header><span class="disc disc--m"><PartIcon :name="data.icon" :size="44" /></span><h3>{{ data.title }}</h3></header>
+    <div class="sk-panel__chart">
+      <p class="sk-panel__legend"><span><i />실적 추이</span><span><i class="dash" />목표 추이</span></p>
+      <svg :viewBox="`0 0 ${panel.W} ${panel.H}`" aria-hidden="true">
+        <g class="grid"><line v-for="k in 4" :key="'h' + k" x1="0" :x2="panel.W" :y1="k * panel.H / 5" :y2="k * panel.H / 5" /><line v-for="k in 7" :key="'v' + k" :x1="k * panel.W / 8" :x2="k * panel.W / 8" y1="0" :y2="panel.H" /></g>
+        <path :d="panel.plan" class="plan" />
+        <path :d="panel.actual" class="act" />
+        <circle v-for="(p, i) in panel.pts" :key="i" :cx="p[0]" :cy="p[1]" :r="i === panel.pts.length - 1 ? 7 : 4.5" :class="{end: i === panel.pts.length - 1}" />
+        <g :transform="`translate(${panel.end[0]},${panel.end[1]})`"><rect x="-118" y="-36" width="112" height="24" rx="12" class="co" /><text x="-62" y="-19" text-anchor="middle" class="cot">{{ data.callout }}</text></g>
+      </svg>
+    </div>
+    <ul><li v-for="(it, i) in data.items" :key="i"><b>{{ it.title }}</b><span>{{ it.body }}</span></li></ul>
+  </div>
+
+  <!-- ───── SWOT ───── -->
+  <div v-else-if="data.kind === 'swot'" class="sk sk-swot">
+    <article v-for="(c, i) in data.cells" :key="i" class="card sk-swot__cell" :class="`q${i}`">
+      <span class="sk-swot__letter">{{ c.letter }}</span>
+      <div><h3>{{ c.title }}</h3><ul><li v-for="(t, j) in c.items" :key="j">{{ t }}</li></ul></div>
+    </article>
+    <div class="sk-swot__core"><b>{{ data.center || 'SWOT' }}</b></div>
+  </div>
+
+  <!-- ───── 범위 겹원 ───── -->
+  <div v-else-if="data.kind === 'nested-scope'" class="sk sk-nest">
+    <ol class="sk-nest__notes"><li v-for="(n, i) in data.notes" :key="i"><span class="dot" :class="{alt: i === data.notes.length - 1}">{{ i + 1 }}</span><div><b>{{ n.title }}</b><p>{{ n.body }}</p></div></li></ol>
+    <div class="sk-nest__rings">
+      <div v-for="(r, i) in data.rings" :key="i" class="sk-nest__ring" :class="`r${i}`" :style="{'--s': 1 - i * .31}">
+        <small>{{ r.label }} · {{ r.name }}</small><b>{{ r.value }}</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 세 요소 결합 ───── -->
+  <div v-else-if="data.kind === 'venn'" class="sk sk-venn">
+    <div class="sk-venn__row">
+      <template v-for="(c, i) in data.circles" :key="i">
+        <div class="sk-venn__circle" :class="{mid: i === 1}">
+          <span class="disc disc--m"><PartIcon :name="c.icon" :size="44" /></span><h3>{{ c.title }}</h3><p>{{ c.body }}</p>
+        </div>
+        <span v-if="i < data.circles.length - 1" class="sk-venn__plus" aria-hidden="true">+</span>
+      </template>
+    </div>
+    <p class="hero sk-venn__result"><span class="sk-venn__eq">=</span>{{ data.result }}</p>
+  </div>
+
+  <!-- ───── 핵심 수치 타일 ───── -->
+  <div v-else-if="data.kind === 'kpi-tiles'" class="sk sk-kpi" :style="{'--n': Math.ceil(data.tiles.length / 2)}">
+    <div class="card hero sk-kpi__lead"><span class="disc disc--l"><PartIcon :name="data.lead.icon" :size="70" /></span><h3>{{ data.lead.title }}</h3><p>{{ data.lead.body }}</p></div>
+    <div class="sk-kpi__tiles">
+      <article v-for="(t, i) in data.tiles" :key="i" class="card">
+        <p class="sk-kpi__value"><b>{{ t.value }}</b>{{ t.unit }}</p>
+        <p class="sk-kpi__label">{{ t.label }}</p>
+        <span v-if="t.delta" class="sk-kpi__delta">{{ t.delta }}</span>
+      </article>
+    </div>
+  </div>
+
+  <!-- ───── 포지션 매트릭스 ───── -->
+  <div v-else-if="data.kind === 'quadrant'" class="sk sk-quad" :class="{'sk-quad--notes': data.notes?.length}">
+    <div class="sk-quad__plot">
+      <span class="sk-quad__hot" aria-hidden="true" />
+      <span class="sk-quad__ax sk-quad__ax--x" aria-hidden="true" /><span class="sk-quad__ax sk-quad__ax--y" aria-hidden="true" />
+      <small class="sk-quad__lab xl">{{ data.xAxis[0] }}</small><small class="sk-quad__lab xh">{{ data.xAxis[1] }} ▸</small>
+      <small class="sk-quad__lab yl">{{ data.yAxis[0] }}</small><small class="sk-quad__lab yh">▴ {{ data.yAxis[1] }}</small>
+      <span v-for="(pt, i) in data.points" :key="i" class="sk-quad__pt" :class="{us: pt.us}" :style="{left: pt.x + '%', top: (100 - pt.y) + '%', '--z': pt.size || 1}"><i /><em>{{ pt.label }}</em></span>
+    </div>
+    <ul v-if="data.notes?.length" class="sk-quad__notes"><li v-for="(n, i) in data.notes" :key="i" class="card" :class="{hero: i === 0}"><b>{{ n.title }}</b><p>{{ n.body }}</p></li></ul>
+  </div>
+
+  <!-- ───── 비율 도넛 ───── -->
+  <div v-else-if="data.kind === 'donuts'" class="sk sk-donuts" :style="{'--n': data.items.length}">
+    <article v-for="(d, i) in data.items" :key="i" class="card">
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <circle cx="70" cy="70" r="54" fill="none" style="stroke:var(--sk-surface)" stroke-width="16" />
+        <circle cx="70" cy="70" r="54" fill="none" :style="{stroke: donutColors[i % 3]}" stroke-width="16" stroke-linecap="round" :stroke-dasharray="`${Math.max(d.value / 100 * C - 1, 1)} ${C}`" transform="rotate(-90 70 70)" />
+      </svg>
+      <p class="sk-donuts__v" :style="{color: donutColors[i % 3]}"><b>{{ d.value }}</b>%</p>
+      <h3>{{ d.label }}</h3><p class="sk-donuts__note">{{ d.note }}</p>
+    </article>
+  </div>
+
+  <!-- ───── 수행 조직도 ───── -->
+  <div v-else-if="data.kind === 'org-chart'" class="sk sk-org" :style="{'--n': data.teams.length}">
+    <div class="sk-org__head">
+      <div v-if="data.sides?.[0]" class="sk-org__side l"><b>{{ data.sides[0].role }}</b><span>{{ data.sides[0].name }}</span></div><span v-else />
+      <i class="sk-org__dash" :class="{off: !data.sides?.[0]}" />
+      <div class="card hero sk-org__top"><span class="disc disc--m"><PartIcon :name="data.top.icon" :size="44" /></span><div><b>{{ data.top.role }}</b><span>{{ data.top.name }}</span></div></div>
+      <i class="sk-org__dash" :class="{off: !data.sides?.[1]}" />
+      <div v-if="data.sides?.[1]" class="sk-org__side"><b>{{ data.sides[1].role }}</b><span>{{ data.sides[1].name }}</span></div><span v-else />
+    </div>
+    <span class="sk-org__stem" aria-hidden="true" />
+    <div class="sk-org__teams">
+      <article v-for="(t, i) in data.teams" :key="i" class="card sk-org__team"><header>{{ t.name }}</header><ul><li v-for="(m, j) in t.members" :key="j">{{ m }}</li></ul></article>
+    </div>
+  </div>
+
+  <!-- ───── 단계형 옵션 카드 ───── -->
+  <div v-else-if="data.kind === 'tier-cards'" class="sk sk-tier" :style="{'--n': data.tiers.length}">
+    <article v-for="(t, i) in data.tiers" :key="i" class="card" :class="{hero: t.pick}">
+      <span v-if="t.pick && data.pickLabel" class="pill pill--accent sk-tier__badge">{{ data.pickLabel }}</span>
+      <h3>{{ t.name }}</h3>
+      <p class="sk-tier__value"><b>{{ t.value }}</b>{{ t.unit }}</p>
+      <p class="sk-tier__note">{{ t.note }}</p>
+      <ul><li v-for="(f, j) in t.features" :key="j"><span class="check">✓</span>{{ f }}</li></ul>
+    </article>
+  </div>
+
+  <!-- ───── 성장 막대 ───── -->
+  <div v-else-if="data.kind === 'bar-growth' && bars" class="sk sk-bars">
+    <div class="sk-bars__stats"><article v-for="(st, i) in data.stats" :key="i" class="card" :class="{hero: i === 0}"><b>{{ st.value }}</b><span>{{ st.label }}</span></article></div>
+    <svg :viewBox="`0 0 ${bars.W} ${bars.H}`" role="img" :aria-label="data.callout">
+      <defs>
+        <linearGradient :id="`${uid}-bar`" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk-secondary)" /><stop offset="1" style="stop-color:var(--sk-secondary)" stop-opacity=".35" /></linearGradient>
+        <linearGradient :id="`${uid}-barL`" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk-primary)" /><stop offset="1" style="stop-color:var(--sk-deep)" /></linearGradient>
+        <marker :id="`${uid}-ah`" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--sk-accent)" /></marker>
+      </defs>
+      <line x1="10" :x2="bars.W - 10" :y1="bars.H - 30" :y2="bars.H - 30" style="stroke:var(--sk-line)" />
+      <g v-for="(b, i) in bars.items" :key="i">
+        <rect :x="b.x" :y="b.y" :width="b.w" :height="b.h" rx="8" :fill="b.last ? g('barL') : g('bar')" />
+        <text :x="b.cx" :y="b.y + 20" text-anchor="middle" class="bv" :class="{l: b.last}">{{ b.v }}</text>
+        <text :x="b.cx" :y="bars.H - 10" text-anchor="middle" class="ax">{{ b.label }}</text>
+      </g>
+      <path :d="bars.arrow" fill="none" style="stroke:var(--sk-accent)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" :marker-end="g('ah')" />
+      <g :transform="`translate(${bars.last.cx},${bars.last.y - 44})`"><rect x="-128" y="-16" width="112" height="28" rx="14" class="co" /><text x="-72" y="3" text-anchor="middle" class="cot">{{ data.callout }}</text></g>
+    </svg>
+  </div>
+
+  <!-- ───── 키워드 대비 ───── -->
+  <div v-else-if="data.kind === 'keyword-compare'" class="sk sk-kw">
+    <div class="sk-kw__head"><span class="tag">{{ data.left }}</span><span /><span class="tag tag--hero">{{ data.right }}</span></div>
+    <div v-for="(r, i) in data.rows" :key="i" class="sk-kw__row">
+      <p class="card sk-kw__before">{{ r.before }}</p>
+      <span class="sk-kw__key"><i /><b>{{ r.keyword }}</b><i /></span>
+      <p class="card sk-kw__after"><span class="check">✓</span>{{ r.after }}</p>
+    </div>
+    <p v-if="data.summary" class="sk-kw__sum">{{ data.summary }}</p>
+  </div>
+
+  <!-- ───── 질문과 답 ───── -->
+  <div v-else-if="data.kind === 'qa-list'" class="sk sk-qa">
+    <article v-for="(it, i) in data.items" :key="i" class="card">
+      <p class="sk-qa__q"><span class="sk-qa__b">Q{{ i + 1 }}</span>{{ it.q }}</p>
+      <p class="sk-qa__a"><span class="sk-qa__b sk-qa__b--a">A</span>{{ it.a }}</p>
+    </article>
+  </div>
+
+  <!-- ───── 계단 로드맵 ───── -->
+  <div v-else-if="data.kind === 'stairs'" class="sk sk-stairs" :style="{'--n': data.steps.length}">
+    <svg class="sk-stairs__arrow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient :id="`${uid}-st`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-secondary)" stop-opacity=".1" /><stop offset="1" style="stop-color:var(--sk-primary)" stop-opacity=".28" /></linearGradient></defs>
+      <path d="M0,100 L100,8 L100,100 Z" :fill="g('st')" />
+    </svg>
+    <article v-for="(st, i) in data.steps" :key="i" class="card" :class="{hero: i === data.steps.length - 1}" :style="{'--i': i}">
+      <span class="pill" :class="{'pill--accent': i === data.steps.length - 1}">{{ st.when }}</span>
+      <h3>{{ st.title }}</h3>
+      <ul><li v-for="(t, j) in st.items" :key="j">{{ t }}</li></ul>
+    </article>
+  </div>
+
+  <!-- ───── 리스크와 대응 ───── -->
+  <div v-else-if="data.kind === 'risk-response'" class="sk sk-risk">
+    <div class="sk-risk__head"><span class="tag">예상 리스크</span><span /><span class="tag tag--hero">대응 방안</span></div>
+    <div v-for="(r, i) in data.rows" :key="i" class="sk-risk__row">
+      <p class="card sk-risk__risk"><span class="sk-risk__lv" :class="levelClass[r.level]">{{ r.level }}</span>{{ r.risk }}</p>
+      <span class="chev" aria-hidden="true"><i /><i /></span>
+      <p class="card sk-risk__resp"><span class="check">✓</span>{{ r.response }}</p>
+    </div>
+  </div>
+
+  <!-- ───── 중심 + 네 칸 ───── -->
+  <div v-else-if="data.kind === 'center-quad'" class="sk sk-cq">
+    <svg class="sk-cq__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" style="stroke:var(--sk-secondary)" stroke-width="1.2" stroke-dasharray="1 3" /><circle cx="50" cy="50" r="36" fill="none" style="stroke:var(--sk-secondary)" stroke-opacity=".35" stroke-width="6" /></svg>
+    <div class="sk-cq__core"><PartIcon :name="data.center.icon" :size="56" /><b>{{ data.center.title }}</b></div>
+    <article v-for="(c, i) in data.cards" :key="i" class="card sk-cq__card" :class="`c${i}`">
+      <span class="disc disc--s"><PartIcon :name="c.icon" :size="32" /></span><div><h3>{{ c.title }}</h3><p>{{ c.body }}</p></div>
+    </article>
+  </div>
+
+  <!-- ───── 역할 매트릭스 ───── -->
+  <div v-else-if="data.kind === 'raci'" class="sk tbl tbl--raci">
+    <table><thead><tr><th>업무</th><th v-for="(r, i) in data.roles" :key="i">{{ r }}</th></tr></thead>
+      <tbody><tr v-for="(t, i) in data.tasks" :key="i"><th scope="row">{{ t.name }}</th><td v-for="(m, j) in t.marks" :key="j"><span v-if="m" class="rc" :class="`rc--${m}`">{{ m }}</span></td></tr></tbody></table>
+    <p class="tbl__legend"><span v-for="(v, k) in raciText" :key="k"><span class="rc rc--s" :class="`rc--${k}`">{{ k }}</span>{{ v }}</span></p>
+  </div>
+
+  <!-- ───── 결론: 진한 띠 ───── -->
+  <div v-else-if="data.kind === 'takeaway-band'" class="sk hero sk-band">
+    <span class="disc disc--m"><PartIcon :name="data.icon" :size="44" /></span>
+    <b class="sk-band__label">{{ data.label }}</b>
+    <p><template v-for="(p, i) in split(data.text, data.highlight)" :key="i"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+  </div>
+
+  <!-- ───── 결론: 연한 상자 ───── -->
+  <div v-else-if="data.kind === 'closing-soft'" class="sk card sk-soft">
+    <span class="disc disc--m"><PartIcon :name="data.icon" :size="46" /></span>
+    <div><b>{{ data.label }}</b><p>{{ data.text }}</p></div>
+  </div>
+
+  <!-- ───── 결론: 효과 3칸 ───── -->
+  <div v-else-if="data.kind === 'closing-effects'" class="sk sk-effects" :style="{'--n': data.effects.length}">
+    <b class="hero sk-effects__label">{{ data.label }}</b>
+    <article v-for="(e, i) in data.effects" :key="i" class="card"><span class="disc disc--s"><PartIcon :name="e.icon" :size="34" /></span><div><h3>{{ e.title }}</h3><p>{{ e.body }}</p></div></article>
+  </div>
+
+  <!-- ───── 결론: 체크 띠 ───── -->
+  <div v-else-if="data.kind === 'closing-check'" class="sk hero sk-ccheck">
+    <span class="sk-ccheck__ic" aria-hidden="true">✓</span>
+    <p><template v-for="(p, i) in split(data.text, data.highlight)" :key="i"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+  </div>
+
+  <!-- ───── 결론: 두 갈래 ───── -->
+  <div v-else-if="data.kind === 'closing-split'" class="sk sk-csplit">
+    <div class="card"><span class="tag">{{ data.left.label }}</span><p>{{ data.left.text }}</p></div>
+    <span class="sk-csplit__plus" aria-hidden="true">+</span>
+    <div class="card hero"><span class="tag tag--on">{{ data.right.label }}</span><p>{{ data.right.text }}</p></div>
+  </div>
+
+  <!-- ───── 결론: 결합 공식 ───── -->
+  <div v-else-if="data.kind === 'closing-formula'" class="sk sk-cform">
+    <template v-for="(it, i) in data.items" :key="i"><span class="card sk-cform__item">{{ it }}</span><span v-if="i < data.items.length - 1" class="sk-cform__op">+</span></template>
+    <span class="sk-cform__op sk-cform__op--eq">=</span>
+    <span class="hero sk-cform__res">{{ data.result }}</span>
+  </div>
+
+  <!-- ───── 결론: 화살 ───── -->
+  <div v-else-if="data.kind === 'closing-arrow'" class="sk sk-carrow">
+    <span class="sk-carrow__head"><span class="disc disc--s"><PartIcon :name="data.icon" :size="32" /></span><b>{{ data.label }}</b></span>
+    <p class="card"><template v-for="(p, i) in split(data.text, data.highlight)" :key="i"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+  </div>
+
+  <!-- ───── 결론: 수치 띠 ───── -->
+  <div v-else-if="data.kind === 'closing-stats'" class="sk card sk-cstats">
+    <div class="sk-cstats__txt"><span class="pill">{{ data.label }}</span><p>{{ data.text }}</p></div>
+    <div class="sk-cstats__nums"><span v-for="(st, i) in data.stats" :key="i"><b>{{ st.value }}</b><small>{{ st.label }}</small></span></div>
+  </div>
+
+  <!-- ───── 결론: 한 문장 ───── -->
+  <div v-else-if="data.kind === 'closing-quote'" class="sk sk-quote">
+    <span class="sk-quote__mark" aria-hidden="true">“</span>
+    <p><template v-for="(p, i) in split(data.text, data.highlight)" :key="i"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+    <small v-if="data.source">{{ data.source }}</small>
+  </div>
+</template>
+
+<style scoped>
+/* ───── 공통 시각 언어 ───── */
+.sk{position:relative;color:var(--sk-ink);font-family:var(--presentation-font,'Pretendard Variable',Pretendard,sans-serif);
+  --g-hero:linear-gradient(135deg,var(--sk-deep) 0%,var(--sk-primary) 62%,color-mix(in srgb,var(--sk-primary) 65%,var(--sk-secondary)) 100%);
+  --g-soft:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--sk-surface) 75%,white) 100%);
+  --g-pill:linear-gradient(135deg,var(--sk-primary),color-mix(in srgb,var(--sk-primary) 55%,var(--sk-secondary)));
+  --g-accent:linear-gradient(135deg,var(--sk-accent),color-mix(in srgb,var(--sk-accent) 70%,#ffd27a));
+  --shadow:0 14px 28px -16px color-mix(in srgb,var(--sk-deep) 55%,transparent),0 2px 6px -2px color-mix(in srgb,var(--sk-deep) 12%,transparent);
+  --edge:1px solid color-mix(in srgb,var(--sk-primary) 13%,white)}
+.sk h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.015em}
+.sk p{margin:0}
+.card{background:var(--g-soft);border:var(--edge);border-radius:16px;box-shadow:var(--shadow)}
+.hero{position:relative;background:var(--g-hero)!important;color:#fff!important;border-color:transparent!important;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-12%;top:-60%;width:55%;height:180%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent);pointer-events:none}
+.hero h3{color:#fff!important}
+.disc{position:relative;z-index:1;display:inline-grid;place-items:center;flex:none;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0%,color-mix(in srgb,var(--sk-surface) 70%,white) 48%,color-mix(in srgb,var(--sk-secondary) 32%,white) 100%);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 10px 20px -10px color-mix(in srgb,var(--sk-deep) 55%,transparent)}
+.disc--l{width:104px;height:104px}.disc--m{width:64px;height:64px}.disc--s{width:46px;height:46px}.disc--xs{width:34px;height:34px}
+.pill{display:inline-grid;place-items:center;flex:none;min-width:36px;height:24px;padding:0 10px;border-radius:999px;background:var(--g-pill);color:#fff;font-size:12px;font-weight:800;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--sk-primary) 70%,transparent)}
+.pill--accent{background:var(--g-accent);box-shadow:0 4px 10px -4px color-mix(in srgb,var(--sk-accent) 70%,transparent)}
+.tag{justify-self:start;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--sk-muted) 14%,white);font-size:13px;font-weight:800;color:var(--sk-muted)}
+.tag--hero{background:var(--g-pill);color:#fff}
+.check{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--g-accent);color:#fff;font-size:11px;font-weight:800}
+.dot{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--g-pill);color:#fff;font-size:12px;font-weight:800}
+.dot.alt{background:var(--g-accent)}
+.chev{display:inline-flex;align-items:center;justify-content:center;flex:none;padding-left:4px}
+.chev i{width:11px;height:11px;margin-left:-2px;border-top:3px solid var(--sk-secondary);border-right:3px solid var(--sk-secondary);transform:rotate(45deg);border-radius:1px}
+.chev i + i{border-color:var(--sk-primary)}
+.chev--s i{width:8px;height:8px;border-width:2.5px}
+
+/* ───── step-flow ───── */
+.sk-steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;padding-top:4px}
+.sk-steps__wave{position:absolute;left:0;right:0;top:30px;width:100%;height:120px}
+.sk-steps__item{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.sk-steps__item p{font-size:15px;line-height:1.5;color:var(--sk-muted);max-width:200px}
+
+/* ───── asis-tobe ───── */
+.sk-compare{display:grid;gap:12px}
+.sk-compare__head,.sk-compare__row{display:grid;grid-template-columns:150px 1fr 44px 1fr;align-items:center;gap:12px}
+.sk-compare__label{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--sk-primary)}
+.sk-compare__asis,.sk-compare__tobe{display:flex;align-items:center;padding:16px 18px;font-size:16px;line-height:1.45}
+.sk-compare__asis{background:linear-gradient(180deg,#fff,#f6f7f9);color:var(--sk-muted);border-style:dashed}
+.sk-compare__tobe{font-weight:700}
+
+/* ───── numbered-rows ───── */
+.sk-rows{display:grid;gap:12px}
+.sk-rows__row{display:grid;grid-template-columns:74px 260px 1fr;align-items:stretch;overflow:hidden;padding:0}
+.sk-rows__num{display:grid;place-items:center;background:var(--g-accent);color:#fff;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.sk-rows__num.alt{background:var(--g-pill)}
+.sk-rows__title{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-surface) 90%,white),transparent)}
+.sk-rows__title h3{color:var(--sk-primary)}
+.sk-rows ul{align-self:center;margin:0;padding:12px 20px 12px 4px;list-style:none;display:grid;gap:6px;font-size:15.5px;line-height:1.45}
+.sk-rows li{display:flex;gap:10px}
+.sk-rows li::before{content:'';flex:none;width:9px;height:9px;margin-top:6px;border-radius:50%;background:var(--g-accent)}
+
+/* ───── icon-cards ───── */
+.sk-cards{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px}
+.sk-cards article{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:24px 16px 22px;overflow:hidden}
+.sk-cards__glow{position:absolute;left:50%;top:-60px;width:220px;height:200px;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--sk-secondary) 28%,transparent),transparent);pointer-events:none}
+.sk-cards h3{color:var(--sk-primary)}
+.sk-cards p{font-size:15px;line-height:1.5;color:var(--sk-muted)}
+
+/* ───── big-metrics ───── */
+.sk-metrics{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px}
+.sk-metrics article{display:flex;align-items:center;gap:16px;padding:20px 22px}
+.sk-metrics__value{font-size:20px;font-weight:800;color:var(--sk-primary)}
+.sk-metrics__value b{font-size:58px;line-height:1;letter-spacing:-.04em;margin-right:4px;background:var(--g-accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-metrics__label{margin-top:6px!important;font-size:15px;color:var(--sk-muted)}
+
+/* ───── swimlane ───── */
+.sk-lanes{display:grid;gap:12px}
+.sk-lanes__lane{display:grid;grid-template-columns:170px 1fr;align-items:stretch;overflow:hidden;padding:0}
+.sk-lanes__actor{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--g-hero);color:#fff;font-size:18px}
+.sk-lanes__actor.alt{background:var(--g-accent)}
+.sk-lanes ol{display:flex;margin:0;padding:10px 18px;list-style:none;align-items:center}
+.sk-lanes li{flex:1;display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700}
+.sk-lanes li .chev{margin-left:auto;margin-right:10px}
+
+/* ───── hub-orbit ───── */
+.sk-hub{height:100%;min-height:320px}
+.sk-hub__lines{position:absolute;inset:0;width:100%;height:100%}
+.sk-hub__center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:176px;height:176px;border-radius:50%;background:var(--g-hero);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:19px;
+  box-shadow:0 0 0 12px color-mix(in srgb,var(--sk-secondary) 18%,transparent),0 0 0 26px color-mix(in srgb,var(--sk-secondary) 9%,transparent),0 20px 40px -16px var(--sk-deep)}
+.sk-hub__node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;width:250px;padding:10px 14px}
+.sk-hub__node h3{font-size:16px;color:var(--sk-primary)}
+.sk-hub__node p{font-size:13.5px;line-height:1.4;color:var(--sk-muted)}
+
+/* ───── cascade ───── */
+.sk-cascade{display:grid;grid-template-columns:1fr 76px;gap:14px;align-items:stretch}
+.sk-cascade__levels{display:grid;gap:8px}
+.sk-cascade__level{display:grid;grid-template-columns:46px 170px 1fr;align-items:center;gap:12px;padding:8px 18px 8px 12px;margin-inline:calc(var(--i) * 26px);border-radius:14px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--sk-deep) calc(100% - var(--i) * 24%),var(--sk-secondary)),color-mix(in srgb,var(--sk-primary) calc(100% - var(--i) * 20%),var(--sk-secondary)));color:#fff;box-shadow:var(--shadow)}
+.sk-cascade__level h3{font-size:17px}
+.sk-cascade__level p{font-size:14.5px;opacity:.92}
+.sk-cascade__axis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk-cascade__axis span{display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;writing-mode:vertical-rl;letter-spacing:.1em}
+.sk-cascade__axis .down{background:linear-gradient(180deg,var(--sk-deep),var(--sk-secondary))}
+.sk-cascade__axis .up{background:linear-gradient(0deg,color-mix(in srgb,var(--sk-accent) 60%,white),var(--sk-accent))}
+
+/* ───── dual-track ───── */
+.sk-track__grid{display:grid;grid-template-columns:120px repeat(var(--m),1fr);row-gap:14px;align-items:center}
+.sk-track__month{justify-self:center;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--sk-surface) 80%,white);font-size:12.5px;font-weight:800;color:var(--sk-muted)}
+.sk-track__label{font-size:16px;color:var(--sk-primary)}
+.sk-track__lane{position:relative;height:50px;border-radius:999px;background:var(--g-soft);border:var(--edge)}
+.sk-track__bar{position:absolute;top:6px;bottom:6px;display:grid;place-items:center;padding:0 8px;border-radius:999px;background:var(--g-hero);color:#fff;font-size:13.5px;font-weight:700;box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),var(--shadow);white-space:nowrap;overflow:hidden}
+.sk-track__bar.alt{background:linear-gradient(135deg,var(--sk-secondary),color-mix(in srgb,var(--sk-secondary) 60%,var(--sk-primary)))}
+.sk-track__marks{display:grid;margin-top:14px}
+.sk-track__mark{justify-self:center;display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--sk-accent) 12%,white);font-size:13px;font-weight:800;color:var(--sk-accent)}
+.sk-track__mark i{width:10px;height:10px;transform:rotate(45deg);background:var(--g-accent);border-radius:2px}
+
+/* ───── tables ───── */
+.tbl table{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;font-size:15px;background:#fff;box-shadow:var(--shadow);border:var(--edge)}
+.tbl th{padding:12px 16px;text-align:left;font-size:14px;font-weight:800}
+.tbl td{padding:11px 16px;line-height:1.45;border-top:1px solid color-mix(in srgb,var(--sk-line) 70%,white)}
+.tbl tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sk-surface) 55%,white)}
+.tbl__first{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--sk-ink)}
+.tbl--hero thead th{background:var(--g-hero);color:#fff}
+.tbl--hero td:first-child{width:30%}
+.tbl--dark thead th{background:linear-gradient(180deg,color-mix(in srgb,var(--sk-ink) 88%,white),var(--sk-ink));color:#fff}
+.tbl--dark td:first-child{font-weight:800;width:38%}
+.tbl--rowhead thead th{background:color-mix(in srgb,var(--sk-surface) 80%,white);color:var(--sk-primary)}
+.tbl--rowhead tbody th{width:26%;padding:10px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-surface) 95%,white),color-mix(in srgb,var(--sk-surface) 40%,white));color:var(--sk-primary);border-top:1px solid color-mix(in srgb,var(--sk-line) 70%,white);text-align:left}
+.tbl--rowhead .tbl__first{color:var(--sk-primary)}
+.tbl--compare th,.tbl--compare td{text-align:center}
+.tbl--compare th:first-child,.tbl--compare td:first-child{text-align:left;width:22%;font-weight:800}
+.tbl--compare thead th{background:color-mix(in srgb,var(--sk-surface) 80%,white);color:var(--sk-muted)}
+.tbl--compare thead th.pick{background:var(--g-hero);color:#fff;font-size:15px}
+.tbl--compare td.pick{background:color-mix(in srgb,var(--sk-primary) 9%,white)!important;color:var(--sk-primary);font-weight:800}
+.tbl--compare .pill{margin-right:8px;height:20px;font-size:11px;display:inline-grid}
+.tbl--matrix thead th{background:var(--g-hero);color:#fff;text-align:center}
+.tbl--matrix thead th:first-child{text-align:left}
+.tbl--matrix tbody th{text-align:left;padding:10px 16px;font-size:15px;border-top:1px solid color-mix(in srgb,var(--sk-line) 70%,white);width:28%}
+.tbl--matrix td{text-align:center}
+.mk{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}
+.mk--full{background:var(--g-pill);box-shadow:0 3px 8px -3px var(--sk-primary)}
+.mk--half{background:linear-gradient(90deg,var(--sk-secondary) 50%,#fff 50%);box-shadow:inset 0 0 0 2px var(--sk-secondary)}
+.mk--none{box-shadow:inset 0 0 0 2px var(--sk-line)}
+.tbl__legend{display:flex;justify-content:flex-end;gap:16px;margin-top:10px!important;font-size:12.5px;color:var(--sk-muted)}
+.tbl__legend span{display:flex;align-items:center;gap:6px}
+.tbl__legend .mk{width:12px;height:12px}
+.tbl--grouped thead th{background:color-mix(in srgb,var(--sk-surface) 80%,white);color:var(--sk-primary)}
+.tbl--grouped tbody th{width:15%;padding:10px 14px;background:var(--g-hero);color:#fff;font-size:15px;vertical-align:middle;text-align:center}
+.tbl--grouped tbody.alt th{background:var(--g-accent)}
+.tbl--grouped tbody tr:nth-child(even) td{background:transparent}
+.tbl--grouped tbody.alt td{background:color-mix(in srgb,var(--sk-surface) 55%,white)}
+.tbl--grouped td:first-of-type{font-weight:800;width:28%}
+
+/* ───── fan-out ───── */
+.sk-fan{display:grid;grid-template-columns:1fr 80px 1.45fr;align-items:center}
+.sk-fan--note{grid-template-columns:.95fr 70px 1.3fr .85fr}
+.sk-fan__source{display:flex;flex-direction:column;gap:8px;padding:20px 22px}
+.sk-fan__source p{white-space:pre-line;font-size:14.5px;line-height:1.55;opacity:.88}
+.sk-fan__lines{width:100%;height:calc(var(--n) * 66px)}
+.sk-fan__branches{display:grid;gap:10px}
+.sk-fan__branch{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 10px;font-size:14.5px}
+.sk-fan__branch b{flex:none;min-width:90px;font-size:16px}
+.sk-fan__body{color:var(--sk-muted)}
+.sk-fan__branch.hero .sk-fan__body{color:rgba(255,255,255,.88)}
+.sk-fan__note{display:flex;flex-direction:column;gap:6px;margin-left:16px;padding:16px;border-radius:16px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sk-surface) 70%,white) 0 8px,#fff 8px 16px);border:1.5px dashed var(--sk-secondary)}
+.sk-fan__note b{color:var(--sk-primary);font-size:16px}
+.sk-fan__note p{font-size:14px;line-height:1.5}
+
+/* ───── convert-flow ───── */
+.sk-conv{display:flex;flex-direction:column;align-items:stretch}
+.sk-conv__box{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.sk-conv__box p{font-size:14px;line-height:1.45;color:var(--sk-muted);margin-top:3px}
+.sk-conv__box.hero p{color:rgba(255,255,255,.88)}
+.sk-conv__rule{background:linear-gradient(180deg,color-mix(in srgb,var(--sk-secondary) 16%,white),color-mix(in srgb,var(--sk-secondary) 26%,white))}
+.sk-conv__down{align-self:center;width:3px;height:20px;background:linear-gradient(var(--sk-secondary),var(--sk-primary));position:relative;border-radius:2px}
+.sk-conv__down::after{content:'';position:absolute;left:-4.5px;bottom:-6px;border:6px solid transparent;border-top-color:var(--sk-primary)}
+.sk-conv__fork{width:100%;height:24px}
+.sk-conv__pair{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch}
+.sk-conv__exc{background:#fff;border:1.5px dashed var(--sk-accent)}
+.sk-conv__back{align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:800;color:var(--sk-accent)}
+.sk-conv__back i{width:30px;height:0;border-top:2.5px dashed var(--sk-accent);position:relative}
+.sk-conv__back i::before{content:'';position:absolute;left:-6px;top:-6.5px;border:5px solid transparent;border-right-color:var(--sk-accent)}
+
+/* ───── gantt-phases ───── */
+.sk-gp__grid{position:relative;display:grid;grid-template-columns:140px repeat(var(--m),1fr);row-gap:12px;align-items:center}
+.sk-gp__focus{position:relative;align-self:stretch;margin:-6px 2px;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--sk-accent) 20%,white),color-mix(in srgb,var(--sk-accent) 6%,white))}
+.sk-gp__focus em{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:var(--g-accent);color:#fff;font-style:normal;font-size:11px;font-weight:800;white-space:nowrap}
+.sk-gp__corner{grid-row:1;grid-column:1}
+.sk-gp__month{grid-row:1;position:relative;justify-self:center;font-size:12.5px;font-weight:800;color:var(--sk-muted)}
+.sk-gp__month.on{color:var(--sk-accent)}
+.sk-gp__label{grid-column:1;display:flex;align-items:center;gap:8px;font-size:14.5px}
+.sk-gp__lane{grid-column:2 / -1;position:relative;height:38px}
+.sk-gp__bar{position:absolute;top:2px;bottom:2px;display:grid;place-items:center;padding:0 10px;border-radius:999px;background:var(--g-hero);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;box-shadow:var(--shadow)}
+.sk-gp__bar.on{background:var(--g-accent)}
+.sk-gp__note{position:absolute;top:50%;transform:translateY(-50%);padding:0 10px;font-size:12.5px;color:var(--sk-muted);white-space:nowrap}
+.sk-gp__footer{display:flex;gap:16px;align-items:center;margin-top:20px;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--sk-surface) 70%,white);border:1.5px dashed var(--sk-secondary);font-size:13.5px}
+.sk-gp__footer b{flex:none;color:var(--sk-primary)}
+
+/* ───── vertical-steps ───── */
+.sk-vsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative}
+.sk-vsteps::before{content:'';position:absolute;left:30px;top:24px;bottom:24px;width:4px;border-radius:2px;background:linear-gradient(var(--sk-secondary),var(--sk-primary))}
+.sk-vsteps li{position:relative;display:grid;grid-template-columns:64px 1fr;align-items:center;gap:16px}
+.sk-vsteps__node{display:grid;place-items:center}
+.sk-vsteps__node b{font-size:15px;color:var(--sk-primary)}
+.sk-vsteps .card{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:15px}
+.sk-vsteps .card b{font-size:16.5px;position:relative;z-index:1}
+.sk-vsteps em{font-style:normal;color:var(--sk-muted);position:relative;z-index:1}
+.sk-vsteps .hero em{color:rgba(255,255,255,.88)}
+
+/* ───── step-chips ───── */
+.sk-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:26px}
+.sk-chips b{white-space:nowrap}
+.sk-chips li{position:relative;display:flex;align-items:center;gap:10px;padding:14px 12px;overflow:visible!important}
+.sk-chips li:not(:last-child)::before{content:'';position:absolute;right:-19px;top:50%;width:9px;height:9px;margin-top:-6px;border-top:3px solid var(--sk-secondary);border-right:3px solid var(--sk-secondary);transform:rotate(45deg)}
+.sk-chips li > div{position:relative;z-index:1}
+.sk-chips p{display:flex;align-items:center;gap:8px;font-size:16px}
+.sk-chips em{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:1.4;color:var(--sk-muted)}
+.sk-chips .hero em{color:rgba(255,255,255,.88)}
+
+/* ───── reason-columns ───── */
+.sk-reason{display:grid;grid-template-columns:repeat(var(--n),1fr) .95fr;gap:16px}
+.sk-reason article{padding:18px 20px}
+.sk-reason header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sk-reason h3{font-size:17px;color:var(--sk-primary)}
+.sk-reason p{font-size:14px;line-height:1.65}
+.sk-reason__effects h3{margin-bottom:12px!important}
+.sk-reason__effects ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;position:relative;z-index:1}
+.sk-reason__effects li{display:flex;align-items:center;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.12)}
+
+/* ───── match-check ───── */
+.sk-match{display:grid;grid-template-columns:1fr 44px 1fr 44px .95fr;align-items:center}
+.sk-match__win{overflow:hidden;padding:0}
+.sk-match__win header{display:flex;align-items:center;gap:5px;padding:8px 12px;background:color-mix(in srgb,var(--sk-muted) 12%,white)}
+.sk-match__win header i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--sk-muted) 40%,white)}
+.sk-match__win header b{margin-left:6px;font-size:14.5px}
+.sk-match__win--new header{background:var(--g-pill);color:#fff}
+.sk-match__win--new header i{background:rgba(255,255,255,.6)}
+.sk-match__win ul{margin:0;padding:10px 14px 12px;list-style:none;display:grid;gap:6px;font-size:14px}
+.sk-match__win li{display:flex;align-items:center}
+.sk-match__win li .check{width:16px;height:16px;font-size:9px}
+.sk-match__eq{justify-self:center;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--g-accent);color:#fff;font-size:20px;font-weight:800}
+.sk-match .chev{justify-self:center}
+.sk-match__result{display:flex;flex-direction:column;gap:6px;padding:16px 18px}
+.sk-match__result p{font-size:13.5px;line-height:1.5;opacity:.9;position:relative;z-index:1}
+
+/* ───── line-trend ───── */
+.sk-trend{padding:14px 18px 12px}
+.sk-trend svg{width:100%;height:auto;max-height:230px;display:block}
+.ax{font-size:12px;fill:var(--sk-muted)}
+.tg{font-size:12px;font-weight:800;fill:var(--sk-accent)}
+.val{font-size:12px;font-weight:800;fill:var(--sk-ink)}
+.s0{stroke:var(--sk-primary);fill:var(--sk-primary);color:var(--sk-primary)}
+.s1{stroke:var(--sk-secondary);fill:var(--sk-secondary);color:var(--sk-secondary)}
+.s2{stroke:var(--sk-accent);fill:var(--sk-accent);color:var(--sk-accent)}
+.sk-trend g > path{fill:none}
+.sk-trend circle{stroke:#fff;stroke-width:2.5}
+.sk-trend .val,.sk-trend .ax,.sk-trend .tg,.sk-trend .cot{stroke:none}
+.sk-trend .co{fill:var(--sk-deep);stroke:none}
+.cot{font-size:12px;font-weight:800;fill:#fff}
+.sk-trend__legend{display:flex;gap:18px;justify-content:center;font-size:12.5px;color:var(--sk-muted)!important}
+.sk-trend__legend span{display:flex;align-items:center;gap:6px;fill:none;stroke:none}
+.sk-trend__legend i{width:20px;height:3px;background:currentColor;border-radius:2px}
+.sk-trend__legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px)}
+
+/* ───── ribbon-process ───── */
+.sk-ribbon{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;padding-top:6px}
+.sk-ribbon__band{position:absolute;left:-2%;width:104%;top:62px;height:48px}
+.sk-ribbon__step{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sk-ribbon__num{position:absolute;left:calc(50% - 76px);top:-2px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:16px;font-weight:800;color:var(--sk-primary);background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--sk-secondary) 35%,white));box-shadow:0 6px 12px -6px var(--sk-deep);z-index:2}
+.sk-ribbon__step:first-child .sk-ribbon__num{color:var(--sk-accent);background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--sk-accent) 35%,white))}
+.sk-ribbon__bubble{position:relative;z-index:1;display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff 0%,#fff 40%,color-mix(in srgb,var(--sk-surface) 90%,white) 70%,color-mix(in srgb,var(--sk-secondary) 30%,white) 100%);box-shadow:0 0 0 4px rgba(255,255,255,.9),0 16px 26px -14px var(--sk-deep)}
+.sk-ribbon__chev{position:absolute;right:-22px;top:68px;z-index:2;font-size:26px;font-weight:800;line-height:1;color:#fff}
+.sk-ribbon__label{padding:8px 16px;border-radius:999px;font-size:15px;font-weight:800;color:var(--sk-primary);background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--sk-surface) 90%,white));border:var(--edge);box-shadow:var(--shadow);white-space:nowrap}
+.sk-ribbon__step:first-child .sk-ribbon__label{color:var(--sk-accent);background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--sk-accent) 14%,white))}
+
+/* ───── coverage-bars ───── */
+.sk-cov{padding:22px 26px;display:grid;gap:14px}
+.sk-cov .sk-cov__title{font-size:24px;color:var(--sk-deep)}
+.sk-cov__sub{margin-top:-10px!important;font-size:14px;color:var(--sk-muted)}
+.sk-cov__row b{font-size:17px}
+.sk-cov__row small{font-size:13px;color:var(--sk-muted)}
+.sk-cov__track{display:flex;align-items:center;gap:12px;margin-top:8px;padding:6px;border-radius:999px;background:#fff;box-shadow:var(--shadow),inset 0 0 0 1px color-mix(in srgb,var(--sk-primary) 12%,white)}
+.sk-cov__bar{flex:1;display:flex;height:38px;border-radius:999px;overflow:hidden}
+.sk-cov__bar span{display:grid;place-items:center;flex-basis:0;min-width:44px;color:#fff;font-size:15px;font-weight:800}
+.sk-cov__ok{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--g-hero);color:#fff;font-weight:800}
+.sk-cov__legend{display:flex;gap:18px;font-size:13.5px;font-weight:700}
+.sk-cov__legend span{display:flex;align-items:center;gap:8px}
+.sk-cov__legend i{width:26px;height:14px;border-radius:999px}
+
+/* ───── insight-panel ───── */
+.sk-panel{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;column-gap:20px;padding:20px 22px;border-radius:18px;background:linear-gradient(160deg,var(--sk-deep),color-mix(in srgb,var(--sk-deep) 75%,var(--sk-primary)));color:#fff;box-shadow:var(--shadow)}
+.sk-panel header{grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sk-panel h3{font-size:20px}
+.sk-panel__chart{padding:8px 10px 6px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.sk-panel__legend{display:flex;gap:16px;font-size:12px;opacity:.85}
+.sk-panel__legend span{display:flex;align-items:center;gap:6px}
+.sk-panel__legend i{width:20px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--sk-secondary) 70%,#7ff3e3)}
+.sk-panel__legend i.dash{background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 4px,transparent 4px 7px)}
+.sk-panel svg{width:100%;height:auto;display:block}
+.sk-panel .grid line{stroke:rgba(255,255,255,.08)}
+.sk-panel .plan{fill:none;stroke:rgba(255,255,255,.6);stroke-width:2;stroke-dasharray:5 5}
+.sk-panel .act{fill:none;stroke:color-mix(in srgb,var(--sk-secondary) 70%,#7ff3e3);stroke-width:3}
+.sk-panel circle{fill:#fff;stroke:color-mix(in srgb,var(--sk-secondary) 70%,#7ff3e3);stroke-width:2.5}
+.sk-panel circle.end{fill:var(--sk-secondary);stroke:#fff;stroke-width:3}
+.sk-panel .co{fill:var(--sk-primary);stroke:rgba(255,255,255,.5)}
+.sk-panel .cot{font-size:12px;font-weight:800;fill:#fff}
+.sk-panel ul{align-self:center;margin:0;padding:0;list-style:none;display:grid}
+.sk-panel li{display:grid;gap:2px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12)}
+.sk-panel li:first-child{border-top:0}
+.sk-panel li b{font-size:15px;color:color-mix(in srgb,var(--sk-accent) 45%,#ffe08a)}
+.sk-panel li span{font-size:13px;opacity:.85}
+
+/* ───── swot ───── */
+.sk-swot{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sk-swot__cell{display:flex;gap:14px;align-items:flex-start;padding:18px 22px;min-height:136px}
+.sk-swot__cell.q1,.sk-swot__cell.q3{flex-direction:row-reverse;text-align:right}
+.sk-swot__cell.q0,.sk-swot__cell.q2{padding-right:80px}
+.sk-swot__cell.q1,.sk-swot__cell.q3{padding-left:80px}
+.sk-swot__cell.q0{background:linear-gradient(135deg,color-mix(in srgb,var(--sk-primary) 12%,white),#fff 70%)}
+.sk-swot__cell.q3{background:linear-gradient(315deg,color-mix(in srgb,var(--sk-accent) 12%,white),#fff 70%)}
+.sk-swot__letter{flex:none;font-size:56px;line-height:.9;font-weight:900;background:var(--g-pill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.q1 .sk-swot__letter,.q3 .sk-swot__letter{background:var(--g-accent);-webkit-background-clip:text;background-clip:text}
+.sk-swot h3{color:var(--sk-primary);margin-bottom:6px!important}
+.sk-swot ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14.5px;line-height:1.45}
+.sk-swot__core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:118px;height:118px;border-radius:50%;background:var(--g-hero);color:#fff;font-size:17px;text-align:center;
+  box-shadow:0 0 0 8px #fff,0 0 0 18px color-mix(in srgb,var(--sk-secondary) 16%,transparent),0 16px 30px -14px var(--sk-deep)}
+
+/* ───── nested-scope ───── */
+.sk-nest{display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:center}
+.sk-nest__notes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sk-nest__notes li{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:14px;background:var(--g-soft);border:var(--edge);box-shadow:var(--shadow)}
+.sk-nest__notes b{font-size:16px;color:var(--sk-primary)}
+.sk-nest__notes p{font-size:14px;color:var(--sk-muted);margin-top:2px}
+.sk-nest__rings{position:relative;width:330px;height:310px}
+.sk-nest__ring{position:absolute;bottom:0;left:50%;width:calc(310px * var(--s));height:calc(310px * var(--s));transform:translateX(-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;padding-top:calc(310px * var(--s) * .1);box-sizing:border-box;text-align:center}
+.sk-nest__ring small{font-size:12.5px;font-weight:700}
+.sk-nest__ring b{font-size:26px;letter-spacing:-.02em}
+.sk-nest__ring.r0{background:radial-gradient(circle at 50% 30%,#fff,color-mix(in srgb,var(--sk-surface) 95%,var(--sk-secondary)));border:var(--edge);box-shadow:var(--shadow);color:var(--sk-primary)}
+.sk-nest__ring.r1{background:linear-gradient(160deg,color-mix(in srgb,var(--sk-secondary) 55%,white),var(--sk-secondary));color:#fff;box-shadow:0 12px 24px -14px var(--sk-deep)}
+.sk-nest__ring.r2{background:var(--g-hero);color:#fff;justify-content:center;padding-top:0;box-shadow:0 0 0 4px rgba(255,255,255,.6)}
+.sk-nest__ring.r2 b{color:color-mix(in srgb,var(--sk-accent) 45%,#ffe08a)}
+
+/* ───── venn ───── */
+.sk-venn{display:grid;gap:16px;justify-items:center}
+.sk-venn__row{display:flex;align-items:center;justify-content:center}
+.sk-venn__circle{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:236px;height:236px;margin:0 -22px;border-radius:50%;text-align:center;
+  background:radial-gradient(circle at 40% 30%,color-mix(in srgb,var(--sk-surface) 70%,white),color-mix(in srgb,var(--sk-secondary) 30%,white));border:2px solid rgba(255,255,255,.9);box-shadow:var(--shadow);mix-blend-mode:multiply}
+.sk-venn__circle.mid{z-index:1;mix-blend-mode:normal;background:var(--g-hero);color:#fff;box-shadow:0 18px 34px -16px var(--sk-deep)}
+.sk-venn__circle h3{font-size:18px}
+.sk-venn__circle:not(.mid) h3{color:var(--sk-primary)}
+.sk-venn__circle p{font-size:13.5px;max-width:150px;line-height:1.4;opacity:.85}
+.sk-venn__plus{position:relative;z-index:2;display:grid;place-items:center;width:34px;height:34px;margin:0 -17px;border-radius:50%;background:#fff;color:var(--sk-accent);font-size:22px;font-weight:800;box-shadow:var(--shadow)}
+.sk-venn__result{display:flex;align-items:center;gap:12px;padding:12px 26px 12px 12px;border-radius:999px;font-size:18px;font-weight:800;box-shadow:var(--shadow)}
+.sk-venn__eq{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g-accent);font-size:18px}
+
+/* ───── kpi-tiles ───── */
+.sk-kpi{display:grid;grid-template-columns:.9fr 1.6fr;gap:16px}
+.sk-kpi__lead{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 24px}
+.sk-kpi__lead h3{font-size:21px;position:relative;z-index:1}
+.sk-kpi__lead p{font-size:14px;line-height:1.55;opacity:.88;position:relative;z-index:1}
+.sk-kpi__tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sk-kpi__tiles article{position:relative;padding:14px 18px}
+.sk-kpi__value{font-size:18px;font-weight:800;color:var(--sk-primary)}
+.sk-kpi__value b{font-size:42px;line-height:1;letter-spacing:-.04em;margin-right:2px;background:var(--g-pill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-kpi__label{margin-top:4px!important;font-size:14.5px;font-weight:700}
+.sk-kpi__delta{position:absolute;right:14px;top:14px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--sk-accent) 13%,white);color:var(--sk-accent);font-size:12px;font-weight:800}
+
+/* ───── quadrant ───── */
+.sk-quad{display:grid;grid-template-columns:1fr;gap:20px}
+.sk-quad--notes{grid-template-columns:1.5fr 1fr}
+.sk-quad__plot{position:relative;height:300px;border-radius:16px;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--sk-surface) 70%,white));border:var(--edge);box-shadow:var(--shadow);overflow:hidden}
+.sk-quad__hot{position:absolute;left:50%;top:0;right:0;bottom:50%;background:radial-gradient(circle at 70% 35%,color-mix(in srgb,var(--sk-primary) 16%,transparent),transparent 70%)}
+.sk-quad__ax{position:absolute;background:color-mix(in srgb,var(--sk-primary) 25%,white)}
+.sk-quad__ax--x{left:16px;right:16px;top:50%;height:2px}
+.sk-quad__ax--y{top:16px;bottom:16px;left:50%;width:2px}
+.sk-quad__lab{position:absolute;font-size:11.5px;font-weight:700;color:var(--sk-muted);background:#fff;padding:2px 8px;border-radius:999px}
+.sk-quad__lab.xl{left:14px;top:calc(50% + 8px)}.sk-quad__lab.xh{right:14px;top:calc(50% + 8px);color:var(--sk-primary)}
+.sk-quad__lab.yl{left:calc(50% + 8px);bottom:12px}.sk-quad__lab.yh{left:calc(50% + 8px);top:12px;color:var(--sk-primary)}
+.sk-quad__pt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.sk-quad__pt i{width:calc(30px * var(--z));height:calc(30px * var(--z));border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--sk-muted) 35%,white));box-shadow:0 6px 12px -6px var(--sk-deep)}
+.sk-quad__pt em{font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap;color:var(--sk-muted)}
+.sk-quad__pt.us i{background:var(--g-hero);box-shadow:0 0 0 6px color-mix(in srgb,var(--sk-secondary) 25%,transparent),0 0 0 14px color-mix(in srgb,var(--sk-secondary) 12%,transparent),0 10px 20px -8px var(--sk-deep)}
+.sk-quad__pt.us em{padding:3px 10px;border-radius:999px;background:var(--g-accent);color:#fff;font-size:13px}
+.sk-quad__notes{margin:0;padding:0;list-style:none;display:grid;gap:12px;align-content:center}
+.sk-quad__notes li{padding:14px 18px}
+.sk-quad__notes b{font-size:16px;position:relative;z-index:1}
+.sk-quad__notes li:not(.hero) b{color:var(--sk-primary)}
+.sk-quad__notes p{font-size:13.5px;line-height:1.5;margin-top:4px!important;opacity:.88;position:relative;z-index:1}
+
+/* ───── donuts ───── */
+.sk-donuts{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px}
+.sk-donuts article{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 14px}
+.sk-donuts svg{width:132px;height:132px;filter:drop-shadow(0 8px 12px color-mix(in srgb,var(--sk-deep) 20%,transparent))}
+.sk-donuts__v{position:absolute;top:66px;left:0;right:0;font-size:16px;font-weight:800}
+.sk-donuts__v b{font-size:32px;letter-spacing:-.03em}
+.sk-donuts h3{margin-top:10px!important;font-size:16.5px}
+.sk-donuts__note{font-size:13px;color:var(--sk-muted);margin-top:4px!important;line-height:1.4}
+
+/* ───── org-chart ───── */
+.sk-org{display:grid;justify-items:center}
+.sk-org__head{width:100%;display:grid;grid-template-columns:1fr 46px auto 46px 1fr;align-items:center}
+.sk-org__top{display:flex;align-items:center;gap:12px;padding:12px 22px 12px 12px}
+.sk-org__top > div{position:relative;z-index:1;display:grid}
+.sk-org__top b{font-size:18px}
+.sk-org__top span{font-size:13px;opacity:.85}
+.sk-org__side{justify-self:start;display:grid;padding:10px 16px;border-radius:14px;border:1.5px dashed var(--sk-secondary);background:#fff}
+.sk-org__side.l{justify-self:end;text-align:right}
+.sk-org__side b{font-size:15px;color:var(--sk-primary)}
+.sk-org__side span{font-size:12.5px;color:var(--sk-muted)}
+.sk-org__dash{height:0;border-top:2px dashed var(--sk-secondary)}
+.sk-org__dash.off{border:0}
+.sk-org__stem{width:2px;height:22px;background:var(--sk-secondary)}
+.sk-org__teams{position:relative;width:100%;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;padding-top:22px}
+.sk-org__teams::before{content:'';position:absolute;top:0;height:2px;left:calc((100% - (var(--n) - 1) * 14px) / var(--n) / 2);right:calc((100% - (var(--n) - 1) * 14px) / var(--n) / 2);background:var(--sk-secondary)}
+.sk-org__team{position:relative;overflow:visible;padding:0}
+.sk-org__team::before{content:'';position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--sk-secondary)}
+.sk-org__team header{padding:9px 12px;border-radius:15px 15px 0 0;background:var(--g-pill);color:#fff;font-size:15px;font-weight:800;text-align:center}
+.sk-org__team ul{margin:0;padding:10px 14px 12px;list-style:none;display:grid;gap:6px}
+.sk-org__team li{padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--sk-surface) 70%,white);font-size:13.5px;text-align:center}
+
+/* ───── tier-cards ───── */
+.sk-tier{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;align-items:center;padding-top:10px}
+.sk-tier article{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px}
+.sk-tier article.hero{padding:30px 22px 28px;box-shadow:0 24px 40px -18px var(--sk-deep)}
+.sk-tier__badge{position:absolute!important;right:16px;top:16px;z-index:2}
+.sk-tier h3{font-size:17px;color:var(--sk-primary);position:relative;z-index:1}
+.sk-tier__value{position:relative;z-index:1;font-size:18px;font-weight:800}
+.sk-tier__value b{font-size:46px;letter-spacing:-.04em;margin-right:2px}
+.sk-tier article:not(.hero) .sk-tier__value b{background:var(--g-pill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-tier__note{position:relative;z-index:1;font-size:13.5px;color:var(--sk-muted);padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--sk-line) 70%,white)}
+.sk-tier .hero .sk-tier__note{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.2)}
+.sk-tier ul{position:relative;z-index:1;margin:6px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}
+.sk-tier li{display:flex;align-items:center}
+
+/* ───── bar-growth ───── */
+.sk-bars{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}
+.sk-bars__stats{display:grid;gap:12px}
+.sk-bars__stats article{display:grid;gap:2px;padding:16px 18px}
+.sk-bars__stats b{position:relative;z-index:1;font-size:34px;letter-spacing:-.03em}
+.sk-bars__stats article:not(.hero) b{color:var(--sk-primary)}
+.sk-bars__stats span{position:relative;z-index:1;font-size:13.5px;opacity:.85}
+.sk-bars svg{width:100%;height:auto;max-height:260px}
+.bv{font-size:14px;font-weight:800;fill:var(--sk-deep)}
+.bv.l{fill:#fff}
+.sk-bars .co{fill:var(--sk-accent)}
+.sk-bars .cot{font-size:13px;font-weight:800;fill:#fff}
+
+/* ───── keyword-compare ───── */
+.sk-kw{display:grid;gap:10px}
+.sk-kw__head,.sk-kw__row{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;gap:0}
+.sk-kw__head .tag{justify-self:center}
+.sk-kw__before,.sk-kw__after{display:flex;align-items:center;padding:13px 18px;font-size:15px}
+.sk-kw__before{background:linear-gradient(180deg,#fff,#f6f7f9);color:var(--sk-muted);border-style:dashed}
+.sk-kw__after{font-weight:700}
+.sk-kw__key{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;position:relative}
+.sk-kw__key i{flex:1;height:2px;background:linear-gradient(90deg,var(--sk-line),var(--sk-secondary))}
+.sk-kw__key i + i{background:linear-gradient(90deg,var(--sk-secondary),var(--sk-primary))}
+.sk-kw__key{gap:0}
+.sk-kw__key::before{content:'';position:absolute;inset:50% 22px auto;height:34px;transform:translateY(-50%);border-radius:999px;background:var(--g-hero);box-shadow:var(--shadow);z-index:0}
+.sk-kw__key{isolation:isolate}
+.sk-kw__key > i{position:relative;z-index:-1}
+.sk-kw__key b{position:relative;z-index:1;padding:0 6px}
+.sk-kw__sum{margin-top:6px!important;padding:12px 18px;border-radius:14px;text-align:center;font-size:15.5px;font-weight:800;color:var(--sk-primary);background:linear-gradient(90deg,color-mix(in srgb,var(--sk-surface) 40%,white),color-mix(in srgb,var(--sk-surface) 95%,white),color-mix(in srgb,var(--sk-surface) 40%,white))}
+
+/* ───── qa-list ───── */
+.sk-qa{display:grid;gap:12px}
+.sk-qa article{padding:14px 18px;display:grid;gap:8px}
+.sk-qa__q{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:800}
+.sk-qa__a{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--sk-muted);padding:8px 12px 8px 8px;border-radius:12px;background:color-mix(in srgb,var(--sk-surface) 60%,white)}
+.sk-qa__b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--g-hero);color:#fff;font-size:13px;font-weight:800;box-shadow:0 6px 12px -6px var(--sk-deep)}
+.sk-qa__b--a{width:28px;height:28px;margin-left:3px;background:var(--g-accent)}
+
+/* ───── stairs ───── */
+.sk-stairs{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;align-items:end;min-height:300px}
+.sk-stairs__arrow{position:absolute;inset:0;width:100%;height:100%;border-radius:16px}
+.sk-stairs article{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 16px 18px;margin-bottom:calc(var(--i) * 44px)}
+.sk-stairs article .pill{align-self:flex-start;position:relative;z-index:1}
+.sk-stairs h3{font-size:17px;position:relative;z-index:1}
+.sk-stairs article:not(.hero) h3{color:var(--sk-primary)}
+.sk-stairs ul{position:relative;z-index:1;margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px}
+.sk-stairs li::before{content:'·';margin-right:6px;font-weight:800;color:var(--sk-accent)}
+
+/* ───── risk-response ───── */
+.sk-risk{display:grid;gap:10px}
+.sk-risk__head,.sk-risk__row{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center}
+.sk-risk .chev{justify-self:center}
+.sk-risk__risk,.sk-risk__resp{display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:15px}
+.sk-risk__resp{font-weight:700;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--sk-surface) 95%,white))}
+.sk-risk__resp .check{margin-right:0}
+.sk-risk__lv{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;font-size:13px;font-weight:800;color:#fff}
+.sk-risk__lv.hi{background:var(--g-accent)}
+.sk-risk__lv.mid{background:var(--g-pill)}
+.sk-risk__lv.lo{background:color-mix(in srgb,var(--sk-muted) 55%,white)}
+
+/* ───── center-quad ───── */
+.sk-cq{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px 230px;min-height:290px}
+.sk-cq__ring{position:absolute;left:50%;top:50%;width:250px;height:250px;transform:translate(-50%,-50%)}
+.sk-cq__core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:150px;height:150px;border-radius:50%;background:var(--g-hero);color:#fff;font-size:17px;text-align:center;box-shadow:0 0 0 8px #fff,0 18px 34px -14px var(--sk-deep)}
+.sk-cq__card{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.sk-cq__card.c1,.sk-cq__card.c3{flex-direction:row-reverse;text-align:right}
+.sk-cq__card h3{font-size:16.5px;color:var(--sk-primary)}
+.sk-cq__card p{font-size:13.5px;line-height:1.45;color:var(--sk-muted);margin-top:3px!important}
+
+/* ───── raci ───── */
+.tbl--raci thead th{background:var(--g-hero);color:#fff;text-align:center}
+.tbl--raci thead th:first-child{text-align:left}
+.tbl--raci tbody th{text-align:left;padding:10px 16px;font-size:15px;border-top:1px solid color-mix(in srgb,var(--sk-line) 70%,white);width:30%}
+.tbl--raci td{text-align:center}
+.rc{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:13px;font-weight:800;color:#fff;box-shadow:0 4px 10px -4px var(--sk-deep)}
+.rc--s{width:18px;height:18px;font-size:10px;box-shadow:none}
+.rc--R{background:var(--g-hero)}
+.rc--A{background:var(--g-accent)}
+.rc--C{background:linear-gradient(135deg,var(--sk-secondary),color-mix(in srgb,var(--sk-secondary) 60%,white))}
+.rc--I{background:#fff;color:var(--sk-muted);box-shadow:inset 0 0 0 2px var(--sk-line)}
+
+/* ───── closing ───── */
+.sk-band{display:flex;align-items:center;gap:16px;padding:14px 24px;border-radius:18px;box-shadow:var(--shadow)}
+.sk-band__label{flex:none;position:relative;z-index:1;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);font-size:14px}
+.sk-band p{position:relative;z-index:1;font-size:19px;font-weight:600;line-height:1.4}
+.sk-band em{font-style:normal;font-weight:800;color:color-mix(in srgb,var(--sk-accent) 45%,#ffe08a)}
+.sk-soft{display:flex;align-items:center;gap:16px;padding:16px 22px;background:linear-gradient(120deg,color-mix(in srgb,var(--sk-accent) 14%,white),#fff 80%);border-color:color-mix(in srgb,var(--sk-accent) 22%,white)}
+.sk-soft b{display:block;font-size:16px;color:var(--sk-accent);margin-bottom:4px}
+.sk-soft p{font-size:16.5px;line-height:1.5}
+.sk-effects{display:grid;grid-template-columns:auto repeat(var(--n),1fr);align-items:stretch;gap:12px}
+.sk-effects__label{display:grid;place-items:center;padding:0 18px;border-radius:16px;font-size:15px;line-height:1.3;text-align:center;max-width:110px}
+.sk-effects article{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.sk-effects h3{font-size:16px;color:var(--sk-primary)}
+.sk-effects p{font-size:13px;line-height:1.4;color:var(--sk-muted);margin-top:2px}
+.sk-ccheck{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 28px;border-radius:999px;box-shadow:var(--shadow)}
+.sk-ccheck__ic{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--sk-primary);font-weight:900}
+.sk-ccheck p{position:relative;z-index:1;font-size:19px;font-weight:700}
+.sk-ccheck em{font-style:normal;font-weight:900;color:color-mix(in srgb,var(--sk-accent) 45%,#ffe08a)}
+.sk-csplit{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch}
+.sk-csplit > div{display:flex;align-items:center;gap:14px;padding:16px 20px}
+.sk-csplit p{position:relative;z-index:1;font-size:17px;font-weight:700;line-height:1.45}
+.sk-csplit .tag{flex:none;position:relative;z-index:1}
+.tag--on{background:rgba(255,255,255,.18);color:#fff}
+.sk-csplit__plus{align-self:center;justify-self:center;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--g-accent);color:#fff;font-weight:900;font-size:20px;z-index:1;margin:0 -16px}
+.sk-cform{display:flex;align-items:center;justify-content:center;gap:12px}
+.sk-cform__item{padding:13px 22px;border-radius:999px!important;font-size:16.5px;font-weight:800;color:var(--sk-primary)}
+.sk-cform__op{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--sk-secondary);font-size:20px;font-weight:900;box-shadow:var(--shadow)}
+.sk-cform__op--eq{background:var(--g-accent);color:#fff}
+.sk-cform__res{padding:14px 26px;border-radius:999px;font-size:17px;font-weight:800;box-shadow:var(--shadow)}
+.sk-carrow{display:flex;align-items:stretch}
+.sk-carrow__head{position:relative;z-index:1;display:flex;align-items:center;gap:10px;flex:none;padding:10px 46px 10px 14px;background:var(--g-hero);color:#fff;font-size:17px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%);border-radius:14px 0 0 14px}
+.sk-carrow p{flex:1;display:flex;align-items:center;margin-left:-18px!important;padding:14px 22px 14px 36px;font-size:18px;font-weight:700;border-radius:0 14px 14px 0}
+.sk-carrow em{font-style:normal;color:var(--sk-accent);font-weight:900}
+.sk-cstats{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 22px}
+.sk-cstats__txt{display:flex;align-items:center;gap:14px}
+.sk-cstats__txt p{font-size:18px;font-weight:700}
+.sk-cstats__nums{display:flex;gap:10px}
+.sk-cstats__nums span{display:grid;justify-items:center;min-width:92px;padding:8px 14px;border-radius:14px;background:var(--g-hero);color:#fff}
+.sk-cstats__nums b{font-size:22px;line-height:1.1}
+.sk-cstats__nums small{font-size:12px;opacity:.85}
+
+.sk-quote{position:relative;text-align:center;padding:20px 40px 12px;border-radius:18px;background:radial-gradient(70% 120% at 50% 0%,color-mix(in srgb,var(--sk-surface) 90%,white),transparent)}
+.sk-quote__mark{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:72px;line-height:1;font-family:Georgia,serif;background:var(--g-pill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-quote p{position:relative;font-size:23px;font-weight:800;letter-spacing:-.02em}
+.sk-quote em{font-style:normal;background:var(--g-pill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-quote small{display:block;margin-top:8px;font-size:12px;color:var(--sk-muted)}
+
+/* ───── 반쪽 칸 ───── */
+@container (max-width: 560px){
+  .sk-panel{grid-template-columns:1fr}
+  .sk-panel ul{margin-top:12px}
+  .sk-cascade{grid-template-columns:1fr 54px}
+  .sk-cascade__level{grid-template-columns:40px 1fr;margin-inline:calc(var(--i) * 10px)}
+  .sk-cascade__level p{grid-column:2}
+  .sk-band{flex-wrap:wrap}
+  .sk-band p{font-size:16px}
+  .sk-quote p{font-size:18px}
+  .sk-conv__pair{grid-template-columns:1fr 40px 1fr}
+}
+</style>

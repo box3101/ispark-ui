@@ -1,0 +1,98 @@
+{
+ "set": "matte",
+ "created": "2026-12-16 (2차: 밝은 파랑 + 반광보다 약한 은은한 광)",
+ "model": "gpt-image-2.5-sunburst (TEAMAGENT /image_query, quality high, 1:1, 1k)",
+ "pipeline": "solid #FF00FF background -> chroma key (scratchpad gen.py) -> crop, fit 78% of 512px canvas -> one shared soft contact-shadow ellipse drawn in code -> webp q90",
+ "why": "1차 무광은 남색이 탁해 잘 안 보여 밝은 파랑으로, 광은 반광보다 약하게. 유리·투명·크롬·반짝임 제외.",
+ "styleTemplate": "A single clean, simple 3D icon of {subject}, in the style of a modern Korean presentation icon set. Material: smooth satin plastic, mostly matte with only a faint, soft sheen on the top edges; less shiny than glossy plastic. Fully opaque. Not glass, not transparent, no chrome, no mirror reflections, no sparkles, no glow, no pedestal or base plate. Front three-quarter view, soft studio lighting from the upper left. Palette: bright royal blue #2F6FD6, medium blue #4F8BEA, light sky blue #C7DCF7, clean white, and one small accent detail in warm orange #F08A24. Avoid dark navy and avoid purple tones. Bold, simple, rounded shapes with minimal detail, clearly readable at 40 pixels. Centered, the object fills about 75 percent of the frame. No text, no letters, no numbers, no logo. No shadow, no floor. Background: perfectly flat solid pure magenta #FF00FF over the entire image, no gradient, no vignette.",
+ "icons": [
+  {
+   "id": "quality-matte",
+   "subject": "a clipboard checklist with three check marks and a small award ribbon badge in the corner"
+  },
+  {
+   "id": "strategy-compass",
+   "subject": "a navigation compass with a direction needle pointing to the upper right"
+  },
+  {
+   "id": "standards-book",
+   "subject": "a closed thick reference book standing upright with a bookmark ribbon"
+  },
+  {
+   "id": "data-server",
+   "subject": "a stack of three rounded server database cylinders"
+  },
+  {
+   "id": "security-shield",
+   "subject": "a rounded shield with a keyhole in the middle"
+  },
+  {
+   "id": "insight-idea",
+   "subject": "a light bulb, matte and opaque, not glowing"
+  },
+  {
+   "id": "milestone-calendar",
+   "subject": "a desk calendar page with a small flag pin planted on it"
+  },
+  {
+   "id": "goal-target",
+   "subject": "a round archery target with one arrow in the center"
+  },
+  {
+   "id": "collaboration",
+   "subject": "two hands in a handshake"
+  },
+  {
+   "id": "organization-chart",
+   "subject": "a small organization chart with one box on top connected to three boxes below"
+  },
+  {
+   "id": "growth-chart",
+   "subject": "a bar chart with four rising bars and an upward arrow"
+  },
+  {
+   "id": "system-settings",
+   "subject": "two interlocking gears"
+  },
+  {
+   "id": "deliverable-docs",
+   "subject": "a neat stack of three documents with a folded corner"
+  },
+  {
+   "id": "analysis-search",
+   "subject": "a magnifying glass over a small bar chart sheet"
+  },
+  {
+   "id": "training-cap",
+   "subject": "a graduation cap resting on a closed book"
+  },
+  {
+   "id": "portal-dashboard",
+   "subject": "a computer monitor showing a simple dashboard with a donut chart and bars"
+  },
+  {
+   "id": "roadmap-route",
+   "subject": "a winding path road with two map pins along it"
+  },
+  {
+   "id": "integration-puzzle",
+   "subject": "two puzzle pieces fitting together"
+  },
+  {
+   "id": "operations-support",
+   "subject": "a customer support headset with microphone"
+  },
+  {
+   "id": "ai-assistant-matte",
+   "subject": "a rounded friendly robot head with simple eyes"
+  },
+  {
+   "id": "evaluation-review",
+   "subject": "a document with a star rating row and a pen"
+  },
+  {
+   "id": "migration-transfer",
+   "subject": "two database cylinders with a curved arrow from left to right between them"
+  }
+ ]
+}
