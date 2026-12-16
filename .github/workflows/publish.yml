@@ -8,9 +8,7 @@ on:
       - 'v*'
   workflow_dispatch: {}
 
-# id-token: write → npm Trusted Publishing(OIDC) 용.
-# npmjs.com 패키지 Settings 에 Trusted Publisher 를 등록해두면
-# 토큰 없이 이 워크플로가 직접 인증한다. 등록 전까지는 아래 NODE_AUTH_TOKEN 으로 폴백.
+# npm Trusted Publisher에 등록된 publish.yml이 OIDC로 인증한다.
 permissions:
   contents: read
   id-token: write
@@ -49,9 +47,3 @@ jobs:
 
       - name: Publish to npm
         run: npm publish --access public
-        env:
-          # Trusted Publisher 등록을 마치면 이 env 블록 전체를 지워도 된다.
-          # 그 전까지는 만료 시 재발급 필요:
-          #   https://www.npmjs.com/settings/leechanyong/tokens (Classic → Automation)
-          #   gh secret set NPM_TOKEN
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
