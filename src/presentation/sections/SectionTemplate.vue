@@ -6,6 +6,7 @@
  * 장식 바(카드 상단 색 막대·왼쪽 두꺼운 바)는 쓰지 않는다.
  */
 import {computed} from 'vue'
+import {phosphorGlyphs} from '../../../presentation/icons/phosphor-glyphs'
 import PartIcon from './PartIcon.vue'
 import {presentationAssetUrl} from '../system/asset-url'
 import type {SectionData} from './section-catalog'
@@ -364,6 +365,16 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
     </svg>
     <p class="sk-trend__legend"><span v-for="ln in trend.lines" :key="ln.k" :class="`s${ln.k}`"><i :class="{dash: ln.dashed}" />{{ ln.name }}</span></p>
   </div>
+
+  <!-- ───── 단계 화살표 (위 아이콘 · 가운데 PHASE 띠 · 아래 설명) ───── -->
+  <ol v-else-if="data.kind === 'phase-arrows'" class="sk sk-phase" :style="{'--n': data.steps.length}">
+    <li v-for="(s, i) in data.steps" :key="i" :style="{'--k': i / Math.max(1, data.steps.length - 1)}">
+      <span class="sk-phase__disc"><svg v-if="phosphorGlyphs[s.glyph]" :viewBox="phosphorGlyphs[s.glyph].viewBox" aria-hidden="true"><path v-for="(d, j) in phosphorGlyphs[s.glyph].paths" :key="j" :d="d" /></svg></span>
+      <span class="sk-phase__arrow" :class="{first: i === 0}"><i v-if="i === 0" class="sk-phase__lead" aria-hidden="true"><b /><b /><b /></i>{{ s.label }}</span>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.body }}</p>
+    </li>
+  </ol>
 
   <!-- ───── 리본 프로세스 ───── -->
   <div v-else-if="data.kind === 'ribbon-process'" class="sk sk-ribbon" :style="{'--n': data.steps.length}">
@@ -1286,6 +1297,22 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-sb__block b{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .sk-sb__icon{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .sk-sb__block.light .sk-sb__icon{background:rgba(255,255,255,.65)}
+
+/* ───── phase-arrows ───── */
+.sk-phase{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:0;margin:0;list-style:none}
+.sk-phase li{--c:color-mix(in srgb,var(--sk-deep) calc(100% - var(--k) * 72%),color-mix(in srgb,var(--sk-secondary) 75%,white));display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-width:0}
+.sk-phase__disc{position:relative;display:grid;place-items:center;width:84px;height:84px;margin-bottom:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px #fff,0 0 0 6.5px color-mix(in srgb,var(--c) 55%,white),0 12px 22px -14px var(--sk-deep)}
+.sk-phase__disc svg{width:40px;height:40px;fill:#fff}
+.sk-phase__disc::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:28px;margin-left:-.75px;background:color-mix(in srgb,var(--c) 60%,white)}
+.sk-phase__arrow{position:relative;align-self:stretch;display:grid;place-items:center;height:50px;margin:8px -12px 4px 0;padding-left:18px;background:var(--c);color:#fff;font-size:15px;font-weight:800;letter-spacing:.08em;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%,24px 50%)}
+.sk-phase li:last-child .sk-phase__arrow{margin-right:0}
+.sk-phase__arrow.first{padding-left:54px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}
+.sk-phase__lead{position:absolute;left:10px;top:0;bottom:0;display:flex;gap:5px;align-items:stretch}
+.sk-phase__lead b{width:6px;background:rgba(255,255,255,.85)}
+.sk-phase__lead b + b{opacity:.6}
+.sk-phase__lead b + b + b{opacity:.35}
+.sk-phase h3{font-size:19px;color:var(--sk-ink)}
+.sk-phase p{padding:0 12px;font-size:14px;line-height:1.55;color:var(--sk-muted)}
 
 /* ───── ribbon-process ───── */
 .sk-ribbon{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;padding-top:6px}

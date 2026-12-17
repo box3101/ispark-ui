@@ -9,7 +9,7 @@ const info = computed(() => partSlots.find(p => p.id === props.part)!)
 const themeIndex = ref(0), shape = ref('전체')
 const style = computed(() => themeStyle(sectionThemes[themeIndex.value]))
 provide('sk-icon-theme', computed(() => sectionThemes[themeIndex.value].icons))
-const recent = new Set(['swot', 'nested-scope', 'venn', 'kpi-tiles', 'quadrant', 'donuts', 'org-chart', 'tier-cards', 'bar-growth', 'keyword-compare', 'qa-list', 'stairs', 'risk-response', 'center-quad', 'raci',
+const recent = new Set(['phase-arrows', 'swot', 'nested-scope', 'venn', 'kpi-tiles', 'quadrant', 'donuts', 'org-chart', 'tier-cards', 'bar-growth', 'keyword-compare', 'qa-list', 'stairs', 'risk-response', 'center-quad', 'raci',
   'closing-check', 'closing-split', 'closing-formula', 'closing-arrow', 'closing-stats',
   'ribbon-vertical', 'arrow-stack', 'ribbon-steps',
   'loop-band', 'hub-base', 'layer-architecture', 'issue-goal', 'needs-split', 'step-header-cards', 'measure-cards', 'table-dense', 'cycle-ring', 'value-circles', 'photo-cards', 'stair-blocks'])

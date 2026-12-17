@@ -76,6 +76,8 @@ export type SectionData =
   | {kind: 'match-check'; left: {title: string; items: string[]}; right: {title: string; items: string[]}; result: Box}
   | {kind: 'line-trend'; labels: string[]; series: {name: string; values: (number | null)[]; dashed?: boolean}[]; target?: {value: number; label: string}; unit?: string; callout?: string}
   | {kind: 'ribbon-process'; steps: {icon: Icon; title: string}[]}
+  /** glyph: 평면 아이콘 이름 (presentation/icons/phosphor-glyphs.ts) */
+  | {kind: 'phase-arrows'; steps: {glyph: string; label: string; title: string; body: string}[]}
   | {kind: 'ribbon-vertical'; steps: {icon: Icon; title: string; body?: string}[]}
   | {kind: 'arrow-stack'; steps: {icon: Icon; title: string; body?: string}[]}
   | {kind: 'ribbon-steps'; steps: Box[]}
@@ -252,6 +254,13 @@ export const sectionCatalog: SectionEntry[] = [
     sample: {kind: 'table-grouped', head: ['구분', '역할', '맡는 일'], groups: [
       {label: '제안사', rows: [['컨설팅 책임자', '제도 원칙 해석과 설계 검토'], ['PM', '일정·범위 조정과 보고']]},
       {label: 'JDC', rows: [['업무 담당자', '현업 기준 확인과 시험'], ['의사결정자', '범위 변경과 개통 승인']]}]}},
+  {id: 'phase-arrows', slot: 'body', fitsHalf: false, name: '단계 화살표', shape: '흐름·단계', purpose: '단계(PHASE)별 목표를 화살표 띠 하나로 — 위 색 원 속 평면 아이콘, 가운데 단계 띠, 아래 설명', slots: '단계 3~5', limits: '단계 이름 12자 · 설명 40자', fromDraft: '추진 일정·단계별 전략, 장 도입부 로드맵', reference: '참고 시안 PHASE 1~4 화살표 띠', height: 300,
+    sample: {kind: 'phase-arrows', steps: [
+      {glyph: 'clipboard-text', label: 'PHASE 1', title: '현황 분석', body: '인사·성과 업무와 컨설팅 결과를 한 번에 정리합니다.'},
+      {glyph: 'gear-six', label: 'PHASE 2', title: '설계·구축', body: '제도 규칙을 화면과 데이터 구조로 옮깁니다.'},
+      {glyph: 'users-three', label: 'PHASE 3', title: '시범 운영', body: '부서별 시범 적용으로 쓰임새를 확인합니다.'},
+      {glyph: 'chart-line-up', label: 'PHASE 4', title: '확산·안정화', body: '전사 오픈 뒤 운영 인계까지 책임집니다.'},
+    ]}},
   {id: 'ribbon-process', slot: 'body', fitsHalf: false, name: '리본 프로세스', shape: '흐름·단계', purpose: '전체 업무 순서를 한 줄 리본으로 (표지형 프로세스)', slots: '단계 4~6', limits: '단계 이름 10자', fromDraft: 'ST-05·ST-12 성과관리 전체 흐름, 장 도입부 프로세스', reference: '3코스 「조직성과 관리 프로세스」 리본', height: 220,
     sample: {kind: 'ribbon-process', steps: [{icon: 'org-tree-soft', title: '성과조직·지표설정'}, {icon: 'goal-target', title: '목표·실적관리'}, {icon: 'quality-matte', title: '비계량·지시사항'}, {icon: 'bar-chart-soft', title: '평가결과 산출'}, {icon: 'portal-dashboard', title: '성과조회·환류'}]}},
   {id: 'ribbon-vertical', slot: 'body', fitsHalf: true, name: '세로 리본 프로세스', shape: '흐름·단계', purpose: '리본 프로세스를 세로로. 표·설명 장표의 왼편에 세워 전체 순서를 보여줄 때', slots: '단계 3~6 · 설명 선택', limits: '단계 이름 10자 · 설명 16자', fromDraft: 'ST-05·ST-12 성과관리 전체 흐름, 세로 단계 장표의 왼쪽 기둥', reference: '리본 프로세스 세로형', height: 520,
