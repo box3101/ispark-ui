@@ -160,6 +160,46 @@
    "id": "target-soft",
    "subject": "a round archery target with one arrow in the center, orange center ring",
    "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "db-stack-soft",
+   "subject": "a stack of three database cylinders",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "clipboard-star-soft",
+   "subject": "a clipboard checklist with check marks and a small orange star badge",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "doc-cubes-soft",
+   "subject": "a document sheet connected to two small stacked cubes by a flowing arrow",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "calendar-pencil-soft",
+   "subject": "a desk calendar with rings on top and a small orange pencil",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "target-bars-soft",
+   "subject": "a round target with an arrow in the center and small rising orange bars beside it",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "check-badge-soft",
+   "subject": "a round badge with a bold check mark",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "arrow-right-soft",
+   "subject": "a bold rightward arrow",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "server-timer-soft",
+   "subject": "a stack of server units with a small orange hourglass in front",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
   }
  ]
 }

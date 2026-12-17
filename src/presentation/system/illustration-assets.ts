@@ -98,6 +98,39 @@ const allIllustrationAssets = [
  {id:'lightbulb-soft',label:'아이디어 · 통찰',concept:'understanding',tags:['아이디어','통찰','제안','프로토타입'],file:'lightbulb-soft.webp'},
  {id:'compass-soft',label:'전략 방향',concept:'strategy',tags:['전략','방향','나침반','컨설팅'],file:'compass-soft.webp'},
  {id:'target-soft',label:'목표 달성',concept:'goal',tags:['목표','과녁','전략목표','KPI'],file:'target-soft.webp'},
+ // 반광 3차(2026-12-17) — 유광 개선 시험본이 클레이 느낌이라 반광으로 편입
+ {id:'db-stack-soft',label:'데이터 저장',concept:'data-migration',tags:['데이터','DB','저장','이관'],file:'db-stack-soft.webp'},
+ {id:'clipboard-star-soft',label:'품질 점검',concept:'quality',tags:['품질','점검','체크리스트','우수'],file:'clipboard-star-soft.webp'},
+ {id:'doc-cubes-soft',label:'업무 연계',concept:'workflow',tags:['업무','연계','흐름','모듈'],file:'doc-cubes-soft.webp'},
+ {id:'calendar-pencil-soft',label:'일정 수립',concept:'schedule',tags:['일정','계획','달력','작성'],file:'calendar-pencil-soft.webp'},
+ {id:'target-bars-soft',label:'성과 목표',concept:'performance',tags:['성과','목표','과녁','지표'],file:'target-bars-soft.webp'},
+ {id:'check-badge-soft',label:'확인 완료',concept:'verified',tags:['확인','완료','승인','검증'],file:'check-badge-soft.webp'},
+ {id:'arrow-right-soft',label:'다음 단계',concept:'next',tags:['다음','이행','전환','진행'],file:'arrow-right-soft.webp'},
+ {id:'server-timer-soft',label:'시스템 · 서버',concept:'platform',tags:['시스템','서버','기반','노후'],file:'server-timer-soft.webp'},
+ // 무광 1차 남색본(2026-12-16) 복원 — 진한 남색 무광. 원본: scratchpad icons/out (gen.py 기본 STYLE)
+ {id:'ai-assistant-navy',label:'AI 지원 (남색)',concept:'ai-assistant',tags:['AI','인공지능','자동화','무광'],file:'ai-assistant-navy.webp'},
+ {id:'analysis-search-navy',label:'분석 · 진단 (남색)',concept:'knowledge-search',tags:['분석','진단','현황','조회'],file:'analysis-search-navy.webp'},
+ {id:'collaboration-navy',label:'협업 · 합의 (남색)',concept:'organization',tags:['협업','합의','파트너','고객'],file:'collaboration-navy.webp'},
+ {id:'data-server-navy',label:'데이터 서버 (남색)',concept:'infrastructure',tags:['서버','DB','데이터','인프라'],file:'data-server-navy.webp'},
+ {id:'deliverable-docs-navy',label:'산출물 문서 (남색)',concept:'deliverable',tags:['산출물','문서','보고서','제출'],file:'deliverable-docs-navy.webp'},
+ {id:'evaluation-review-navy',label:'평가 · 심사 (남색)',concept:'evaluation-criteria',tags:['평가','심사','점수','다면평가'],file:'evaluation-review-navy.webp'},
+ {id:'goal-target-navy',label:'목표 달성 (남색)',concept:'goal',tags:['목표','달성','과녁','KPI'],file:'goal-target-navy.webp'},
+ {id:'growth-chart-navy',label:'성장 · 향상 (남색)',concept:'performance',tags:['성장','향상','개선','추이'],file:'growth-chart-navy.webp'},
+ {id:'insight-idea-navy',label:'아이디어 · 통찰 (남색)',concept:'understanding',tags:['아이디어','통찰','제안','이해'],file:'insight-idea-navy.webp'},
+ {id:'integration-puzzle-navy',label:'연계 · 통합 (남색)',concept:'integration',tags:['연계','통합','결합','호환'],file:'integration-puzzle-navy.webp'},
+ {id:'migration-transfer-navy',label:'데이터 이전 (남색)',concept:'data-migration',tags:['이관','이전','전환','마이그레이션'],file:'migration-transfer-navy.webp'},
+ {id:'milestone-calendar-navy',label:'일정 · 마일스톤 (남색)',concept:'schedule',tags:['일정','마일스톤','기한','오픈'],file:'milestone-calendar-navy.webp'},
+ {id:'operations-support-navy',label:'운영 지원 (남색)',concept:'operations-handover',tags:['운영','지원','헬프데스크','유지관리'],file:'operations-support-navy.webp'},
+ {id:'organization-chart-navy',label:'조직 체계 (남색)',concept:'organization',tags:['조직','체계','조직도','구성'],file:'organization-chart-navy.webp'},
+ {id:'people-navy',label:'인사·직무 (남색)',concept:'people',tags:['인사','직무','구성원','무광'],file:'people-navy.webp'},
+ {id:'portal-dashboard-navy',label:'포털 · 대시보드 (남색)',concept:'user-experience',tags:['포털','대시보드','화면','모니터링'],file:'portal-dashboard-navy.webp'},
+ {id:'quality-navy',label:'품질 검증 (남색)',concept:'quality',tags:['품질','검증','보증','무광'],file:'quality-navy.webp'},
+ {id:'roadmap-route-navy',label:'로드맵 · 경로 (남색)',concept:'next',tags:['로드맵','경로','단계','여정'],file:'roadmap-route-navy.webp'},
+ {id:'security-shield-navy',label:'보안 · 보호 (남색)',concept:'security',tags:['보안','보호','개인정보','권한'],file:'security-shield-navy.webp'},
+ {id:'standards-book-navy',label:'기준 · 표준 (남색)',concept:'evaluation-criteria',tags:['기준','표준','규정','매뉴얼'],file:'standards-book-navy.webp'},
+ {id:'strategy-compass-navy',label:'전략 방향 (남색)',concept:'strategy',tags:['전략','방향','나침반','추진'],file:'strategy-compass-navy.webp'},
+ {id:'system-settings-navy',label:'시스템 설정 (남색)',concept:'platform',tags:['시스템','설정','기능','구축'],file:'system-settings-navy.webp'},
+ {id:'training-cap-navy',label:'교육 · 역량 (남색)',concept:'training',tags:['교육','역량','학습','CDP'],file:'training-cap-navy.webp'},
  // 클린 세트(2026-12-17) — 파스텔 하늘색·무광, 포털 서비스 아이콘처럼 정돈된 느낌. 메타: icons/clean/generation.json
  {id:'doc-check-clean',label:'확인 완료 문서',concept:'verified',tags:['확인','승인','완료'],file:'doc-check-clean.webp'},
  {id:'gear-play-clean',label:'운영 실행',concept:'operation',tags:['운영','실행','가동'],file:'gear-play-clean.webp'},
@@ -115,17 +148,29 @@ const allIllustrationAssets = [
  {id:'award-clean',label:'인정 · 수상',concept:'award',tags:['수상','인증','최다'],file:'award-clean.webp'},
  {id:'building-clean',label:'기관 · 회사',concept:'institution',tags:['기관','회사','본사'],file:'building-clean.webp'},
  {id:'percent-badge-clean',label:'비율 · 달성률',concept:'rate',tags:['비율','달성률','충족률'],file:'percent-badge-clean.webp'},
+ {id:'org-tree-clean',label:'조직 구조',concept:'organization',tags:['조직','구조','계층'],file:'org-tree-clean.webp'},
+ {id:'clipboard-check-clean',label:'점검 목록',concept:'evaluation-criteria',tags:['점검','체크리스트','평가'],file:'clipboard-check-clean.webp'},
+ {id:'graduation-cap-clean',label:'교육 · 학습',concept:'training',tags:['교육','학습','역량'],file:'graduation-cap-clean.webp'},
+ {id:'headset-clean',label:'운영 지원 · 상담',concept:'support',tags:['지원','상담','헬프데스크'],file:'headset-clean.webp'},
+ {id:'cloud-clean',label:'클라우드',concept:'infrastructure',tags:['클라우드','업로드','인프라'],file:'cloud-clean.webp'},
+ {id:'handshake-clean',label:'협업 · 합의',concept:'operations-handover',tags:['협업','합의','파트너'],file:'handshake-clean.webp'},
+ {id:'puzzle-clean',label:'연계 · 통합',concept:'integration',tags:['연계','통합','결합'],file:'puzzle-clean.webp'},
+ {id:'flag-clean',label:'완주 · 오픈',concept:'milestone',tags:['완주','오픈','마일스톤'],file:'flag-clean.webp'},
+ {id:'hourglass-clean',label:'시간 · 기한',concept:'time-limit',tags:['시간','기한','일정'],file:'hourglass-clean.webp'},
+ {id:'compass-clean',label:'전략 방향',concept:'strategy',tags:['전략','방향','나침반'],file:'compass-clean.webp'},
+ {id:'folder-clean',label:'자료 · 산출물',concept:'deliverable',tags:['자료','폴더','산출물'],file:'folder-clean.webp'},
+ {id:'megaphone-clean',label:'공지 · 홍보',concept:'notice',tags:['공지','홍보','안내'],file:'megaphone-clean.webp'},
 ] as const
 const studioIcons = new Set<string>(['schedule','training','quality','performance-target','people','evaluation-criteria','calendar-notice','deliverable','analytics-review'])
 /** 무광 세트 폴더. 기존 유리·스튜디오 아이콘은 그대로 두고 무광본을 별도 id로 추가 */
-const matteIcons = new Set<string>(['people-matte','quality-matte','ai-assistant-matte','strategy-compass','standards-book','data-server','security-shield','insight-idea','milestone-calendar','goal-target','collaboration','organization-chart','growth-chart','system-settings','deliverable-docs','analysis-search','training-cap','portal-dashboard','roadmap-route','integration-puzzle','operations-support','evaluation-review','migration-transfer','walking-path-matte','award-ribbon-matte','chat-bubbles-matte','server-hourglass-matte','hourglass-matte','data-sync-matte','blueprint-pen-matte','dashboard-check-matte','people-network-matte','final-cutover-matte','calendar-matte','institution-matte','trophy-matte','headset-matte','finish-flag-matte','shield-lock-matte'])
+const matteIcons = new Set<string>(['ai-assistant-navy','analysis-search-navy','collaboration-navy','data-server-navy','deliverable-docs-navy','evaluation-review-navy','goal-target-navy','growth-chart-navy','insight-idea-navy','integration-puzzle-navy','migration-transfer-navy','milestone-calendar-navy','operations-support-navy','organization-chart-navy','people-navy','portal-dashboard-navy','quality-navy','roadmap-route-navy','security-shield-navy','standards-book-navy','strategy-compass-navy','system-settings-navy','training-cap-navy','people-matte','quality-matte','ai-assistant-matte','strategy-compass','standards-book','data-server','security-shield','insight-idea','milestone-calendar','goal-target','collaboration','organization-chart','growth-chart','system-settings','deliverable-docs','analysis-search','training-cap','portal-dashboard','roadmap-route','integration-puzzle','operations-support','evaluation-review','migration-transfer','walking-path-matte','award-ribbon-matte','chat-bubbles-matte','server-hourglass-matte','hourglass-matte','data-sync-matte','blueprint-pen-matte','dashboard-check-matte','people-network-matte','final-cutover-matte','calendar-matte','institution-matte','trophy-matte','headset-matte','finish-flag-matte','shield-lock-matte'])
 export type IllustrationSet='matte'|'soft'|'clean'|'studio'|'glass'
 /** 탭 분류: 유광(glass·studio) / 반광(soft) / 무광(matte) / 클린(clean) */
 export type IllustrationFinish='gloss'|'semi'|'matte'|'clean'
 export type Finish='all'|IllustrationFinish
 export const finishOf=(set:IllustrationSet):IllustrationFinish=>set==='matte'?'matte':set==='soft'?'semi':set==='clean'?'clean':'gloss'
-const softIcons = new Set<string>(['doc-search-soft','data-check-soft','monitor-gear-soft','cycle-coins-soft','doc-check-soft','gear-play-soft','lock-shield-soft','bar-chart-soft','team-soft','org-tree-soft','notepad-pen-soft','growth-arrow-soft','user-gear-soft','chart-flag-soft','cap-book-soft','user-star-soft','walking-path-soft','award-ribbon-soft','chat-bubbles-soft','server-hourglass-soft','hourglass-soft','data-sync-soft','blueprint-pen-soft','dashboard-check-soft','people-network-soft','final-cutover-soft','calendar-soft','institution-soft','trophy-soft','headset-soft','finish-flag-soft','lightbulb-soft','compass-soft','target-soft'])
-const cleanIcons = new Set<string>(['doc-check-clean','gear-play-clean','lock-shield-clean','data-check-clean','monitor-gear-clean','growth-bars-clean','team-clean','calendar-clean','target-clean','lightbulb-clean','chat-clean','doc-search-clean','lightning-clean','award-clean','building-clean','percent-badge-clean'])
+const softIcons = new Set<string>(['db-stack-soft','clipboard-star-soft','doc-cubes-soft','calendar-pencil-soft','target-bars-soft','check-badge-soft','arrow-right-soft','server-timer-soft','doc-search-soft','data-check-soft','monitor-gear-soft','cycle-coins-soft','doc-check-soft','gear-play-soft','lock-shield-soft','bar-chart-soft','team-soft','org-tree-soft','notepad-pen-soft','growth-arrow-soft','user-gear-soft','chart-flag-soft','cap-book-soft','user-star-soft','walking-path-soft','award-ribbon-soft','chat-bubbles-soft','server-hourglass-soft','hourglass-soft','data-sync-soft','blueprint-pen-soft','dashboard-check-soft','people-network-soft','final-cutover-soft','calendar-soft','institution-soft','trophy-soft','headset-soft','finish-flag-soft','lightbulb-soft','compass-soft','target-soft'])
+const cleanIcons = new Set<string>(['org-tree-clean','clipboard-check-clean','graduation-cap-clean','headset-clean','cloud-clean','handshake-clean','puzzle-clean','flag-clean','hourglass-clean','compass-clean','folder-clean','megaphone-clean','doc-check-clean','gear-play-clean','lock-shield-clean','data-check-clean','monitor-gear-clean','growth-bars-clean','team-clean','calendar-clean','target-clean','lightbulb-clean','chat-clean','doc-search-clean','lightning-clean','award-clean','building-clean','percent-badge-clean'])
 export const illustrationAssets = allIllustrationAssets.map(asset => ({
   ...asset,
   set: (cleanIcons.has(asset.id) ? 'clean' : softIcons.has(asset.id) ? 'soft' : matteIcons.has(asset.id) ? 'matte' : studioIcons.has(asset.id) ? 'studio' : 'glass') as IllustrationSet,

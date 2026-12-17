@@ -80,6 +80,7 @@ export const proposalIcons: ProposalConcept[] = [
   { key: 'milestone', label: '완주·오픈', glyph: 'flag-banner', tone: 'orange', terms: ['완주', '오픈', '개통', '마일스톤'] },
   { key: 'operation', label: '운영 실행', glyph: 'gear-six', tone: 'orange', terms: ['운영', '실행', '가동', '설정'] },
   { key: 'speed', label: '신속·즉시', glyph: 'lightning', tone: 'orange', terms: ['신속', '즉시', '빠른', '자동'] },
+  { key: 'notice', label: '공지·홍보', glyph: 'megaphone', tone: 'orange', terms: ['공지', '홍보', '안내', '알림'] },
   { key: 'rate', label: '비율·달성률', glyph: 'percent', tone: 'blue', terms: ['비율', '달성률', '%', '충족률'] },
 ]
 

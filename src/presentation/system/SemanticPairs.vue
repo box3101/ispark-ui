@@ -17,8 +17,7 @@ const counts=computed(()=>({all:all.length,gloss:gloss.length,semi:extra.filter(
 </script>
 <template>
  <div :style="themeVariables" class="pairs">
-  <h1>의미별 아이콘 대응표</h1>
-  <p>같은 의미(concept)를 왼쪽은 SVG 아이콘, 오른쪽은 입체 아이콘으로 보여 줍니다. 장표에서는 의미 이름으로 고르고 표현만 바꿉니다. · 의미 {{proposalIcons.length}}종</p>
+  <header class="asset-head"><h1>아이콘 보기</h1><p>같은 의미의 SVG 아이콘과 입체 아이콘을 나란히 보고, 장표에 쓸 질감을 고릅니다.</p></header>
   <AssetSetTabs v-model="tab" :counts="counts" />
   <div class="pairs__grid">
    <article v-for="c in cards" :key="c.finish+c.key">
@@ -29,10 +28,12 @@ const counts=computed(()=>({all:all.length,gloss:gloss.length,semi:extra.filter(
  </div>
 </template>
 <style scoped>
-.pairs{padding:28px;background:#f5f8fb;color:#092e49;font-family:Pretendard Variable,Pretendard,sans-serif}
+.pairs{padding:32px;min-height:100vh;box-sizing:border-box;background:#f5f8fb;color:#092e49;font-family:Pretendard Variable,Pretendard,sans-serif}
 .pairs__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}
 .pairs article{background:white;border:1px solid #dfedf6;border-radius:10px;padding:15px}
 .pairs__icons{display:flex;align-items:center;justify-content:center;gap:12px}
+/* 머리말 — 아이콘 검색 및 다운로드와 같은 규격 */
+.asset-head{margin-bottom:20px}.asset-head h1{margin:0 0 8px;font-size:32px;font-weight:800;line-height:1.3;color:#092e49}.asset-head p{margin:0;font-size:16px;color:#52647d}
 .pairs h2{font-size:18px}
 .pairs code{font-size:12px}
 </style>

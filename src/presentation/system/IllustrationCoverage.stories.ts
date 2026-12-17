@@ -6,4 +6,4 @@ import {themeVariables} from './tokens'
 const meta={title:'Presentation/Asset Library',parameters:{layout:'fullscreen'},tags:['!autodocs']} satisfies Meta
 export default meta
 type Story=StoryObj<typeof meta>
-export const SemanticPairs:Story={name:'의미별 아이콘 대응표 · SVG와 입체',render:()=>({components:{SemanticPairsTable},template:'<SemanticPairsTable/>'})}
+export const SemanticPairs:Story={name:'아이콘 보기',render:()=>({components:{SemanticPairsTable},template:'<SemanticPairsTable/>'})}

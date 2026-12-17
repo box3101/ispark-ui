@@ -70,6 +70,66 @@
   {
    "id": "percent-badge-clean",
    "subject": "a round scalloped badge coin with a percent symbol"
+  },
+  {
+   "id": "org-tree-clean",
+   "subject": "an organization chart of four connected boxes, one on top and three below",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "clipboard-check-clean",
+   "subject": "a clipboard with a checklist of three lines and check marks",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "graduation-cap-clean",
+   "subject": "a graduation cap resting on a closed book",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "headset-clean",
+   "subject": "a customer support headset with a microphone",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "cloud-clean",
+   "subject": "a soft rounded cloud with a small upward arrow",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "handshake-clean",
+   "subject": "two hands in a handshake",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "puzzle-clean",
+   "subject": "two puzzle pieces fitting together",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "flag-clean",
+   "subject": "a flag on a pole planted on a small round hill",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "hourglass-clean",
+   "subject": "an hourglass with sand flowing down",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "compass-clean",
+   "subject": "a navigation compass with a needle pointing to the upper right",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "folder-clean",
+   "subject": "an open file folder with a few documents inside",
+   "added": "2026-12-17 (2차)"
+  },
+  {
+   "id": "megaphone-clean",
+   "subject": "a megaphone announcement speaker",
+   "added": "2026-12-17 (2차)"
   }
  ]
 }
