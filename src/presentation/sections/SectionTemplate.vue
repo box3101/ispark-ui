@@ -107,13 +107,13 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
   <!-- ───── 곡선 단계 흐름 ───── -->
   <div v-if="data.kind === 'step-flow'" class="sk sk-steps" :style="{'--n': data.steps.length}">
     <svg class="sk-steps__wave" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient :id="`${uid}-wave`" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sk-accent)" /><stop offset=".5" style="stop-color:var(--sk-secondary)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient></defs>
+      <defs><linearGradient :id="`${uid}-wave`" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sk-secondary)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient></defs>
       <path d="M-10,100 C160,30 330,30 500,80 S830,140 1010,50" fill="none" :stroke="g('wave')" stroke-width="16" stroke-linecap="round" opacity=".22" />
       <path d="M-10,100 C160,30 330,30 500,80 S830,140 1010,50" fill="none" :stroke="g('wave')" stroke-width="5" stroke-linecap="round" />
     </svg>
     <article v-for="(s, i) in data.steps" :key="i" class="sk-steps__item">
       <span class="disc disc--l"><PartIcon :name="s.icon" :size="76" /></span>
-      <span class="pill" :class="{'pill--accent': i === data.steps.length - 1}">{{ num(i) }}</span>
+      <span class="pill pill--accent">{{ num(i) }}</span>
       <h3>{{ s.title }}</h3>
       <p>{{ s.body }}</p>
     </article>
@@ -144,7 +144,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
     <article v-for="(c, i) in data.cards" :key="i" class="card">
       <span class="sk-cards__glow" aria-hidden="true" />
       <span class="disc disc--l"><PartIcon :name="c.icon" :size="72" /></span>
-      <span class="pill">{{ num(i) }}</span>
+      <span class="pill pill--accent">{{ num(i) }}</span>
       <h3>{{ c.title }}</h3>
       <p>{{ c.body }}</p>
     </article>
@@ -818,9 +818,11 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 <style scoped>
 /* ───── 공통 시각 언어 ───── */
 .sk{position:relative;word-break:keep-all;color:var(--sk-ink);font-family:var(--presentation-font,'Pretendard Variable',Pretendard,sans-serif);
-  --g-hero:linear-gradient(135deg,var(--sk-deep) 0%,var(--sk-primary) 62%,color-mix(in srgb,var(--sk-primary) 65%,var(--sk-secondary)) 100%);
+  --g-hero:var(--sk-hero,linear-gradient(135deg,var(--sk-deep) 0%,var(--sk-primary) 62%,color-mix(in srgb,var(--sk-primary) 65%,var(--sk-secondary)) 100%));
   --g-soft:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--sk-surface) 75%,white) 100%);
   --g-pill:linear-gradient(135deg,var(--sk-primary),color-mix(in srgb,var(--sk-primary) 55%,var(--sk-secondary)));
+  /* 표 머리줄: 메인 + 보조 (알약과 같은 조합). 백업 — 2026-12-17 이전에는 var(--g-hero) (진한 배경 → 메인) */
+  --g-th:var(--g-pill);
   --g-accent:linear-gradient(135deg,var(--sk-accent),color-mix(in srgb,var(--sk-accent) 70%,var(--sk-accent-2,#ffd27a)));
   --shadow:0 14px 28px -16px color-mix(in srgb,var(--sk-deep) 55%,transparent),0 2px 6px -2px color-mix(in srgb,var(--sk-deep) 12%,transparent);
   --edge:1px solid color-mix(in srgb,var(--sk-primary) 13%,white)}
@@ -855,8 +857,10 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-compare__head,.sk-compare__row{display:grid;grid-template-columns:150px 1fr 44px 1fr;align-items:center;gap:12px}
 .sk-compare__label{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--sk-primary)}
 .sk-compare__asis,.sk-compare__tobe{display:flex;align-items:center;padding:16px 18px;font-size:16px;line-height:1.45}
-.sk-compare__asis{background:linear-gradient(180deg,#fff,#f6f7f9);color:var(--sk-muted);border-style:dashed}
+.sk-compare__asis{background:linear-gradient(180deg,#fff,#f6f7f9);color:var(--sk-muted)}
 .sk-compare__tobe{font-weight:700}
+.sk-compare__tobe.hero{background:var(--sk-tobe-bg,var(--g-hero))!important}
+.sk-compare__tobe .check{background:var(--sk-tobe-check,var(--g-accent))}
 
 /* ───── numbered-rows ───── */
 .sk-rows{display:grid;gap:12px}
@@ -864,7 +868,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-rows__num{display:grid;place-items:center;background:var(--g-accent);color:#fff;font-size:28px;font-weight:800;letter-spacing:-.03em}
 .sk-rows__num.alt{background:var(--g-pill)}
 .sk-rows__title{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-surface) 90%,white),transparent)}
-.sk-rows__title h3{color:var(--sk-primary)}
+.sk-rows__title h3{color:var(--sk-ink)}
 .sk-rows ul{align-self:center;margin:0;padding:12px 20px 12px 4px;list-style:none;display:grid;gap:6px;font-size:15.5px;line-height:1.45}
 .sk-rows li{display:flex;gap:10px}
 .sk-rows li::before{content:'';flex:none;width:9px;height:9px;margin-top:6px;border-radius:50%;background:var(--g-accent)}
@@ -878,10 +882,10 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 
 /* ───── big-metrics ───── */
 .sk-metrics{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px}
-.sk-metrics article{display:flex;align-items:center;gap:16px;padding:20px 22px}
-.sk-metrics__value{font-size:20px;font-weight:800;color:var(--sk-primary)}
-.sk-metrics__value b{font-size:58px;line-height:1;letter-spacing:-.04em;margin-right:4px;background:var(--g-accent);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sk-metrics__label{margin-top:6px!important;font-size:15px;color:var(--sk-muted)}
+.sk-metrics article{display:flex;align-items:center;gap:16px;padding:20px 22px;background:var(--sk-metric-bg,var(--g-soft))}
+.sk-metrics__value{font-size:20px;font-weight:800;color:var(--sk-metric-unit,var(--sk-primary))}
+.sk-metrics__value b{font-size:58px;line-height:1;letter-spacing:-.04em;margin-right:4px;background:var(--sk-metric-num,var(--g-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-metrics__label{margin-top:6px!important;font-size:15px;color:var(--sk-metric-label,var(--sk-muted))}
 
 /* ───── swimlane ───── */
 .sk-lanes{display:grid;gap:12px}
@@ -930,7 +934,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .tbl td{padding:11px 16px;line-height:1.45;border-top:1px solid color-mix(in srgb,var(--sk-line) 70%,white)}
 .tbl tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sk-surface) 55%,white)}
 .tbl__first{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--sk-ink)}
-.tbl--hero thead th{background:var(--g-hero);color:#fff}
+.tbl--hero thead th{background:var(--g-th);color:#fff}
 .tbl--hero td:first-child{width:30%}
 .tbl--dark thead th{background:linear-gradient(180deg,color-mix(in srgb,var(--sk-ink) 88%,white),var(--sk-ink));color:#fff}
 .tbl--dark td:first-child{font-weight:800;width:38%}
@@ -940,10 +944,10 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .tbl--compare th,.tbl--compare td{text-align:center}
 .tbl--compare th:first-child,.tbl--compare td:first-child{text-align:left;width:22%;font-weight:800}
 .tbl--compare thead th{background:color-mix(in srgb,var(--sk-surface) 80%,white);color:var(--sk-muted)}
-.tbl--compare thead th.pick{background:var(--g-hero);color:#fff;font-size:15px}
+.tbl--compare thead th.pick{background:var(--g-th);color:#fff;font-size:15px}
 .tbl--compare td.pick{background:color-mix(in srgb,var(--sk-primary) 9%,white)!important;color:var(--sk-primary);font-weight:800}
 .tbl--compare .pill{margin-right:8px;height:20px;font-size:11px;display:inline-grid}
-.tbl--matrix thead th{background:var(--g-hero);color:#fff;text-align:center}
+.tbl--matrix thead th{background:var(--g-th);color:#fff;text-align:center}
 .tbl--matrix thead th:first-child{text-align:left}
 .tbl--matrix tbody th{text-align:left;padding:10px 16px;font-size:15px;border-top:1px solid color-mix(in srgb,var(--sk-line) 70%,white);width:28%}
 .tbl--matrix td{text-align:center}
@@ -955,7 +959,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .tbl__legend span{display:flex;align-items:center;gap:6px}
 .tbl__legend .mk{width:12px;height:12px}
 .tbl--grouped thead th{background:color-mix(in srgb,var(--sk-surface) 80%,white);color:var(--sk-primary)}
-.tbl--grouped tbody th{width:15%;padding:10px 14px;background:var(--g-hero);color:#fff;font-size:15px;vertical-align:middle;text-align:center}
+.tbl--grouped tbody th{width:15%;padding:10px 14px;background:var(--g-th);color:#fff;font-size:15px;vertical-align:middle;text-align:center}
 .tbl--grouped tbody.alt th{background:var(--g-accent)}
 .tbl--grouped tbody tr:nth-child(even) td{background:transparent}
 .tbl--grouped tbody.alt td{background:color-mix(in srgb,var(--sk-surface) 55%,white)}
@@ -972,7 +976,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-fan__branch b{flex:none;min-width:90px;font-size:16px}
 .sk-fan__body{color:var(--sk-muted)}
 .sk-fan__branch.hero .sk-fan__body{color:rgba(255,255,255,.88)}
-.sk-fan__note{display:flex;flex-direction:column;gap:6px;margin-left:16px;padding:16px;border-radius:16px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sk-surface) 70%,white) 0 8px,#fff 8px 16px);border:1.5px dashed var(--sk-secondary)}
+.sk-fan__note{display:flex;flex-direction:column;gap:6px;margin-left:16px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--sk-surface) 60%,white);border:1.5px dashed var(--sk-secondary)}
 .sk-fan__note b{color:var(--sk-primary);font-size:16px}
 .sk-fan__note p{font-size:14px;line-height:1.5}
 
@@ -1223,8 +1227,8 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-dense__rh{display:grid;place-items:center;padding:8px 6px;border-radius:10px;background:color-mix(in srgb,var(--sk-primary) 15%,white);color:var(--sk-deep);font-size:14px;font-weight:800;text-align:center}
 .sk-dense__c{display:flex;align-items:center;padding:8px 12px;border-radius:8px;background:#fff;border:1px solid color-mix(in srgb,var(--sk-primary) 11%,white);font-size:13.5px;line-height:1.4;color:var(--sk-ink)}
 .sk-dense__c.n{justify-content:center;font-weight:800;color:var(--sk-primary)}
-.sk-dense__rh.tot{background:var(--g-hero);color:#fff}
-.sk-dense__c.tot{background:color-mix(in srgb,var(--sk-surface) 70%,white);border-color:color-mix(in srgb,var(--sk-primary) 22%,white);font-weight:800;color:var(--sk-deep)}
+.sk-dense__rh.tot{background:var(--sk-accent);color:#fff}
+.sk-dense__c.tot{background:color-mix(in srgb,var(--sk-accent) 9%,white);border-color:color-mix(in srgb,var(--sk-accent) 24%,white);font-weight:800;color:var(--sk-ink)}
 
 /* ───── cycle-ring ───── */
 .sk-cyc{display:grid;grid-template-columns:1fr 330px 1fr;grid-template-rows:1fr 1fr;gap:20px 36px;height:360px}
@@ -1471,7 +1475,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-kw__head,.sk-kw__row{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;gap:0}
 .sk-kw__head .tag{justify-self:center}
 .sk-kw__before,.sk-kw__after{display:flex;align-items:center;padding:13px 18px;font-size:15px}
-.sk-kw__before{background:linear-gradient(180deg,#fff,#f6f7f9);color:var(--sk-muted);border-style:dashed}
+.sk-kw__before{background:linear-gradient(180deg,#fff,#f6f7f9);color:var(--sk-muted)}
 .sk-kw__after{font-weight:700}
 .sk-kw__key{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;position:relative}
 .sk-kw__key i{flex:1;height:2px;background:linear-gradient(90deg,var(--sk-line),var(--sk-secondary))}
@@ -1523,7 +1527,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-cq__card p{font-size:13.5px;line-height:1.45;color:var(--sk-muted);margin-top:3px!important}
 
 /* ───── raci ───── */
-.tbl--raci thead th{background:var(--g-hero);color:#fff;text-align:center}
+.tbl--raci thead th{background:var(--g-th);color:#fff;text-align:center}
 .tbl--raci thead th:first-child{text-align:left}
 .tbl--raci tbody th{text-align:left;padding:10px 16px;font-size:15px;border-top:1px solid color-mix(in srgb,var(--sk-line) 70%,white);width:30%}
 .tbl--raci td{text-align:center}
@@ -1592,4 +1596,6 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
   .sk-quote p{font-size:18px}
   .sk-conv__pair{grid-template-columns:1fr 40px 1fr}
 }
+/* 그라데이션 카드의 테두리 자리에 그라데이션 반대쪽 끝이 비쳐 보이지 않게 (테두리까지 그라데이션을 한 장으로) */
+.sk .card,.sk .hero{background-origin:border-box!important}
 </style>

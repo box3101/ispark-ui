@@ -15,21 +15,37 @@ export const sectionShapes: SectionShape[] = ['흐름·단계', '비교·전후'
 
 export interface SectionTheme { name: string; primary: string; secondary: string; accent: string; ink: string; muted: string; surface: string; line: string; deep: string
   /** 아이콘 색 버전 (icons/themed/<icons>). 없으면 기본 파랑 */
-  icons?: 'green' | 'orange' | 'sunset' | 'teal' | 'navy' | 'lavender'
+  icons?: 'green' | 'orange' | 'teal' | 'navy' | 'lavender'
   /** 강조 그라데이션의 밝은 쪽 (없으면 기본 노랑 #ffd27a) */
-  accent2?: string }
+  accent2?: string
+  /** 큰 숫자 카드를 진한 바탕으로 (숫자는 포인트 색) */
+  darkMetrics?: boolean
+  /** 진한 카드 그라데이션 방향을 메인(밝은 쪽, 왼쪽 위) → 진한 배경(오른쪽 아래)으로 */
+  heroLight?: boolean
+  /** 현재→목표 대비의 목표 칸을 포인트 색 바탕으로, 체크는 메인 색으로 */
+  tobeAccent?: boolean }
 export const sectionThemes: SectionTheme[] = [
-  {name: '파랑 · 제주 바다', primary: '#1F5FC4', secondary: '#58A3E8', accent: '#F07F2A', ink: '#122B49', muted: '#5B6E82', surface: '#EEF5FD', line: '#D3E3F4', deep: '#0F2E5C'},
-  {name: '초록 · 숲', primary: '#1E8A5E', secondary: '#5CC48F', accent: '#F2A93B', ink: '#12322A', muted: '#5A6E66', surface: '#EDF8F2', line: '#D0EADD', deep: '#0E3B2C', icons: 'green'},
-  {name: '주황 · 노을', primary: '#E2662B', secondary: '#F6A266', accent: '#2F5FBF', accent2: '#7FA8EA', ink: '#3A1F12', muted: '#76604F', surface: '#FEF3EB', line: '#F6DCCB', deep: '#6B2A10', icons: 'sunset'},
-  {name: '주황 · 차콜', primary: '#E27A26', secondary: '#F3A766', accent: '#2F3337', accent2: '#5C6268', ink: '#1F2326', muted: '#666B70', surface: '#FDF0E4', line: '#F2DECB', deep: '#2F3337', icons: 'orange'},
-  {name: '청록 · 바다', primary: '#0F8B8D', secondary: '#4CC9C0', accent: '#F07F2A', ink: '#0E3134', muted: '#577073', surface: '#EAF7F6', line: '#CBE9E6', deep: '#0A3D40', icons: 'teal'},
-  {name: '남색 · 공공', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#E0711C', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
-  {name: '회색 · 라벤더', primary: '#6B5BB8', secondary: '#A598E6', accent: '#F08A5D', ink: '#25233D', muted: '#666479', surface: '#F3F1FB', line: '#DEDAF2', deep: '#2E2660', icons: 'lavender'},
+  {name: '파랑', primary: '#1F5FC4', secondary: '#58A3E8', accent: '#F07F2A', ink: '#122B49', muted: '#5B6E82', surface: '#EEF5FD', line: '#D3E3F4', deep: '#0F2E5C'},
+  // 백업 (2026-12-17, 초록·차콜 참고 이미지 색 뽑기 전):
+  // {name: '초록', primary: '#40BA72', secondary: '#195C42', accent: '#40BA72', accent2: '#8BDDA9', ink: '#000000', muted: '#5A6B63', surface: '#EEF8F2', line: '#D2EBDC', deep: '#0F3B2A', icons: 'green'},
+  {name: '초록', primary: '#5FBA43', secondary: '#4FA238', accent: '#343D42', accent2: '#6B7A74', ink: '#1F2528', muted: '#66706F', surface: '#F0F2F2', line: '#DDE3E3', deep: '#3D8A2B', icons: 'green', tobeAccent: true},
+  // 백업 (2026-12-17, 하늘색 바꾸기 전): accent: '#3D7CC9', accent2: '#A8CBEF'
+  {name: '남색/하늘', primary: '#17377A', secondary: '#6C9CD6', accent: '#2E9BE6', accent2: '#8FD3F7', ink: '#0F1E3D', muted: '#5A6880', surface: '#EEF4FB', line: '#D4E1F1', deep: '#0D2352', icons: 'navy'},
+  {name: '주황/차콜', primary: '#F2994A', secondary: '#F8BE85', accent: '#2E3135', accent2: '#55595F', ink: '#1F2326', muted: '#6B6F74', surface: '#F3F4F5', line: '#E0E2E5', deep: '#C8611F', icons: 'orange', heroLight: true, tobeAccent: true},
+  // 백업 (2026-12-17, Miri 화살표 색 뽑기 전):
+  // {name: '청록 · 바다', primary: '#0F8F7E', secondary: '#3ED6BE', accent: '#18B89C', accent2: '#5EE6CD', ink: '#0B1A22', muted: '#56707A', surface: '#ECF8F6', line: '#CDEBE6', deep: '#0B1F27', icons: 'teal', darkMetrics: true},
+  {name: '청록', primary: '#34CDBE', secondary: '#1FB0A1', accent: '#023C46', accent2: '#0A5F66', ink: '#07101F', muted: '#56707A', surface: '#ECF8F6', line: '#CDEBE6', deep: '#061226', icons: 'teal', darkMetrics: true},
+  // 백업 (2026-12-17, 포인트 노랑으로 바꾸기 전):
+  // {name: '남색(공공)', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#E0711C', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
+  {name: '남색(공공)', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#FDBF02', accent2: '#FFD95A', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
+  {name: '라벤더', primary: '#6B5BB8', secondary: '#A598E6', accent: '#F08A5D', ink: '#25233D', muted: '#666479', surface: '#F3F1FB', line: '#DEDAF2', deep: '#2E2660', icons: 'lavender'},
 ]
 export const themeStyle = (t: SectionTheme) => ({
   '--sk-primary': t.primary, '--sk-secondary': t.secondary, '--sk-accent': t.accent, '--sk-ink': t.ink,
   '--sk-muted': t.muted, '--sk-surface': t.surface, '--sk-line': t.line, '--sk-deep': t.deep, ...(t.accent2 ? {'--sk-accent-2': t.accent2} : {}),
+  ...(t.heroLight ? {'--sk-hero': `linear-gradient(135deg, ${t.primary} 0%, color-mix(in srgb, ${t.primary} 50%, ${t.deep}) 55%, ${t.deep} 100%)`} : {}),
+  ...(t.tobeAccent ? {'--sk-tobe-bg': `linear-gradient(135deg, ${t.accent}, ${t.accent2 ?? t.accent})`, '--sk-tobe-check': `linear-gradient(135deg, ${t.primary}, ${t.deep})`} : {}),
+  ...(t.darkMetrics ? {'--sk-metric-bg': `linear-gradient(135deg, ${t.deep}, color-mix(in srgb, ${t.deep} 82%, ${t.primary}))`, '--sk-metric-unit': t.primary, '--sk-metric-num': `linear-gradient(135deg, ${t.primary}, color-mix(in srgb, ${t.primary} 60%, white))`, '--sk-metric-label': 'rgba(255,255,255,.74)'} : {}),
 })
 
 type Icon = IllustrationId

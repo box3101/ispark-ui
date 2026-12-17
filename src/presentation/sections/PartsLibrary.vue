@@ -13,15 +13,24 @@ const recent = new Set(['swot', 'nested-scope', 'venn', 'kpi-tiles', 'quadrant',
   'closing-check', 'closing-split', 'closing-formula', 'closing-arrow', 'closing-stats',
   'ribbon-vertical', 'arrow-stack', 'ribbon-steps',
   'loop-band', 'hub-base', 'layer-architecture', 'issue-goal', 'needs-split', 'step-header-cards', 'measure-cards', 'table-dense', 'cycle-ring', 'value-circles', 'photo-cards', 'stair-blocks'])
-const entries = computed(() => sectionCatalog.filter(e => e.slot === props.part && (shape.value === '전체' || (shape.value === '새로 추가' ? recent.has(e.id) : e.shape === shape.value))))
+const filtered = computed(() => sectionCatalog.filter(e => e.slot === props.part && (shape.value === '전체' || (shape.value === '새로 추가' ? recent.has(e.id) : e.shape === shape.value))))
+/** 기본 색(파랑)은 모든 파츠, 다른 색은 형식별 대표 1개씩만 맛보기로 */
+const preview = computed(() => themeIndex.value !== 0 && props.part === 'body')
+const entries = computed(() => preview.value ? filtered.value.filter((e, i, a) => a.findIndex(x => x.shape === e.shape) === i) : filtered.value)
+const zoomed = ref<typeof sectionCatalog[number]>()
+const vw = ref(1600), vh = ref(900)
+const zoomScale = computed(() => zoomed.value ? Math.min(1, (vw.value - 160) / (W + BLEED * 2), (vh.value - 170) / (zoomed.value.height + BLEED * 2)) : 1)
+const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') zoomed.value = undefined }
+const onResize = () => { vw.value = window.innerWidth; vh.value = window.innerHeight }
 const usedShapes = computed(() => sectionShapes.filter(s => sectionCatalog.some(e => e.slot === 'body' && e.shape === s)))
-const W = 944, COLS = 3, GAP = 20, PAD = 36
+/** BLEED: 파츠 둘레 여유 — 그림자·테두리·튀어나온 장식이 잘리지 않게 */
+const W = 944, COLS = 3, GAP = 20, PAD = 36, BLEED = 24
 const grid = ref<HTMLElement>()
 const gridW = ref(1400)
 let ro: ResizeObserver | undefined
-onMounted(() => { ro = new ResizeObserver(([e]) => { gridW.value = e.contentRect.width }); if (grid.value) ro.observe(grid.value) })
-onBeforeUnmount(() => ro?.disconnect())
-const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / COLS - PAD) / W))
+onMounted(() => { onResize(); window.addEventListener('resize', onResize); window.addEventListener('keydown', onKey); ro = new ResizeObserver(([e]) => { gridW.value = e.contentRect.width }); if (grid.value) ro.observe(grid.value) })
+onBeforeUnmount(() => { ro?.disconnect(); window.removeEventListener('resize', onResize); window.removeEventListener('keydown', onKey) })
+const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / COLS - PAD) / (W + BLEED * 2)))
 </script>
 
 <template>
@@ -41,6 +50,7 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
         </button>
       </div>
     </div>
+    <p v-if="preview" class="pl__note">색 맛보기 — 형식별 대표 파츠 {{ entries.length }}개만 보여 줍니다. 전체 파츠는 <button type="button" @click="themeIndex = 0">파랑</button>에서 볼 수 있습니다.</p>
 
 <div v-if="part === 'title'" class="pl__list">
       <article v-for="v in titleVariants" :key="v.id" class="pl__card pl__card--title">
@@ -55,16 +65,33 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
 
     <div v-else ref="grid" class="pl__grid">
       <article v-for="e in entries" :key="e.id" class="pl__card">
-        <div class="pl__stage" :style="{width: W * scale + 'px', height: e.height * scale + 'px'}">
-          <div class="pl__inner" :style="{width: W + 'px', height: e.height + 'px', transform: `scale(${scale})`}">
-            <SectionTemplate :data="e.sample" />
+        <button type="button" class="pl__frame" :aria-label="`${e.name} 크게 보기`" @click="zoomed = e">
+          <div class="pl__stage" :style="{width: (W + BLEED * 2) * scale + 'px', height: (e.height + BLEED * 2) * scale + 'px'}">
+            <div class="pl__inner" :style="{left: BLEED * scale + 'px', top: BLEED * scale + 'px', width: W + 'px', height: e.height + 'px', transform: `scale(${scale})`}">
+              <SectionTemplate :data="e.sample" />
+            </div>
           </div>
-        </div>
+        </button>
         <div class="pl__meta">
           <p class="pl__shape">{{ e.shape }}<span v-if="e.fitsHalf"> · 반쪽 칸 가능</span></p>
           <h2>{{ e.name }} <code>{{ e.id }}</code></h2>
         </div>
       </article>
+    </div>
+
+    <div v-if="zoomed" class="pl__modal" role="dialog" aria-modal="true" :aria-label="zoomed.name" @click.self="zoomed = undefined">
+      <div class="pl__modal-box">
+        <header class="pl__modal-head">
+          <p class="pl__shape">{{ zoomed.shape }}</p>
+          <h2>{{ zoomed.name }} <code>{{ zoomed.id }}</code></h2>
+          <button type="button" class="pl__close" aria-label="닫기" @click="zoomed = undefined">✕</button>
+        </header>
+        <div class="pl__stage pl__stage--zoom" :style="{width: (W + BLEED * 2) * zoomScale + 'px', height: (zoomed.height + BLEED * 2) * zoomScale + 'px'}">
+          <div class="pl__inner" :style="{left: BLEED * zoomScale + 'px', top: BLEED * zoomScale + 'px', width: W + 'px', height: zoomed.height + 'px', transform: `scale(${zoomScale})`}">
+            <SectionTemplate :data="zoomed.sample" />
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -85,8 +112,20 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
 .pl__colors button.on{border-color:#092e49;box-shadow:0 0 0 1px #092e49;font-weight:700}
 .pl__list{display:grid;gap:18px;max-width:1040px}
 .pl__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pl__card{background:#fff;border:1px solid #dbe6ee;border-radius:12px;overflow:hidden}
-.pl__stage{margin:18px 18px 6px;overflow:hidden;position:relative}
+.pl__card{background:#fff;border:1px solid #dbe6ee;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pl__frame{flex:1;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:zoom-in}
+.pl__frame:focus-visible{outline:2px solid #092e49;outline-offset:-4px;border-radius:10px}
+.pl__note{margin:-8px 0 18px;font-size:14px;color:#52647d}
+.pl__note button{padding:0;border:0;background:none;font:inherit;font-weight:700;color:#092e49;text-decoration:underline;cursor:pointer}
+.pl__modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(9,22,38,.55);padding:24px}
+.pl__modal-box{background:#fff;border-radius:16px;padding:20px 28px 28px;box-shadow:0 24px 60px rgba(9,22,38,.3);max-width:100%;max-height:100%;overflow:auto}
+.pl__modal-head{position:relative;padding-right:48px;margin-bottom:12px}
+.pl__modal-head h2{margin:4px 0 0;font-size:20px}
+.pl__modal-head code{font-size:12px;color:#52647d;background:#f0f4f7;padding:2px 6px;border-radius:4px;font-weight:400}
+.pl__close{position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;border:1px solid #d6e2ea;background:#fff;color:#092e49;font-size:16px;cursor:pointer}
+.pl__close:hover{background:#f0f4f7}
+.pl__stage--zoom{margin:0}
+.pl__stage{margin:10px 10px 0;overflow:hidden;position:relative}
 .pl__stage--title{margin:28px 36px 8px}
 .pl__inner{transform-origin:top left;position:absolute;left:0;top:0;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
 .pl__meta{padding:6px 20px 18px}
