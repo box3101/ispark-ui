@@ -9,9 +9,12 @@ import {SemanticIcon} from './components'
 import {illustrationAssets,illustrationUrl,illustrationCoverage,finishOf,type Finish} from './illustration-assets'
 import './system.css'
 const query=ref(''),surface=ref('checker'),tab=ref<Finish>('all')
-const setLabel={gloss:'유광',semi:'반광',matte:'무광'} as const
-const counts=computed(()=>({all:illustrationAssets.length,...Object.fromEntries((['gloss','semi','matte'] as const).map(f=>[f,illustrationAssets.filter(a=>finishOf(a.set)===f).length]))}) as Record<Finish,number>)
-const matches=computed(()=>illustrationAssets.filter(a=>(tab.value==='all'||finishOf(a.set)===tab.value)&&[a.id,a.label,a.concept,...a.tags].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())))
+const setLabel={gloss:'유광',semi:'반광',matte:'무광',clean:'클린'} as const
+const counts=computed(()=>({all:illustrationAssets.length,...Object.fromEntries((['gloss','semi','matte','clean'] as const).map(f=>[f,illustrationAssets.filter(a=>finishOf(a.set)===f).length]))}) as Record<Finish,number>)
+/** 반광 → 무광 → 클린 → 유광 순 (주력 먼저) */
+const finishRank={semi:0,matte:1,clean:2,gloss:3} as const
+const ordered=[...illustrationAssets].sort((x,y)=>finishRank[finishOf(x.set)]-finishRank[finishOf(y.set)])
+const matches=computed(()=>ordered.filter(a=>(tab.value==='all'||finishOf(a.set)===tab.value)&&[a.id,a.label,a.concept,...a.tags].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())))
 </script>
 <template>
  <div class="asset-library">

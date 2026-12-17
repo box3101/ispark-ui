@@ -66,6 +66,21 @@ export const proposalIcons: ProposalConcept[] = [
   { key: 'ai-assistant', label: 'AI 지원', glyph: 'robot', tone: 'blue', terms: ['AI', '인공지능', '자동화', '에이전트'] },
   { key: 'knowledge-search', label: '지식 검색', glyph: 'book-open', tone: 'blue', terms: ['검색', 'RAG', '지식', '문서 검색'] },
   { key: 'operations-handover', label: '운영 인수인계', glyph: 'handshake', tone: 'blue', terms: ['운영', '인수인계', '이관', '운영 전환'] },
+
+  // ===== JDC 제안요약서에서 자주 쓰인 의미 11종 (2026-12-17) =====
+  { key: 'track-record', label: '수행 경험·실행', glyph: 'person-simple-walk', tone: 'orange', terms: ['경험', '실행', '수행 중', '걷는 길'] },
+  { key: 'award', label: '인정·수상', glyph: 'medal', tone: 'orange', terms: ['수상', '인증', '최다', '검증된'] },
+  { key: 'communication', label: '소통·협의', glyph: 'chats-circle', tone: 'blue', terms: ['소통', '협의', '문의', '대화'] },
+  { key: 'time-limit', label: '시간·기한', glyph: 'hourglass-medium', tone: 'blue', terms: ['시간', '기한', '노후', '지연'] },
+  { key: 'design-blueprint', label: '설계·제도 반영', glyph: 'pen-nib', tone: 'orange', terms: ['설계', '설계도', '컨설팅', '제도 반영'] },
+  { key: 'goal', label: '목표', glyph: 'target', tone: 'orange', terms: ['목표', '과녁', '전략목표', '조준'] },
+  { key: 'institution', label: '공공기관', glyph: 'bank', tone: 'blue', terms: ['공공기관', '기관', '발주처', '고객사'] },
+  { key: 'achievement', label: '성취·1위', glyph: 'trophy', tone: 'orange', terms: ['1위', '성취', '우승', '점유율'] },
+  { key: 'support', label: '운영 지원', glyph: 'headset', tone: 'blue', terms: ['지원', '헬프데스크', '상담', '유지관리'] },
+  { key: 'milestone', label: '완주·오픈', glyph: 'flag-banner', tone: 'orange', terms: ['완주', '오픈', '개통', '마일스톤'] },
+  { key: 'operation', label: '운영 실행', glyph: 'gear-six', tone: 'orange', terms: ['운영', '실행', '가동', '설정'] },
+  { key: 'speed', label: '신속·즉시', glyph: 'lightning', tone: 'orange', terms: ['신속', '즉시', '빠른', '자동'] },
+  { key: 'rate', label: '비율·달성률', glyph: 'percent', tone: 'blue', terms: ['비율', '달성률', '%', '충족률'] },
 ]
 
 /** 개념 key → 정의 */

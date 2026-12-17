@@ -70,6 +70,96 @@
   {
    "id": "user-star-soft",
    "subject": "a single person figure with a small orange star badge"
+  },
+  {
+   "id": "walking-path-soft",
+   "subject": "a simple rounded person figure walking forward on a short winding path, with a small orange flag at the end of the path",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "award-ribbon-soft",
+   "subject": "a round award rosette medal with a star in the center and two ribbon tails hanging below, orange star",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "chat-bubbles-soft",
+   "subject": "two overlapping speech bubbles, the front one with three small dots inside",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "server-hourglass-soft",
+   "subject": "a stack of three server units with a small orange hourglass standing in front of the lower right corner",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "hourglass-soft",
+   "subject": "an hourglass with sand flowing from top to bottom, orange sand",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "data-sync-soft",
+   "subject": "two database cylinders side by side with two curved arrows circling between them",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "blueprint-pen-soft",
+   "subject": "a rolled-open blueprint sheet with grid lines, a fountain pen nib standing on it and a small orange gear",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "dashboard-check-soft",
+   "subject": "a computer monitor showing a rising line chart and bars, with a small round orange check mark badge",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "people-network-soft",
+   "subject": "three simple people figures arranged in a circle connected by a ring line",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "final-cutover-soft",
+   "subject": "a stack of database cylinders in the center with two circular arrows wrapping around it, one arrow orange",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "calendar-soft",
+   "subject": "a desk calendar with two rings on top and a grid of date squares, one square highlighted orange",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "institution-soft",
+   "subject": "a classical public institution building with columns and a triangular roof",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "trophy-soft",
+   "subject": "a winner trophy cup on a small stand, with a small orange star on the cup",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "headset-soft",
+   "subject": "a customer support headset with a microphone, with a small orange speech dot",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "finish-flag-soft",
+   "subject": "an orange flag on a pole planted on a small round light blue hill, no green",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "lightbulb-soft",
+   "subject": "a solid white opaque light bulb like milky plastic, not glass, not glowing, with a blue screw base and a small orange accent ring",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "compass-soft",
+   "subject": "a navigation compass with a direction needle pointing to the upper right, orange needle tip",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "target-soft",
+   "subject": "a round archery target with one arrow in the center, orange center ring",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
   }
  ]
 }

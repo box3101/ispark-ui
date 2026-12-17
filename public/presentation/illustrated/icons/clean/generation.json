@@ -1,0 +1,75 @@
+{
+ "set": "clean",
+ "finish": "클린 (파스텔 무광)",
+ "created": "2026-12-17",
+ "model": "gpt-image-2.5-sunburst (TEAMAGENT /image_query, quality high, 1:1, 1k)",
+ "pipeline": "solid #FF00FF background -> chroma key -> fit 78% of 512px -> shared soft contact shadow in code -> webp q90",
+ "why": "포털 서비스 아이콘처럼 채도 낮은 파스텔 하늘색 + 노랑 포인트의 정돈된 입체. 자주 쓰는 의미 위주.",
+ "styleTemplate": "A single minimal 3D icon of {subject}, in the style of a modern Korean web portal service icon. Slight isometric three-quarter view. Material: smooth soft matte surface with very gentle, even shading and crisp light top faces; calm and tidy, like a refined illustration. Fully opaque. Not glossy, not glass, no chrome, no reflections, no sparkles, no glow, no outline, no pedestal or base plate. Palette: muted pastel blues only - dusty sky blue #8DB4D6, pale blue #CFE0EF, soft slate blue #5E7F9E, clean white, with one small accent detail in soft golden yellow #F2B640. Low saturation, airy and light overall. Simple geometric shapes, very little detail, clearly readable at 40 pixels. Centered, the object fills about 75 percent of the frame. No text, no letters, no numbers, no logo. No shadow, no floor. Background: perfectly flat solid pure magenta #FF00FF over the entire image, no gradient, no vignette.",
+ "icons": [
+  {
+   "id": "doc-check-clean",
+   "subject": "a document sheet with lines and a small round check mark badge"
+  },
+  {
+   "id": "gear-play-clean",
+   "subject": "a gear with a small round play button badge"
+  },
+  {
+   "id": "lock-shield-clean",
+   "subject": "a shield with a small padlock in front of it"
+  },
+  {
+   "id": "data-check-clean",
+   "subject": "a stack of database cylinders with a small round check mark badge"
+  },
+  {
+   "id": "monitor-gear-clean",
+   "subject": "a computer monitor with a small gear badge in the lower corner"
+  },
+  {
+   "id": "growth-bars-clean",
+   "subject": "a simple bar chart with three rising bars and an upward arrow"
+  },
+  {
+   "id": "team-clean",
+   "subject": "three simple people figures standing together"
+  },
+  {
+   "id": "calendar-clean",
+   "subject": "a desk calendar with two rings on top and a grid of date squares, one square highlighted"
+  },
+  {
+   "id": "target-clean",
+   "subject": "a round target with one arrow in the center"
+  },
+  {
+   "id": "lightbulb-clean",
+   "subject": "a solid opaque light bulb, not glowing"
+  },
+  {
+   "id": "chat-clean",
+   "subject": "two overlapping speech bubbles, the front one with three small dots"
+  },
+  {
+   "id": "doc-search-clean",
+   "subject": "a document sheet with lines and a magnifying glass in front of it"
+  },
+  {
+   "id": "lightning-clean",
+   "subject": "a bold lightning bolt symbol standing upright"
+  },
+  {
+   "id": "award-clean",
+   "subject": "a round award rosette medal with a star and two ribbon tails"
+  },
+  {
+   "id": "building-clean",
+   "subject": "a modern office building tower with rows of windows"
+  },
+  {
+   "id": "percent-badge-clean",
+   "subject": "a round scalloped badge coin with a percent symbol"
+  }
+ ]
+}
