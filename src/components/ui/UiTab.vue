@@ -444,7 +444,7 @@ const onKeydown = (e: KeyboardEvent) => {
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  padding: 8px 16px;
+  padding: 10px 16px; // md 기본 (2026-12-18 8px → 10px: 위아래가 좁아 보여서). sm·lg는 아래에서 따로 지정
   border: none;
   background: transparent;
   cursor: pointer;

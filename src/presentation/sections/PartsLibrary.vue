@@ -1,6 +1,9 @@
 <script setup lang="ts">
 /** 부품 모음 — 제목 / 본문 구조 / 하단 결론을 따로 모아 본다. 부품만 보여 주고 장표로 합치지 않는다. */
 import {computed, onBeforeUnmount, onMounted, provide, ref} from 'vue'
+import UiAlert from '../../components/ui/UiAlert.vue'
+import UiButton from '../../components/ui/UiButton.vue'
+import UiTab from '../../components/ui/UiTab.vue'
 import DeckTitle from './DeckTitle.vue'
 import SectionTemplate from './SectionTemplate.vue'
 import {partSlots, sectionCatalog, sectionShapes, sectionThemes, themeStyle, titleVariants, type PartSlot} from './section-catalog'
@@ -22,6 +25,8 @@ const vw = ref(1600), vh = ref(900)
 const zoomScale = computed(() => zoomed.value ? Math.min(1, (vw.value - 160) / (W + BLEED * 2), (vh.value - 170) / (zoomed.value.height + BLEED * 2)) : 1)
 const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') zoomed.value = undefined }
 const onResize = () => { vw.value = window.innerWidth; vh.value = window.innerHeight }
+/** 종류 탭 — 탭마다 해당 파츠 수를 함께 보여 준다 */
+const shapeTabs = computed(() => ['전체', '새로 추가', ...(props.part === 'body' ? usedShapes.value : [])].map(v => ({value: v, label: v, count: sectionCatalog.filter(e => e.slot === props.part && (v === '전체' || (v === '새로 추가' ? recent.has(e.id) : e.shape === v))).length})))
 const usedShapes = computed(() => sectionShapes.filter(s => sectionCatalog.some(e => e.slot === 'body' && e.shape === s)))
 /** BLEED: 파츠 둘레 여유 — 그림자·테두리·튀어나온 장식이 잘리지 않게 */
 const W = 944, COLS = 3, GAP = 20, PAD = 36, BLEED = 24
@@ -41,16 +46,16 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
       <p>{{ info.note }}</p>
     </header>
     <div class="pl__bar">
-      <div v-if="part === 'body' || part === 'closing'" class="pl__chips">
-        <button v-for="s in ['전체', '새로 추가', ...(part === 'body' ? usedShapes : [])]" :key="s" type="button" :class="{on: shape === s}" @click="shape = s">{{ s }}</button>
-      </div>
+      <UiTab v-if="part === 'body' || part === 'closing'" v-model="shape" class="pl__tabs" :tabs="shapeTabs" variant="line" size="md" align="left" aria-label="파츠 종류" />
       <div class="pl__colors" role="radiogroup" aria-label="디자인 색">
-        <button v-for="(t, i) in sectionThemes" :key="t.name" type="button" role="radio" :aria-checked="themeIndex === i" :class="{on: themeIndex === i}" @click="themeIndex = i">
-          <i :style="{background: `linear-gradient(135deg, ${t.deep}, ${t.primary} 60%, ${t.secondary})`}" /><i :style="{background: t.accent}" />{{ t.name }}
+        <button v-for="(t, i) in sectionThemes" :key="t.name" type="button" role="radio" :title="t.name" :aria-label="t.name" :aria-checked="themeIndex === i" :class="{on: themeIndex === i}" @click="themeIndex = i">
+          <i :style="{background: `linear-gradient(135deg, ${t.deep}, ${t.primary} 60%, ${t.secondary})`}" /><i :style="{background: t.accent}" /><span>{{ t.name }}</span>
         </button>
       </div>
     </div>
-    <p v-if="preview" class="pl__note">색 맛보기 — 형식별 대표 파츠 {{ entries.length }}개만 보여 줍니다. 전체 파츠는 <button type="button" @click="themeIndex = 0">파랑</button>에서 볼 수 있습니다.</p>
+    <UiAlert v-if="preview" class="pl__note" variant="info" title="색 맛보기" :description="`형식별 대표 파츠 ${entries.length}개만 보여 줍니다. 전체 파츠는 파랑에서 볼 수 있습니다.`">
+      <template #actions><UiButton size="sm" variant="outline" @click="themeIndex = 0">파랑으로 전체 보기</UiButton></template>
+    </UiAlert>
 
 <div v-if="part === 'title'" class="pl__list">
       <article v-for="v in titleVariants" :key="v.id" class="pl__card pl__card--title">
@@ -100,12 +105,19 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
 .pl{padding:32px;background:#f5f8fb;color:#092e49;font-family:var(--presentation-font,'Pretendard Variable',Pretendard,sans-serif);min-height:100vh;box-sizing:border-box}
 .pl header p{margin:0;color:#52647d}
 .pl h1{margin:10px 0;font-size:30px}
-.pl__bar{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:22px 0}
+/* 탭·색 고르기 줄은 스크롤해도 위에 붙어 있게. 좌우는 페이지 안쪽 여백(32px)까지 넓혀 배경을 채운다 */
+.pl__bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;gap:24px;align-items:flex-end;margin:10px -32px 22px;padding:10px 32px 0;background:rgba(245,248,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e3ebf2}
 .pl__chips{display:flex;flex-wrap:wrap;gap:8px}
 .pl__chips button{padding:8px 16px;border-radius:999px;border:1px solid #bbd2e1;background:#fff;color:#092e49;font:inherit;font-size:14px;cursor:pointer}
 .pl__chips button.on{background:#092e49;border-color:#092e49;color:#fff}
 .pl__bar label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
-.pl__colors{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+/* 탭 자체 밑줄은 끄고 줄의 아래 구분선 하나만 쓴다 — 고른 탭의 밑줄이 그 선 위에 겹친다 */
+.pl__tabs{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px}
+.pl__tabs:deep(.ui-tab),.pl__tabs.ui-tab{border-bottom:0}
+/* 색: 한 줄에 들어가게 이름은 숨기고 견본만. 고른 색만 이름을 보인다 */
+.pl__colors{flex:none;display:flex;flex-wrap:nowrap;gap:6px;margin-left:auto;align-self:center;margin-top:10px}
+.pl__colors button:not(.on) span{display:none}
+.pl__colors button:not(.on){padding:6px 6px 6px 8px}
 .pl__colors button{display:flex;align-items:center;gap:4px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid #d6e2ea;background:#fff;color:#092e49;font:inherit;font-size:13.5px;cursor:pointer}
 .pl__colors button i{width:16px;height:16px;border-radius:50%}
 .pl__colors button i + i{width:8px;height:8px;margin:0 4px 0 -2px}
@@ -115,8 +127,7 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
 .pl__card{background:#fff;border:1px solid #dbe6ee;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .pl__frame{flex:1;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:zoom-in}
 .pl__frame:focus-visible{outline:2px solid #092e49;outline-offset:-4px;border-radius:10px}
-.pl__note{margin:-8px 0 18px;font-size:14px;color:#52647d}
-.pl__note button{padding:0;border:0;background:none;font:inherit;font-weight:700;color:#092e49;text-decoration:underline;cursor:pointer}
+.pl__note{margin:-6px 0 20px}
 .pl__modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(9,22,38,.55);padding:24px}
 .pl__modal-box{background:#fff;border-radius:16px;padding:20px 28px 28px;box-shadow:0 24px 60px rgba(9,22,38,.3);max-width:100%;max-height:100%;overflow:auto}
 .pl__modal-head{position:relative;padding-right:48px;margin-bottom:12px}

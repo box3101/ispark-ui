@@ -5,7 +5,7 @@ import {sectionThemes, themeStyle} from '../sections/section-catalog'
 import {presentationAssetUrl} from '../system/asset-url'
 import {illustrationAssets, illustrationUrl, type IllustrationId} from '../system/illustration-assets'
 import SlideTemplate from './SlideTemplate.vue'
-import {closingTemplates, coverTemplates, extraTocItems, sampleClosing, samplePhotos, sampleCover, sampleToc, slideBgs, tocTemplates, type SlideBg, type TemplateKind} from './slide-templates'
+import {closingTemplates, coverTemplates, defaultSlideIcon, isFeaturedIconToc, extraTocItems, sampleArrowToc, sampleClosing, samplePhotos, sampleCover, sampleStairToc, sampleToc, slideBgs, tocTemplates, type SlideBg, type TemplateKind, type TocData} from './slide-templates'
 
 const props = defineProps<{kind: TemplateKind}>()
 const list = computed(() => props.kind === 'cover' ? coverTemplates : props.kind === 'toc' ? tocTemplates : closingTemplates)
@@ -16,7 +16,14 @@ const themeIndex = ref(0)
 const bg = ref<SlideBg>(def.value.bg)
 const photos = ref<string[]>([samplePhotos[0], samplePhotos[1]])
 const photoSlot = ref(0)
-const icon = ref<IllustrationId>('growth-chart')
+const sharedIcon = ref<IllustrationId>()
+const featuredTocIcon = ref<IllustrationId>()
+const iconSelection = (id: string) => isFeaturedIconToc(id) ? featuredTocIcon : sharedIcon
+const iconFor = (id: string) => iconSelection(id).value ?? defaultSlideIcon(id)
+const icon = computed({
+  get: () => iconFor(current.value),
+  set: (value: IllustrationId) => { iconSelection(current.value).value = value },
+})
 const wash = ref(false)
 const scale = ref(0.78)
 watch(def, d => { bg.value = d.bg; wash.value = !!d.wash; if (d.photo) { const next = [...photos.value]; next[0] = d.photo; photos.value = next; photoSlot.value = 0 } }, {immediate: true})
@@ -50,9 +57,11 @@ onMounted(() => { syncEdges(); ro = new ResizeObserver(syncEdges); if (rail.valu
 onBeforeUnmount(() => ro?.disconnect())
 watch(() => props.kind, () => nextTick(() => { rail.value?.scrollTo({left: 0}); syncEdges() }))
 /** 목차 항목 수 (itemRange가 있는 템플릿만) */
+const tocExamples: Partial<Record<string, TocData>> = {'toc-arrow': sampleArrowToc, 'toc-icon-right': sampleArrowToc, 'toc-arrow-v2': sampleArrowToc, 'toc-stair': sampleStairToc}
+const tocExample = (id: string) => tocExamples[id] ?? sampleToc
 const allItems = [...sampleToc.items, ...extraTocItems]
 const itemCount = ref(sampleToc.items.length)
-const toc = computed(() => def.value.itemRange ? {...sampleToc, items: allItems.slice(0, itemCount.value)} : sampleToc)
+const toc = computed(() => def.value.itemRange ? {...sampleToc, items: allItems.slice(0, itemCount.value)} : tocExample(current.value))
 const setCount = (d: number) => { const [lo, hi] = def.value.itemRange!; itemCount.value = Math.min(hi, Math.max(lo, itemCount.value + d)) }
 const pick = (p: string) => { const next = [...photos.value]; next[photoSlot.value] = p; photos.value = next }
 </script>
@@ -69,7 +78,7 @@ const pick = (p: string) => { const next = [...photos.value]; next[photoSlot.val
       <button type="button" class="ts__nav prev" aria-label="이전 템플릿 보기" :disabled="atStart" @click="slide(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
     <div ref="rail" class="ts__thumbs" @scroll.passive="syncEdges">
       <button v-for="t in list" :key="t.id" type="button" :class="{on: t.id === current}" @click="choose(t.id, $event)">
-        <span class="ts__thumb"><span class="ts__thumb-in"><SlideTemplate :template="t.id" :cover="sampleCover" :toc="sampleToc" :closing="sampleClosing" :bg="t.bg" :photos="t.photo ? [t.photo] : photos" :icon="icon" :wash="!!t.wash" /></span></span>
+        <span class="ts__thumb"><span class="ts__thumb-in"><SlideTemplate :template="t.id" :cover="sampleCover" :toc="tocExample(t.id)" :closing="sampleClosing" :bg="t.bg" :photos="t.photo ? [t.photo] : photos" :icon="iconFor(t.id)" :wash="!!t.wash" /></span></span>
         <b>{{ t.name }}</b>
       </button>
     </div>

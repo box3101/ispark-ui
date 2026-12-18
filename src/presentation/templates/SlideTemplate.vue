@@ -8,7 +8,7 @@ import {computed} from 'vue'
 import PartIcon from '../sections/PartIcon.vue'
 import {presentationAssetUrl} from '../system/asset-url'
 import type {IllustrationId} from '../system/illustration-assets'
-import type {ClosingData, CoverData, SlideBg, TocData} from './slide-templates'
+import {defaultSlideIcon, isFeaturedIconToc, type ClosingData, type CoverData, type SlideBg, type TocData} from './slide-templates'
 
 const props = withDefaults(defineProps<{
   template: string
@@ -20,7 +20,8 @@ const props = withDefaults(defineProps<{
   icon?: IllustrationId
   /** 배경 사진을 하얗게 바랜 느낌으로 */
   wash?: boolean
-}>(), {photos: () => [], icon: 'growth-chart', wash: false})
+}>(), {photos: () => [], wash: false})
+const slideIcon = computed(() => props.icon ?? defaultSlideIcon(props.template))
 
 const uid = 'st' + Math.random().toString(36).slice(2, 8)
 const dark = computed(() => props.bg === 'deep')
@@ -45,12 +46,21 @@ const arcPos = (i: number, n: number) => {
   return {x: ARC.cx + ARC.r * Math.cos(t), y: ARC.cy + ARC.r * Math.sin(t)}
 }
 const num = (i: number) => String(i + 1).padStart(2, '0')
+const usesCoverArrowInToc = computed(() => props.template === 'toc-arrow-v2')
+const isArrowToc = computed(() => isFeaturedIconToc(props.template) || usesCoverArrowInToc.value)
+// The scaled TOC artwork reaches the bottom of its slide at y=886 in cover coordinates.
+const arrowColumnBottom = computed(() => usesCoverArrowInToc.value ? 906 : 755)
+const isArrowSlide = computed(() => isArrowToc.value || props.template === 'cover-arrow' || props.template === 'closing-arrow')
+const arrowBars = [
+  56, 87, 122, 72, 38, 51, 32, 66, 90, 138, 98, 53, 76, 108, 64,
+  92, 158, 116, 80, 54, 84, 126, 172, 209, 137, 93, 124, 166, 111, 68,
+]
 const ringIcons: IllustrationId[] = ['standards-book', 'system-settings', 'data-server', 'operations-support']
 const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'collaboration']
 </script>
 
 <template>
-  <div class="st" :class="[`st--${template}`, `bg--${bg}`, {dark}]">
+  <div class="st" :class="[`st--${template}`, `bg--${bg}`, {dark, 'st--arrow-theme': isArrowSlide, 'st--arrow-toc': isArrowToc}]">
     <!-- ───── 배경 ───── -->
     <div class="st__bg" aria-hidden="true">
       <img v-if="bg === 'photo' && photo(0)" :src="photo(0)" alt="" class="st__bg-photo" />
@@ -67,6 +77,82 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         <g v-if="dark" stroke="rgba(255,255,255,.08)"><line v-for="k in 8" :key="k" :x1="k * 160" :x2="k * 160" y1="0" y2="720" /><line v-for="k in 4" :key="'h' + k" x1="0" x2="1280" :y1="k * 160" :y2="k * 160" /></g>
       </svg>
     </div>
+
+    <template v-if="isArrowSlide">
+      <div class="st__ar-bg" aria-hidden="true" />
+      <svg class="st__ar-art" viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient :id="`${uid}-bars`" x2="0" y2="1">
+            <stop stop-color="var(--sk-secondary)" stop-opacity=".13" />
+            <stop offset="1" stop-color="var(--sk-secondary)" stop-opacity=".015" />
+          </linearGradient>
+          <linearGradient :id="`${uid}-column`">
+            <stop stop-color="var(--ar-light)" />
+            <stop offset=".15" stop-color="var(--sk-secondary)" />
+            <stop offset=".74" stop-color="var(--sk-secondary)" />
+            <stop offset=".88" stop-color="var(--ar-shade)" />
+            <stop offset="1" stop-color="var(--ar-shade)" />
+          </linearGradient>
+          <linearGradient :id="`${uid}-fade`" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="470" :y2="usesCoverArrowInToc ? 886 : 736">
+            <stop stop-color="white" stop-opacity=".66" />
+            <stop offset=".62" stop-color="white" stop-opacity=".4" />
+            <stop offset="1" stop-color="white" :stop-opacity="usesCoverArrowInToc ? .24 : .08" />
+          </linearGradient>
+          <mask :id="`${uid}-columns`" maskUnits="userSpaceOnUse" :x="usesCoverArrowInToc ? 400 : 630" y="450" :width="usesCoverArrowInToc ? 790 : 560" :height="usesCoverArrowInToc ? 456 : 270">
+            <rect :x="usesCoverArrowInToc ? 400 : 630" y="450" :width="usesCoverArrowInToc ? 790 : 560" :height="usesCoverArrowInToc ? 456 : 270" :fill="`url(#${uid}-fade)`" />
+          </mask>
+          <linearGradient :id="`${uid}-enamel`" gradientUnits="userSpaceOnUse" x1="530" y1="685" x2="1105" y2="213">
+            <stop stop-color="var(--sk-primary)" />
+            <stop offset=".4" stop-color="var(--sk-secondary)" />
+            <stop offset=".78" stop-color="var(--ar-light)" />
+            <stop offset="1" stop-color="var(--sk-secondary)" />
+          </linearGradient>
+          <!-- 위쪽 테두리에만 빛이 맺히도록 화살표 윤곽에서 둥근 표면을 만든다. -->
+          <filter :id="`${uid}-round`" x="-.04" y="-.06" width="1.08" height="1.12" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="rounding" />
+            <feOffset in="rounding" dx="-3" dy="-6" result="inset" />
+            <feComposite in="SourceAlpha" in2="inset" operator="out" result="lowerEdge" />
+            <feFlood flood-color="var(--ar-shade)" flood-opacity=".5" />
+            <feComposite in2="lowerEdge" operator="in" result="shade" />
+            <feSpecularLighting in="rounding" surfaceScale="13" specularConstant=".85" specularExponent="20"
+              lighting-color="white" result="light">
+              <feDistantLight azimuth="235" elevation="47" />
+            </feSpecularLighting>
+            <feComposite in="light" in2="SourceAlpha" operator="in" result="sheen" />
+            <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="shade" /><feMergeNode in="sheen" /></feMerge>
+          </filter>
+          <path :id="`${uid}-rise`" d="M466 661 C678 637 891 535 1042 325
+            L1006 315 Q985 309 1003 296 L1128 209 Q1149 195 1153 220 L1171 347 Q1174 369 1153 362
+            L1112 348 C955 559 719 663 471 685 C451 687 447 664 466 661Z" />
+        </defs>
+        <g class="st__ar-bars" :fill="`url(#${uid}-bars)`">
+          <rect v-for="(height, i) in arrowBars" :key="i"
+            :x="i * 44 - 4" :y="720 - height" width="31" :height="height" rx="4" />
+        </g>
+        <g v-if="!isFeaturedIconToc(template)"
+          :transform="usesCoverArrowInToc ? 'translate(55 632) scale(.53) translate(-451 -720)' : undefined">
+          <g :mask="`url(#${uid}-columns)`" :fill="`url(#${uid}-column)`">
+            <template v-if="usesCoverArrowInToc">
+              <rect x="431" y="745" width="80" :height="arrowColumnBottom - 745" rx="11" />
+              <rect x="546" y="711" width="86" :height="arrowColumnBottom - 711" rx="12" />
+            </template>
+            <rect x="665" y="675" width="92" :height="arrowColumnBottom - 675" rx="13" />
+            <rect x="784" y="631" width="94" :height="arrowColumnBottom - 631" rx="14" />
+            <rect x="906" y="570" width="98" :height="arrowColumnBottom - 570" rx="15" />
+            <rect x="1032" y="483" width="102" :height="arrowColumnBottom - 483" rx="16" />
+          </g>
+          <g class="st__ar-rise" :transform="usesCoverArrowInToc ? `translate(${-8 / .53} ${-12 / .53})` : undefined">
+            <use :href="`#${uid}-rise`" transform="translate(3 6)" fill="var(--ar-shade)" />
+            <use :href="`#${uid}-rise`" :fill="`url(#${uid}-enamel)`" :filter="`url(#${uid}-round)`" />
+          </g>
+        </g>
+      </svg>
+    </template>
+
+    <template v-if="template === 'cover-split' || template === 'closing-split'">
+      <span class="st__sp-panel" aria-hidden="true" />
+      <div class="st__sp-card"><img v-if="photo(0)" :src="photo(0)" alt="" /></div>
+    </template>
 
     <!-- ═════════ 표지 ═════════ -->
     <template v-if="cover && template.startsWith('cover')">
@@ -96,7 +182,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
           <p v-if="cover.subtitle" class="st__sub" contenteditable="true">{{ cover.subtitle }}</p>
           <p class="st__pill st__pill--glow" contenteditable="true">{{ cover.presenter }}<span>|</span>{{ cover.date }}</p>
         </div>
-        <div class="st__hero"><span class="st__plinth" aria-hidden="true" /><PartIcon :name="icon" :size="380" /></div>
+        <div class="st__hero"><span class="st__plinth" aria-hidden="true" /><PartIcon :name="slideIcon" :size="380" /></div>
       </template>
 
       <!-- 큰 영문형 -->
@@ -109,7 +195,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
           <p class="st__pill st__pill--accent" contenteditable="true">{{ cover.tags?.[0] ?? 'FOR JDC' }} · {{ cover.tags?.[1] ?? '' }}</p>
         </div>
         <ul class="st__contacts"><li v-for="(c, i) in [cover.presenter, ...(cover.contacts ?? [])]" :key="i" contenteditable="true"><i aria-hidden="true">→</i>{{ c }}</li></ul>
-        <div class="st__float"><span class="st__float-a"><PartIcon :name="icon" :size="300" /></span><span class="st__float-b" aria-hidden="true" /><span class="st__float-c" aria-hidden="true" /></div>
+        <div class="st__float"><span class="st__float-a"><PartIcon :name="slideIcon" :size="300" /></span><span class="st__float-b" aria-hidden="true" /><span class="st__float-c" aria-hidden="true" /></div>
       </template>
 
       <!-- 물결 라인형 -->
@@ -135,7 +221,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
             <circle cx="260" cy="260" r="176" fill="none" style="stroke:var(--sk-primary)" stroke-width="26" stroke-opacity=".9" />
             <circle cx="260" cy="260" r="176" fill="none" style="stroke:var(--sk-secondary)" stroke-width="26" stroke-dasharray="160 946" stroke-linecap="round" transform="rotate(-60 260 260)" />
           </svg>
-          <div class="st__ring-photo"><img v-if="photo(0)" :src="photo(0)" alt="" /><PartIcon v-else :name="icon" :size="180" /></div>
+          <div class="st__ring-photo"><img v-if="photo(0)" :src="photo(0)" alt="" /><PartIcon v-else :name="slideIcon" :size="180" /></div>
           <span v-for="(t, i) in (cover.tags ?? []).slice(0, 4)" :key="i" class="st__ring-node" :class="`n${i}`">
             <span class="st__ring-icon"><PartIcon :name="ringIcons[i]" :size="44" /></span><b contenteditable="true">{{ t }}</b>
           </span>
@@ -156,7 +242,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
             <PartIcon v-else-if="k === 6" :name="gridIcons[1]" :size="84" />
             <PartIcon v-else-if="k === 9" :name="gridIcons[2]" :size="84" />
             <span v-else-if="k === 5" class="st__pie" />
-            <PartIcon v-else-if="k === 3" :name="icon" :size="86" class="st__cell-big" />
+            <PartIcon v-else-if="k === 3" :name="slideIcon" :size="86" class="st__cell-big" />
           </span>
         </div>
         <div class="st__band"><span contenteditable="true">{{ cover.presenter }}</span><span v-for="(c, i) in cover.contacts" :key="i" contenteditable="true">{{ c }}</span></div>
@@ -168,7 +254,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
           <span class="st__ic-ghost top"><PartIcon name="goal-target" :size="150" /></span>
           <span class="st__ic-ghost bottom"><PartIcon name="growth-chart" :size="150" /></span>
           <span class="st__ic-halo" />
-          <span class="st__ic-circle"><span class="st__ic-disc"><PartIcon :name="icon" :size="240" /></span></span>
+          <span class="st__ic-circle"><span class="st__ic-disc"><PartIcon :name="slideIcon" :size="240" /></span></span>
         </div>
         <div class="st__ic-head">
           <p v-if="cover.eyebrow" class="st__ic-kicker" contenteditable="true">{{ cover.eyebrow }}</p>
@@ -182,9 +268,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 
       <!-- 왼쪽 사진형 (색 판 위에 사진 카드가 걸친다 · 사진 바꿀 수 있음) -->
       <template v-else-if="template === 'cover-split'">
-        <span class="st__sp-panel" aria-hidden="true" />
-        <div class="st__sp-card"><img v-if="photo(0)" :src="photo(0)" alt="" /></div>
-        <span class="st__sp-badge" aria-hidden="true"><PartIcon :name="icon" :size="58" /></span>
         <div class="st__sp-main">
           <p v-if="cover.eyebrow" class="st__sp-eyebrow" contenteditable="true">{{ cover.eyebrow }}</p>
           <h1 contenteditable="true"><span v-for="(l, i) in cover.title" :key="i" class="st__line"><template v-for="(p, j) in split(l)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></span></h1>
@@ -192,7 +275,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
           <p v-if="cover.subtitle" class="st__sub" contenteditable="true">{{ cover.subtitle }}</p>
           <p class="st__sp-pill" contenteditable="true">{{ cover.presenter }} · {{ cover.date }}</p>
         </div>
-        <span class="st__sp-leaf" aria-hidden="true" />
       </template>
 
       <!-- 사선 분할형 (진한 바탕 + 사선 사진) -->
@@ -287,20 +369,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 
       <!-- 상승 화살표형 (진한 바탕 · 막대 그래프 실루엣 · 입체 상승 화살표) -->
       <template v-else-if="template === 'cover-arrow'">
-        <div class="st__ar-bg" aria-hidden="true" />
-        <svg class="st__ar-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs>
-            <linearGradient :id="`${uid}-arb`" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk-secondary)" stop-opacity=".2" /><stop offset="1" style="stop-color:var(--sk-secondary)" stop-opacity="0" /></linearGradient>
-            <linearGradient :id="`${uid}-arf`" gradientUnits="userSpaceOnUse" x1="330" y1="760" x2="1200" y2="200"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sk-secondary) 55%,white)" /><stop offset="1" style="stop-color:color-mix(in srgb,var(--sk-secondary) 80%,white)" /></linearGradient>
-            <radialGradient :id="`${uid}-arg`" cx=".5" cy="1" r=".6"><stop offset="0" style="stop-color:var(--sk-secondary)" stop-opacity=".32" /><stop offset="1" style="stop-color:var(--sk-secondary)" stop-opacity="0" /></radialGradient>
-          </defs>
-          <rect x="0" y="380" width="1280" height="340" :fill="`url(#${uid}-arg)`" />
-          <g :fill="`url(#${uid}-arb)`"><rect x="20" y="548" width="44" height="172" /><rect x="108" y="592" width="44" height="128" /><rect x="196" y="529" width="44" height="191" /><rect x="284" y="464" width="44" height="256" /><rect x="372" y="618" width="44" height="102" /><rect x="460" y="612" width="44" height="108" /><rect x="548" y="420" width="44" height="300" /><rect x="636" y="493" width="44" height="227" /><rect x="724" y="606" width="44" height="114" /><rect x="812" y="537" width="44" height="183" /><rect x="900" y="481" width="44" height="239" /><rect x="988" y="616" width="44" height="104" /><rect x="1076" y="398" width="44" height="322" /><rect x="1164" y="501" width="44" height="219" /><rect x="1252" y="576" width="44" height="144" /></g>
-          <g transform=""><g class="st__ar-arrow">
-            <g transform="translate(14 16)" class="st__ar-side"><polyline points="330,760 560,540 660,620 900,360 985,450 1120,250" /><polygon points="1178,289.2 1173.1,171.3 1062,210.8" /></g>
-            <g class="st__ar-face"><polyline points="330,760 560,540 660,620 900,360 985,450 1120,250" :stroke="`url(#${uid}-arf)`" /><polygon points="1178,289.2 1173.1,171.3 1062,210.8" :fill="`url(#${uid}-arf)`" /></g>
-          </g></g>
-        </svg>
         <p class="st__ar-date" contenteditable="true">{{ cover.date }}</p>
         <div class="st__ar-main">
           <h1 contenteditable="true"><span class="st__line st__ar-l1">{{ cover.title[0] }}</span><span v-for="(l, i) in cover.title.slice(1)" :key="i" class="st__line st__ar-l2">{{ l }}</span></h1>
@@ -357,6 +425,24 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         </div>
       </template>
 
+      <!-- 상승 화살표형 마무리 -->
+      <template v-else-if="template === 'closing-arrow'">
+        <div class="st__ar-closing">
+          <h1 contenteditable="true">{{ closing.thanks }}</h1>
+          <p class="st__ar-thanks-ko" contenteditable="true">{{ closing.thanksKo }}</p>
+          <p v-if="closing.line" class="st__ar-closing-line" contenteditable="true">{{ closing.line }}</p>
+        </div>
+        <div v-if="closing.presenter || closing.contacts?.length" class="st__ar-foot">
+          <span class="st__ar-dot" aria-hidden="true" />
+          <p>
+            <span v-if="closing.presenter" contenteditable="true">{{ closing.presenter }}</span>
+            <span v-if="closing.contacts?.length" class="st__ar-contacts">
+              <small v-for="(contact, i) in closing.contacts" :key="i" contenteditable="true">{{ contact }}</small>
+            </span>
+          </p>
+        </div>
+      </template>
+
       <!-- 계단 사선형 Thank You -->
       <template v-else-if="template === 'closing-stair'">
         <div class="st__dg-dark" aria-hidden="true"><img v-if="photo(0)" :src="photo(0)" alt="" /></div>
@@ -409,11 +495,23 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         <p v-if="closing.quote?.length" class="st__cm-quote" contenteditable="true"><span v-for="(l, i) in closing.quote" :key="i" class="st__line">{{ l }}</span></p>
       </template>
 
+      <template v-else-if="template === 'closing-split'">
+        <div class="st__sp-main">
+          <p class="st__sp-english" contenteditable="true">{{ closing.thanks }}</p>
+          <h1 contenteditable="true">{{ closing.thanksKo }}</h1>
+          <p v-if="closing.line" class="st__sub" contenteditable="true">{{ closing.line }}</p>
+          <div v-if="closing.presenter || closing.contacts?.length" class="st__sp-contacts">
+            <span v-if="closing.presenter" class="st__sp-pill" contenteditable="true">{{ closing.presenter }}</span>
+            <span v-for="(contact, i) in closing.contacts" :key="i" contenteditable="true">{{ contact }}</span>
+          </div>
+        </div>
+      </template>
+
       <!-- 감사합니다 중앙형 -->
       <template v-else>
         <span class="st__ct-glow a" aria-hidden="true" /><span class="st__ct-glow b" aria-hidden="true" />
         <div class="st__ct">
-          <span class="st__ct-disc"><PartIcon :name="icon" :size="118" /></span>
+          <span class="st__ct-disc"><PartIcon :name="slideIcon" :size="118" /></span>
           <p class="st__ct-en" contenteditable="true">{{ closing.thanks }}</p>
           <p class="st__ct-ko" contenteditable="true">{{ closing.thanksKo }}</p>
           <p v-if="closing.line" class="st__ct-line" contenteditable="true">{{ closing.line }}</p>
@@ -462,7 +560,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 
       <!-- 세로 타임라인형 -->
       <template v-else-if="template === 'toc-timeline'">
-        <div class="st__tl-left"><h1 contenteditable="true" class="st__contents"><em>{{ toc.heading.slice(0, 1) }}</em>{{ toc.heading.slice(1) }}</h1><p contenteditable="true">{{ toc.desc }}</p><span class="st__tl-icon"><span class="st__plinth" aria-hidden="true" /><PartIcon :name="icon" :size="250" /></span></div>
+        <div class="st__tl-left"><h1 contenteditable="true" class="st__contents"><em>{{ toc.heading.slice(0, 1) }}</em>{{ toc.heading.slice(1) }}</h1><p contenteditable="true">{{ toc.desc }}</p><span class="st__tl-icon"><span class="st__plinth" aria-hidden="true" /><PartIcon :name="slideIcon" :size="250" /></span></div>
         <ol class="st__tl">
           <li v-for="(it, i) in toc.items" :key="i"><span class="dot">{{ num(i) }}</span><div><b contenteditable="true">{{ it.title }}</b><small contenteditable="true">{{ it.sub?.join(' · ') }}</small></div><span class="p" contenteditable="true">{{ it.page }}</span></li>
         </ol>
@@ -472,14 +570,12 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
       <template v-else-if="template === 'toc-split'">
         <span class="st__sp-panel st__sp-panel--toc" aria-hidden="true" />
         <div class="st__sp-card st__sp-card--toc"><img v-if="photo(0)" :src="photo(0)" alt="" /></div>
-        <span class="st__sp-badge st__sp-badge--toc" aria-hidden="true"><PartIcon :name="icon" :size="50" /></span>
         <div class="st__sp-right">
           <div class="st__sp-toc-head"><h1 contenteditable="true" class="st__contents">{{ toc.heading }}<em>.</em></h1><p contenteditable="true">{{ toc.desc }}</p></div>
           <ol class="st__sp-list">
             <li v-for="(it, i) in toc.items" :key="i" :class="{on: i === 0}"><span class="n">{{ num(i) }}</span><span class="t"><b contenteditable="true">{{ it.title }}</b><small contenteditable="true">{{ it.sub?.join(' · ') }}</small></span><span class="p" contenteditable="true">{{ it.page }}</span></li>
           </ol>
         </div>
-        <span class="st__sp-leaf" aria-hidden="true" />
       </template>
 
       <!-- 사선 분할형 -->
@@ -511,18 +607,24 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
       <template v-else-if="template === 'toc-stair'">
         <svg class="st__dg-art" viewBox="0 0 1280 720" aria-hidden="true">
           <defs>
-            <linearGradient :id="`${uid}-da`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-accent)" /><stop offset="1" style="stop-color:var(--sk-accent-2,#ffd27a)" /></linearGradient>
-            <linearGradient :id="`${uid}-dp`" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sk-deep)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient>
+            <linearGradient :id="`${uid}-stair-band`" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1222" y2="0">
+              <stop stop-color="var(--stair-primary)" />
+              <stop offset="1" stop-color="color-mix(in srgb, var(--stair-primary) 65%, black)" />
+            </linearGradient>
             <clipPath :id="`${uid}-sc`"><polygon points="870,0 1280,0 1280,720 570,720" /></clipPath>
           </defs>
-          <!-- 포인트 띠: 사진 경계를 따라 중간부터 아래 끝까지 한 줄 (사진 밑으로 살짝 넣어 틈 없음) -->
           <rect v-if="!photo(0)" x="570" y="0" width="710" height="720" class="st__dg-empty" :clip-path="`url(#${uid}-sc)`" />
           <image v-else :href="photo(0)" x="570" y="0" width="710" height="720" preserveAspectRatio="xMidYMid slice" :clip-path="`url(#${uid}-sc)`" />
-          <polygon points="0,380 1222,380 1113,640 0,640" class="st__stb-band" />
+          <polygon points="0,380 1222,380 1113,640 0,640" class="st__stb-band" :fill="`url(#${uid}-stair-band)`" />
         </svg>
         <div class="st__stb-head"><h1 contenteditable="true" class="st__contents">{{ toc.heading }}<em>.</em></h1><p contenteditable="true">{{ toc.desc }}</p></div>
         <ol class="st__stb-cols" :style="{'--n': toc.items.length}">
-          <li v-for="(it, i) in toc.items" :key="i"><span class="n">{{ num(i) }}</span><b contenteditable="true">{{ it.title }}</b><small contenteditable="true">{{ it.sub?.join(' · ') }}</small><span class="p" contenteditable="true">p.{{ it.page }}</span></li>
+          <li v-for="(it, i) in toc.items" :key="i">
+            <span class="n">{{ num(i) }}</span>
+            <b contenteditable="true">{{ it.title }}</b>
+            <small v-if="it.sub?.length" contenteditable="true">{{ it.sub.join(' · ') }}</small>
+            <span v-if="it.page" class="p" contenteditable="true">p. {{ it.page }}</span>
+          </li>
         </ol>
       </template>
 
@@ -537,28 +639,21 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
             <span class="p" contenteditable="true">{{ it.page }}</span>
           </div>
         </template>
-        <svg class="st__cp-chev st__cp-chev--br" viewBox="0 0 96 28" aria-hidden="true"><path v-for="k in 3" :key="k" :d="`M${k * 30 - 4} 2 L${k * 30 - 26} 14 L${k * 30 - 4} 26 Z`" /></svg>
       </template>
 
-      <!-- 상승 화살표형 목차 (진한 바탕 · 왼쪽 아래 작은 화살표 · 오른쪽 번호 격자) -->
-      <template v-else-if="template === 'toc-arrow'">
-        <div class="st__ar-bg" aria-hidden="true" />
-        <svg class="st__ar-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs>
-            <linearGradient :id="`${uid}-arb`" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk-secondary)" stop-opacity=".2" /><stop offset="1" style="stop-color:var(--sk-secondary)" stop-opacity="0" /></linearGradient>
-            <linearGradient :id="`${uid}-arf`" gradientUnits="userSpaceOnUse" x1="330" y1="760" x2="1200" y2="200"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sk-secondary) 55%,white)" /><stop offset="1" style="stop-color:color-mix(in srgb,var(--sk-secondary) 80%,white)" /></linearGradient>
-            <radialGradient :id="`${uid}-arg`" cx=".5" cy="1" r=".6"><stop offset="0" style="stop-color:var(--sk-secondary)" stop-opacity=".32" /><stop offset="1" style="stop-color:var(--sk-secondary)" stop-opacity="0" /></radialGradient>
-          </defs>
-          <rect x="0" y="380" width="1280" height="340" :fill="`url(#${uid}-arg)`" />
-          <g :fill="`url(#${uid}-arb)`"><rect x="20" y="548" width="44" height="172" /><rect x="108" y="592" width="44" height="128" /><rect x="196" y="529" width="44" height="191" /><rect x="284" y="464" width="44" height="256" /><rect x="372" y="618" width="44" height="102" /><rect x="460" y="612" width="44" height="108" /><rect x="548" y="420" width="44" height="300" /><rect x="636" y="493" width="44" height="227" /><rect x="724" y="606" width="44" height="114" /><rect x="812" y="537" width="44" height="183" /><rect x="900" y="481" width="44" height="239" /><rect x="988" y="616" width="44" height="104" /><rect x="1076" y="398" width="44" height="322" /><rect x="1164" y="501" width="44" height="219" /><rect x="1252" y="576" width="44" height="144" /></g>
-          <g transform="translate(-110 340) scale(.5)"><g class="st__ar-arrow">
-            <g transform="translate(14 16)" class="st__ar-side"><polyline points="330,760 560,540 660,620 900,360 985,450 1120,250" /><polygon points="1178,289.2 1173.1,171.3 1062,210.8" /></g>
-            <g class="st__ar-face"><polyline points="330,760 560,540 660,620 900,360 985,450 1120,250" :stroke="`url(#${uid}-arf)`" /><polygon points="1178,289.2 1173.1,171.3 1062,210.8" :fill="`url(#${uid}-arf)`" /></g>
-          </g></g>
-        </svg>
-        <div class="st__ar-toc-head"><h1 contenteditable="true">{{ toc.heading }}</h1><p contenteditable="true">{{ toc.desc }}</p></div>
+      <!-- 상승 화살표형 목차 -->
+      <template v-else-if="isArrowToc">
+        <PartIcon v-if="isFeaturedIconToc(template)" :name="slideIcon" :size="408" class="st__ar-toc-chart" />
+        <div class="st__ar-toc-head">
+          <h1 contenteditable="true">{{ toc.heading }}</h1>
+          <p v-if="toc.desc" contenteditable="true">{{ toc.desc }}</p>
+        </div>
         <ol class="st__ar-grid">
-          <li v-for="(it, i) in toc.items" :key="i"><span class="n">{{ num(i) }}</span><b contenteditable="true">{{ it.title }}</b><small contenteditable="true">{{ it.sub?.join(' · ') }}</small></li>
+          <li v-for="(it, i) in toc.items" :key="i">
+            <span class="n">{{ num(i) }}</span>
+            <b contenteditable="true">{{ it.title }}</b>
+            <small v-if="it.sub?.length" contenteditable="true">{{ it.sub.join(' · ') }}</small>
+          </li>
         </ol>
       </template>
 
@@ -689,33 +784,31 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__pie{width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--sk-deep) 0 28%,transparent 28% 100%),color-mix(in srgb,var(--sk-primary) 55%,white)}
 .st__band{left:80px;right:80px;bottom:46px;display:flex;gap:56px;padding:18px 32px;border-radius:14px;background:var(--g-hero);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em;box-shadow:var(--shadow)}
 
-/* cover-split · toc-split (왼쪽 사진형) — 색 판 + 걸친 사진 카드 + 포인트 원 배지 */
+/* 왼쪽 사진형 — 표지·목차·마무리의 색 판과 사진 카드 */
 .st__sp-panel{left:0;top:0;bottom:0;width:340px;border-radius:0 0 72px 0;background:var(--g-hero)}
 .st__sp-card{left:110px;top:150px;width:440px;height:420px;overflow:hidden;border-radius:28px;background:color-mix(in srgb,var(--sk-surface) 80%,var(--sk-secondary));box-shadow:0 30px 50px -26px color-mix(in srgb,var(--sk-deep) 75%,transparent),0 0 0 8px #fff}
 .st__sp-card img{width:100%;height:100%;object-fit:cover;display:block}
-.st__sp-badge{left:500px;top:108px;z-index:2!important;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--g-accent);box-shadow:0 0 0 7px #fff,0 18px 30px -14px color-mix(in srgb,var(--sk-accent) 80%,transparent)}
-.st__sp-badge :deep(img){filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
-.st--cover-split .st__org,.st--toc-split .st__org{color:#fff}
-.st--cover-split .st__logo i,.st--toc-split .st__logo i{background:#fff}
-.st--cover-split .st__logo i + i,.st--toc-split .st__logo i + i{background:var(--sk-secondary)}
+:is(.st--cover-split,.st--closing-split,.st--toc-split) .st__org{color:#fff}
+:is(.st--cover-split,.st--closing-split,.st--toc-split) .st__logo i{background:#fff}
+:is(.st--cover-split,.st--closing-split,.st--toc-split) .st__logo i + i{background:var(--sk-secondary)}
 .st__sp-main{left:640px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:20px}
 .st__sp-main h1{font-size:56px}
-.st__sp-eyebrow{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--sk-muted)}
-.st__sp-eyebrow::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--g-accent)}
+.st__sp-eyebrow{font-size:18px;font-weight:700;color:var(--sk-muted)}
 .st__sp-english{font-size:15px;font-weight:800;letter-spacing:.22em;color:var(--sk-primary)}
 .st__sp-main .st__sub{font-size:18px}
 .st__sp-pill{align-self:flex-start;margin-top:10px!important;padding:12px 28px;border-radius:999px;background:var(--g-hero);color:#fff;font-size:16px;font-weight:700;box-shadow:0 14px 26px -14px var(--sk-primary)}
-.st__sp-leaf{right:44px;bottom:40px;width:38px;height:38px;border-radius:4px 50% 50% 50%;background:var(--g-accent);transform:rotate(180deg);opacity:.9}
+.st__sp-contacts{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:12px;font-size:16px}
+.st__sp-contacts .st__sp-pill{margin-top:0!important}
+.dark .st__sp-english,.dark .st__sp-eyebrow{color:rgba(255,255,255,.85)}
 .st__sp-panel--toc{width:300px}
 .st__sp-card--toc{left:90px;top:160px;width:380px;height:400px}
-.st__sp-badge--toc{left:420px;top:120px;width:80px;height:80px}
 .st__sp-right{left:570px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:26px}
 .st__sp-toc-head{display:grid;gap:10px}
 .st__sp-toc-head p{font-size:17px;color:var(--sk-muted)}
 .st__sp-list li{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--sk-line)}
 .st__sp-list li:last-child{border-bottom:0}
 .st__sp-list .n{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--sk-surface) 85%,var(--sk-secondary)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sk-primary) 14%,white);font-size:17px;font-weight:800;color:var(--sk-primary)}
-.st__sp-list li.on .n{background:var(--g-hero);color:#fff;box-shadow:0 12px 22px -10px var(--sk-primary)}
+.st__sp-list li.on .n{border-radius:50% 50% 5px 50%;background:var(--g-hero);color:#fff;box-shadow:0 12px 22px -10px var(--sk-primary)}
 .st__sp-list .t{display:grid;gap:4px}
 .st__sp-list b{font-size:23px;font-weight:800;letter-spacing:-.02em}
 .st__sp-list small{font-size:14.5px;color:var(--sk-muted)}
@@ -795,14 +888,25 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st--toc-stair .st__org{left:80px}
 .st__stb-head{left:80px;top:130px;width:600px;display:grid;gap:12px}
 .st__stb-head p{font-size:17px;color:var(--sk-muted)}
-.st__stb-cols{left:80px;top:380px;width:980px;height:260px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px;align-content:center;color:#fff}
-.st__stb-cols li{display:grid;gap:6px;align-content:start}
-.st__stb-cols .n{font-size:38px;font-weight:900;line-height:1;margin-bottom:6px;color:#fff}
-.st__stb-cols b{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
-.st__stb-cols small{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.88)}
-.st__stb-cols .p{margin-top:6px;font-size:13px;font-weight:700;color:rgba(255,255,255,.75)}
+.st--toc-stair {
+  --stair-primary: oklch(from var(--sk-primary) min(l, .53) c h);
+  text-align: left;
+}
+.st__stb-cols {
+  left: 80px; top: 380px; width: 1040px; height: 260px; box-sizing: border-box;
+  padding-block: 20px; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  align-content: center; column-gap: 44px; color: #fff; font-variant-numeric: tabular-nums;
+}
+.st__stb-cols li { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; overflow-wrap: anywhere }
+.st__stb-cols li + li::before {
+  content: ''; position: absolute; left: -28px; top: -6px; bottom: -6px;
+  border-left: 1px solid rgb(255 255 255 / 30%); pointer-events: none;
+}
+.st__stb-cols .n { font-size: 33px; line-height: 1; font-weight: 580 }
+.st__stb-cols b { margin-top: 12px; font-size: 25px; font-weight: 750; letter-spacing: -.035em; line-height: 1.18 }
+.st__stb-cols small { margin-top: 6px; font-size: 17px; font-weight: 450; line-height: 1.45 }
+.st__stb-cols .p { margin-top: 6px; opacity: .95; font-size: 14px; line-height: 1.2; font-weight: 480; white-space: nowrap }
 .st__stb-strip{fill:var(--sk-accent)}
-.st__stb-band{fill:var(--sk-accent)}
 .st__stb-thanks{align-self:flex-start;white-space:nowrap;font-size:76px;font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff}
 
 /* 원형 패널형 (cover-circle · closing-circle) */
@@ -814,7 +918,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__cp-dot{right:-115px;bottom:-220px;width:420px;height:420px;border-radius:50%;background:var(--sk-accent);box-shadow:0 -6px 30px -18px color-mix(in srgb,var(--sk-accent) 45%,transparent)}
 .st__cp-chev{right:96px;top:72px;width:96px;height:28px}
 .st__cp-chev path{fill:var(--sk-accent)}
-.st__cp-chev--br{top:auto;bottom:30px;right:80px}
 .st--cover-circle .st__org,.st--closing-circle .st__org{color:#fff}
 .st--cover-circle .st__logo i,.st--closing-circle .st__logo i{background:#fff}
 .st--cover-circle .st__logo i + i,.st--closing-circle .st__logo i + i{background:var(--sk-accent)}
@@ -840,14 +943,14 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__arc-head .st__contents{font-size:58px!important;color:#fff}
 .st__arc-head p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.8)}
 .st__arc-count{margin-top:6px!important;font-size:13px!important;font-weight:800;letter-spacing:.2em;color:color-mix(in srgb,var(--sk-accent) 55%,#fff3c4)!important}
-.st__arc-badge{z-index:2!important;display:grid;place-items:center;width:78px;height:78px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--sk-surface) 80%,white));box-shadow:0 14px 26px -14px color-mix(in srgb,var(--sk-deep) 80%,transparent);font-size:22px;font-weight:900;color:var(--sk-primary)}
+.st__arc-badge{z-index:2!important;display:grid;place-items:center;width:78px;height:78px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--sk-surface) 80%,white));box-shadow:0 14px 26px -14px color-mix(in srgb,var(--sk-deep) 80%,transparent);font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;-webkit-text-stroke:.035em currentColor;color:var(--sk-primary)}
 .st__arc-badge.on{background:var(--g-accent);color:#fff;box-shadow:0 0 0 6px #fff,0 14px 26px -12px var(--sk-accent)}
-.st__arc-badge.sm{width:64px;height:64px;font-size:19px}
+.st__arc-badge.sm{width:64px;height:64px;font-size:24px}
 .st__arc-row{right:96px;display:flex;align-items:center;gap:18px;transform:translateY(-50%);padding-bottom:12px;border-bottom:1px solid var(--sk-line)}
 .st__arc-row .t{flex:1;display:grid;gap:4px}
 .st__arc-row b{font-size:23px;font-weight:800;letter-spacing:-.02em}
 .st__arc-row small{font-size:14.5px;color:var(--sk-muted)}
-.st__arc-row .p{font-size:16px;font-weight:800;color:color-mix(in srgb,var(--sk-primary) 55%,white)}
+.st__arc-row .p{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--sk-muted)}
 .st__arc-row.sm b{font-size:20px}
 .st__arc-row.sm{padding-bottom:8px}
 
@@ -871,16 +974,12 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__fr-meta dt{font-weight:800}
 .st__fr-meta dd{margin:0;color:rgba(255,255,255,.82)}
 
-/* 상승 화살표형 (cover-arrow · toc-arrow) */
-.st__ar-bg{inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--sk-deep) 35%,#04070d),color-mix(in srgb,var(--sk-deep) 55%,#04070d))}
-.st__ar-art{inset:0;width:1280px;height:720px}
-.st__ar-side polyline{fill:none;stroke:color-mix(in srgb,var(--sk-secondary) 45%,var(--sk-deep));stroke-width:56;stroke-linejoin:miter}
-.st__ar-side polygon{fill:color-mix(in srgb,var(--sk-secondary) 45%,var(--sk-deep))}
-.st__ar-face polyline{fill:none;stroke-width:56;stroke-linejoin:miter}
-.st__ar-arrow{filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
-.st--cover-arrow .st__org,.st--toc-arrow .st__org{color:#fff}
-.st--cover-arrow .st__logo i,.st--toc-arrow .st__logo i{background:#fff}
-.st--cover-arrow .st__logo i + i,.st--toc-arrow .st__logo i + i{background:var(--sk-secondary)}
+/* 기본 상승 화살표 — 표지 · 목차 · 마무리 */
+.st__ar-bg{inset:0}
+.st__ar-art{inset:0;width:1280px;height:720px;pointer-events:none}
+.st--arrow-theme .st__org{color:#fff}
+.st--arrow-theme .st__logo i{background:#fff}
+.st--arrow-theme .st__logo i + i{background:var(--sk-secondary)}
 .st__ar-date{right:80px;top:58px;font-size:17px;font-weight:600;color:rgba(255,255,255,.78)}
 .st__ar-main{left:80px;top:150px;width:820px;display:grid;gap:26px;color:#fff}
 .st__ar-main h1{font-size:68px;line-height:1.18;color:#fff}
@@ -891,14 +990,43 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__ar-dot{width:10px;height:10px;border-radius:50%;background:var(--sk-secondary);box-shadow:0 0 0 5px color-mix(in srgb,var(--sk-secondary) 25%,transparent)}
 .st__ar-foot p{display:grid;gap:4px;font-size:16px;font-weight:700}
 .st__ar-foot small{font-size:14px;font-weight:500;color:rgba(255,255,255,.6)}
-.st__ar-toc-head{left:80px;top:130px;width:460px;display:grid;gap:12px;color:#fff}
-.st__ar-toc-head h1{font-size:60px;color:#fff}
-.st__ar-toc-head p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.66)}
-.st__ar-grid{left:600px;right:80px;top:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:48px 36px;color:#fff}
-.st__ar-grid li{display:grid;gap:8px;align-content:start}
-.st__ar-grid .n{font-size:34px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--sk-secondary) 65%,white)}
-.st__ar-grid b{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
-.st__ar-grid small{font-size:14px;line-height:1.5;color:rgba(255,255,255,.6)}
+.st--arrow-toc,
+.st--closing-arrow { text-align: left }
+.st--arrow-toc .st__org { left: auto; right: 80px }
+.st--arrow-toc .st__ar-bars { transform: translateY(360px) scaleY(.5); opacity: .65 }
+.st__ar-toc-chart { left: 62px; bottom: 70px; pointer-events: none }
+.st__ar-toc-head { left: 82px; right: 310px; top: 77px; color: white }
+.st__ar-toc-head h1 { font-size: 78px; line-height: 1.1; letter-spacing: -.045em }
+.st__ar-toc-head p { margin-top: 15px; font-size: 21px; line-height: 1.5; color: rgb(255 255 255 / 74%) }
+.st__ar-grid {
+  left: 493px; right: 78px; top: 292px; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 59px 30px; color: white;
+}
+.st--toc-icon-right .st__ar-toc-chart { left: auto; right: 72px }
+.st--toc-icon-right .st__ar-grid { left: 82px; right: 489px }
+.st__ar-grid li { display: grid; align-content: start }
+.st__ar-grid .n { font-size: 42px; line-height: 1; font-weight: 640; font-variant-numeric: tabular-nums; color: var(--ar-light) }
+.st__ar-grid b { margin-top: 11px; font-size: 26px; line-height: 1.25; letter-spacing: -.025em }
+.st__ar-grid small { margin-top: 6px; font-size: 17px; line-height: 1.5; color: rgb(255 255 255 / 74%) }
+.st__ar-closing { left: 80px; top: 193px; width: 705px; color: white }
+.st__ar-closing h1 { font-size: 94px; font-weight: 780; letter-spacing: -.045em; line-height: 1.08 }
+.st__ar-thanks-ko { margin-top: 12px!important; font-size: 48px; font-weight: 740; letter-spacing: -.035em; line-height: 1.2; color: var(--ar-light) }
+.st__ar-closing-line { margin-top: 28px!important; max-width: 560px; font-size: 22px; line-height: 1.55; color: rgb(255 255 255 / 76%); text-wrap: pretty }
+.st__ar-contacts { display: flex; flex-wrap: wrap; gap: 4px 18px; max-width: 385px }
+
+/* 둥근 화살표의 조명과 음영은 선택한 테마색을 따른다. */
+.st--arrow-theme {
+  --ar-light: color-mix(in srgb, var(--sk-secondary) 75%, white);
+  --ar-shade: color-mix(in srgb, var(--sk-primary) 37%, var(--sk-deep));
+}
+.st--arrow-theme .st__ar-bg {
+  background:
+    radial-gradient(ellipse 77% 42% at 78% 112%, color-mix(in srgb, var(--sk-primary) 54%, transparent), transparent),
+    linear-gradient(0deg, color-mix(in srgb, var(--sk-secondary) 22%, #07131d), transparent 34%),
+    color-mix(in srgb, var(--sk-deep) 13%, #050a14);
+}
+.st__ar-rise { filter: drop-shadow(6px 13px 14px rgb(0 0 0 / 22%)) }
+.st--arrow-theme .st__ar-l2 { color: var(--ar-light) }
 
 /* ═════ 목차 ═════ */
 .st__contents{font-size:64px!important;font-weight:900!important}
@@ -942,13 +1070,27 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__toc-center h1{font-size:54px}
 .st__toc-center p{font-size:17px;color:var(--sk-muted)}
 .st__cards{left:80px;right:80px;top:290px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px}
-.st__cards li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:30px 14px 26px;border-radius:20px;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--sk-surface) 70%,white));border:1px solid color-mix(in srgb,var(--sk-primary) 12%,white);box-shadow:var(--shadow)}
-.st__cards li.on{background:var(--g-hero);color:#fff}
-.st__disc{display:grid;place-items:center;width:104px;height:104px;margin-bottom:6px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,color-mix(in srgb,var(--sk-surface) 70%,white) 50%,color-mix(in srgb,var(--sk-secondary) 32%,white));box-shadow:0 0 0 4px rgba(255,255,255,.9),0 12px 22px -10px var(--sk-deep)}
-.st__cards .n{font-size:15px;font-weight:900;color:var(--sk-accent)}
-.st__cards b{font-size:20px}
-.st__cards small{font-size:14px;color:var(--sk-muted)}
-.st__cards li.on small{color:rgba(255,255,255,.8)}
+.st__cards li {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 28px 14px 25px; border-radius: 20px; border: 1px solid color-mix(in srgb,var(--sk-primary) 12%,white);
+  background: linear-gradient(180deg,#fff,color-mix(in srgb,var(--sk-surface) 70%,white));
+  box-shadow: 0 5px 15px -6px color-mix(in srgb,var(--sk-deep) 14%,transparent);
+}
+.st__cards li.on { background: var(--g-hero); color: #fff }
+.st__disc {
+  display: grid; place-items: center; width: 102px; height: 102px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%,#fff,color-mix(in srgb,var(--sk-surface) 70%,white) 50%,color-mix(in srgb,var(--sk-secondary) 32%,white));
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 85%), 0 4px 9px -3px color-mix(in srgb,var(--sk-deep) 17%,transparent);
+}
+.st__cards .n {
+  display: inline-grid; place-items: center; min-width: 40px; padding: 4px 10px; box-sizing: border-box;
+  margin-top: 15px; border-radius: 999px; background: var(--sk-accent);
+  color: white;
+  font-size: 15px; line-height: 1; font-weight: 750; font-variant-numeric: tabular-nums;
+}
+.st__cards b { margin: 10px 0 5px; font-size: 20px; line-height: 1.3 }
+.st__cards small { font-size: 14px; line-height: 1.6; color: var(--sk-muted) }
+.st__cards li.on small { color: rgb(255 255 255 / 85%) }
 
 .st__tl-left{left:80px;top:130px;width:420px;display:grid;gap:14px}
 .st__tl-left p{font-size:17px;color:var(--sk-muted)}
