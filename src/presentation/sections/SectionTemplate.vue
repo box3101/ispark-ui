@@ -94,7 +94,7 @@ const stepHead = (i: number, n: number) => {
 const blockColor = (i: number, n: number) => {
   const t = n > 1 ? i / (n - 1) : 1
   if (t >= 1) return 'linear-gradient(150deg, var(--sk-deep), color-mix(in srgb, var(--sk-deep) 70%, var(--sk-primary)))'
-  return `linear-gradient(150deg, color-mix(in srgb, var(--sk-primary) ${Math.round(26 + t * 74)}%, white), color-mix(in srgb, color-mix(in srgb, var(--sk-primary) ${Math.round(Math.min(100, 42 + t * 90))}%, white), var(--sk-deep) ${Math.round(t * 34)}%))`
+  return `linear-gradient(150deg, color-mix(in srgb, var(--sk-primary) ${Math.round(50 + t * 50)}%, white), color-mix(in srgb, color-mix(in srgb, var(--sk-primary) ${Math.round(Math.min(100, 66 + t * 70))}%, white), var(--sk-deep) ${Math.round(t * 34)}%))`
 }
 const cyclePos = ['tl', 'tr', 'br', 'bl']
 const C = 2 * Math.PI * 54
@@ -276,12 +276,12 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
   <!-- ───── 변환 흐름 + 예외 ───── -->
   <div v-else-if="data.kind === 'convert-flow'" class="sk sk-conv">
     <div class="card sk-conv__box"><span v-if="data.source.icon" class="disc disc--s"><PartIcon :name="data.source.icon" :size="32" /></span><div><h3>{{ data.source.title }}</h3><p>{{ data.source.body }}</p></div></div>
-    <span class="sk-conv__down" aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" /></svg></b></span>
+    <span class="sk-conv__down" aria-hidden="true" />
     <div class="card sk-conv__box sk-conv__rule"><span v-if="data.rule.icon" class="disc disc--s"><PartIcon :name="data.rule.icon" :size="32" /></span><div><h3>{{ data.rule.title }}</h3><p>{{ data.rule.body }}</p></div></div>
-    <span class="sk-conv__fork" aria-hidden="true"><i class="stem" /><i class="arms" /><b class="knob" /><i class="arms arms--r" /><b class="tip tip--l" /><b class="tip tip--r" /></span>
+    <svg class="sk-conv__fork" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 14 25 10 25 24 M50 0 C50 14 75 10 75 24" fill="none" style="stroke:var(--sk-secondary)" stroke-width="2.5" vector-effect="non-scaling-stroke" /></svg>
     <div class="sk-conv__pair">
       <div class="card hero sk-conv__box"><span v-if="data.result.icon" class="disc disc--s"><PartIcon :name="data.result.icon" :size="32" /></span><div><h3>{{ data.result.title }}</h3><p>{{ data.result.body }}</p></div></div>
-      <span class="sk-conv__back" aria-hidden="true"><em><svg viewBox="0 0 24 24"><path d="M19 12H6m5-5-5 5 5 5" /></svg>반영</em></span>
+      <span class="sk-conv__back" aria-hidden="true"><i />반영</span>
       <div class="card sk-conv__box sk-conv__exc"><span v-if="data.exception.icon" class="disc disc--s"><PartIcon :name="data.exception.icon" :size="32" /></span><div><h3>{{ data.exception.title }}</h3><p>{{ data.exception.body }}</p></div></div>
     </div>
   </div>
@@ -340,9 +340,9 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 
   <!-- ───── 두 화면 대조 ───── -->
   <div v-else-if="data.kind === 'match-check'" class="sk sk-match">
-    <div class="card sk-match__win"><header><i /><i /><i /><b>{{ data.left.title }}</b></header><ul><li v-for="(t, i) in data.left.items" :key="i">{{ t }}</li></ul></div>
-    <span class="sk-match__eq" aria-hidden="true">=</span>
-    <div class="card sk-match__win sk-match__win--new"><header><i /><i /><i /><b>{{ data.right.title }}</b></header><ul><li v-for="(t, i) in data.right.items" :key="i"><span class="check">✓</span>{{ t }}</li></ul></div>
+    <div class="card sk-match__win"><header><b>{{ data.left.title }}</b></header><ul><li v-for="(t, i) in data.left.items" :key="i">{{ t }}</li></ul></div>
+    <span class="sk-match__eq" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 5.5h9M3.5 10.5h9" /></svg></span>
+    <div class="card sk-match__win sk-match__win--new"><header><b>{{ data.right.title }}</b></header><ul><li v-for="(t, i) in data.right.items" :key="i"><span class="check">✓</span>{{ t }}</li></ul></div>
     <span class="chev" aria-hidden="true"><i /><i /></span>
     <div class="card hero sk-match__result"><span v-if="data.result.icon" class="disc disc--s"><PartIcon :name="data.result.icon" :size="32" /></span><h3>{{ data.result.title }}</h3><p>{{ data.result.body }}</p></div>
   </div>
@@ -489,6 +489,18 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
     <p v-if="data.summary" class="card sk-needs__sum">{{ data.summary }}</p>
   </div>
 
+  <!-- ───── 분기형 항목도 ───── -->
+  <section v-else-if="data.kind === 'branch-columns'" class="sk sk-br" :style="{'--n': data.groups.length}">
+    <h3 class="sk-br__head">{{ data.heading }}</h3>
+    <ul class="sk-br__groups">
+      <li v-for="(gr, i) in data.groups" :key="i" class="sk-br__group">
+        <span class="sk-br__node" :class="{dot: !gr.icon}"><span v-if="gr.icon" class="disc disc--s"><PartIcon :name="gr.icon" :size="30" /></span></span>
+        <h4>{{ gr.title }}</h4>
+        <ul class="sk-br__items"><li v-for="(t, j) in gr.items" :key="j">{{ t }}</li></ul>
+      </li>
+    </ul>
+  </section>
+
   <!-- ───── STEP 머리 카드 ───── -->
   <ol v-else-if="data.kind === 'step-header-cards'" class="sk sk-shc" :style="{'--n': data.steps.length}">
     <li v-for="(st, i) in data.steps" :key="i" class="card" :class="{last: i === data.steps.length - 1}">
@@ -621,10 +633,10 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
         <div class="sk-venn__circle" :class="{mid: i === 1}">
           <span class="disc disc--m"><PartIcon :name="c.icon" :size="44" /></span><h3>{{ c.title }}</h3><p>{{ c.body }}</p>
         </div>
-        <span v-if="i < data.circles.length - 1" class="sk-venn__plus" aria-hidden="true">+</span>
+        <span v-if="i < data.circles.length - 1" class="sk-venn__plus" :class="i === 0 ? 'l' : 'r'" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" /></svg></span>
       </template>
     </div>
-    <p class="hero sk-venn__result"><span class="sk-venn__eq">=</span>{{ data.result }}</p>
+    <p class="hero sk-venn__result"><span class="sk-venn__eq" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 5.5h9M3.5 10.5h9" /></svg></span>{{ data.result }}</p>
   </div>
 
   <!-- ───── 핵심 수치 타일 ───── -->
@@ -996,29 +1008,21 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-fan__note p{font-size:14px;line-height:1.5}
 
 /* ───── convert-flow ───── */
+.sk-conv,.sk-vsteps{--shadow:0 14px 28px -16px color-mix(in srgb,var(--sk-deep) 55%,transparent),0 2px 6px -2px color-mix(in srgb,var(--sk-deep) 12%,transparent)}
+.sk-conv .disc,.sk-vsteps .disc{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 10px 20px -10px color-mix(in srgb,var(--sk-deep) 55%,transparent)}
 .sk-conv{display:flex;flex-direction:column;align-items:stretch}
 .sk-conv__box{display:flex;align-items:center;gap:12px;padding:12px 16px}
 .sk-conv__box p{font-size:14px;line-height:1.45;color:var(--sk-muted);margin-top:3px}
 .sk-conv__box.hero p{color:rgba(255,255,255,.88)}
 .sk-conv__rule{background:linear-gradient(180deg,color-mix(in srgb,var(--sk-secondary) 16%,white),color-mix(in srgb,var(--sk-secondary) 26%,white))}
-.sk-conv__down{position:relative;align-self:center;display:grid;place-items:center;width:100%;height:34px}
-.sk-conv__down::before{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:5px;margin-left:-2.5px;border-radius:3px;background:linear-gradient(var(--sk-secondary),var(--sk-primary))}
-.sk-conv__down b{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g-hero);box-shadow:0 0 0 4px #fff,0 0 0 5.5px color-mix(in srgb,var(--sk-secondary) 40%,white),0 6px 12px -6px color-mix(in srgb,var(--sk-deep) 38%,transparent)}
-.sk-conv__down svg,.sk-conv__back svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-/* 갈래: 줄기 → 둥글게 꺾인 가로대 → 두 다리. 다리는 아래 두 상자(1fr 54px 1fr)의 가운데에 맞춘다 */
-.sk-conv__fork{--leg:calc((100% - 54px) / 4);position:relative;height:46px}
-.sk-conv__fork .stem{position:absolute;left:50%;top:-2px;height:calc(50% + 2px);width:5px;margin-left:-2.5px;background:linear-gradient(var(--sk-secondary),var(--sk-primary))}
-.sk-conv__fork .arms{position:absolute;left:calc(var(--leg) - 2.5px);right:calc(var(--leg) - 2.5px);top:calc(50% - 2.5px);bottom:9px;border:5px solid var(--sk-primary);border-bottom:0;border-radius:16px 16px 0 0}
-.sk-conv__fork .arms--r{left:calc(50% - 2.5px);border-left:0;border-radius:0 16px 0 0;border-color:var(--sk-accent)}
-.sk-conv__fork .knob{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--g-hero);box-shadow:0 0 0 3px #fff,0 0 0 4.5px color-mix(in srgb,var(--sk-secondary) 45%,white)}
-.sk-conv__fork .tip{position:absolute;bottom:0;width:0;height:0;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top:10px solid var(--sk-primary)}
-.sk-conv__fork .tip--l{left:var(--leg)}
-.sk-conv__fork .tip--r{left:calc(100% - var(--leg));border-top-color:var(--sk-accent)}
+.sk-conv__down{align-self:center;width:3px;height:20px;background:linear-gradient(var(--sk-secondary),var(--sk-primary));position:relative;border-radius:2px}
+.sk-conv__down::after{content:'';position:absolute;left:-4.5px;bottom:-6px;border:6px solid transparent;border-top-color:var(--sk-primary)}
+.sk-conv__fork{width:100%;height:24px}
 .sk-conv__pair{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch}
 .sk-conv__exc{background:#fff;border:1.5px dashed var(--sk-accent)}
-.sk-conv__back{position:relative;align-self:center;display:grid;place-items:center;height:100%}
-.sk-conv__back::before{content:'';position:absolute;left:-4px;right:-4px;top:50%;margin-top:-2px;border-top:4px dashed var(--sk-accent)}
-.sk-conv__back em{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 6px 4px;border-radius:12px;background:var(--g-accent);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:1;box-shadow:0 0 0 3px #fff,0 6px 12px -6px var(--sk-accent)}
+.sk-conv__back{align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:800;color:var(--sk-accent)}
+.sk-conv__back i{width:30px;height:0;border-top:2.5px dashed var(--sk-accent);position:relative}
+.sk-conv__back i::before{content:'';position:absolute;left:-6px;top:-6.5px;border:5px solid transparent;border-right-color:var(--sk-accent)}
 
 /* ───── gantt-phases ───── */
 .sk-gp__grid{position:relative;display:grid;grid-template-columns:140px repeat(var(--m),1fr);row-gap:12px;align-items:center}
@@ -1082,15 +1086,15 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 /* ───── match-check ───── */
 .sk-match{display:grid;grid-template-columns:1fr 44px 1fr 44px .95fr;align-items:center}
 .sk-match__win{overflow:hidden;padding:0}
-.sk-match__win header{display:flex;align-items:center;gap:5px;padding:8px 12px;background:color-mix(in srgb,var(--sk-muted) 12%,white)}
-.sk-match__win header i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--sk-muted) 40%,white)}
-.sk-match__win header b{margin-left:6px;font-size:14.5px}
+.sk-match__win header{display:flex;align-items:center;gap:5px;padding:8px 14px;background:color-mix(in srgb,var(--sk-muted) 12%,white)}
+.sk-match__win header b{font-size:14.5px}
 .sk-match__win--new header{background:var(--g-pill);color:#fff}
-.sk-match__win--new header i{background:rgba(255,255,255,.6)}
 .sk-match__win ul{margin:0;padding:10px 14px 12px;list-style:none;display:grid;gap:6px;font-size:14px}
 .sk-match__win li{display:flex;align-items:center}
 .sk-match__win li .check{width:16px;height:16px;font-size:9px}
 .sk-match__eq{justify-self:center;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--g-accent);color:#fff;font-size:20px;font-weight:800}
+/* = 는 글꼴 기호 대신 선으로 그려 원 정가운데에 */
+.sk-match__eq svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .sk-match .chev{justify-self:center}
 .sk-match__result{display:flex;flex-direction:column;gap:6px;padding:16px 18px}
 .sk-match__result p{font-size:13.5px;line-height:1.5;opacity:.9;position:relative;z-index:1}
@@ -1227,6 +1231,32 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-needs__item.r i{background:var(--g-pill);color:#fff}
 .sk-needs__sum{position:absolute;left:90px;right:90px;bottom:0;padding:12px 20px;text-align:center;font-size:16px;font-weight:800;color:var(--sk-primary)}
 
+/* ───── branch-columns ─────
+   제목 → 가로 연결선 → 영역마다 세로 가지 끝에 원형 아이콘, 아래 진한 박스와 점 목록 */
+.sk-br{--br-line:color-mix(in srgb,var(--sk-primary) 35%,white);display:grid;gap:0;text-align:center}
+.sk-br > .sk-br__head{position:relative;margin:0;padding-bottom:22px;font-size:28px;line-height:1.3;color:var(--sk-ink)}
+.sk-br__head::after{content:'';position:absolute;left:50%;bottom:0;width:2px;height:22px;margin-left:-1px;background:var(--br-line)}
+.sk-br__groups,.sk-br__items{list-style:none;margin:0;padding:0}
+.sk-br__groups{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0}
+.sk-br__group{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 9px}
+/* 가로 연결선: 첫 칸은 가운데부터, 끝 칸은 가운데까지 */
+.sk-br__group::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--br-line)}
+.sk-br__group:first-child::before{left:50%}
+.sk-br__group:last-child::before{right:50%}
+.sk-br__node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-bottom:-20px}
+.sk-br__node::before{content:'';width:2px;height:16px;background:var(--br-line)}
+.sk-br__node.dot{margin-bottom:-7px}
+.sk-br__node.dot::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--sk-primary);box-shadow:0 0 0 3px #fff}
+.sk-br .sk-br__group h4{display:grid;place-items:center;align-self:stretch;min-height:64px;box-sizing:border-box;margin:0;padding:24px 10px 12px;border-radius:12px 12px 0 0;background:var(--sk-primary);color:#fff;font-size:18px;line-height:1.3;font-weight:800;word-break:keep-all}
+/* 머리(진한 박스) 아래에 연한 판을 붙여 열마다 한 장으로. 항목은 왼쪽 정렬, 점은 글자 앞 */
+.sk-br__group{--br-radius:12px}
+.sk-br__items{flex:1;align-self:stretch;display:grid;align-content:start;padding:6px 16px 8px;border-radius:0 0 var(--br-radius) var(--br-radius);background:color-mix(in srgb,var(--sk-primary) 7%,white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sk-primary) 14%,white),0 14px 24px -20px color-mix(in srgb,var(--sk-deep) 50%,transparent);text-align:left}
+/* 점은 진짜 목록 글머리 기호(::marker) — PPT로 옮길 때 문단 글머리로 인식돼 글자와 한 세트로 움직인다 */
+.sk-br__groups .sk-br__items{list-style:disc outside;padding-left:30px}
+.sk-br__items li{display:list-item;padding:9px 0 9px 2px;font-size:15px;line-height:1.4;color:color-mix(in srgb,var(--sk-ink) 85%,white);word-break:keep-all}
+.sk-br__items li + li{border-top:1px solid color-mix(in srgb,var(--sk-primary) 12%,white)}
+.sk-br__items li::marker{color:var(--sk-accent);font-size:.9em}
+
 /* ───── step-header-cards ───── */
 .sk-shc{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:30px;margin:0;padding:16px 0 0;list-style:none}
 .sk-shc > li{position:relative;display:flex;flex-direction:column;gap:4px;padding:32px 22px 20px;text-align:center}
@@ -1241,10 +1271,10 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 
 /* ───── measure-cards ───── */
 .sk-mc{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px}
-.sk-mc article{position:relative;overflow:hidden;min-height:270px;box-sizing:border-box;padding:24px 22px;background:linear-gradient(165deg,#fff 0%,color-mix(in srgb,var(--sk-surface) 85%,white) 45%,color-mix(in srgb,var(--sk-secondary) 28%,white) 100%)}
+.sk-mc article{position:relative;overflow:hidden;min-height:300px;box-sizing:border-box;padding:24px 22px;background:linear-gradient(165deg,#fff 0%,color-mix(in srgb,var(--sk-surface) 85%,white) 45%,color-mix(in srgb,var(--sk-secondary) 28%,white) 100%)}
 .sk-mc__tag{display:inline-block;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--sk-primary) 12%,white);color:var(--sk-primary);font-size:12.5px;font-weight:800}
-.sk-mc h3{margin:14px 0 10px;font-size:26px;line-height:1.3;color:var(--sk-primary);white-space:pre-line}
-.sk-mc p{position:relative;z-index:1;max-width:74%;word-break:keep-all;font-size:14.5px;line-height:1.55;color:var(--sk-muted)}
+.sk-mc h3{margin:14px 0 10px;font-size:26px;line-height:1.3;color:var(--sk-ink);white-space:pre-line;word-break:keep-all}
+.sk-mc p{position:relative;z-index:1;max-width:74%;word-break:keep-all;font-size:14.5px;line-height:1.55;color:color-mix(in srgb,var(--sk-ink) 78%,white)}
 .sk-mc__icon{position:absolute;right:-8px;bottom:-10px;display:grid;place-items:center;width:140px;height:140px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
 
 /* ───── table-dense ───── */
@@ -1312,11 +1342,12 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-sb__text > p:not(.sk-sb__head){font-size:13.5px;line-height:1.5;color:var(--sk-muted)}
 .sk-sb__block{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:var(--h);box-sizing:border-box;padding:14px 16px;border-radius:14px;color:#fff;overflow:hidden;box-shadow:var(--shadow)}
 .sk-sb__block::after{content:'';position:absolute;right:-20%;top:-50%;width:70%;height:140%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);pointer-events:none}
-.sk-sb__block.light{color:var(--sk-deep)}
+/* 블록 글자는 단계 상관없이 흰색. 첫 단계 블록도 흰 글자가 읽히도록 최소 메인 50% 농도에서 시작 */
 .sk-sb__block small{font-size:12px;font-weight:700;opacity:.85}
 .sk-sb__block b{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.sk-sb__icon{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.sk-sb__block.light .sk-sb__icon{background:rgba(255,255,255,.65)}
+.sk-sb__icon{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,color-mix(in srgb,var(--sk-surface) 88%,white));box-shadow:0 0 0 3px rgba(255,255,255,.28),0 8px 16px -8px rgba(0,0,0,.35)}
+/* 아이콘 원: 진한 블록에서도 아이콘이 묻히지 않게 반투명 대신 거의 흰 원으로 */
+.sk-sb__block.light .sk-sb__icon{box-shadow:0 0 0 3px rgba(255,255,255,.6),0 8px 16px -10px color-mix(in srgb,var(--sk-deep) 40%,transparent)}
 
 /* ───── phase-arrows ───── */
 .sk-phase{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:0;margin:0;list-style:none}
@@ -1424,6 +1455,11 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-venn__plus{position:relative;z-index:2;display:grid;place-items:center;width:34px;height:34px;margin:0 -17px;border-radius:50%;background:#fff;color:var(--sk-accent);font-size:22px;font-weight:800;box-shadow:var(--shadow)}
 .sk-venn__result{display:flex;align-items:center;gap:12px;padding:12px 26px 12px 12px;border-radius:999px;font-size:18px;font-weight:800;box-shadow:var(--shadow)}
 .sk-venn__eq{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g-accent);font-size:18px}
+/* +·= 는 글꼴 기호 대신 선으로 그려 원 정가운데에 둔다. +는 가운데 원 테두리에 걸치게 바깥쪽으로 */
+.sk-venn__plus svg,.sk-venn__eq svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.sk-venn__eq svg{width:14px;height:14px;stroke-width:2.4}
+.sk-venn__plus.l{transform:translateX(-16px)}
+.sk-venn__plus.r{transform:translateX(16px)}
 
 /* ───── kpi-tiles ───── */
 .sk-kpi{display:grid;grid-template-columns:.9fr 1.6fr;gap:16px}

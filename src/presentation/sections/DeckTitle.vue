@@ -23,7 +23,12 @@ const props = withDefaults(defineProps<{
   brand?: string
   docTitle?: string
   page?: string
-}>(), {english: 'STRATEGY & SYSTEM', variant: 'course', tagline: 'A NEW PATH FOR A BETTER TOMORROW'})
+  /** navtabs·progress: 덱 전체 장 이름(순서대로). 지금 장은 chapterNumber 번째 */
+  chapters?: string[]
+  /** crumb: 경로 맨 앞 큰 부문 (예: Ⅲ. 기술 부문) */
+  part?: string
+}>(), {english: 'STRATEGY & SYSTEM', variant: 'course', tagline: 'A NEW PATH FOR A BETTER TOMORROW',
+  chapters: () => ['사업 이해', '컨설팅과 제도의 반영', '시스템 구축', '데이터 이관', '수행 관리'], part: 'Ⅲ. 기술 부문'})
 const parts = computed(() => {
   const a = props.accent
   if (!a || !props.title.includes(a)) return [{t: props.title, h: false}]
@@ -31,14 +36,18 @@ const parts = computed(() => {
   return [{t: x, h: false}, {t: a, h: true}, {t: y, h: false}]
 })
 const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
+const cur = computed(() => Math.max(0, (parseInt(props.chapterNumber, 10) || 1) - 1))
+/** 장 탭: 지금 장 자리는 이 장의 이름(chapterLabel)으로 맞춘다 */
+const navChapters = computed(() => props.chapters.map((c, i) => i === cur.value ? props.chapterLabel : c))
+const ghostWord = computed(() => props.english.split(/[\s&]+/)[0] || 'STRATEGY')
 </script>
 
 <template>
   <header class="sk-title" :class="`sk-title--${variant}`">
     <template v-if="variant === 'jdc'">
-      <p class="sk-title__jdc-label"><span class="sk-title__mark" aria-hidden="true"><i /><i /></span><b>{{ chapterNumber }}코스</b><span>·</span>{{ chapterLabel }}</p>
+      <p class="sk-title__jdc-label"><b>{{ chapterNumber }}코스</b><span>·</span>{{ chapterLabel }}</p>
       <span class="sk-title__glow-line" aria-hidden="true" />
-      <h1 contenteditable="true"><span>{{ title }}</span></h1>
+      <h1 contenteditable="true">{{ title }}</h1>
       <p class="sk-title__tagline sk-title__tagline--line">{{ tagline }}</p>
       <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
     </template>
@@ -64,20 +73,24 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
     </template>
     <template v-else-if="variant === 'side'">
       <div class="sk-title__side">
-        <div class="sk-title__block"><b>{{ n2 }}</b><span>{{ chapterLabel }}</span></div>
-        <div><h1 contenteditable="true">{{ title }}</h1><p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p></div>
+        <div class="sk-title__block"><span>CHAPTER</span><b>{{ n2 }}</b></div>
+        <div class="sk-title__side-txt"><p class="sk-title__small sk-title__small--pri">{{ chapterLabel }}</p><h1 contenteditable="true">{{ title }}</h1><p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p></div>
       </div>
     </template>
     <template v-else-if="variant === 'keyword'">
-      <p class="sk-title__small sk-title__small--acc">{{ chapterLabel }}</p>
+      <p class="sk-title__small sk-title__small--pri">{{ chapterLabel }}</p>
       <h1 contenteditable="true"><template v-for="(p, i) in parts" :key="i"><mark v-if="p.h">{{ p.t }}</mark><template v-else>{{ p.t }}</template></template></h1>
       <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
     </template>
     <template v-else-if="variant === 'tab'">
       <p class="sk-title__tabrow"><span class="sk-title__tab">{{ n2 }} {{ chapterLabel }}</span><span class="sk-title__code">{{ path || `ST-${n2}` }}</span></p>
+      <h1 contenteditable="true">{{ title }}</h1>
+      <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
+    </template>
+    <template v-else-if="variant === 'icon'">
       <div class="sk-title__iconrow">
         <span v-if="icon" class="sk-title__disc"><PartIcon :name="icon" :size="46" /></span>
-        <div><h1 contenteditable="true">{{ title }}</h1><p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p></div>
+        <div><p class="sk-title__small sk-title__small--pri">{{ n2 }} · {{ chapterLabel }}</p><h1 contenteditable="true">{{ title }}</h1><p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p></div>
       </div>
     </template>
     <template v-else-if="variant === 'course'">
@@ -87,8 +100,8 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
       <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
     </template>
     <template v-else-if="variant === 'number'">
-      <span class="sk-title__num">{{ chapterNumber.padStart(2, '0') }}</span>
-      <div>
+      <span class="sk-title__num">{{ n2 }}</span>
+      <div class="sk-title__num-txt">
         <p class="sk-title__label">{{ chapterLabel }}</p>
         <h1 contenteditable="true">{{ title }}</h1>
         <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
@@ -104,6 +117,48 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
         <span class="sk-title__brand"><span class="sk-title__bmark" aria-hidden="true"><i /><i /></span>{{ brand || 'ISPARK' }}</span>
         <span class="sk-title__doc">{{ docTitle }}<b>{{ page || n2 }}</b></span>
       </div>
+    </template>
+    <template v-else-if="variant === 'crumb'">
+      <p class="sk-title__crumb"><span>{{ part }}</span><i aria-hidden="true">›</i><b>{{ chapterNumber }}. {{ chapterLabel }}</b></p>
+      <h1 contenteditable="true">{{ title }}</h1>
+      <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
+      <span class="sk-title__rule" aria-hidden="true" />
+    </template>
+    <template v-else-if="variant === 'navtabs'">
+      <nav class="sk-title__nav" aria-label="장 위치"><span v-for="(c, i) in navChapters" :key="i" :class="{on: i === cur}"><b>{{ String(i + 1).padStart(2, '0') }}</b>{{ c }}</span></nav>
+      <h1 contenteditable="true">{{ title }}</h1>
+      <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
+    </template>
+    <template v-else-if="variant === 'headmsg'">
+      <p class="sk-title__small sk-title__small--pri">{{ n2 }} · {{ chapterLabel }}</p>
+      <h1 contenteditable="true">{{ title }}</h1>
+      <div v-if="subtitle" class="sk-title__msg"><span class="sk-title__quote" aria-hidden="true">“</span><p contenteditable="true">{{ subtitle }}</p></div>
+    </template>
+    <template v-else-if="variant === 'progress'">
+      <div class="sk-title__prog-row">
+        <div>
+          <p class="sk-title__small sk-title__small--pri">{{ chapterLabel }}</p>
+          <h1 contenteditable="true">{{ title }}</h1>
+        </div>
+        <div class="sk-title__prog" aria-label="진행 위치">
+          <p><b>{{ n2 }}</b> / {{ String(chapters.length).padStart(2, '0') }}</p>
+          <span><i v-for="(_, i) in chapters" :key="i" :class="{done: i < cur, on: i === cur}" /></span>
+        </div>
+      </div>
+      <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
+    </template>
+    <template v-else-if="variant === 'ghost'">
+      <span class="sk-title__ghost" aria-hidden="true">{{ ghostWord }}</span>
+      <p class="sk-title__small sk-title__small--pri">{{ n2 }} {{ chapterLabel }}</p>
+      <h1 contenteditable="true"><template v-for="(p, i) in parts" :key="i"><em v-if="p.h" class="sk-title__em">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></h1>
+      <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
+    </template>
+    <template v-else-if="variant === 'ribbon'">
+      <div class="sk-title__rib-row">
+        <span class="sk-title__rib"><b>{{ n2 }}</b>{{ chapterLabel }}</span>
+        <h1 contenteditable="true">{{ title }}</h1>
+      </div>
+      <p v-if="subtitle" class="sk-title__sub sk-title__sub--rib" contenteditable="true">{{ subtitle }}</p>
     </template>
     <template v-else>
       <p class="sk-title__path"><b>{{ path || `ST-${chapterNumber.padStart(2, '0')}` }}</b><span>{{ meta || `전략 ${chapterNumber.padStart(2, '0')} · ${chapterLabel}` }}</span></p>
@@ -121,9 +176,10 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
 .sk-title__label b{color:var(--sk-accent)}
 .sk-title__label span{color:var(--sk-muted)}
 .sk-title__tagline{margin:6px 0 0;font-size:11px;letter-spacing:.18em;color:var(--sk-secondary)}
-.sk-title--number{display:flex;gap:22px;align-items:flex-start}
-.sk-title__num{font-size:64px;line-height:.9;font-weight:800;color:var(--sk-secondary);opacity:.55;letter-spacing:-.04em}
-.sk-title--number .sk-title__label{margin-bottom:6px;color:var(--sk-muted)}
+.sk-title--number{display:flex;gap:24px;align-items:center}
+.sk-title__num{flex:none;padding-right:24px;border-right:1px solid color-mix(in srgb,var(--sk-line) 85%,white);font-size:68px;line-height:1;font-weight:900;letter-spacing:-.04em;background:linear-gradient(160deg,var(--sk-primary),color-mix(in srgb,var(--sk-secondary) 70%,white));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-title__num-txt{min-width:0}
+.sk-title--number .sk-title__label{margin-bottom:6px;color:var(--sk-primary);font-size:15px}
 .sk-title__chip{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:var(--sk-primary);color:#fff;font-size:14px;font-weight:700}
 .sk-title__path{display:flex;justify-content:space-between;gap:16px;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--sk-muted)}
 .sk-title__path b{color:var(--sk-accent)}
@@ -142,9 +198,10 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
 .sk-title__pill-c{display:inline-block;margin:0 0 14px;padding:6px 16px;border-radius:999px;background:color-mix(in srgb,var(--sk-primary) 10%,white);color:var(--sk-primary);font-size:14px;font-weight:800}
 /* side */
 .sk-title__side{display:flex;gap:24px;align-items:stretch}
-.sk-title__block{display:flex;flex-direction:column;justify-content:center;flex:none;width:128px;padding:14px 16px;border-radius:18px;background:linear-gradient(150deg,var(--sk-deep,var(--sk-primary)),var(--sk-primary) 70%,var(--sk-secondary));color:#fff;box-shadow:0 14px 26px -14px var(--sk-deep,var(--sk-primary))}
-.sk-title__block b{font-size:40px;line-height:1;font-weight:900}
-.sk-title__block span{margin-top:6px;font-size:13px;font-weight:700;opacity:.85;line-height:1.35}
+.sk-title__block{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:none;width:92px;min-height:92px;border-radius:20px;background:linear-gradient(150deg,var(--sk-deep,var(--sk-primary)),var(--sk-primary) 70%,var(--sk-secondary));color:#fff;box-shadow:0 10px 20px -14px color-mix(in srgb,var(--sk-deep,var(--sk-primary)) 60%,transparent)}
+.sk-title__block b{font-size:38px;line-height:1;font-weight:900;letter-spacing:-.02em}
+.sk-title__block span{font-size:10px;font-weight:800;letter-spacing:.16em;color:color-mix(in srgb,var(--sk-secondary) 40%,white)}
+.sk-title__side-txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .sk-title--side h1{font-size:30px}
 /* keyword */
 .sk-title h1 mark{background:linear-gradient(180deg,transparent 58%,color-mix(in srgb,var(--sk-secondary) 35%,white) 58%);color:var(--sk-primary);padding:0 2px}
@@ -154,18 +211,15 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
 .sk-title__code{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sk-muted)}
 .sk-title__iconrow{display:flex;align-items:center;gap:16px}
 .sk-title__disc{display:grid;place-items:center;flex:none;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,color-mix(in srgb,var(--sk-surface) 70%,white) 50%,color-mix(in srgb,var(--sk-secondary) 32%,white));box-shadow:0 0 0 3px #fff,0 10px 20px -10px var(--sk-deep,var(--sk-primary))}
-.sk-title--tab h1{font-size:30px}
+.sk-title--tab h1,.sk-title--icon h1{font-size:30px}
+.sk-title--icon .sk-title__sub{margin-top:6px}
 /* jdc: 심볼 + 코스 라벨 + 그라데이션 선 + 강조 상자 제목 + 영문 줄 */
 .sk-title__jdc-label{display:flex;align-items:center;gap:8px;margin:0 0 10px 18px;font-size:19px;font-weight:800;color:var(--sk-deep,var(--sk-primary))}
 .sk-title__jdc-label b{color:var(--sk-accent)}
 .sk-title__jdc-label span{color:var(--sk-muted);font-weight:600}
-.sk-title__mark{position:relative;width:34px;height:26px;margin-right:4px}
-.sk-title__mark i{position:absolute;width:20px;height:26px;border-radius:2px 100% 2px 100%;transform-origin:bottom left}
-.sk-title__mark i:first-child{left:2px;bottom:0;background:linear-gradient(160deg,color-mix(in srgb,var(--sk-secondary) 60%,white),var(--sk-primary));transform:rotate(-28deg)}
-.sk-title__mark i:last-child{left:10px;bottom:0;background:linear-gradient(160deg,var(--sk-secondary),var(--sk-deep,var(--sk-primary)));opacity:.85;transform:rotate(6deg)}
 .sk-title__glow-line{display:block;width:62%;height:3px;margin-bottom:16px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--sk-primary) 14%,var(--sk-deep,var(--sk-primary)) 55%,transparent);box-shadow:0 3px 10px -2px color-mix(in srgb,var(--sk-primary) 50%,transparent)}
-.sk-title--jdc h1{margin-left:10px;font-size:34px}
-.sk-title--jdc h1 span{display:inline;padding:2px 14px;line-height:1.55;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-ink) 16%,white),color-mix(in srgb,var(--sk-ink) 10%,white) 85%,color-mix(in srgb,var(--sk-ink) 4%,transparent));box-shadow:0 6px 16px -6px color-mix(in srgb,var(--sk-ink) 45%,transparent);border-radius:3px;color:var(--sk-ink)}
+.sk-title--jdc h1{margin-left:18px;font-size:34px}
+.sk-title--jdc .sk-title__sub{margin-left:18px}
 .sk-title__tagline--line{display:flex;align-items:center;gap:12px;margin-left:18px!important;margin-top:10px!important;color:var(--sk-muted)}
 .sk-title__tagline--line::after{content:'';width:64px;height:1px;background:var(--sk-secondary)}
 /* bar: 얇은 상단 띠 하나로 제목 영역을 대신한다 (회사 · 문서명 · 쪽) */
@@ -176,4 +230,39 @@ const n2 = computed(() => props.chapterNumber.padStart(2, '0'))
 .sk-title__bmark i:last-child{left:8px;border-color:color-mix(in srgb,var(--sk-secondary) 70%,white)}
 .sk-title__doc{display:flex;align-items:center;font-size:12.5px;font-weight:600;opacity:.9}
 .sk-title__doc b{margin-left:12px;padding-left:12px;border-left:1px solid rgba(255,255,255,.4);font-weight:800}
+/* crumb: 경로 + 제목 + 가는 구분선 */
+.sk-title__crumb{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;font-weight:600;color:var(--sk-muted)}
+.sk-title__crumb i{font-style:normal;font-size:18px;color:color-mix(in srgb,var(--sk-muted) 60%,white)}
+.sk-title__crumb b{color:var(--sk-primary);font-weight:800}
+.sk-title__rule{display:block;height:1px;margin-top:16px;background:linear-gradient(90deg,var(--sk-primary),color-mix(in srgb,var(--sk-line) 80%,white) 30%)}
+/* navtabs: 장 이름 줄 + 지금 장 강조 */
+.sk-title__nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.sk-title__nav span{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--sk-muted);background:color-mix(in srgb,var(--sk-surface) 70%,white)}
+.sk-title__nav span b{font-size:11.5px;color:color-mix(in srgb,var(--sk-muted) 70%,white)}
+.sk-title__nav span.on{background:var(--sk-primary);color:#fff}
+.sk-title__nav span.on b{color:color-mix(in srgb,var(--sk-secondary) 45%,white)}
+/* headmsg: 제목 아래 핵심 메시지 상자 */
+.sk-title__small--pri{color:var(--sk-primary)}
+.sk-title__msg{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--sk-secondary) 9%,white);border:1px solid color-mix(in srgb,var(--sk-secondary) 22%,white)}
+.sk-title__msg p{margin:0;font-size:17px;line-height:1.55;font-weight:600;color:var(--sk-ink);outline:none}
+.sk-title__quote{flex:none;height:26px;font-size:38px;line-height:34px;font-weight:900;color:var(--sk-secondary);font-family:Georgia,serif}
+/* progress: 오른쪽 진행 위치 */
+.sk-title__prog-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.sk-title__prog{flex:none;display:grid;justify-items:end;gap:8px;padding-bottom:6px}
+.sk-title__prog p{margin:0;font-size:15px;font-weight:700;color:var(--sk-muted)}
+.sk-title__prog p b{font-size:26px;font-weight:900;color:var(--sk-primary)}
+.sk-title__prog span{display:flex;gap:6px}
+.sk-title__prog i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--sk-line) 85%,white)}
+.sk-title__prog i.done{background:color-mix(in srgb,var(--sk-secondary) 55%,white)}
+.sk-title__prog i.on{width:26px;border-radius:4px;background:var(--sk-primary)}
+/* ghost: 제목 뒤 큰 옅은 영문 */
+.sk-title--ghost{position:relative;padding-top:18px}
+.sk-title__ghost{position:absolute;left:-6px;top:-30px;z-index:0;font-size:96px;line-height:1;font-weight:900;letter-spacing:-.03em;color:color-mix(in srgb,var(--sk-secondary) 13%,transparent);white-space:nowrap;pointer-events:none;user-select:none}
+.sk-title--ghost > :not(.sk-title__ghost){position:relative;z-index:1}
+/* ribbon: 화살표 리본 라벨 + 같은 줄 제목 */
+.sk-title__rib-row{display:flex;align-items:center;gap:20px}
+.sk-title__rib{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 30px 0 16px;background:linear-gradient(135deg,var(--sk-deep,var(--sk-primary)),var(--sk-primary));color:#fff;font-size:14px;font-weight:800;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);border-radius:8px 0 0 8px}
+.sk-title__rib b{font-size:18px;font-weight:900;color:color-mix(in srgb,var(--sk-secondary) 45%,white)}
+.sk-title--ribbon h1{font-size:30px}
+.sk-title__sub--rib{margin-left:4px!important}
 </style>

@@ -12,10 +12,8 @@ const info = computed(() => partSlots.find(p => p.id === props.part)!)
 const themeIndex = ref(0), shape = ref('전체')
 const style = computed(() => themeStyle(sectionThemes[themeIndex.value]))
 provide('sk-icon-theme', computed(() => sectionThemes[themeIndex.value].icons))
-const recent = new Set(['phase-arrows', 'swot', 'nested-scope', 'venn', 'kpi-tiles', 'quadrant', 'donuts', 'org-chart', 'tier-cards', 'bar-growth', 'keyword-compare', 'qa-list', 'stairs', 'risk-response', 'center-quad', 'raci',
-  'closing-check', 'closing-split', 'closing-formula', 'closing-arrow', 'closing-stats',
-  'ribbon-vertical', 'arrow-stack', 'ribbon-steps',
-  'loop-band', 'hub-base', 'layer-architecture', 'issue-goal', 'needs-split', 'step-header-cards', 'measure-cards', 'table-dense', 'cycle-ring', 'value-circles', 'photo-cards', 'stair-blocks'])
+/** 「새로 추가」 탭: 최근에 추가·수정한 파츠만. 오래된 건 빼서 탭을 가볍게 유지 */
+const recent = new Set(['branch-columns', 'venn', 'measure-cards', 'stair-blocks'])
 const filtered = computed(() => sectionCatalog.filter(e => e.slot === props.part && (shape.value === '전체' || (shape.value === '새로 추가' ? recent.has(e.id) : e.shape === shape.value))))
 /** 기본 색(파랑)은 모든 파츠, 다른 색은 형식별 대표 1개씩만 맛보기로 */
 const preview = computed(() => themeIndex.value !== 0 && props.part === 'body')
@@ -115,7 +113,7 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
 .pl__tabs{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px}
 .pl__tabs:deep(.ui-tab),.pl__tabs.ui-tab{border-bottom:0}
 /* 색: 한 줄에 들어가게 이름은 숨기고 견본만. 고른 색만 이름을 보인다 */
-.pl__colors{flex:none;display:flex;flex-wrap:nowrap;gap:6px;margin-left:auto;align-self:center;margin-top:10px}
+.pl__colors{flex:none;display:flex;flex-wrap:nowrap;gap:6px;margin-left:auto;align-self:center;margin-bottom:10px}
 .pl__colors button:not(.on) span{display:none}
 .pl__colors button:not(.on){padding:6px 6px 6px 8px}
 .pl__colors button{display:flex;align-items:center;gap:4px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid #d6e2ea;background:#fff;color:#092e49;font:inherit;font-size:13.5px;cursor:pointer}
@@ -137,7 +135,8 @@ const scale = computed(() => Math.max(.3, ((gridW.value - GAP * (COLS - 1)) / CO
 .pl__close:hover{background:#f0f4f7}
 .pl__stage--zoom{margin:0}
 .pl__stage{margin:10px 10px 0;overflow:hidden;position:relative}
-.pl__stage--title{margin:28px 36px 8px}
+/* 제목 예시는 넘침 감추기(overflow:hidden) 안쪽에 여유를 둬서 아이콘·배지 그림자가 잘리지 않게. 글자 위치는 그대로(바깥 여백+안쪽 여백 = 이전 28px 36px) */
+.pl__stage--title{margin:12px 16px 0;padding:16px 20px 20px}
 .pl__inner{transform-origin:top left;position:absolute;left:0;top:0;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
 .pl__meta{padding:6px 20px 18px}
 .pl__meta h2{margin:4px 0 8px;font-size:18px}

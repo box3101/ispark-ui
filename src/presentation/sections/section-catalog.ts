@@ -37,8 +37,10 @@ export const sectionThemes: SectionTheme[] = [
   {name: '청록', primary: '#34CDBE', secondary: '#1FB0A1', accent: '#023C46', accent2: '#0A5F66', ink: '#07101F', muted: '#56707A', surface: '#ECF8F6', line: '#CDEBE6', deep: '#061226', icons: 'teal', darkMetrics: true},
   // 백업 (2026-12-17, 포인트 노랑으로 바꾸기 전):
   // {name: '남색(공공)', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#E0711C', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
-  {name: '남색(공공)', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#FDBF02', accent2: '#FFD95A', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
-  {name: '라벤더', primary: '#6B5BB8', secondary: '#A598E6', accent: '#F08A5D', ink: '#25233D', muted: '#666479', surface: '#F3F1FB', line: '#DEDAF2', deep: '#2E2660', icons: 'lavender'},
+  // 백업 (2026-12-18, 주황으로 원복하기 전 노랑 포인트): accent: '#FDBF02', accent2: '#FFD95A' → 라벤더 포인트로 옮김
+  {name: '남색(공공)', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#E0711C', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
+  // 백업 (2026-12-18, 노랑 포인트로 바꾸기 전): accent: '#F08A5D'
+  {name: '라벤더', primary: '#6B5BB8', secondary: '#A598E6', accent: '#FDBF02', accent2: '#FFD95A', ink: '#25233D', muted: '#666479', surface: '#F3F1FB', line: '#DEDAF2', deep: '#2E2660', icons: 'lavender'},
 ]
 export const themeStyle = (t: SectionTheme) => ({
   '--sk-primary': t.primary, '--sk-secondary': t.secondary, '--sk-accent': t.accent, '--sk-ink': t.ink,
@@ -86,6 +88,7 @@ export type SectionData =
   | {kind: 'layer-architecture'; actors: {icon: Icon; title: string}[]; channels: string[]; domains: {title: string; items: string[]}[]; services?: {label: string; items: string[]}; base: {label: string; items: {icon: Icon; title: string}[]}; side?: {title: string; items: {icon: Icon; title: string}[]}}
   | {kind: 'issue-goal'; left: string; right: string; rows: {issue: string; goal: string}[]}
   | {kind: 'needs-split'; left: {icon: Icon; title: string; items: string[]}; right: {icon: Icon; title: string; items: string[]}; summary?: string}
+  | {kind: 'branch-columns'; heading: string; groups: {icon?: Icon; title: string; items: string[]}[]}
   | {kind: 'step-header-cards'; steps: {label?: string; title: string; subtitle: string; points: string[]}[]}
   | {kind: 'measure-cards'; cards: {tag: string; title: string; body: string; icon: Icon}[]}
   | {kind: 'table-dense'; corner?: string; head: string[]; rows: {label: string; cells: string[]}[]; total?: {label: string; cells: string[]}}
@@ -291,10 +294,18 @@ export const sectionCatalog: SectionEntry[] = [
   {id: 'needs-split', slot: 'body', fitsHalf: false, name: '양쪽 니즈', shape: '비교·전후', purpose: '두 주체(발주처·사용자 등)의 요구를 가운데 원을 나눠 좌우로', slots: '쪽마다 3~5 · 요약 0~1', limits: '주체 8자 · 항목 10자 · 요약 44자', fromDraft: '이해관계자 요구 분석, 사용자별 기대', reference: '참고 시안 「학생·보호자의 주요 니즈」', height: 360,
     sample: {kind: 'needs-split', left: {icon: 'organization-chart', title: '경영진 니즈', items: ['경영평가 대응', '전략 이행 점검', '의사결정 근거', '성과 공정성']}, right: {icon: 'people-matte', title: '직원 니즈', items: ['평가 근거 확인', '입력 부담 감소', '내 목표 한눈에', '이력 조회', '모바일 확인']},
       summary: '경영진은 판단 근거를, 직원은 공정성과 편의를 원합니다'}},
+  {id: 'branch-columns', slot: 'body', fitsHalf: false, name: '분기형 항목도', shape: '관계·구조', purpose: '한 주제를 여러 영역으로 나누고 영역마다 세부 항목을 나란히', slots: '주제 1 · 영역 3~5(아이콘 선택) · 영역당 항목 2~4', limits: '주제 24자 · 영역명 8자 · 항목 14자', fromDraft: '구축 범위, 업무 영역별 세부 과업', reference: '참고 시안 「가지형 채널 구분」', height: 330,
+    sample: {kind: 'branch-columns', heading: '성과관리시스템 구축 범위', groups: [
+      {icon: 'target-soft', title: '성과 목표', items: ['기관 목표 설정', '부서별 목표 배분', '개인 목표 합의']},
+      {icon: 'clipboard-star-soft', title: '평가 기준', items: ['직무별 지표 정의', '등급 기준 설정', '가중치 배분']},
+      {icon: 'bar-chart-soft', title: '실적 관리', items: ['실적 입력', '증빙 자료 첨부', '달성률 집계']},
+      {icon: 'calendar-soft', title: '평가 운영', items: ['평가 일정 설정', '평가자 배정', '이의 신청 처리']},
+      {icon: 'growth-arrow-soft', title: '결과 활용', items: ['결과 조회', '개인별 피드백', '연도별 추이 분석']},
+    ]}},
   {id: 'step-header-cards', slot: 'body', fitsHalf: false, name: 'STEP 머리 카드', shape: '흐름·단계', purpose: '3~4단계 방향을 카드로, 머리 알약 색이 단계마다 깊어짐', slots: '단계 3~4 · 단계당 2~3줄', limits: '제목 8자 · 부제 18자 · 줄 26자', fromDraft: '추진 방향 단계, 사업 추진 전략 3단', reference: '참고 시안 「집객 전략의 방향성」', height: 320,
     sample: {kind: 'step-header-cards', steps: [{title: '진단', subtitle: '현행 제도·시스템 분석', points: ['컨설팅 산출물을 요구사항으로 정리', '10년 이력 데이터 품질 점검']}, {title: '설계', subtitle: '제도를 화면과 규칙으로', points: ['평가 산식·가중치 설정 구조 설계', '현업 검토로 설계 확정']}, {title: '정착', subtitle: '개통 후 첫 평가 주기까지', points: ['평가 시즌 상주 지원', '담당자 실습과 운영 안내서']}]}},
-  {id: 'measure-cards', slot: 'body', fitsHalf: false, name: '주요 시책 카드', shape: '카드·목록', purpose: '핵심 시책·과제 3~4개를 큰 제목 카드로, 아이콘은 오른쪽 아래', slots: '카드 3~4', limits: '태그 6자 · 제목 14자 · 설명 40자', fromDraft: '주요 추진 과제, 핵심 제안 요약', reference: '참고 시안 「3가지 주요 시책」', height: 300,
-    sample: {kind: 'measure-cards', cards: [{tag: '과제 01', title: '흩어진 이력의\n통합', body: '인사·평가·교육 이력을 하나의 포털로 옮기고 원본은 따로 보관', icon: 'migration-transfer'}, {tag: '과제 02', title: '평가 근거의\n공개', body: '점수 한 칸에서 산식·가중치·증빙까지 바로 확인', icon: 'doc-search-soft'}, {tag: '과제 03', title: '제도 변경의\n설정화', body: '가중치·등급 구간을 개발 없이 화면에서 변경', icon: 'gear-play-soft'}]}},
+  {id: 'measure-cards', slot: 'body', fitsHalf: false, name: '주요 시책 카드', shape: '카드·목록', purpose: '핵심 시책·과제 3~4개를 큰 제목 카드로, 아이콘은 오른쪽 아래', slots: '카드 3~4', limits: '태그 6자 · 제목 14자 · 설명 40자', fromDraft: '주요 추진 과제, 핵심 제안 요약', reference: '참고 시안 「3가지 주요 시책」', height: 330,
+    sample: {kind: 'measure-cards', cards: [{tag: '과제 01', title: '흩어진 이력의 통합', body: '인사·평가·교육 이력을 하나의 포털로 옮기고 원본은 따로 보관', icon: 'migration-transfer'}, {tag: '과제 02', title: '평가 근거의 공개', body: '점수 한 칸에서 산식·가중치·증빙까지 바로 확인', icon: 'doc-search-soft'}, {tag: '과제 03', title: '제도 변경의 설정화', body: '가중치·등급 구간을 개발 없이 화면에서 변경', icon: 'gear-play-soft'}]}},
   {id: 'table-dense', slot: 'body', fitsHalf: false, name: '많은 양 표', shape: '표', purpose: '행·열이 많은 계획표 (예산·과업·일정)를 알약 머리글로 정돈', slots: '열 3~5 · 행 4~8 · 합계 0~1', limits: '머리글 8자 · 행 이름 8자 · 칸 30자', fromDraft: '과업 내역, 투입 계획, 예산 계획', reference: '참고 시안 「예산 계획」', height: 400,
     sample: {kind: 'table-dense', corner: '구분', head: ['주요 과업', '산출물', '투입 시기', '투입 인력'], rows: [
       {label: '컨설팅', cells: ['직무체계·평가기준 정립', '직무기술서, 평가 매뉴얼', '1~3개월', '3명']}, {label: '분석·설계', cells: ['업무·화면·데이터 설계', '요구사항 정의서, 화면 설계서', '1~3개월', '4명']},
@@ -384,6 +395,7 @@ export const partSlots: {id: PartSlot; name: string; note: string}[] = [
 ]
 
 export type TitleVariant = 'bar' | 'jdc' | 'eyebrow' | 'badge' | 'center' | 'side' | 'keyword' | 'tab' | 'course' | 'number' | 'chip' | 'stack'
+  | 'icon' | 'crumb' | 'navtabs' | 'headmsg' | 'progress' | 'ghost' | 'ribbon'
 export const titleVariants: {id: TitleVariant; name: string; note: string}[] = [
   {id: 'jdc', name: 'JDC 완성본형', note: '심볼 + 「3코스 · 챕터」 + 그라데이션 선 + 강조 상자 제목 + 영문 줄'},
   {id: 'eyebrow', name: '영문 머리말형', note: '자간 넓은 영문 한 줄 + 강조어 그라데이션'},
@@ -391,10 +403,17 @@ export const titleVariants: {id: TitleVariant; name: string; note: string}[] = [
   {id: 'center', name: '가운데 정렬형', note: '알약 라벨 + 가운데 제목, 표·도식이 넓은 장에'},
   {id: 'side', name: '왼쪽 블록형', note: '왼쪽 색 블록에 번호·장 이름, 오른쪽 제목'},
   {id: 'keyword', name: '형광 키워드형', note: '제목 속 핵심어에 형광펜'},
-  {id: 'tab', name: '탭 + 아이콘형', note: '위 탭 라벨·장표 코드, 아이콘 원과 제목'},
+  {id: 'icon', name: '아이콘형', note: '아이콘 원 + 장 라벨 + 제목'},
   {id: 'course', name: '코스 라벨형', note: 'JDC 완성본 방식. 작은 아이콘 + 「1코스 · 챕터」 + 제목 + 영문 부제'},
   {id: 'number', name: '큰 번호형', note: '챕터 번호를 크게, 제목은 오른쪽. 장 구분이 분명'},
   {id: 'chip', name: '챕터 칩형', note: '챕터를 둥근 칩으로, 아래 핵심 메시지 한 줄'},
+  {id: 'tab', name: '탭형', note: '위 탭 라벨 · 오른쪽 장표 코드, 아래 제목'},
   {id: 'bar', name: '상단 띠형', note: '얇은 진한 띠 하나로 제목 영역을 대신한다. 왼쪽 회사·사업명, 오른쪽 문서명 · 쪽 번호'},
   {id: 'stack', name: '초안 경로형', note: '왼쪽 「ST-05 · 고객 가치」, 오른쪽 「전략 01 · …」. 팀장님 레이아웃 초안과 1:1'},
+  {id: 'crumb', name: '경로 내비형', note: '「Ⅱ. 제안 개요 › 2. 장 이름」 경로 + 제목 + 가는 구분선. 국내 제안서에서 가장 흔한 형식'},
+  {id: 'navtabs', name: '장 탭 내비형', note: '위에 전체 장 이름을 나열하고 지금 장만 강조. 발표 중 위치가 보인다'},
+  {id: 'headmsg', name: '헤드 메시지형', note: '작은 장 라벨 + 제목, 아래 연한 상자에 핵심 메시지(거버닝 메시지) 한두 줄'},
+  {id: 'progress', name: '진행 점형', note: '왼쪽 장 라벨·제목, 오른쪽 「02 / 05」와 진행 점'},
+  {id: 'ghost', name: '배경 큰 영문형', note: '제목 뒤에 크고 옅은 영문 단어를 깔아 표지 같은 무게감'},
+  {id: 'ribbon', name: '리본 라벨형', note: '장 번호·이름을 화살표 리본에 넣고 같은 줄에 제목'},
 ]
