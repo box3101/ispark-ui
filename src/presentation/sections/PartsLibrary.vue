@@ -13,7 +13,7 @@ const themeIndex = ref(0), shape = ref('전체')
 const style = computed(() => themeStyle(sectionThemes[themeIndex.value]))
 provide('sk-icon-theme', computed(() => sectionThemes[themeIndex.value].icons))
 /** 「새로 추가」 탭: 최근에 추가·수정한 파츠만. 오래된 건 빼서 탭을 가볍게 유지 */
-const recent = new Set(['branch-columns', 'venn', 'measure-cards', 'stair-blocks'])
+const recent = new Set(['branch-columns', 'venn', 'measure-cards', 'stair-blocks', 'phase-band'])
 const filtered = computed(() => sectionCatalog.filter(e => e.slot === props.part && (shape.value === '전체' || (shape.value === '새로 추가' ? recent.has(e.id) : e.shape === shape.value))))
 /** 기본 색(파랑)은 모든 파츠, 다른 색은 형식별 대표 1개씩만 맛보기로 */
 const preview = computed(() => themeIndex.value !== 0 && props.part === 'body')

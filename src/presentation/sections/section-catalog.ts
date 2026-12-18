@@ -80,6 +80,7 @@ export type SectionData =
   | {kind: 'ribbon-process'; steps: {icon: Icon; title: string}[]}
   /** glyph: 평면 아이콘 이름 (presentation/icons/phosphor-glyphs.ts) */
   | {kind: 'phase-arrows'; steps: {glyph: string; label: string; title: string; body: string}[]}
+  | {kind: 'phase-band'; steps: {label: string; title: string}[]}
   | {kind: 'ribbon-vertical'; steps: {icon: Icon; title: string; body?: string}[]}
   | {kind: 'arrow-stack'; steps: {icon: Icon; title: string; body?: string}[]}
   | {kind: 'ribbon-steps'; steps: Box[]}
@@ -263,6 +264,13 @@ export const sectionCatalog: SectionEntry[] = [
       {glyph: 'gear-six', label: 'PHASE 2', title: '설계·구축', body: '제도 규칙을 화면과 데이터 구조로 옮깁니다.'},
       {glyph: 'users-three', label: 'PHASE 3', title: '시범 운영', body: '부서별 시범 적용으로 쓰임새를 확인합니다.'},
       {glyph: 'chart-line-up', label: 'PHASE 4', title: '확산·안정화', body: '전사 오픈 뒤 운영 인계까지 책임집니다.'},
+    ]}},
+  {id: 'phase-band', slot: 'body', fitsHalf: false, name: '단계 화살표 띠', shape: '흐름·단계', purpose: '단계 화살표에서 아이콘과 아래 설명을 뺀 띠만 — 그 아래 단계별 상자·표를 이어 붙이는 머리줄로', slots: '단계 3~6', limits: '단계 이름 10자', fromDraft: '단계별 산출물·기록 장표, 이관·전환 절차의 머리줄', reference: '단계 화살표의 띠 부분', height: 120,
+    sample: {kind: 'phase-band', steps: [
+      {label: 'PHASE 1', title: '현황 분석'},
+      {label: 'PHASE 2', title: '설계·구축'},
+      {label: 'PHASE 3', title: '시범 운영'},
+      {label: 'PHASE 4', title: '확산·안정화'},
     ]}},
   {id: 'ribbon-process', slot: 'body', fitsHalf: false, name: '리본 프로세스', shape: '흐름·단계', purpose: '전체 업무 순서를 한 줄 리본으로 (표지형 프로세스)', slots: '단계 4~6', limits: '단계 이름 10자', fromDraft: 'ST-05·ST-12 성과관리 전체 흐름, 장 도입부 프로세스', reference: '3코스 「조직성과 관리 프로세스」 리본', height: 220,
     sample: {kind: 'ribbon-process', steps: [{icon: 'org-tree-soft', title: '성과조직·지표설정'}, {icon: 'goal-target', title: '목표·실적관리'}, {icon: 'quality-matte', title: '비계량·지시사항'}, {icon: 'bar-chart-soft', title: '평가결과 산출'}, {icon: 'portal-dashboard', title: '성과조회·환류'}]}},

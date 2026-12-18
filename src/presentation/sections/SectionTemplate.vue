@@ -376,6 +376,13 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
     </li>
   </ol>
 
+  <!-- ───── 단계 화살표 띠 (아이콘·설명 없이 띠만 — 아래에 상자·표를 이어 붙이는 머리줄) ───── -->
+  <ol v-else-if="data.kind === 'phase-band'" class="sk sk-phase sk-phase--band" :style="{'--n': data.steps.length}">
+    <li v-for="(s, i) in data.steps" :key="i" :style="{'--k': i / Math.max(1, data.steps.length - 1)}">
+      <span class="sk-phase__arrow" :class="{first: i === 0}"><i v-if="i === 0" class="sk-phase__lead" aria-hidden="true"><b /><b /><b /></i><small>{{ s.label }}</small>{{ s.title }}</span>
+    </li>
+  </ol>
+
   <!-- ───── 리본 프로세스 ───── -->
   <div v-else-if="data.kind === 'ribbon-process'" class="sk sk-ribbon" :style="{'--n': data.steps.length}">
     <svg class="sk-ribbon__band" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
@@ -1364,6 +1371,8 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-phase__lead b + b + b{opacity:.35}
 .sk-phase h3{margin-top:18px;font-size:19px;color:var(--sk-ink)}
 .sk-phase p{margin-top:6px;padding:0 12px;font-size:14px;line-height:1.55;color:var(--sk-muted)}
+.sk-phase--band .sk-phase__arrow{display:flex;justify-content:center;align-items:center;gap:8px;height:56px;padding-right:22px;font-size:16px;letter-spacing:0;white-space:nowrap}
+.sk-phase--band .sk-phase__arrow small{font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.75}
 
 /* ───── ribbon-process ───── */
 .sk-ribbon{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;padding-top:6px}
