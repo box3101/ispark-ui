@@ -1,0 +1,5 @@
+.cache/
+preview.pptx
+__pycache__/
+*.tmp.mjs
+preview_templates.pptx

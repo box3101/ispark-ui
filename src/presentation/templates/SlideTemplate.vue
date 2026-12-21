@@ -277,54 +277,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         </div>
       </template>
 
-      <!-- 사선 분할형 (진한 바탕 + 사선 사진) -->
-      <template v-else-if="template === 'cover-diagonal'">
-        <div class="st__dg-dark" aria-hidden="true"><img v-if="photos[1]" :src="photo(1)" alt="" /></div>
-        <svg class="st__dg-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs>
-            <linearGradient :id="`${uid}-da`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-accent)" /><stop offset="1" style="stop-color:var(--sk-accent-2,#ffd27a)" /></linearGradient>
-            <linearGradient :id="`${uid}-dp`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-deep)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient>
-            <clipPath :id="`${uid}-dc`"><polygon points="790,0 1380,0 1380,720 540,720" /></clipPath>
-          </defs>
-          <!-- 표지·목차 공통 사선 그림: 사진 → 삼각형(띠 아래로 겹침) → 띠 순서로 그려 틈이 없다 -->
-          <g>
-            <rect v-if="!photo(0)" x="540" y="0" width="840" height="720" class="st__dg-empty" :clip-path="`url(#${uid}-dc)`" />
-            <image v-else :href="photo(0)" x="540" y="0" width="840" height="720" preserveAspectRatio="xMidYMid slice" :clip-path="`url(#${uid}-dc)`" />
-            <polygon points="530,720 660.6,344 812,720" :fill="`url(#${uid}-dp)`" opacity=".94" />
-            <polygon points="756,0 796,0 546,720 506,720" :fill="`url(#${uid}-da)`" />
-          </g>
-          <polygon points="1120,0 1280,0 1280,160" :fill="`url(#${uid}-da)`" />
-        </svg>
-        <div class="st__dg-main">
-          <p v-if="cover.eyebrow" class="st__dg-eyebrow" contenteditable="true">{{ cover.eyebrow }}</p>
-          <h1 contenteditable="true"><span v-for="(l, i) in cover.title" :key="i" class="st__line"><template v-for="(p, j) in split(l)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></span></h1>
-          <p v-if="cover.subtitle" class="st__dg-sub" contenteditable="true">{{ cover.subtitle }}</p>
-          <p class="st__dg-meta"><span class="st__dg-dots" aria-hidden="true"><i /><i /><i /></span><span contenteditable="true">{{ cover.presenter }} · {{ cover.date }}</span></p>
-        </div>
-      </template>
 
-      <!-- 계단 사선형 (진한 바탕 + 사선 사진 + 계단처럼 넓어지는 포인트 띠) -->
-      <template v-else-if="template === 'cover-stair'">
-        <div class="st__dg-dark" aria-hidden="true"><img v-if="photo(0)" :src="photo(0)" alt="" /></div>
-        <svg class="st__dg-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs>
-            <linearGradient :id="`${uid}-da`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-accent)" /><stop offset="1" style="stop-color:var(--sk-accent-2,#ffd27a)" /></linearGradient>
-            <linearGradient :id="`${uid}-dp`" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sk-deep)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient>
-            <clipPath :id="`${uid}-sc`"><polygon points="800,0 1280,0 1280,720 470,720" /></clipPath>
-          </defs>
-          <!-- 포인트 띠: 사진 경계를 따라 중간부터 아래 끝까지 한 줄 (사진 밑으로 살짝 넣어 틈 없음) -->
-          <polygon points="695.2,150 734.2,150 473,720 434,720" class="st__stb-strip" />
-          <rect v-if="!photo(0)" x="470" y="0" width="810" height="720" class="st__dg-empty" :clip-path="`url(#${uid}-sc)`" />
-          <image v-else :href="photo(0)" x="470" y="0" width="810" height="720" preserveAspectRatio="xMidYMid slice" :clip-path="`url(#${uid}-sc)`" />
-          <polygon points="0,0 120,0 0,200" class="st__stb-strip" />
-        </svg>
-        <div class="st__dg-main">
-          <p v-if="cover.eyebrow" class="st__dg-eyebrow" contenteditable="true">{{ cover.eyebrow }}</p>
-          <h1 contenteditable="true"><span v-for="(l, i) in cover.title" :key="i" class="st__line"><template v-for="(p, j) in split(l)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></span></h1>
-          <p v-if="cover.subtitle" class="st__dg-sub" contenteditable="true">{{ cover.subtitle }}</p>
-          <p class="st__dg-meta"><span class="st__dg-dots" aria-hidden="true"><i /><i /><i /></span><span contenteditable="true">{{ cover.presenter }} · {{ cover.date }}</span></p>
-        </div>
-      </template>
 
       <!-- 원형 패널형 (배경 사진 + 큰 원 패널 · 사진은 바꿀 수 있음) -->
       <template v-else-if="template === 'cover-circle'">
@@ -339,32 +292,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
           <p v-if="cover.subtitle" class="st__cp-sub" contenteditable="true">{{ cover.subtitle }}</p>
           <p class="st__cp-meta" contenteditable="true">{{ cover.presenter }} · {{ cover.date }}</p>
         </div>
-      </template>
-
-      <!-- 사선 액자형 (왼쪽 흰 테 사선 사진 · 오른쪽 진한 판 · 오른쪽 정렬 제목) -->
-      <template v-else-if="template === 'cover-frame'">
-        <svg class="st__fr-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs><clipPath :id="`${uid}-fc`"><polygon points="0,74 662,74 566,654 0,654" /></clipPath></defs>
-          <!-- 진한 판은 위 여백만 두고 아래 끝까지 -->
-          <polygon points="480,30 1280,30 1280,720 360,720" class="st__fr-panel" />
-          <g class="st__fr-lines"><path v-for="k in 6" :key="k" :d="`M${700 + k * 90},30 L${590 + k * 90},720`" /></g>
-          <polygon points="110,0 300,0 262,150 72,150" class="st__fr-soft" />
-          <!-- 사진: 왼쪽 끝에 붙고, 흰 테는 얇게(4px) -->
-          <g class="st__fr-photo" :class="{wash}">
-            <polygon points="0,70 668,70 569,658 0,658" fill="#fff" />
-            <rect v-if="!photo(0)" x="0" y="74" width="662" height="580" class="st__dg-empty" :clip-path="`url(#${uid}-fc)`" />
-            <image v-else :href="photo(0)" x="0" y="74" width="662" height="580" preserveAspectRatio="xMidYMid slice" :clip-path="`url(#${uid}-fc)`" />
-          </g>
-        </svg>
-        <div class="st__fr-main">
-          <p v-if="cover.eyebrow" class="st__fr-eyebrow" contenteditable="true">{{ cover.eyebrow }}</p>
-          <h1 contenteditable="true"><span v-for="(l, i) in cover.title" :key="i" class="st__line"><template v-for="(p, j) in split(l)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></span></h1>
-          <p class="st__fr-pill" contenteditable="true">{{ cover.contacts?.[0] }}</p>
-        </div>
-        <dl class="st__fr-meta">
-          <div><dt>일자</dt><dd contenteditable="true">{{ cover.date }}</dd></div>
-          <div><dt>제안</dt><dd contenteditable="true">{{ cover.presenter }}</dd></div>
-        </dl>
       </template>
 
       <!-- 상승 화살표형 (진한 바탕 · 막대 그래프 실루엣 · 입체 상승 화살표) -->
@@ -387,7 +314,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         <p class="st__foot" contenteditable="true">{{ cover.presenter }} · {{ cover.date }}</p>
       </template>
 
-      <!-- 사진 배경형 -->
+      <!-- 사진 배경형 (cover-photo-dark도 같은 배치, 왼쪽만 어둡게) -->
       <template v-else>
         <div class="st__main st__main--left st__main--wide">
           <p class="st__eyebrow st__eyebrow--chip" contenteditable="true">{{ cover.eyebrow }}</p>
@@ -403,30 +330,8 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
     <template v-else-if="closing && template.startsWith('closing')">
       <p class="st__org" contenteditable="true"><span class="st__logo" aria-hidden="true"><i /><i /></span>{{ closing.org }}</p>
 
-      <!-- Thank You 사선형 -->
-      <template v-if="template === 'closing-diagonal'">
-        <div class="st__dg-dark" aria-hidden="true"><img v-if="photo(0)" :src="photo(0)" alt="" /></div>
-        <svg class="st__dg-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs>
-            <linearGradient :id="`${uid}-da`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-accent)" /><stop offset="1" style="stop-color:var(--sk-accent-2,#ffd27a)" /></linearGradient>
-            <linearGradient :id="`${uid}-dp`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-deep)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient>
-            <clipPath :id="`${uid}-dc`"><polygon :points="'700,0 1280,0 1280,720 430,720'" /></clipPath>
-          </defs>
-          <rect v-if="!photo(0)" x="430" y="0" width="850" height="720" class="st__dg-empty" :clip-path="`url(#${uid}-dc)`" />
-          <image v-else :href="photo(0)" x="430" y="0" width="850" height="720" preserveAspectRatio="xMidYMid slice" :clip-path="`url(#${uid}-dc)`" />
-          <polygon points="650,0 716,0 446,720 380,720" :fill="`url(#${uid}-da)`" />
-          <polygon points="1130,0 1280,0 1280,150" :fill="`url(#${uid}-dp)`" opacity=".94" />
-        </svg>
-        <div class="st__dg-main st__dg-main--thanks">
-          <p class="st__dg-thanks" contenteditable="true">{{ closing.thanks }}</p>
-          <p class="st__dg-thanks-ko" contenteditable="true">{{ closing.thanksKo }}</p>
-          <p v-if="closing.line" class="st__dg-sub" contenteditable="true">{{ closing.line }}</p>
-          <p class="st__dg-meta"><span class="st__dg-dots" aria-hidden="true"><i /><i /><i /></span><span contenteditable="true">{{ closing.presenter }}</span><span v-for="(c, i) in closing.contacts" :key="i" contenteditable="true">{{ c }}</span></p>
-        </div>
-      </template>
-
       <!-- 상승 화살표형 마무리 -->
-      <template v-else-if="template === 'closing-arrow'">
+      <template v-if="template === 'closing-arrow'">
         <div class="st__ar-closing">
           <h1 contenteditable="true">{{ closing.thanks }}</h1>
           <p class="st__ar-thanks-ko" contenteditable="true">{{ closing.thanksKo }}</p>
@@ -443,28 +348,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         </div>
       </template>
 
-      <!-- 계단 사선형 Thank You -->
-      <template v-else-if="template === 'closing-stair'">
-        <div class="st__dg-dark" aria-hidden="true"><img v-if="photo(0)" :src="photo(0)" alt="" /></div>
-        <svg class="st__dg-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs>
-            <linearGradient :id="`${uid}-da`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-accent)" /><stop offset="1" style="stop-color:var(--sk-accent-2,#ffd27a)" /></linearGradient>
-            <linearGradient :id="`${uid}-dp`" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sk-deep)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient>
-            <clipPath :id="`${uid}-sc`"><polygon points="770,0 1280,0 1280,720 440,720" /></clipPath>
-          </defs>
-          <!-- 포인트 띠: 사진 경계를 따라 중간부터 아래 끝까지 한 줄 (사진 밑으로 살짝 넣어 틈 없음) -->
-          <polygon points="674.4,130 713.4,130 443,720 404,720" class="st__stb-strip" />
-          <rect v-if="!photo(0)" x="440" y="0" width="840" height="720" class="st__dg-empty" :clip-path="`url(#${uid}-sc)`" />
-          <image v-else :href="photo(0)" x="440" y="0" width="840" height="720" preserveAspectRatio="xMidYMid slice" :clip-path="`url(#${uid}-sc)`" />
-          <polygon points="0,0 120,0 0,200" class="st__stb-strip" />
-        </svg>
-        <div class="st__dg-main st__dg-main--thanks">
-          <p class="st__stb-thanks" contenteditable="true">{{ closing.thanks }}</p>
-          <p class="st__dg-thanks-ko" contenteditable="true">{{ closing.thanksKo }}</p>
-          <p v-if="closing.line" class="st__dg-sub" contenteditable="true">{{ closing.line }}</p>
-          <p class="st__dg-meta"><span class="st__dg-dots" aria-hidden="true"><i /><i /><i /></span><span contenteditable="true">{{ closing.presenter }}</span><span v-for="(c, i) in closing.contacts" :key="i" contenteditable="true">{{ c }}</span></p>
-        </div>
-      </template>
 
       <!-- 원형 패널형 마무리 -->
       <template v-else-if="template === 'closing-circle'">
@@ -578,55 +461,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         </div>
       </template>
 
-      <!-- 사선 분할형 -->
-      <template v-else-if="template === 'toc-diagonal'">
-        <svg class="st__dg-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs>
-            <linearGradient :id="`${uid}-da`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-accent)" /><stop offset="1" style="stop-color:var(--sk-accent-2,#ffd27a)" /></linearGradient>
-            <linearGradient :id="`${uid}-dp`" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sk-deep)" /><stop offset="1" style="stop-color:var(--sk-primary)" /></linearGradient>
-            <clipPath :id="`${uid}-dc`"><polygon points="790,0 1380,0 1380,720 540,720" /></clipPath>
-          </defs>
-          <!-- 표지·목차 공통 사선 그림: 사진 → 삼각형(띠 아래로 겹침) → 띠 순서로 그려 틈이 없다 -->
-          <g transform="translate(110 0)">
-            <rect v-if="!photo(0)" x="540" y="0" width="840" height="720" class="st__dg-empty" :clip-path="`url(#${uid}-dc)`" />
-            <image v-else :href="photo(0)" x="540" y="0" width="840" height="720" preserveAspectRatio="xMidYMid slice" :clip-path="`url(#${uid}-dc)`" />
-            <polygon points="530,720 660.6,344 812,720" :fill="`url(#${uid}-dp)`" opacity=".94" />
-            <polygon points="756,0 796,0 546,720 506,720" :fill="`url(#${uid}-da)`" />
-          </g>
-          <polygon points="1120,0 1280,0 1280,160" :fill="`url(#${uid}-da)`" />
-        </svg>
-        <div class="st__dg-toc">
-          <div class="st__dg-toc-head"><h1 contenteditable="true" class="st__contents">{{ toc.heading }}<em>.</em></h1><p contenteditable="true">{{ toc.desc }}</p></div>
-          <ol class="st__dg-list">
-            <li v-for="(it, i) in toc.items" :key="i" :class="{alt: i % 2 === 1}"><span class="n">{{ num(i) }}</span><span class="t"><b contenteditable="true">{{ it.title }}</b><small contenteditable="true">{{ it.sub?.join(' · ') }}</small></span><span class="p" contenteditable="true">{{ it.page }}</span></li>
-          </ol>
-        </div>
-      </template>
 
-      <!-- 계단 사선형 (위 제목 · 오른쪽 사선 사진 · 가로 색 띠 속 번호 칸) -->
-      <template v-else-if="template === 'toc-stair'">
-        <svg class="st__dg-art" viewBox="0 0 1280 720" aria-hidden="true">
-          <defs>
-            <linearGradient :id="`${uid}-stair-band`" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1222" y2="0">
-              <stop stop-color="var(--stair-primary)" />
-              <stop offset="1" stop-color="color-mix(in srgb, var(--stair-primary) 65%, black)" />
-            </linearGradient>
-            <clipPath :id="`${uid}-sc`"><polygon points="870,0 1280,0 1280,720 570,720" /></clipPath>
-          </defs>
-          <rect v-if="!photo(0)" x="570" y="0" width="710" height="720" class="st__dg-empty" :clip-path="`url(#${uid}-sc)`" />
-          <image v-else :href="photo(0)" x="570" y="0" width="710" height="720" preserveAspectRatio="xMidYMid slice" :clip-path="`url(#${uid}-sc)`" />
-          <polygon points="0,380 1222,380 1113,640 0,640" class="st__stb-band" :fill="`url(#${uid}-stair-band)`" />
-        </svg>
-        <div class="st__stb-head"><h1 contenteditable="true" class="st__contents">{{ toc.heading }}<em>.</em></h1><p contenteditable="true">{{ toc.desc }}</p></div>
-        <ol class="st__stb-cols" :style="{'--n': toc.items.length}">
-          <li v-for="(it, i) in toc.items" :key="i">
-            <span class="n">{{ num(i) }}</span>
-            <b contenteditable="true">{{ it.title }}</b>
-            <small v-if="it.sub?.length" contenteditable="true">{{ it.sub.join(' · ') }}</small>
-            <span v-if="it.page" class="p" contenteditable="true">p. {{ it.page }}</span>
-          </li>
-        </ol>
-      </template>
 
       <!-- 반원 목차형 (왼쪽 반원 속 사진 위로 메인 색 · 원호를 따라 번호 원 · 항목 3~6개) -->
       <template v-else-if="template === 'toc-arc'">
@@ -689,6 +524,17 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bg--photo .st__bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 30%,rgba(255,255,255,.72) 46%,rgba(255,255,255,.32) 60%,rgba(255,255,255,0) 74%),radial-gradient(70% 90% at 0% 50%,color-mix(in srgb,var(--sk-surface) 70%,transparent),transparent 70%)}
 .st--cover-photo .st__sub{max-width:520px}
+/* 어두운 사진 배경형: 사진 배경형과 같은 배치, 왼쪽을 흰색 대신 어둡게 흐린다 */
+.st--cover-photo-dark{--pd:color-mix(in srgb,var(--sk-deep) 35%,#0b0f17);color:#fff}
+.st--cover-photo-dark .st__bg{background:var(--pd)}
+.st--cover-photo-dark .st__bg::after{background:linear-gradient(90deg,var(--pd) 0%,color-mix(in srgb,var(--pd) 94%,transparent) 30%,color-mix(in srgb,var(--pd) 72%,transparent) 46%,color-mix(in srgb,var(--pd) 32%,transparent) 60%,transparent 74%)}
+.st--cover-photo-dark .st__sub{max-width:520px;color:rgba(255,255,255,.78)}
+.st--cover-photo-dark .st__org,.st--cover-photo-dark h1{color:#fff}
+.st--cover-photo-dark .st__logo i{background:#fff}.st--cover-photo-dark .st__logo i + i{background:var(--sk-secondary)}
+.st--cover-photo-dark em{color:color-mix(in srgb,var(--sk-secondary) 55%,#fff)}
+.st--cover-photo-dark .st__eyebrow--chip{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.st--cover-photo-dark .st__rule,.st--cover-photo-dark .st__foot{color:rgba(255,255,255,.7)}
+.st--cover-photo-dark .st__rule span{background:color-mix(in srgb,var(--sk-secondary) 60%,#fff)}
 .st__wave,.st__geo{position:absolute;inset:0;width:100%;height:100%}
 .st > *:not(.st__bg){position:absolute;z-index:1}
 .dark{color:#fff}
@@ -814,41 +660,9 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__sp-list small{font-size:14.5px;color:var(--sk-muted)}
 .st__sp-list .p{font-size:16px;font-weight:700;color:var(--sk-muted)}
 
-/* 사선 분할형 (cover-diagonal · toc-diagonal · closing-diagonal) */
-.st__dg-dark{inset:0;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--sk-deep) 45%,#05080f),color-mix(in srgb,var(--sk-deep) 75%,#05080f))}
-.st__dg-dark img{width:100%;height:100%;object-fit:cover;opacity:.16;filter:grayscale(.6)}
-.st__dg-art{inset:0;width:1280px;height:720px}
-.st__dg-empty{fill:color-mix(in srgb,var(--sk-surface) 80%,var(--sk-secondary))}
-.st--cover-diagonal .st__org,.st--closing-diagonal .st__org,.st--closing-message .st__org{color:#fff}
-.st--cover-diagonal .st__logo i,.st--closing-diagonal .st__logo i,.st--closing-message .st__logo i{background:#fff}
-.st--cover-diagonal .st__logo i + i,.st--closing-diagonal .st__logo i + i,.st--closing-message .st__logo i + i{background:var(--sk-accent)}
-.st__dg-main{left:80px;top:0;bottom:0;width:500px;display:flex;flex-direction:column;justify-content:center;gap:22px;color:#fff}
-.st__dg-main h1{font-size:52px;color:#fff}
-.st__dg-main em{background:var(--g-accent);-webkit-background-clip:text;background-clip:text;color:transparent}
-.st__dg-eyebrow{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:color-mix(in srgb,var(--sk-accent) 55%,white)}
-.st__dg-eyebrow::before{content:'';width:28px;height:3px;border-radius:2px;background:var(--g-accent)}
-.st__dg-sub{font-size:17px;line-height:1.65;color:rgba(255,255,255,.72);max-width:440px}
-.st__dg-meta{display:flex;align-items:center;gap:18px;margin-top:8px!important;font-size:15px;font-weight:700;color:rgba(255,255,255,.86)}
-.st__dg-dots{display:flex;gap:6px}
-.st__dg-dots i{width:10px;height:10px;border-radius:50%;background:var(--g-accent)}
-.st__dg-dots i + i{background:rgba(255,255,255,.55)}
-.st__dg-dots i + i + i{background:rgba(255,255,255,.25)}
-.st__dg-toc{left:80px;top:110px;bottom:30px;width:480px;display:flex;flex-direction:column;justify-content:center;gap:28px}
-.st__dg-toc-head{display:grid;gap:10px}
-.st__dg-toc-head p{font-size:17px;color:var(--sk-muted)}
-.st__dg-list li{display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:20px;padding:13px 0;border-bottom:1px solid var(--sk-line)}
-.st__dg-list li:last-child{border-bottom:0}
-.st__dg-list .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--g-accent);color:#fff;font-size:16px;font-weight:800;box-shadow:0 10px 18px -10px var(--sk-accent)}
-.st__dg-list li.alt .n{background:linear-gradient(135deg,var(--sk-deep),color-mix(in srgb,var(--sk-deep) 70%,var(--sk-primary)));box-shadow:0 10px 18px -10px var(--sk-deep)}
-.st__dg-list .t{display:grid;gap:4px}
-.st__dg-list b{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.st__dg-list small{font-size:14.5px;color:var(--sk-muted)}
-.st__dg-list .p{font-size:16px;font-weight:700;color:var(--sk-muted)}
-.st__dg-main--thanks{width:470px;gap:16px}
-.st__dg-main--thanks .st__dg-sub{max-width:360px}
-.st__dg-thanks{align-self:flex-start;white-space:nowrap;font-size:72px;font-weight:900;line-height:1;letter-spacing:-.01em;background:var(--g-accent);-webkit-background-clip:text;background-clip:text;color:transparent}
-.st__dg-thanks-ko{font-size:34px;font-weight:800;letter-spacing:-.02em;color:#fff}
-.st__dg-main--thanks .st__dg-meta{flex-wrap:wrap;gap:8px 18px;margin-top:18px!important}
+.st--closing-message .st__org{color:#fff}
+.st--closing-message .st__logo i{background:#fff}
+.st--closing-message .st__logo i + i{background:var(--sk-accent)}
 
 /* 마치며 메시지형 */
 .st__cm-photo{inset:0;overflow:hidden;background:var(--g-hero)}
@@ -880,34 +694,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__ct-pills{display:flex;gap:10px;margin-top:40px!important}
 .st__ct-pills span{padding:10px 22px;border-radius:999px;background:#fff;box-shadow:0 8px 20px -12px color-mix(in srgb,var(--sk-deep) 50%,transparent),inset 0 0 0 1px var(--sk-line);font-size:15px;font-weight:700;color:var(--sk-ink)}
 .st__ct-pills span:first-child{background:var(--g-hero);color:#fff;box-shadow:0 12px 22px -12px var(--sk-primary)}
-
-/* 계단 사선형 (cover-stair · toc-stair · closing-stair) */
-.st--cover-stair .st__org,.st--closing-stair .st__org{color:#fff;left:150px}
-.st--cover-stair .st__logo i,.st--closing-stair .st__logo i{background:#fff}
-.st--cover-stair .st__logo i + i,.st--closing-stair .st__logo i + i{background:var(--sk-accent)}
-.st--toc-stair .st__org{left:80px}
-.st__stb-head{left:80px;top:130px;width:600px;display:grid;gap:12px}
-.st__stb-head p{font-size:17px;color:var(--sk-muted)}
-.st--toc-stair {
-  --stair-primary: oklch(from var(--sk-primary) min(l, .53) c h);
-  text-align: left;
-}
-.st__stb-cols {
-  left: 80px; top: 380px; width: 1040px; height: 260px; box-sizing: border-box;
-  padding-block: 20px; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-  align-content: center; column-gap: 44px; color: #fff; font-variant-numeric: tabular-nums;
-}
-.st__stb-cols li { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; overflow-wrap: anywhere }
-.st__stb-cols li + li::before {
-  content: ''; position: absolute; left: -28px; top: -6px; bottom: -6px;
-  border-left: 1px solid rgb(255 255 255 / 30%); pointer-events: none;
-}
-.st__stb-cols .n { font-size: 33px; line-height: 1; font-weight: 580 }
-.st__stb-cols b { margin-top: 12px; font-size: 25px; font-weight: 750; letter-spacing: -.035em; line-height: 1.18 }
-.st__stb-cols small { margin-top: 6px; font-size: 17px; font-weight: 450; line-height: 1.45 }
-.st__stb-cols .p { margin-top: 6px; opacity: .95; font-size: 14px; line-height: 1.2; font-weight: 480; white-space: nowrap }
-.st__stb-strip{fill:var(--sk-accent)}
-.st__stb-thanks{align-self:flex-start;white-space:nowrap;font-size:76px;font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff}
 
 /* 원형 패널형 (cover-circle · closing-circle) */
 .st__cp-photo{inset:0;overflow:hidden;background:color-mix(in srgb,var(--sk-surface) 80%,var(--sk-secondary))}
@@ -953,26 +739,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__arc-row .p{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--sk-muted)}
 .st__arc-row.sm b{font-size:20px}
 .st__arc-row.sm{padding-bottom:8px}
-
-/* 사선 액자형 (cover-frame) */
-.st__fr-art{inset:0;width:1280px;height:720px}
-.st__fr-panel{fill:var(--sk-deep)}
-.st__fr-lines path{stroke:rgba(255,255,255,.05);stroke-width:1.5}
-.st__fr-soft{fill:color-mix(in srgb,var(--sk-secondary) 38%,white)}
-.st__fr-photo{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--sk-deep) 28%,transparent))}
-.st__fr-photo.wash image{filter:grayscale(1) contrast(1.05)}
-.st--cover-frame .st__org{left:auto;right:96px;top:80px;color:#fff}
-.st--cover-frame .st__logo i{background:#fff}
-.st--cover-frame .st__logo i + i{background:var(--sk-secondary)}
-.st__fr-main{right:96px;top:0;bottom:0;width:520px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;gap:22px;color:#fff}
-.st__fr-main h1{font-size:56px;color:#fff}
-.st__fr-main em{color:color-mix(in srgb,var(--sk-secondary) 60%,white)}
-.st__fr-eyebrow{font-size:16px;font-weight:700;color:rgba(255,255,255,.72)}
-.st__fr-pill{margin-top:6px!important;padding:12px 34px;border-radius:4px;background:color-mix(in srgb,var(--sk-secondary) 40%,white);color:var(--sk-deep);font-size:16px;font-weight:800}
-.st__fr-meta{right:96px;bottom:60px;display:flex;gap:36px;margin:0;font-size:15px;color:#fff}
-.st__fr-meta div{display:flex;gap:8px}
-.st__fr-meta dt{font-weight:800}
-.st__fr-meta dd{margin:0;color:rgba(255,255,255,.82)}
 
 /* 기본 상승 화살표 — 표지 · 목차 · 마무리 */
 .st__ar-bg{inset:0}

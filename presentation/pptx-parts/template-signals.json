@@ -1,0 +1,124 @@
+{
+ "families": {
+  "split": {
+   "name": "왼쪽 사진",
+   "mood": "밝은 바탕 · 왼쪽 색 판 위 사진 카드, 가장 차분함",
+   "photos": "각 1 (흐림 없는 선명한 사진)",
+   "fits": [
+    "밝고 깔끔한 톤",
+    "사진은 있지만 글이 주인공",
+    "목차 항목 3~6개 세로 목록"
+   ]
+  },
+  "arrow": {
+   "name": "상승 화살표",
+   "mood": "진한 바탕 · 입체 상승 화살표 + 막대, 사진 없음",
+   "photos": "0",
+   "fits": [
+    "사진이 없거나 시스템·성과·성장 주제",
+    "성과관리·KPI·혁신처럼 '오른다'가 메시지",
+    "목차 6개(3열 2줄)"
+   ]
+  },
+  "icon": {
+   "name": "밝은 아이콘",
+   "mood": "밝은 바탕 · 입체 아이콘이 주인공, 사진 없음",
+   "photos": "0 (cover-ring 만 원 사진 1)",
+   "pairs": "",
+   "fits": [
+    "사진이 없고 밝은 톤",
+    "시스템·서비스 소개처럼 아이콘으로 말할 수 있는 주제",
+    "목차를 카드·행·타임라인으로"
+   ]
+  },
+  "circle": {
+   "name": "원형 패널",
+   "mood": "큰 메인 색 원 + 진한 작은 원, 그래픽형",
+   "photos": "목차 1 (반원 질감)",
+   "pairs": "",
+   "fits": [
+    "사진이 없고 색으로 강하게",
+    "짧은 덱·내부 보고"
+   ]
+  },
+  "photo": {
+   "name": "사진 중심",
+   "mood": "사진 타일·배경·어두운 사진 배경 — 사진을 크게",
+   "photos": "1~2",
+   "pairs": "",
+   "fits": [
+    "좋은 사진이 여러 장 있음",
+    "테마 은유가 풍경·장소(돌담·밭담·오름·바다)이고 진한 톤을 원할 때 cover-photo-dark",
+    "현장·장소가 중요한 사업",
+    "마무리에서 다짐(세 가지 힘)을 말하고 싶을 때 closing-message"
+   ]
+  },
+  "solid": {
+   "name": "진한 색 바탕",
+   "mood": "메인 색 그라데이션 + 큰 영문, 선 도형",
+   "photos": "0",
+   "pairs": "마무리는 circle",
+   "fits": [
+    "사진 없이 단색으로 단단하게",
+    "목차를 2단 인덱스로"
+   ]
+  }
+ },
+ "rules": [
+  "표지를 고르면 되도록 같은 계열의 목차·간지·마무리를 쓴다 (계열을 섞지 않는다). 계열에 없는 종류만 그 계열의 '짝' 계열에서 가져온다. 내용·항목 수가 맞는 템플릿이 없으면 억지로 끼우지 말고 같은 디자인 언어로 직접 만든다",
+  "사진이 없으면 arrow · icon · circle · solid, 사진이 있으면 split · photo 중에서",
+  "목차 항목 수는 3장 목록의 「항목」 열을 지킨다. 7개 이상이면 toc-rows · toc-index · toc-panel · toc-split (최대 10). 맞는 목차 템플릿이 없으면 고른 계열 느낌으로 직접 만들고 이유를 보고한다",
+  "본문 장 배경이 밝으면 split · icon 이 자연스럽게 이어지고, 진한 간지를 쓰면 photo · arrow · solid 가 어울린다",
+  "간지(divider-*)는 전략·장 구분에만 쓴다. data: {no, total, label, title:[줄], desc}"
+ ],
+ "extra": [
+  {
+   "id": "divider-photo",
+   "kind": "divider",
+   "name": "사진 간지",
+   "note": "사진 중심 계열의 전략 구분 장, 어두운 사진 배경 (PPTX 전용)"
+  },
+  {
+   "id": "divider-split",
+   "kind": "divider",
+   "name": "왼쪽 사진 간지",
+   "note": "왼쪽 사진 계열의 전략 구분 장, 밝은 바탕 (PPTX 전용)"
+  },
+  {
+   "id": "divider-arrow",
+   "kind": "divider",
+   "name": "화살표 간지",
+   "note": "상승 화살표 계열의 전략 구분 장, 사진 없음 (PPTX 전용)"
+  },
+  {
+   "id": "divider-icon",
+   "kind": "divider",
+   "name": "아이콘 간지",
+   "note": "밝은 아이콘 계열의 전략 구분 장, 큰 입체 아이콘 (PPTX 전용)"
+  },
+  {
+   "id": "divider-circle",
+   "kind": "divider",
+   "name": "원형 간지",
+   "note": "원형 패널 계열의 전략 구분 장 (PPTX 전용)"
+  },
+  {
+   "id": "divider-solid",
+   "kind": "divider",
+   "name": "단색 간지",
+   "note": "진한 색 바탕 계열의 전략 구분 장 (PPTX 전용)"
+  }
+ ],
+ "items": {
+  "toc-split": "3~10",
+  "toc-rows": "3~10",
+  "toc-index": "3~10",
+  "toc-panel": "3~10",
+  "toc-timeline": "3~9",
+  "toc-arc": "3~7",
+  "toc-cards": "4~6",
+  "toc-arrow-v2": "4~6",
+  "toc-arrow": "4~6",
+  "toc-icon-right": "4~6"
+ }
+}

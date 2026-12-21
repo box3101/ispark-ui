@@ -1,0 +1,3963 @@
+{
+ "themes": [
+  "파랑",
+  "초록",
+  "남색/하늘",
+  "주황/차콜",
+  "청록",
+  "남색(공공)",
+  "라벤더"
+ ],
+ "parts": [
+  {
+   "id": "step-flow",
+   "name": "곡선 단계 흐름",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "순서가 있는 3~5단계 수행 절차",
+   "slots": "단계 3~5",
+   "limits": "제목 12자 · 설명 40자",
+   "fromDraft": "ST-02 4단계 카드, ST-12 위→아래 흐름",
+   "height": 300,
+   "sample": {
+    "kind": "step-flow",
+    "steps": [
+     {
+      "icon": "analysis-search",
+      "title": "컨설팅 결과 분석",
+      "body": "직무기반 인사관리 컨설팅 산출물을 요구사항으로 정리"
+     },
+     {
+      "icon": "standards-book",
+      "title": "요구사항 매핑",
+      "body": "제도 항목별로 화면·기능·데이터 기준을 연결"
+     },
+     {
+      "icon": "system-settings",
+      "title": "설계 반영",
+      "body": "화면 설계서와 업무 규칙에 제도 기준을 반영"
+     },
+     {
+      "icon": "quality-matte",
+      "title": "구현 검증",
+      "body": "테스트 시나리오로 제도 의도와 일치 여부 확인"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "가로로 이어진 단계 카드 3~5개 (번호·제목·설명)",
+    "「n단계」 「절차」 「순서」 블록 제목",
+    "화살표로 이어진 네모 3~5개"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "asis-tobe",
+   "name": "현재 → 목표 대비",
+   "shape": "비교·전후",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "문제와 해결을 짝으로 보여줄 때",
+   "slots": "행 2~4",
+   "limits": "구분 8자 · 현재/목표 각 34자",
+   "fromDraft": "전략 방향 개요 「선정 이유」, ST-09 개정 전/후",
+   "height": 300,
+   "sample": {
+    "kind": "asis-tobe",
+    "rows": [
+     {
+      "icon": "data-server",
+      "label": "데이터",
+      "asis": "10여 년 인사·평가 이력이 시스템별로 흩어짐",
+      "tobe": "단절 없는 이관으로 이력 자산화"
+     },
+     {
+      "icon": "standards-book",
+      "label": "제도",
+      "asis": "컨설팅 보고서 속에 머문 직무기반 제도",
+      "tobe": "화면과 업무 규칙으로 구현된 제도"
+     },
+     {
+      "icon": "growth-chart",
+      "label": "성과",
+      "asis": "전략·경영평가·개인 성과가 따로 관리",
+      "tobe": "목표부터 개인까지 연결된 성과체계"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "현재/개선, 전/후, AS-IS/TO-BE 짝 2~4행",
+    "왼쪽 문제 → 오른쪽 해결"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "numbered-rows",
+   "name": "번호 행 + 세부 항목",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "세부 추진 과제 2~4개를 근거와 함께 나열",
+   "slots": "행 2~4 · 항목 1~3",
+   "limits": "제목 14자 · 항목 36자",
+   "fromDraft": "ST-05 사용자별 변화, 전략 방향 개요의 세부추진전략",
+   "height": 320,
+   "sample": {
+    "kind": "numbered-rows",
+    "rows": [
+     {
+      "icon": "organization-chart",
+      "title": "직무관리 운영체계",
+      "points": [
+       "직무분류·직무기술서·직무평가 기준 정립",
+       "직무 단위 정원·현원 관리 기준 수립"
+      ]
+     },
+     {
+      "icon": "people-matte",
+      "title": "직무 인사제도 연계",
+      "points": [
+       "직무 정보 기반 배치·이동 기준 적용",
+       "경력개발(CDP)·교육 이력과 연결"
+      ]
+     },
+     {
+      "icon": "portal-dashboard",
+      "title": "업무·시스템 요구사항",
+      "points": [
+       "제도 운영 기준을 화면 요구사항으로 전환",
+       "부서별 업무 흐름을 포털 기능에 반영"
+      ]
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "번호 행 2~4개 + 행마다 세부 항목 1~3",
+    "「① 과제 / 세부 내용」 목록",
+    "번호 + 제목 + 설명 행 (가로선 구분 목록)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "icon-cards",
+   "name": "아이콘 카드 나열",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "대등한 강점·원칙 3~5개",
+   "slots": "카드 3~5",
+   "limits": "제목 10자 · 설명 36자",
+   "fromDraft": "전략 방향 5개 개요, ST 장표 ① 블록의 대등 항목",
+   "height": 280,
+   "sample": {
+    "kind": "icon-cards",
+    "cards": [
+     {
+      "icon": "roadmap-route",
+      "title": "이미 걷고 있는 자",
+      "body": "현행 성과관리시스템 구축·운영 경험"
+     },
+     {
+      "icon": "standards-book",
+      "title": "설계도를 그린 자",
+      "body": "직무기반 인사관리 컨설팅 수행 경험"
+     },
+     {
+      "icon": "collaboration",
+      "title": "가장 많이 안내한 자",
+      "body": "공공기관 성과관리 150여 기관 구축"
+     },
+     {
+      "icon": "operations-support",
+      "title": "끝까지 지키는 자",
+      "body": "20년 이상 유지관리 전담 조직 운영"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "대등한 카드 3~5개 (아이콘·제목·설명)",
+    "강점·원칙·역량 나열"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "big-metrics",
+   "name": "큰 숫자 강조",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "실적·규모를 숫자로 증명",
+   "slots": "수치 2~4",
+   "limits": "숫자 5자 · 단위 4자 · 설명 18자",
+   "fromDraft": "ST-21 수행 실적, 회사 소개",
+   "height": 220,
+   "sample": {
+    "kind": "big-metrics",
+    "metrics": [
+     {
+      "icon": "milestone-calendar",
+      "value": "15",
+      "unit": "년간",
+      "label": "축적된 프로젝트 경험"
+     },
+     {
+      "icon": "organization-chart",
+      "value": "150",
+      "unit": "여 기관",
+      "label": "성과관리 프로젝트 수행"
+     },
+     {
+      "icon": "operations-support",
+      "value": "70",
+      "unit": "여 기관",
+      "label": "성과관리시스템 운영 지원"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "숫자 2~4개 강조 (실적·규모·기간)",
+    "「n년」「n건」「n%」 이 블록의 주인공"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "swimlane",
+   "name": "역할별 처리 흐름",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "누가 어떤 순서로 처리하는지 (신청·승인)",
+   "slots": "역할 2~3 · 단계 2~4",
+   "limits": "역할 6자 · 단계 14자",
+   "fromDraft": "ST-08 신청자/승인자 처리 흐름",
+   "height": 260,
+   "sample": {
+    "kind": "swimlane",
+    "lanes": [
+     {
+      "actor": "직원",
+      "icon": "people-matte",
+      "steps": [
+       "휴가 유형 선택·제출",
+       "잔여 일수 자동 확인",
+       "승인 결과 알림 확인"
+      ]
+     },
+     {
+      "actor": "승인자",
+      "icon": "evaluation-review",
+      "steps": [
+       "대기 건 한 화면 확인",
+       "규정 기준 자동 검토",
+       "승인·반려 처리"
+      ]
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "역할(직원·승인자·담당자)별 줄 + 각 줄에 단계 2~4",
+    "신청·승인·처리 흐름",
+    "표 머리에 역할, 칸에 단계"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "hub-orbit",
+   "name": "중심 + 주변 연결",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "하나의 기준이 여러 업무로 이어질 때",
+   "slots": "주변 3~6",
+   "limits": "중심 10자 · 제목 10자 · 설명 24자",
+   "fromDraft": "ST-04·ST-10 「직무 정보」 중심 구조",
+   "height": 340,
+   "sample": {
+    "kind": "hub-orbit",
+    "center": {
+     "icon": "people-matte",
+     "title": "직무 정보"
+    },
+    "nodes": [
+     {
+      "icon": "organization-chart",
+      "title": "배치·전보",
+      "body": "직무 요건 기준 배치 검토"
+     },
+     {
+      "icon": "training-cap",
+      "title": "교육·경력개발",
+      "body": "직무별 필요 역량과 교육 연결"
+     },
+     {
+      "icon": "evaluation-review",
+      "title": "평가",
+      "body": "직무 기준 성과·역량 평가"
+     },
+     {
+      "icon": "deliverable-docs",
+      "title": "직무기술서",
+      "body": "직무 변경 시 이력 자동 관리"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "가운데 하나의 기준·정보 + 둘레 3~6개 업무",
+    "중앙 원에서 사방으로 선이 뻗는 레이아웃"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "cascade",
+   "name": "계단식 계층",
+   "shape": "계층·순환",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "상위 목표가 하위로 이어지는 구조",
+   "slots": "계층 3~5",
+   "limits": "제목 12자 · 설명 30자",
+   "fromDraft": "ST-05 경영전략 → 개인성과 계층 화살표",
+   "height": 320,
+   "sample": {
+    "kind": "cascade",
+    "levels": [
+     {
+      "icon": "strategy-compass",
+      "title": "전사 전략목표",
+      "body": "경영목표와 전략과제 정의"
+     },
+     {
+      "icon": "goal-target",
+      "title": "경영평가 지표",
+      "body": "정부경영평가 대응 지표 연결"
+     },
+     {
+      "icon": "organization-chart",
+      "title": "부서 성과지표",
+      "body": "조직별 KPI 할당과 실적 집계"
+     },
+     {
+      "icon": "people-matte",
+      "title": "개인 성과목표",
+      "body": "직무 기준 개인목표 수립·평가"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "상위 → 하위 계층 3~5 (경영목표→부서→개인)",
+    "위에서 아래로 들여 쓴 막대"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "dual-track",
+   "name": "병행 트랙 일정",
+   "shape": "일정",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "두세 갈래 작업을 같은 기간에 병행",
+   "slots": "트랙 2~3 · 월 4~12",
+   "limits": "트랙 8자 · 막대 12자",
+   "fromDraft": "ST-23 8개월 일정, 수행 일정표",
+   "height": 260,
+   "sample": {
+    "kind": "dual-track",
+    "months": [
+     "M1",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "M6",
+     "M7",
+     "M8"
+    ],
+    "tracks": [
+     {
+      "label": "컨설팅·제도",
+      "bars": [
+       {
+        "start": 1,
+        "end": 2,
+        "label": "분석·설계"
+       },
+       {
+        "start": 3,
+        "end": 5,
+        "label": "제도 반영"
+       }
+      ]
+     },
+     {
+      "label": "시스템 구축",
+      "bars": [
+       {
+        "start": 2,
+        "end": 4,
+        "label": "개발·데이터 이관"
+       },
+       {
+        "start": 5,
+        "end": 7,
+        "label": "테스트·교육"
+       },
+       {
+        "start": 8,
+        "end": 8,
+        "label": "오픈"
+       }
+      ]
+     }
+    ],
+    "milestones": [
+     {
+      "at": 3,
+      "label": "통합 착수"
+     },
+     {
+      "at": 8,
+      "label": "시스템 오픈"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "트랙 2~3개가 같은 월 눈금 위에서 병행 (모든 막대 같은 무게)",
+    "「병행」 「트랙」 「M1~M8」 일정표",
+    "막대마다 색을 나누거나 기준선이 필요하면 timeline-rows"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "takeaway-band",
+   "name": "진한 결론 띠",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": true,
+   "purpose": "장표 마지막 한 문장 (③ 블록)",
+   "slots": "1문장",
+   "limits": "라벨 8자 · 문장 60자",
+   "fromDraft": "ST 장표 ③ 박스 (관리 산출물·고객이 얻는 효과·수행 원칙)",
+   "height": 96,
+   "sample": {
+    "kind": "takeaway-band",
+    "icon": "insight-idea",
+    "label": "고객이 얻는 효과",
+    "text": "시스템 교체가 아니라, 직무성과 중심 제도 전환의 완성입니다.",
+    "highlight": "직무성과 중심 제도 전환의 완성"
+   },
+   "pptx": true,
+   "signals": [
+    "③ 「고객이 얻는 효과」 한 문장"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "table",
+   "name": "기본 표 (아이콘)",
+   "shape": "표",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "대상별·항목별로 비교하거나 기준을 정리",
+   "slots": "열 2~4 · 행 2~6",
+   "limits": "머리글 8자 · 칸 30자",
+   "fromDraft": "ST 장표 ② 블록 대부분 (사용자별 변화, 실제 적용 예시)",
+   "height": 240,
+   "sample": {
+    "kind": "table",
+    "head": [
+     "사용자",
+     "확인할 질문"
+    ],
+    "icons": [
+     "strategy-compass",
+     "organization-chart",
+     "people-matte"
+    ],
+    "rows": [
+     [
+      "경영진",
+      "어느 지표의 이행이 지연되는가"
+     ],
+     [
+      "부서장",
+      "어떤 과제에 추가 지원이 필요한가"
+     ],
+     [
+      "직원",
+      "내 업무가 어느 목표에 기여하는가"
+     ]
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "열 2~4 일반 표, 첫 열에 대상(아이콘 가능)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "fan-out",
+   "name": "분기 정리",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "하나의 대상을 여러 갈래로 나눠 처리할 때",
+   "slots": "갈래 2~4 · 옆 메모 0~1",
+   "limits": "원천 제목 12자 · 갈래 제목 8자 · 설명 20자",
+   "fromDraft": "ST-16 이관 대상 분류, ST-22 직무 통합 영향 범위",
+   "height": 230,
+   "sample": {
+    "kind": "fan-out",
+    "source": {
+     "icon": "data-server",
+     "title": "기존 데이터 관계도",
+     "body": "인사기준 · 평가 결과 · 증빙\n직원–평가–첨부파일 연결 확인"
+    },
+    "branches": [
+     {
+      "icon": "migration-transfer",
+      "title": "이관 대상",
+      "body": "새 포털에서 조회할 이력",
+      "highlight": true
+     },
+     {
+      "icon": "deliverable-docs",
+      "title": "별도 보관 대상",
+      "body": "포털 밖에 보존할 기록"
+     },
+     {
+      "icon": "doc-check-soft",
+      "title": "제외 대상",
+      "body": "이관하지 않는 기록"
+     }
+    ],
+    "note": {
+     "icon": "collaboration",
+     "title": "JDC와 범위 합의",
+     "body": "보존 연도와 판단 근거를 함께 기록"
+    }
+   },
+   "pptx": true,
+   "signals": [
+    "하나의 대상 → 2~4갈래로 분류 (이관/보관/제외 등)",
+    "왼쪽 원천에서 오른쪽 여러 칸으로 갈라지는 선",
+    "옆에 합의·메모 칸 1개"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "convert-flow",
+   "name": "변환 흐름 + 예외",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "원천을 기준에 따라 바꾸고 예외는 따로 검토",
+   "slots": "원천 · 기준 · 결과 · 예외 4칸",
+   "limits": "제목 8자 · 설명 30자",
+   "fromDraft": "ST-17 코드 변환 규칙",
+   "height": 330,
+   "sample": {
+    "kind": "convert-flow",
+    "source": {
+     "icon": "data-server",
+     "title": "원천 기록",
+     "body": "구 조직코드 · 구 직원 식별값 · 평가등급 코드"
+    },
+    "rule": {
+     "icon": "system-settings",
+     "title": "변환 기준",
+     "body": "평가 시점 조직·유효기간 · 신구 식별값 대응 · 연도별 등급 의미"
+    },
+    "result": {
+     "icon": "data-check-soft",
+     "title": "새 기록",
+     "body": "올바른 직원과 당시 소속에 연결"
+    },
+    "exception": {
+     "icon": "analysis-search",
+     "title": "예외 검토",
+     "body": "대응 코드 없음·후보 여럿 → 담당자 확인 후 반영"
+    }
+   },
+   "pptx": true,
+   "signals": [
+    "원천 → 변환 기준 → 결과, 옆에 예외",
+    "코드·데이터 변환 규칙"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "gantt-phases",
+   "name": "단계 간트 + 설명",
+   "shape": "일정",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "단계별 기간과 그 단계의 산출·판단을 함께",
+   "slots": "단계 3~5 · 월 4~12",
+   "limits": "단계 10자 · 막대 14자 · 설명 26자",
+   "fromDraft": "ST-23 8개월 주요 일정안",
+   "height": 290,
+   "sample": {
+    "kind": "gantt-phases",
+    "months": [
+     "1개월",
+     "2개월",
+     "3개월",
+     "4개월",
+     "5개월",
+     "6개월",
+     "7개월",
+     "8개월"
+    ],
+    "focus": 3,
+    "focusLabel": "현업 검토",
+    "rows": [
+     {
+      "label": "착수~2개월 차",
+      "start": 1,
+      "end": 2,
+      "bar": "컨설팅과 분석·설계 병행",
+      "note": "우선 구현할 업무와 쟁점"
+     },
+     {
+      "label": "3개월 차",
+      "start": 3,
+      "end": 3,
+      "bar": "시제품 검토",
+      "note": "현업 의견과 설계 보완 사항",
+      "highlight": true
+     },
+     {
+      "label": "4~6개월 차",
+      "start": 4,
+      "end": 6,
+      "bar": "기능 개발과 모의 이관",
+      "note": "기능별 시험 결과와 전환 소요 시간"
+     },
+     {
+      "label": "7~8개월 차",
+      "start": 7,
+      "end": 8,
+      "bar": "통합 검증·교육·개통 준비",
+      "note": "현업 검증 결과와 개통 판단 자료"
+     }
+    ],
+    "footer": {
+     "label": "평가·전환 일정",
+     "text": "JDC 평가 개시일·실적 마감일을 확인해 표시하고, 전환 일정이 겹치지 않게 조정"
+    }
+   },
+   "pptx": true,
+   "signals": [
+    "월·주차 칸 + 기간 막대",
+    "「일정」 「n개월」 「착수~개통」",
+    "단계별 기간과 그 시점의 판단"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "vertical-steps",
+   "name": "세로 단계",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "처리 순서를 위에서 아래로, 마지막 단계 강조",
+   "slots": "단계 3~6",
+   "limits": "제목 8자 · 설명 20자",
+   "fromDraft": "ST-25 문의 처리 5단계, ST-19 집계 흐름",
+   "height": 366,
+   "sample": {
+    "kind": "vertical-steps",
+    "steps": [
+     {
+      "icon": "operations-support",
+      "title": "문의 접수",
+      "body": "반복 문의·오류 접수"
+     },
+     {
+      "icon": "doc-search-soft",
+      "title": "원인 확인",
+      "body": "권한·소속·적용일 점검"
+     },
+     {
+      "icon": "gear-play-soft",
+      "title": "조치",
+      "body": "재현 조건·담당자·후속 일정"
+     },
+     {
+      "icon": "notepad-pen-soft",
+      "title": "안내서 반영",
+      "body": "화면 위치와 처리 순서"
+     },
+     {
+      "icon": "cap-book-soft",
+      "title": "담당자 실습",
+      "body": "대표 사례 직접 처리"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "위→아래 단계 목록 3~6개 (제목+짧은 설명)",
+    "반쪽 칸에 세운 처리 순서"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "step-chips",
+   "name": "가로 단계 칩",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "짧은 단계 3~5개를 한 줄로, 마지막이 결과",
+   "slots": "단계 3~5",
+   "limits": "제목 8자 · 설명 24자",
+   "fromDraft": "ST-02 · 11 · 13 · 14 · 24 상단 단계 (초안에 가장 많음)",
+   "height": 130,
+   "sample": {
+    "kind": "step-chips",
+    "steps": [
+     {
+      "icon": "evaluation-review",
+      "title": "평가 항목",
+      "body": "업적평가 · 역량평가 · 다면평가"
+     },
+     {
+      "icon": "system-settings",
+      "title": "가중치 산식",
+      "body": "목표별 가중치와 달성률 산식"
+     },
+     {
+      "icon": "bar-chart-soft",
+      "title": "최종 점수",
+      "body": "원점수 · 점수 조정 이력 포함"
+     },
+     {
+      "icon": "doc-search-soft",
+      "title": "근거 조회",
+      "body": "점수 한 칸에서 산식과 근거 확인"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "짧은 단계 3~5개, 마지막이 결과·산출",
+    "가로 카드 + 화살표, 카드 안 글이 한 줄"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "index-cards",
+   "name": "전략 번호 카드",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "세부 전략·과제를 코드 번호와 함께 한 줄로 (목차형 미리보기)",
+   "slots": "카드 3~5",
+   "limits": "코드 6자 · 분류 10자 · 제목 30자",
+   "fromDraft": "전략 방향 개요 하단 「세부추진전략 ST-01~05」",
+   "height": 178,
+   "sample": {
+    "kind": "index-cards",
+    "cards": [
+     {
+      "code": "ST-01",
+      "tag": "자사 강점 + 테마",
+      "title": "첫돌을 어디에 놓았는지, 우리가 가장 잘 압니다",
+      "icon": "standards-book"
+     },
+     {
+      "code": "ST-02",
+      "tag": "해결책 + 테마",
+      "title": "제도와 시스템 사이, 작은 틈까지 맞춥니다",
+      "icon": "integration-puzzle"
+     },
+     {
+      "code": "ST-03",
+      "tag": "수행 방법",
+      "title": "컨설팅과 설계를 동시에 시작해 구축 시간을 확보합니다",
+      "icon": "milestone-calendar"
+     },
+     {
+      "code": "ST-04",
+      "tag": "업무 전문성",
+      "title": "직무 중심 인사관리를 위한 제도와 운영체계 정립",
+      "icon": "people-matte"
+     },
+     {
+      "code": "ST-05",
+      "tag": "고객 가치",
+      "title": "경영평가부터 개인성과까지 하나의 성과체계로 연결",
+      "icon": "goal-target"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "ST-01~05 같은 코드 번호가 붙은 카드 한 줄",
+    "세부 전략 목록 미리보기"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "reason-columns",
+   "name": "이유 3단",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "현재 상황 · 선택 이유 · 기대효과를 나란히",
+   "slots": "글 2단 + 효과 3~5",
+   "limits": "단 제목 8자 · 본문 120자 · 효과 22자",
+   "fromDraft": "전략 방향 개요 5장 (전략 내용 · 선정 이유 · 기대효과)",
+   "height": 250,
+   "sample": {
+    "kind": "reason-columns",
+    "columns": [
+     {
+      "icon": "strategy-compass",
+      "title": "전략 내용",
+      "body": "전년도 컨설팅에서 수립한 직무체계와 성과관리 기준을 화면, 승인 흐름, 데이터 항목으로 구현합니다. 요구사항마다 근거 문서를 연결해 설계 단계에서 확인합니다."
+     },
+     {
+      "icon": "insight-idea",
+      "title": "선정 이유",
+      "body": "JDC는 컨설팅 결과를 실제 업무에 적용해야 하는 시점입니다. 제도 의도가 화면에서 달라지지 않도록 원저자가 직접 참여하는 방식이 필요합니다."
+     }
+    ],
+    "effects": {
+     "title": "기대효과",
+     "items": [
+      "컨설팅 결과의 현업 적용",
+      "제도 의도와 화면의 일치",
+      "설계 변경 근거 확보",
+      "착수 후 재해석 비용 감소"
+     ]
+    }
+   },
+   "pptx": true,
+   "signals": [
+    "「전략 내용」「선정 이유」 글 2단 + 「기대효과」 목록",
+    "전략 방향 개요 장"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "match-check",
+   "name": "두 화면 대조",
+   "shape": "비교·전후",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "기존과 신규를 나란히 놓고 결과가 같은지 확인",
+   "slots": "양쪽 항목 2~4 · 결과 1",
+   "limits": "제목 10자 · 항목 16자 · 결과 30자",
+   "fromDraft": "ST-20 기존 시스템과 신규 포털 대조",
+   "height": 200,
+   "sample": {
+    "kind": "match-check",
+    "left": {
+     "title": "기존 시스템",
+     "items": [
+      "연도별 평가 결과",
+      "등급·점수",
+      "평가자 이력"
+     ]
+    },
+    "right": {
+     "title": "신규 포털",
+     "items": [
+      "같은 연도 이력 조회",
+      "변환된 등급·점수",
+      "평가자·확정일"
+     ]
+    },
+    "result": {
+     "icon": "data-check-soft",
+     "title": "불일치 조치",
+     "body": "원천 데이터 · 변환 규칙 · 적재 결과 중 원인 확인"
+    }
+   },
+   "pptx": true,
+   "signals": [
+    "기존 화면 vs 신규 화면 비교 후 결과 판정",
+    "두 시스템의 값이 같은지 대조"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "line-trend",
+   "name": "추세 선 그래프",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "실적 추이와 예측, 목표선을 함께",
+   "slots": "계열 1~3 · 점 4~8",
+   "limits": "계열명 10자 · 목표 라벨 10자",
+   "fromDraft": "ST-15 연말 목표 도달 예측",
+   "height": 280,
+   "sample": {
+    "kind": "line-trend",
+    "labels": [
+     "1분기",
+     "2분기",
+     "3분기",
+     "4분기(예측)"
+    ],
+    "unit": "%",
+    "target": {
+     "value": 100,
+     "label": "연말 목표"
+    },
+    "series": [
+     {
+      "name": "실적",
+      "values": [
+       72,
+       81,
+       88,
+       null
+      ]
+     },
+     {
+      "name": "현재 속도 유지",
+      "values": [
+       null,
+       null,
+       88,
+       94
+      ],
+      "dashed": true
+     },
+     {
+      "name": "보완 조치 시",
+      "values": [
+       null,
+       null,
+       88,
+       101
+      ],
+      "dashed": true
+     }
+    ],
+    "callout": "연말 목표 달성 전망"
+   },
+   "pptx": true,
+   "signals": [
+    "시점별 수치 추이·예측, 목표선",
+    "그래프가 들어갈 자리"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "table-dark",
+   "name": "진한 머리글 표",
+   "shape": "표",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "머리글을 또렷하게, 칸 구분이 많은 표",
+   "slots": "열 2~4 · 행 2~6",
+   "limits": "머리글 8자 · 칸 30자",
+   "fromDraft": "ST-25 사용자별 지원, 운영 인계 예시 (초안 기본 표)",
+   "height": 200,
+   "sample": {
+    "kind": "table-dark",
+    "head": [
+     "상황",
+     "남길 자료"
+    ],
+    "rows": [
+     [
+      "같은 문의가 반복됨",
+      "화면 위치와 처리 순서를 담은 안내서"
+     ],
+     [
+      "일부 사용자만 조회가 안 됨",
+      "권한·소속·적용일 점검 순서"
+     ],
+     [
+      "추가 수정이 필요함",
+      "재현 조건과 담당자, 후속 일정"
+     ]
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "머리글이 또렷해야 하는 일반 표"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "table-rowhead",
+   "name": "왼쪽 머리글 표",
+   "shape": "표",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "항목 이름이 왼쪽에 오는 정의·기준 표",
+   "slots": "행 2~6 · 값 열 1~3",
+   "limits": "항목 8자 · 칸 30자",
+   "fromDraft": "ST-14 평가 항목별 기준, ST-18 전환 시점",
+   "height": 216,
+   "sample": {
+    "kind": "table-rowhead",
+    "head": [
+     "항목",
+     "설정 기준",
+     "산출 방식"
+    ],
+    "rows": [
+     {
+      "label": "성과평가",
+      "icon": "goal-target",
+      "cells": [
+       "목표별 가중치와 달성률",
+       "가중 평균"
+      ]
+     },
+     {
+      "label": "역량평가",
+      "icon": "user-star-soft",
+      "cells": [
+       "직무 공통·직무별 역량",
+       "척도 점수"
+      ]
+     },
+     {
+      "label": "다면평가",
+      "icon": "team-soft",
+      "cells": [
+       "평가자 구분별 반영 비율",
+       "구분별 평균"
+      ]
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "왼쪽 열이 항목 이름인 정의·기준 표"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "table-compare",
+   "name": "선택안 강조 비교표",
+   "shape": "표",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "여러 안을 비교하고 제안안 한 열을 강조",
+   "slots": "안 2~4 · 기준 3~6",
+   "limits": "머리글 10자 · 칸 20자",
+   "fromDraft": "대안 비교, 이관 방식 비교",
+   "height": 230,
+   "sample": {
+    "kind": "table-compare",
+    "head": [
+     "비교 기준",
+     "일괄 전환",
+     "단계 전환",
+     "병행 운영 후 전환"
+    ],
+    "pick": 3,
+    "pickLabel": "제안",
+    "rows": [
+     [
+      "평가 시즌 영향",
+      "높음",
+      "중간",
+      "없음"
+     ],
+     [
+      "데이터 검증 기간",
+      "1주",
+      "2주",
+      "4주 (실데이터)"
+     ],
+     [
+      "현업 부담",
+      "전환 주간 집중",
+      "부서별 분산",
+      "병행 입력 최소화"
+     ],
+     [
+      "복구 가능성",
+      "낮음",
+      "중간",
+      "높음"
+     ]
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "여러 안 비교 + 제안안 한 열 강조"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "table-matrix",
+   "name": "적용 매트릭스",
+   "shape": "표",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "대상 × 항목 적용 여부를 기호로",
+   "slots": "행 3~8 · 열 3~6",
+   "limits": "머리글 6자 · 행 이름 10자",
+   "fromDraft": "요구사항 커버리지, 사용자별 기능 범위",
+   "height": 280,
+   "sample": {
+    "kind": "table-matrix",
+    "head": [
+     "기능",
+     "직원",
+     "부서장",
+     "인사팀",
+     "경영진"
+    ],
+    "legend": "● 전체 사용 · ◐ 조회만 · ○ 해당 없음",
+    "rows": [
+     {
+      "label": "목표 등록",
+      "marks": [
+       "full",
+       "full",
+       "half",
+       "none"
+      ]
+     },
+     {
+      "label": "실적 입력",
+      "marks": [
+       "full",
+       "half",
+       "half",
+       "none"
+      ]
+     },
+     {
+      "label": "평가 확정",
+      "marks": [
+       "none",
+       "full",
+       "full",
+       "half"
+      ]
+     },
+     {
+      "label": "성과 대시보드",
+      "marks": [
+       "half",
+       "full",
+       "full",
+       "full"
+      ]
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "대상 × 항목 적용 여부 (●◐○, O/X)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "table-grouped",
+   "name": "묶음 표",
+   "shape": "표",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "구분별로 행을 묶어 정리 (구분 칸 병합)",
+   "slots": "구분 2~4 · 구분당 행 1~3",
+   "limits": "구분 6자 · 칸 26자",
+   "fromDraft": "ST-21 수행 경험 활용, 의사결정 역할",
+   "height": 250,
+   "sample": {
+    "kind": "table-grouped",
+    "head": [
+     "구분",
+     "역할",
+     "맡는 일"
+    ],
+    "groups": [
+     {
+      "label": "제안사",
+      "rows": [
+       [
+        "컨설팅 책임자",
+        "제도 원칙 해석과 설계 검토"
+       ],
+       [
+        "PM",
+        "일정·범위 조정과 보고"
+       ]
+      ]
+     },
+     {
+      "label": "JDC",
+      "rows": [
+       [
+        "업무 담당자",
+        "현업 기준 확인과 시험"
+       ],
+       [
+        "의사결정자",
+        "범위 변경과 개통 승인"
+       ]
+      ]
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "첫 열 구분이 여러 행을 묶는 표 (제안사/JDC)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "phase-arrows",
+   "name": "단계 화살표",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "단계(PHASE)별 목표를 화살표 띠 하나로 — 위 색 원 속 평면 아이콘, 가운데 단계 띠, 아래 설명",
+   "slots": "단계 3~5",
+   "limits": "단계 이름 12자 · 설명 40자",
+   "fromDraft": "추진 일정·단계별 전략, 장 도입부 로드맵",
+   "height": 300,
+   "sample": {
+    "kind": "phase-arrows",
+    "steps": [
+     {
+      "glyph": "clipboard-text",
+      "label": "PHASE 1",
+      "title": "현황 분석",
+      "body": "인사·성과 업무와 컨설팅 결과를 한 번에 정리합니다."
+     },
+     {
+      "glyph": "gear-six",
+      "label": "PHASE 2",
+      "title": "설계·구축",
+      "body": "제도 규칙을 화면과 데이터 구조로 옮깁니다."
+     },
+     {
+      "glyph": "users-three",
+      "label": "PHASE 3",
+      "title": "시범 운영",
+      "body": "부서별 시범 적용으로 쓰임새를 확인합니다."
+     },
+     {
+      "glyph": "chart-line-up",
+      "label": "PHASE 4",
+      "title": "확산·안정화",
+      "body": "전사 오픈 뒤 운영 인계까지 책임집니다."
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "phase-band",
+   "name": "단계 화살표 띠",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "단계 화살표에서 아이콘과 아래 설명을 뺀 띠만 — 그 아래 단계별 상자·표를 이어 붙이는 머리줄로",
+   "slots": "단계 3~6",
+   "limits": "단계 이름 10자",
+   "fromDraft": "단계별 산출물·기록 장표, 이관·전환 절차의 머리줄",
+   "height": 120,
+   "sample": {
+    "kind": "phase-band",
+    "steps": [
+     {
+      "label": "PHASE 1",
+      "title": "현황 분석"
+     },
+     {
+      "label": "PHASE 2",
+      "title": "설계·구축"
+     },
+     {
+      "label": "PHASE 3",
+      "title": "시범 운영"
+     },
+     {
+      "label": "PHASE 4",
+      "title": "확산·안정화"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "ribbon-process",
+   "name": "리본 프로세스",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "전체 업무 순서를 한 줄 리본으로 (표지형 프로세스)",
+   "slots": "단계 4~6",
+   "limits": "단계 이름 10자",
+   "fromDraft": "ST-05·ST-12 성과관리 전체 흐름, 장 도입부 프로세스",
+   "height": 220,
+   "sample": {
+    "kind": "ribbon-process",
+    "steps": [
+     {
+      "icon": "org-tree-soft",
+      "title": "성과조직·지표설정"
+     },
+     {
+      "icon": "goal-target",
+      "title": "목표·실적관리"
+     },
+     {
+      "icon": "quality-matte",
+      "title": "비계량·지시사항"
+     },
+     {
+      "icon": "bar-chart-soft",
+      "title": "평가결과 산출"
+     },
+     {
+      "icon": "portal-dashboard",
+      "title": "성과조회·환류"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "단계 이름만 있는 4~6단계 (설명 없음 또는 짧음)",
+    "업무 전체 순서를 한 줄로",
+    "「실행 n단계」"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "ribbon-vertical",
+   "name": "세로 리본 프로세스",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "리본 프로세스를 세로로. 표·설명 장표의 왼편에 세워 전체 순서를 보여줄 때",
+   "slots": "단계 3~6 · 설명 선택",
+   "limits": "단계 이름 10자 · 설명 16자",
+   "fromDraft": "ST-05·ST-12 성과관리 전체 흐름, 세로 단계 장표의 왼쪽 기둥",
+   "height": 520,
+   "sample": {
+    "kind": "ribbon-vertical",
+    "steps": [
+     {
+      "icon": "org-tree-soft",
+      "title": "성과조직·지표설정"
+     },
+     {
+      "icon": "goal-target",
+      "title": "목표·실적관리"
+     },
+     {
+      "icon": "quality-matte",
+      "title": "비계량·지시사항"
+     },
+     {
+      "icon": "bar-chart-soft",
+      "title": "평가결과 산출",
+      "body": "산식·가중치 자동 적용"
+     },
+     {
+      "icon": "portal-dashboard",
+      "title": "성과조회·환류"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "arrow-stack",
+   "name": "세로 화살 칩",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "짧은 단계를 아래로 이어지는 화살 칩으로. 뒤로 갈수록 색이 깊어짐",
+   "slots": "단계 3~6 · 설명 선택",
+   "limits": "단계 이름 10자 · 설명 18자",
+   "fromDraft": "성과관리·평가 절차, 장표 왼편 요약 흐름",
+   "height": 490,
+   "sample": {
+    "kind": "arrow-stack",
+    "steps": [
+     {
+      "icon": "org-tree-soft",
+      "title": "성과조직·지표설정",
+      "body": "조직·지표 기준 확정"
+     },
+     {
+      "icon": "goal-target",
+      "title": "목표·실적관리",
+      "body": "월별 실적 입력·점검"
+     },
+     {
+      "icon": "quality-matte",
+      "title": "비계량·지시사항"
+     },
+     {
+      "icon": "bar-chart-soft",
+      "title": "평가결과 산출"
+     },
+     {
+      "icon": "portal-dashboard",
+      "title": "성과조회·환류",
+      "body": "결과 공개와 다음 해 반영"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "위에서 아래로 이어지는 단계 막대",
+    "단계가 깊어지는 느낌 (준비→실행→완료)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "ribbon-steps",
+   "name": "세로 리본 단계",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "세로 단계에 리본 기둥과 원형 아이콘을 더해, 순서가 아래로 흐르게",
+   "slots": "단계 3~6",
+   "limits": "제목 8자 · 설명 20자",
+   "fromDraft": "ST-25 문의 처리 5단계, ST-19 집계 흐름 (세로 단계가 심심할 때)",
+   "height": 380,
+   "sample": {
+    "kind": "ribbon-steps",
+    "steps": [
+     {
+      "icon": "operations-support",
+      "title": "문의 접수",
+      "body": "반복 문의·오류 접수"
+     },
+     {
+      "icon": "doc-search-soft",
+      "title": "원인 확인",
+      "body": "권한·소속·적용일 점검"
+     },
+     {
+      "icon": "gear-play-soft",
+      "title": "조치",
+      "body": "재현 조건·담당자·후속 일정"
+     },
+     {
+      "icon": "notepad-pen-soft",
+      "title": "안내서 반영",
+      "body": "화면 위치와 처리 순서"
+     },
+     {
+      "icon": "cap-book-soft",
+      "title": "담당자 실습",
+      "body": "대표 사례 직접 처리"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "세로 단계 + 아이콘 기둥이 어울리는 처리 순서",
+    "vertical-steps 와 같은 데이터, 흐름을 더 강조할 때"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "loop-band",
+   "name": "순환 띠",
+   "shape": "계층·순환",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "6~8단계가 한 바퀴 도는 전체 과정과 단계별 세부를 한 장에 (아래 기반은 「기반 띠 + 가운데 원」과 조합)",
+   "slots": "단계 6~8 (짝수) · 단계당 항목 0~3",
+   "limits": "단계 10자 · 묶음 8자 · 항목 12자",
+   "fromDraft": "성과관리 연간 주기, 데이터 처리 전 과정, 내용이 많은 사업 이해 장표",
+   "height": 400,
+   "sample": {
+    "kind": "loop-band",
+    "center": {
+     "icon": "growth-chart",
+     "title": "성과관리 연간 주기",
+     "body": "계획에서 환류까지 한 시스템에서"
+    },
+    "steps": [
+     {
+      "title": "전략·지표 설정",
+      "group": "전략",
+      "items": [
+       "경영목표·전략과제",
+       "성과지표 정의"
+      ]
+     },
+     {
+      "title": "목표 할당",
+      "group": "조직",
+      "items": [
+       "부서 KPI 배분",
+       "개인 목표 연결"
+      ]
+     },
+     {
+      "title": "실적 입력",
+      "group": "실행",
+      "items": [
+       "월별 실적 등록",
+       "증빙 첨부"
+      ]
+     },
+     {
+      "title": "중간 점검",
+      "group": "점검",
+      "items": [
+       "달성률 모니터링",
+       "미달 조기 경보"
+      ]
+     },
+     {
+      "title": "평가 확정",
+      "group": "평가",
+      "items": [
+       "계량·비계량 평가",
+       "이의 신청"
+      ]
+     },
+     {
+      "title": "결과 산출",
+      "group": "산출",
+      "items": [
+       "가중치 자동 적용",
+       "등급 산출"
+      ]
+     },
+     {
+      "title": "보상 연계",
+      "group": "연계",
+      "items": [
+       "성과급·승진 반영"
+      ]
+     },
+     {
+      "title": "환류·개선",
+      "group": "환류",
+      "items": [
+       "다음 해 지표 보완",
+       "경영 보고"
+      ]
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "hub-base",
+   "name": "기반 띠 + 가운데 원",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "도식 아래에 깔리는 공통 기반 (데이터·플랫폼), 가운데 핵심 원 양옆에 칩",
+   "slots": "칩 2~6",
+   "limits": "원 6자 · 칩 6자",
+   "fromDraft": "시스템 구성도·순환 도식 하단의 공통 데이터, 연계 기반",
+   "height": 120,
+   "sample": {
+    "kind": "hub-base",
+    "title": "통합 DB",
+    "chips": [
+     {
+      "icon": "org-tree-soft",
+      "title": "조직"
+     },
+     {
+      "icon": "people-matte",
+      "title": "인사"
+     },
+     {
+      "icon": "data-server",
+      "title": "평가 이력"
+     },
+     {
+      "icon": "integration-puzzle",
+      "title": "ERP 연계"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "layer-architecture",
+   "name": "계층 아키텍처",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "사용자 → 채널 → 업무 영역 → 공통 → 기반까지 시스템 전체 구성을 한 장에 (내용 많은 구성도)",
+   "slots": "사용자 3~7 · 채널 2~6 · 업무 영역 3~6 (영역당 2~5) · 기반 3~8 · 옆 패널 0~1",
+   "limits": "영역 10자 · 칩 9자 · 기반 8자",
+   "fromDraft": "시스템 구성도, 목표 시스템 아키텍처, 연계 구성",
+   "height": 540,
+   "sample": {
+    "kind": "layer-architecture",
+    "actors": [
+     {
+      "icon": "people-matte",
+      "title": "일반직원"
+     },
+     {
+      "icon": "user-star-soft",
+      "title": "부서장"
+     },
+     {
+      "icon": "evaluation-review",
+      "title": "평가자"
+     },
+     {
+      "icon": "user-gear-soft",
+      "title": "인사담당자"
+     },
+     {
+      "icon": "team-soft",
+      "title": "성과담당자"
+     },
+     {
+      "icon": "lock-shield-soft",
+      "title": "시스템관리자"
+     }
+    ],
+    "channels": [
+     "업무포털 제누리",
+     "SSO 통합인증",
+     "IAM 계정권한",
+     "모바일 조회"
+    ],
+    "domains": [
+     {
+      "title": "인사정보·직무",
+      "items": [
+       "기본인사정보",
+       "직무분류",
+       "직무 정원관리",
+       "직무기술서"
+      ]
+     },
+     {
+      "title": "교육·경력",
+      "items": [
+       "교육관리",
+       "경력개발(CDP)",
+       "직무역량수준"
+      ]
+     },
+     {
+      "title": "인사평가",
+      "items": [
+       "평가기준·실적",
+       "평가 실시",
+       "승진·인턴평가"
+      ]
+     },
+     {
+      "title": "성과모니터링",
+      "items": [
+       "전략 모니터링",
+       "부서별 현황",
+       "지시사항"
+      ]
+     },
+     {
+      "title": "조직성과평가",
+      "items": [
+       "계량지표",
+       "비계량평가",
+       "결과 산출"
+      ]
+     },
+     {
+      "title": "정부경영평가",
+      "items": [
+       "경평지표",
+       "실적결과",
+       "증빙 관리"
+      ]
+     }
+    ],
+    "services": {
+     "label": "공통 관리",
+     "items": [
+      "메뉴관리",
+      "권한관리",
+      "공통코드",
+      "조직·사용자",
+      "운영현황"
+     ]
+    },
+    "base": {
+     "label": "연계 · 기반",
+     "items": [
+      {
+       "icon": "integration-puzzle",
+       "title": "ERP 연계"
+      },
+      {
+       "icon": "doc-check-soft",
+       "title": "전자결재"
+      },
+      {
+       "icon": "deliverable-docs",
+       "title": "리포팅 툴"
+      },
+      {
+       "icon": "notepad-pen-soft",
+       "title": "웹 기안기"
+      },
+      {
+       "icon": "data-server",
+       "title": "통합 DB"
+      },
+      {
+       "icon": "security-shield",
+       "title": "보안·감사"
+      }
+     ]
+    },
+    "side": {
+     "title": "운영 지원",
+     "items": [
+      {
+       "icon": "migration-transfer",
+       "title": "데이터 이관"
+      },
+      {
+       "icon": "monitor-gear-soft",
+       "title": "모니터링"
+      },
+      {
+       "icon": "operations-support",
+       "title": "유지관리"
+      }
+     ]
+    }
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "issue-goal",
+   "name": "과제 → 목표",
+   "shape": "비교·전후",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "현상 과제를 왼쪽, 바꿀 목표를 오른쪽 알약으로 짝지어",
+   "slots": "행 3~5",
+   "limits": "머리글 6자 · 각 20자",
+   "fromDraft": "현황 문제와 개선 목표, 사업 추진 배경",
+   "height": 300,
+   "sample": {
+    "kind": "issue-goal",
+    "left": "현상 과제",
+    "right": "개선 목표",
+    "rows": [
+     {
+      "issue": "시스템마다 흩어진 인사·평가 이력",
+      "goal": "한 포털에서 10년 이력 조회"
+     },
+     {
+      "issue": "엑셀로 취합하는 부서 실적",
+      "goal": "입력과 동시에 자동 집계"
+     },
+     {
+      "issue": "담당자만 아는 평가 산식",
+      "goal": "점수 옆에서 산식·근거 공개"
+     },
+     {
+      "issue": "제도 변경 때마다 재개발",
+      "goal": "가중치·등급을 설정으로 변경"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "현상 과제 ↔ 개선 목표 짝 3~5행 (짧은 문장)",
+    "문제-목표 2열 표"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "needs-split",
+   "name": "양쪽 니즈",
+   "shape": "비교·전후",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "두 주체(발주처·사용자 등)의 요구를 가운데 원을 나눠 좌우로",
+   "slots": "쪽마다 3~5 · 요약 0~1",
+   "limits": "주체 8자 · 항목 10자 · 요약 44자",
+   "fromDraft": "이해관계자 요구 분석, 사용자별 기대",
+   "height": 360,
+   "sample": {
+    "kind": "needs-split",
+    "left": {
+     "icon": "organization-chart",
+     "title": "경영진 니즈",
+     "items": [
+      "경영평가 대응",
+      "전략 이행 점검",
+      "의사결정 근거",
+      "성과 공정성"
+     ]
+    },
+    "right": {
+     "icon": "people-matte",
+     "title": "직원 니즈",
+     "items": [
+      "평가 근거 확인",
+      "입력 부담 감소",
+      "내 목표 한눈에",
+      "이력 조회",
+      "모바일 확인"
+     ]
+    },
+    "summary": "경영진은 판단 근거를, 직원은 공정성과 편의를 원합니다"
+   },
+   "pptx": true,
+   "signals": [
+    "두 주체(발주처·사용자, 경영진·직원)의 요구를 좌우로",
+    "양쪽 3~5개씩 나열"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "branch-columns",
+   "name": "분기형 항목도",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "한 주제를 여러 영역으로 나누고 영역마다 세부 항목을 나란히",
+   "slots": "주제 1 · 영역 3~5(아이콘 선택) · 영역당 항목 2~4",
+   "limits": "주제 24자 · 영역명 8자 · 항목 14자",
+   "fromDraft": "구축 범위, 업무 영역별 세부 과업",
+   "height": 330,
+   "sample": {
+    "kind": "branch-columns",
+    "heading": "성과관리시스템 구축 범위",
+    "groups": [
+     {
+      "icon": "target-soft",
+      "title": "성과 목표",
+      "items": [
+       "기관 목표 설정",
+       "부서별 목표 배분",
+       "개인 목표 합의"
+      ]
+     },
+     {
+      "icon": "clipboard-star-soft",
+      "title": "평가 기준",
+      "items": [
+       "직무별 지표 정의",
+       "등급 기준 설정",
+       "가중치 배분"
+      ]
+     },
+     {
+      "icon": "bar-chart-soft",
+      "title": "실적 관리",
+      "items": [
+       "실적 입력",
+       "증빙 자료 첨부",
+       "달성률 집계"
+      ]
+     },
+     {
+      "icon": "calendar-soft",
+      "title": "평가 운영",
+      "items": [
+       "평가 일정 설정",
+       "평가자 배정",
+       "이의 신청 처리"
+      ]
+     },
+     {
+      "icon": "growth-arrow-soft",
+      "title": "결과 활용",
+      "items": [
+       "결과 조회",
+       "개인별 피드백",
+       "연도별 추이 분석"
+      ]
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "step-header-cards",
+   "name": "STEP 머리 카드",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "3~4단계 방향을 카드로, 머리 알약 색이 단계마다 깊어짐",
+   "slots": "단계 3~4 · 단계당 2~3줄",
+   "limits": "제목 8자 · 부제 18자 · 줄 26자",
+   "fromDraft": "추진 방향 단계, 사업 추진 전략 3단",
+   "height": 320,
+   "sample": {
+    "kind": "step-header-cards",
+    "steps": [
+     {
+      "title": "진단",
+      "subtitle": "현행 제도·시스템 분석",
+      "points": [
+       "컨설팅 산출물을 요구사항으로 정리",
+       "10년 이력 데이터 품질 점검"
+      ]
+     },
+     {
+      "title": "설계",
+      "subtitle": "제도를 화면과 규칙으로",
+      "points": [
+       "평가 산식·가중치 설정 구조 설계",
+       "현업 검토로 설계 확정"
+      ]
+     },
+     {
+      "title": "정착",
+      "subtitle": "개통 후 첫 평가 주기까지",
+      "points": [
+       "평가 시즌 상주 지원",
+       "담당자 실습과 운영 안내서"
+      ]
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "measure-cards",
+   "name": "주요 시책 카드",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "핵심 시책·과제 3~4개를 큰 제목 카드로, 아이콘은 오른쪽 아래",
+   "slots": "카드 3~4",
+   "limits": "태그 6자 · 제목 14자 · 설명 40자",
+   "fromDraft": "주요 추진 과제, 핵심 제안 요약",
+   "height": 330,
+   "sample": {
+    "kind": "measure-cards",
+    "cards": [
+     {
+      "tag": "과제 01",
+      "title": "흩어진 이력의 통합",
+      "body": "인사·평가·교육 이력을 하나의 포털로 옮기고 원본은 따로 보관",
+      "icon": "migration-transfer"
+     },
+     {
+      "tag": "과제 02",
+      "title": "평가 근거의 공개",
+      "body": "점수 한 칸에서 산식·가중치·증빙까지 바로 확인",
+      "icon": "doc-search-soft"
+     },
+     {
+      "tag": "과제 03",
+      "title": "제도 변경의 설정화",
+      "body": "가중치·등급 구간을 개발 없이 화면에서 변경",
+      "icon": "gear-play-soft"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "table-dense",
+   "name": "많은 양 표",
+   "shape": "표",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "행·열이 많은 계획표 (예산·과업·일정)를 알약 머리글로 정돈",
+   "slots": "열 3~5 · 행 4~8 · 합계 0~1",
+   "limits": "머리글 8자 · 행 이름 8자 · 칸 30자",
+   "fromDraft": "과업 내역, 투입 계획, 예산 계획",
+   "height": 400,
+   "sample": {
+    "kind": "table-dense",
+    "corner": "구분",
+    "head": [
+     "주요 과업",
+     "산출물",
+     "투입 시기",
+     "투입 인력"
+    ],
+    "rows": [
+     {
+      "label": "컨설팅",
+      "cells": [
+       "직무체계·평가기준 정립",
+       "직무기술서, 평가 매뉴얼",
+       "1~3개월",
+       "3명"
+      ]
+     },
+     {
+      "label": "분석·설계",
+      "cells": [
+       "업무·화면·데이터 설계",
+       "요구사항 정의서, 화면 설계서",
+       "1~3개월",
+       "4명"
+      ]
+     },
+     {
+      "label": "개발",
+      "cells": [
+       "인사포털·성과관리 구현",
+       "소스, 단위시험 결과",
+       "3~6개월",
+       "6명"
+      ]
+     },
+     {
+      "label": "데이터 이관",
+      "cells": [
+       "10년 이력 변환·검증",
+       "이관 계획서, 검증 결과서",
+       "4~7개월",
+       "2명"
+      ]
+     },
+     {
+      "label": "시험·전환",
+      "cells": [
+       "통합시험·병행 운영",
+       "통합시험 결과서",
+       "6~8개월",
+       "4명"
+      ]
+     },
+     {
+      "label": "교육·안정화",
+      "cells": [
+       "담당자 실습·평가 시즌 지원",
+       "운영 안내서, 교육 결과",
+       "7~8개월",
+       "2명"
+      ]
+     }
+    ],
+    "total": {
+     "label": "합계",
+     "cells": [
+      "6개 과업",
+      "산출물 14종",
+      "8개월",
+      "21명"
+     ]
+    }
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "cycle-ring",
+   "name": "원 사이클 + 네 카드",
+   "shape": "계층·순환",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "네 단계가 도는 개선 주기, 가운데 핵심어",
+   "slots": "단계 4",
+   "limits": "핵심어 8자 · 제목 8자 · 설명 26자",
+   "fromDraft": "품질 관리 주기(PDCA), 운영 개선 주기",
+   "height": 380,
+   "sample": {
+    "kind": "cycle-ring",
+    "center": "성과 환류",
+    "steps": [
+     {
+      "icon": "bar-chart-soft",
+      "title": "측정",
+      "body": "지표별 실적과 달성률을 월마다 집계"
+     },
+     {
+      "icon": "analysis-search",
+      "title": "분석",
+      "body": "미달 지표의 원인과 부서별 편차 확인"
+     },
+     {
+      "icon": "gear-play-soft",
+      "title": "개선",
+      "body": "지표·가중치를 조정하고 지원 과제 결정"
+     },
+     {
+      "icon": "growth-arrow-soft",
+      "title": "확산",
+      "body": "잘된 사례를 다음 해 목표에 반영"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "4단계 순환 (측정→분석→개선→확산)",
+    "환류·반복 주기, 원형 화살표"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "value-circles",
+   "name": "겹친 가치 원",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "핵심 가치·원칙 3~4개를 겹친 원으로, 아래 한 문단",
+   "slots": "원 3~4 · 문단 0~1",
+   "limits": "원 제목 12자 · 부제 8자 · 문단 90자",
+   "fromDraft": "수행 원칙, 핵심 가치, 사업 비전",
+   "height": 330,
+   "sample": {
+    "kind": "value-circles",
+    "label": "수행 원칙",
+    "circles": [
+     {
+      "title": "Understand",
+      "sub": "제도를 이해하고"
+     },
+     {
+      "title": "Build",
+      "sub": "시스템으로 구현하며"
+     },
+     {
+      "title": "Sustain",
+      "sub": "운영까지 책임집니다"
+     }
+    ],
+    "text": "컨설팅 원저자가 제도를 해석하고(Understand), 같은 구조를 구축한 팀이 화면으로 옮기며(Build), 첫 평가 주기까지 곁에서 운영합니다(Sustain)."
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "photo-cards",
+   "name": "사진 카드 흐름",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "테마에 맞는 사진 3~4장을 가로로 긴 사진 칸에 넣고 설명 칸을 아래에",
+   "slots": "카드 3~4",
+   "limits": "제목 10자 · 설명 30자",
+   "fromDraft": "사업 이해, 추진 단계 소개, 장 도입 장표",
+   "height": 300,
+   "sample": {
+    "kind": "photo-cards",
+    "cards": [
+     {
+      "photo": "/presentation/photos/jeju-batdam-day.webp",
+      "title": "돌을 고르다",
+      "body": "10년 인사·평가 이력을 확인하고 옮길 기록을 고릅니다"
+     },
+     {
+      "photo": "/presentation/photos/jeju-batdam-field.webp",
+      "title": "돌을 쌓다",
+      "body": "제도 기준에 맞춰 인사포털과 성과관리를 하나로 구축합니다"
+     },
+     {
+      "photo": "/presentation/photos/jeju-batdam-dusk.webp",
+      "title": "담을 지키다",
+      "body": "첫 평가 주기까지 곁에서 운영하고 다음 해에 반영합니다"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "stair-blocks",
+   "name": "오르는 단계 블록",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "단계가 올라갈수록 블록이 높아지고 색이 깊어지는 로드맵, 설명은 블록 위",
+   "slots": "단계 3~5 · 단계당 1~2줄",
+   "limits": "제목 8자 · 줄 20자",
+   "fromDraft": "학습·정착 로드맵, 단계별 확장",
+   "height": 360,
+   "sample": {
+    "kind": "stair-blocks",
+    "steps": [
+     {
+      "title": "현황 이해",
+      "icon": "doc-search-soft",
+      "lines": [
+       "현행 제도와 화면 흐름 파악",
+       "이관 대상 이력 확정"
+      ]
+     },
+     {
+      "title": "설계 확정",
+      "icon": "notepad-pen-soft",
+      "lines": [
+       "평가 산식·권한 설계",
+       "현업 검토로 확정"
+      ]
+     },
+     {
+      "title": "구축·이관",
+      "icon": "gear-play-soft",
+      "lines": [
+       "포털·평가 기능 개발",
+       "모의 이관과 검증"
+      ]
+     },
+     {
+      "title": "운영 정착",
+      "icon": "growth-arrow-soft",
+      "lines": [
+       "평가 시즌 상주 지원",
+       "다음 해 지표 반영"
+      ]
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "coverage-bars",
+   "name": "커버리지 막대",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "항목별 비율 구성을 막대로 (충족·변경·개발 등)",
+   "slots": "행 2~5 · 구성 2~4",
+   "limits": "행 이름 14자 · 범례 6자",
+   "fromDraft": "요구사항 충족률, 이관 대상 비율",
+   "height": 340,
+   "sample": {
+    "kind": "coverage-bars",
+    "title": "SFR 요구사항 커버리지",
+    "subtitle": "제안서 상세 매트릭스 수록",
+    "legend": [
+     "기본기능 충족",
+     "설정 변경",
+     "맞춤 개발"
+    ],
+    "rows": [
+     {
+      "label": "성과관리",
+      "code": "SFR-019~029",
+      "parts": [
+       80,
+       15,
+       5
+      ]
+     },
+     {
+      "label": "인사평가",
+      "code": "SFR-007~013",
+      "parts": [
+       75,
+       15,
+       10
+      ]
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "insight-panel",
+   "name": "분석 패널",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "진한 패널에 추이 그래프와 기능 설명을 함께",
+   "slots": "그래프 1 · 항목 2~4",
+   "limits": "제목 18자 · 항목 제목 12자 · 설명 34자",
+   "fromDraft": "ST-15 연말 목표 예측, 분석 기능 소개",
+   "height": 330,
+   "sample": {
+    "kind": "insight-panel",
+    "icon": "growth-arrow-soft",
+    "title": "통계 분석 · 실적 예측",
+    "labels": [
+     "1월",
+     "2월",
+     "3월",
+     "4월",
+     "5월",
+     "6월",
+     "7월",
+     "8월"
+    ],
+    "actual": [
+     8,
+     18,
+     27,
+     33,
+     44,
+     48,
+     58,
+     72
+    ],
+    "plan": [
+     12,
+     22,
+     31,
+     40,
+     49,
+     57,
+     65,
+     74
+    ],
+    "callout": "연말 달성 전망",
+    "items": [
+     {
+      "title": "목표 대비 달성 예측",
+      "body": "지표별 실적 추이로 연말 달성률 전망, 미달 위험 조기 경보"
+     },
+     {
+      "title": "평가등급 분포 시뮬레이션",
+      "body": "반영비율·등급 구간 변경 시 결과 분포를 미리 확인"
+     },
+     {
+      "title": "통계 기반 의사결정",
+      "body": "평가·교육·직무 데이터 교차 분석으로 기초자료 제공"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "swot",
+   "name": "SWOT 4분면",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "강점·약점·기회·위협을 네 칸에",
+   "slots": "4칸 · 칸당 2~3줄",
+   "limits": "칸 제목 10자 · 줄 22자",
+   "fromDraft": "사업 이해, 수행 환경 분석",
+   "height": 330,
+   "sample": {
+    "kind": "swot",
+    "center": "수행 환경",
+    "cells": [
+     {
+      "letter": "S",
+      "title": "강점",
+      "items": [
+       "컨설팅 원저자 직접 참여",
+       "동일 제도 구축 경험"
+      ]
+     },
+     {
+      "letter": "W",
+      "title": "약점",
+      "items": [
+       "현업 일정과 평가 시즌 겹침",
+       "레거시 이력 품질 편차"
+      ]
+     },
+     {
+      "letter": "O",
+      "title": "기회",
+      "items": [
+       "직무기반 제도 전환 시점",
+       "포털 통합 요구 증가"
+      ]
+     },
+     {
+      "letter": "T",
+      "title": "위협",
+      "items": [
+       "이관 지연 시 개통 일정 영향",
+       "사용자 적응 기간"
+      ]
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "nested-scope",
+   "name": "범위 겹원",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "전체 → 대상 → 우선 범위를 겹친 원으로",
+   "slots": "원 3 · 설명 2~3",
+   "limits": "원 이름 8자 · 값 8자",
+   "fromDraft": "적용 대상 범위, 이관 대상 규모",
+   "height": 330,
+   "sample": {
+    "kind": "nested-scope",
+    "rings": [
+     {
+      "label": "전체",
+      "name": "전 직원",
+      "value": "1,200명"
+     },
+     {
+      "label": "1차 개통",
+      "name": "평가 대상",
+      "value": "860명"
+     },
+     {
+      "label": "시범",
+      "name": "시범 부서",
+      "value": "120명"
+     }
+    ],
+    "notes": [
+     {
+      "title": "전체 범위",
+      "body": "포털 조회·신청 기능은 전 직원 대상"
+     },
+     {
+      "title": "1차 개통",
+      "body": "성과평가 대상자부터 평가 기능 적용"
+     },
+     {
+      "title": "시범 운영",
+      "body": "3개 부서에서 먼저 써 보고 보완"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "venn",
+   "name": "세 요소 결합",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "세 가지가 합쳐져 하나의 결과를 만든다",
+   "slots": "원 3 · 결과 1",
+   "limits": "원 제목 8자 · 설명 20자 · 결과 30자",
+   "fromDraft": "차별화 요인 결합, 성공 방정식",
+   "height": 330,
+   "sample": {
+    "kind": "venn",
+    "circles": [
+     {
+      "icon": "standards-book",
+      "title": "제도 이해",
+      "body": "컨설팅 원저자의 해석"
+     },
+     {
+      "icon": "system-settings",
+      "title": "구축 경험",
+      "body": "같은 구조의 시스템 구축"
+     },
+     {
+      "icon": "collaboration",
+      "title": "현업 참여",
+      "body": "단계마다 담당자 검토"
+     }
+    ],
+    "result": "처음부터 제도 그대로 동작하는 시스템"
+   },
+   "pptx": true,
+   "signals": [
+    "원 3개가 삼각형으로 겹치고 가운데에 공동 항목(center) 또는 아래에 결과(result)",
+    "「3자 협의」 「세 가지 힘」 「A + B + C = 결과」",
+    "circles 는 문자열 3개 또는 {icon,title,body} 3개"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "st-tabs",
+   "name": "세부 전략 진행 탭",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "같은 전략 안 ST 2~5개 중 지금 장이 어디인지",
+   "slots": "탭 2~5",
+   "limits": "코드 6자 · 이름 14자",
+   "fromDraft": "ST-01~ST-14 장 위쪽 진행 알약",
+   "height": 44,
+   "sample": {
+    "kind": "st-tabs",
+    "items": [
+     "ST-01 설계 감수와 경력경로",
+     "ST-02 부족역량과 교육 연결",
+     "ST-03 3개월 차 시제품 검증",
+     "ST-04 역량 근거 이력"
+    ],
+    "current": 1
+   },
+   "pptx": true,
+   "signals": [
+    "장 위쪽에 ST 이름이 한 줄로 늘어서고 하나만 진하게",
+    "전략 안 세부 장이 여러 장 이어질 때 (매 장 같은 위치, 높이 0.35in)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "condition-pills",
+   "name": "조건 알약",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "순서 없는 짧은 조건·전제·조회 정보 2~5개",
+   "slots": "알약 2~5",
+   "limits": "글 24자",
+   "fromDraft": "사업 조건 3개, 함께 조회하는 정보, 추가 제안 칩",
+   "height": 64,
+   "sample": {
+    "kind": "condition-pills",
+    "items": [
+     {
+      "icon": "milestone-calendar",
+      "text": "계약체결일로부터 8개월(240일)",
+      "strong": "8개월(240일)"
+     },
+     {
+      "icon": "standards-book",
+      "text": "전년도 직무성과 중심 컨설팅 결과 반영",
+      "strong": "컨설팅 결과 반영"
+     },
+     {
+      "icon": "portal-dashboard",
+      "text": "인사포털 + 성과관리시스템 함께 재구축",
+      "strong": "함께 재구축"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "짧은 네모 2~5개가 한 줄(또는 세로)로, 순서·화살표 없음",
+    "「조건」 「전제」 「함께 보는 정보」 「추가 제안」"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "evidence-tags",
+   "name": "결과 + 근거 태그",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "결과 하나가 근거 3~6개로 뒷받침됨 (선택: 위에 대응 관계)",
+   "slots": "근거 3~6",
+   "limits": "결과 14자 · 근거 8자",
+   "fromDraft": "ST-04 역량 측정 결과 + 근거 이력 5개",
+   "height": 300,
+   "sample": {
+    "kind": "evidence-tags",
+    "top": {
+     "from": "자사 평가·역량 데이터 모델 항목",
+     "to": "JDC 직무요건",
+     "label": "대응"
+    },
+    "result": {
+     "icon": "goal-target",
+     "title": "역량 측정 결과"
+    },
+    "tags": [
+     {
+      "icon": "milestone-calendar",
+      "title": "측정 시점"
+     },
+     {
+      "icon": "roadmap-route",
+      "title": "경력 근거 이력"
+     },
+     {
+      "icon": "award-ribbon-soft",
+      "title": "자격 근거 이력"
+     },
+     {
+      "icon": "cap-book-soft",
+      "title": "교육 근거 이력"
+     },
+     {
+      "icon": "standards-book",
+      "title": "산정 기준"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "가운데 큰 네모 하나 아래로 작은 네모 3~6개가 선으로 이어짐",
+    "「근거」 「이력」 「출처」 태그가 결과 하나에 붙음",
+    "위에 「A → B 대응」 한 줄이 있을 수 있음 (top)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "timeline-rows",
+   "name": "시간축 줄 비교",
+   "shape": "일정",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "같은 눈금 위에 일정 줄 2~4개를 나란히 (일정 비교·구축→안정화→인계)",
+   "slots": "줄 2~4 · 막대 줄당 1~5",
+   "limits": "줄 이름 8자 · 막대 10자",
+   "fromDraft": "ST-08 JDC 평가 일정 vs 이관·전환, ST-13 구축→안정화→인수인계",
+   "height": 230,
+   "sample": {
+    "kind": "timeline-rows",
+    "scale": [
+     "1~2월",
+     "3월",
+     "4월",
+     "5월",
+     "6월",
+     "7월"
+    ],
+    "rows": [
+     {
+      "label": "JDC 평가 일정",
+      "bars": [
+       {
+        "start": 1,
+        "end": 1,
+        "text": "개인실적 제출"
+       },
+       {
+        "start": 2,
+        "end": 2,
+        "text": "1·2차 평가"
+       },
+       {
+        "start": 3,
+        "end": 3,
+        "text": "결과 보정"
+       },
+       {
+        "start": 4,
+        "end": 4,
+        "text": "결과 조회"
+       }
+      ]
+     },
+     {
+      "label": "이관·전환",
+      "bars": [
+       {
+        "start": 5,
+        "end": 5,
+        "text": "최종 전환",
+        "style": "main"
+       },
+       {
+        "start": 6,
+        "end": 6,
+        "text": "병행 검증",
+        "style": "dash"
+       }
+      ]
+     }
+    ],
+    "marker": {
+     "at": 5,
+     "text": "전환 시점"
+    },
+    "note": "예시 · 일정은 착수 시 확정"
+   },
+   "pptx": true,
+   "signals": [
+    "가로 막대가 여러 줄로, 같은 시간 눈금을 공유",
+    "「일정」 「기간」 「시점」 「개통」 「병행」 블록",
+    "한 줄 일정과 다른 줄 일정을 비교 (피해서 전환 등)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "hero-number",
+   "name": "주인공 숫자",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "숫자 하나가 장표의 주인공. 크게 보여 주고 옆에 뜻과 근거 2~3개",
+   "slots": "숫자 1 · 근거 0~3",
+   "limits": "숫자 5자 · 라벨 16자 · 문장 50자 · 근거 30자",
+   "fromDraft": "48시간 내 결정, 8개월 구축, 불일치 0건 같은 약속 수치",
+   "height": 300,
+   "sample": {
+    "kind": "hero-number",
+    "icon": "milestone-calendar",
+    "value": "48",
+    "unit": "시간",
+    "label": "쟁점 결정까지",
+    "text": "제도·설계·개발 책임자가 주 1회 협의해 쟁점을 48시간 안에 정합니다",
+    "highlight": "48시간 안에",
+    "points": [
+     "주 1회 정기 협의",
+     "쟁점 등록부터 결정까지 기록",
+     "JDC 승인 후 설계에 반영"
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "숫자 하나가 장표의 핵심 약속 (48시간, 0건, 8개월)",
+    "큰 숫자 + 뜻 문장 + 근거 2~3개",
+    "밀도 높은 장표 사이의 쉬어 가는 장"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "photo-split",
+   "name": "사진 + 메시지",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "큰 사진 한 장과 메시지·요점 2~3개를 나란히. 장 도입이나 현장감이 필요할 때",
+   "slots": "사진 1 · 요점 2~3",
+   "limits": "제목 30자 · 문장 60자 · 요점 제목 12자 · 설명 30자",
+   "fromDraft": "장 첫 장표, 사업 이해, 현장·운영 장면",
+   "height": 320,
+   "sample": {
+    "kind": "photo-split",
+    "photo": "/presentation/photos/jeju-batdam-field.webp",
+    "label": "운영 정착",
+    "title": "개통 뒤 한 달, 담당자 곁에서 지원합니다",
+    "text": "8개월 구축 뒤 1개월 동안 실제 신청·승인 업무를 함께 처리하며 조치합니다.",
+    "points": [
+     {
+      "icon": "collaboration",
+      "title": "현장 지원",
+      "body": "담당자 요청마다 조치 결과를 기록"
+     },
+     {
+      "icon": "doc-check-soft",
+      "title": "조치대장",
+      "body": "요청·조치·담당자를 한 장부에"
+     },
+     {
+      "icon": "goal-target",
+      "title": "인수인계",
+      "body": "운영 매뉴얼과 함께 마무리"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "장 첫 장표·사업 이해처럼 현장감이 필요한 장",
+    "큰 사진 한 장 + 메시지 + 요점 2~3개",
+    "사진 오른쪽·왼쪽을 번갈아 (side)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "stack-layers",
+   "name": "쌓아 올리는 층",
+   "shape": "계층·순환",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "아래 기반부터 위 결과까지 층을 쌓는 큰 도식 (기반 → 결과)",
+   "slots": "층 3~5 · 맨 위 결과 0~1",
+   "limits": "층 이름 10자 · 설명 36자 · 결과 16자",
+   "fromDraft": "기반 데이터 → 기능 → 활용, 단계적 완성, 맞쌓기 테마",
+   "height": 320,
+   "sample": {
+    "kind": "stack-layers",
+    "top": "하나로 완성된 성과관리",
+    "layers": [
+     {
+      "label": "기록 이관",
+      "text": "10년치 인사·평가 이력을 원천과 대사해 옮깁니다"
+     },
+     {
+      "label": "직무·역량 기준",
+      "text": "전년도 컨설팅 결과로 직무·역량·교육을 잇습니다"
+     },
+     {
+      "label": "목표·실적 연결",
+      "text": "경영평가부터 개인평가까지 지표를 연결합니다"
+     },
+     {
+      "label": "운영 정착",
+      "text": "개통 뒤 1개월 안정화로 업무에 자리 잡습니다"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "아래 기반 → 위 결과로 쌓이는 3~5단 (데이터→기능→활용)",
+    "「기반」 「단계적 완성」 「맞쌓기」",
+    "층 이름 + 오른쪽 설명"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "reason-split",
+   "name": "이유 강조형",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "reason-columns 변형. 첫 글을 크게, 나머지 글과 기대효과는 오른쪽에 쌓는다",
+   "slots": "글 2 + 효과 3~5",
+   "limits": "단 제목 8자 · 본문 160자 · 효과 22자",
+   "fromDraft": "전략 개요 장이 여러 번 나올 때 reason-columns 와 번갈아",
+   "height": 330,
+   "sample": {
+    "kind": "reason-split",
+    "columns": [
+     {
+      "icon": "strategy-compass",
+      "title": "전략 내용",
+      "body": "전년도 컨설팅에서 수립한 직무체계와 성과관리 기준을 화면, 승인 흐름, 데이터 항목으로 구현합니다. 요구사항마다 근거 문서를 연결해 설계 단계에서 확인합니다."
+     },
+     {
+      "icon": "insight-idea",
+      "title": "선정 이유",
+      "body": "제도 의도가 화면에서 달라지지 않도록 원저자가 직접 참여하는 방식이 필요합니다."
+     }
+    ],
+    "effects": {
+     "title": "기대효과",
+     "items": [
+      "컨설팅 결과의 현업 적용",
+      "제도 의도와 화면의 일치",
+      "설계 변경 근거 확보"
+     ]
+    }
+   },
+   "pptx": true,
+   "signals": [
+    "전략 개요 장 (전략 내용·선정 이유·기대효과) — reason-columns 와 번갈아",
+    "첫 글이 길고 중요할 때",
+    "기대효과 3~5개"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "icon-feature",
+   "name": "대표 카드 + 목록",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "icon-cards 변형. 가장 중요한 하나를 큰 강조 카드로, 나머지는 옆 목록으로",
+   "slots": "카드 3~5 (대표 1)",
+   "limits": "제목 10자 · 대표 설명 60자 · 목록 설명 36자",
+   "fromDraft": "대등하지만 하나가 핵심인 항목, 강점 중 대표 강점",
+   "height": 300,
+   "sample": {
+    "kind": "icon-feature",
+    "feature": 0,
+    "cards": [
+     {
+      "icon": "system-settings",
+      "title": "현행 시스템 운영사",
+      "body": "JDC 인사평가 SaaS를 직접 구축해 지금도 운영 중이라, 데이터 구조와 운영 이력을 처음부터 압니다"
+     },
+     {
+      "icon": "standards-book",
+      "title": "컨설팅 원저자",
+      "body": "직무중심 인사관리 로드맵을 수립한 컨설턴트가 참여"
+     },
+     {
+      "icon": "growth-chart",
+      "title": "성과관리 구축",
+      "body": "공공기관 성과관리시스템 재구축 1·2차 수행"
+     },
+     {
+      "icon": "collaboration",
+      "title": "안정화 지원",
+      "body": "개통 뒤 1개월 현장 지원"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "대등한 항목 중 하나가 핵심 (대표 강점)",
+    "큰 강조 카드 1 + 작은 목록 2~4",
+    "icon-cards 를 이미 쓴 덱에서 변화"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "circle-flow",
+   "name": "원형 단계 흐름",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "주체나 단계가 차례로 이어지는 흐름. 큰 원 아이콘 + 굵은 화살 띠, 마지막 단계 강조",
+   "slots": "단계 3~5",
+   "limits": "제목 8자 · 설명 18자",
+   "fromDraft": "신청 → 승인 → 기록 → 조회 같은 업무 흐름",
+   "height": 210,
+   "sample": {
+    "kind": "circle-flow",
+    "steps": [
+     {
+      "icon": "user-star-soft",
+      "title": "신청자",
+      "body": "직원이 휴가·교육 신청"
+     },
+     {
+      "icon": "user-gear-soft",
+      "title": "승인자",
+      "body": "승인 또는 반려 처리"
+     },
+     {
+      "icon": "doc-check-soft",
+      "title": "업무 기록",
+      "body": "잔여 일수·이수 이력 반영"
+     },
+     {
+      "icon": "portal-dashboard",
+      "title": "사용자 재조회",
+      "body": "권한에 따라 결과 재조회"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "주체·단계가 차례로 이어지는 3~5단계 (신청→승인→기록→조회)",
+    "마지막 단계가 결과·목적",
+    "원 아이콘 + 제목 + 한 줄 설명"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "venn-overlap",
+   "name": "겹치는 세 원",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "세 주체·요소가 겹치는 지점에서 하나로 합의된다. 가운데 겹침 + 아래 결론",
+   "slots": "원 3 · 가운데 0~1 · 결론 0~1",
+   "limits": "원 제목 8자 · 설명 16자 · 가운데 6자 · 결론 36자",
+   "fromDraft": "제도·설계·개발 협업, 세 조직의 공동 책임",
+   "height": 380,
+   "sample": {
+    "kind": "venn-overlap",
+    "core": "협의",
+    "circles": [
+     {
+      "icon": "standards-book",
+      "title": "제도 컨설턴트",
+      "body": "제도 의도와 기준"
+     },
+     {
+      "icon": "system-settings",
+      "title": "개발 리더",
+      "body": "구현 방식과 일정"
+     },
+     {
+      "icon": "collaboration",
+      "title": "업무 설계자",
+      "body": "화면과 업무 흐름"
+     }
+    ],
+    "result": "쟁점은 48시간 안에 처리 방안을 정합니다",
+    "highlight": "48시간 안에"
+   },
+   "pptx": true,
+   "signals": [
+    "세 주체·요소가 겹치는 지점에서 합의·협업 (제도·설계·개발)",
+    "가운데 공통 지점 + 결론 한 문장",
+    "「공동」 「협의」 「함께」"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "formula-cards",
+   "name": "더하기 공식 카드",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "요소 카드들이 더해져 하나의 결과가 된다 (closing-formula 의 본문 크기판)",
+   "slots": "요소 2~4 · 결과 1",
+   "limits": "요소 제목 8자 · 설명 20자 · 결과 18자 · 결과 설명 30자",
+   "fromDraft": "협업 구성, 성공 요인 결합",
+   "height": 220,
+   "sample": {
+    "kind": "formula-cards",
+    "items": [
+     {
+      "icon": "standards-book",
+      "title": "제도",
+      "body": "컨설팅 원저자의 기준"
+     },
+     {
+      "icon": "collaboration",
+      "title": "설계",
+      "body": "업무 흐름과 화면"
+     },
+     {
+      "icon": "system-settings",
+      "title": "개발",
+      "body": "현행 운영사의 구현"
+     }
+    ],
+    "result": {
+     "icon": "goal-target",
+     "title": "한 담을 함께 맞쌓습니다",
+     "body": "세 역할이 한 팀으로 같은 기준을 지킵니다"
+    }
+   },
+   "pptx": true,
+   "signals": [
+    "요소 2~4개가 더해져 하나의 결과 (본문 크기)",
+    "A + B + C = 결과",
+    "closing-formula 의 큰 판"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "numbered-list",
+   "name": "번호 목록",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "순서가 있는 짧은 문장 2~5개를 번호 원과 함께 한 줄씩",
+   "slots": "줄 2~5",
+   "limits": "문장 60자",
+   "fromDraft": "조치 순서, 확인 절차, 처리 원칙",
+   "height": 220,
+   "sample": {
+    "kind": "numbered-list",
+    "items": [
+     "발견한 문제에 재현 조건과 업무 영향을 기록합니다.",
+     "수정 후 같은 조건으로 다시 시험하고 연결된 기능도 확인합니다.",
+     "해결하지 못한 항목은 임시 대응과 조치 기한을 정해 개통 판단 자료에 포함합니다."
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "순서 있는 짧은 문장 2~5줄 (조치 순서, 처리 원칙)",
+    "반쪽 칸에 들어가는 번호 목록",
+    "문장만 있고 제목이 없는 항목"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "kpi-tiles",
+   "name": "핵심 수치 타일",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "설명 한 칸 + 수치 타일 4개",
+   "slots": "타일 2~4",
+   "limits": "수치 6자 · 라벨 12자",
+   "fromDraft": "기대 효과 정량, 수행 실적",
+   "height": 290,
+   "sample": {
+    "kind": "kpi-tiles",
+    "lead": {
+     "icon": "growth-chart",
+     "title": "개통 후 달라지는 숫자",
+     "body": "평가 한 주기를 기준으로 시범 부서 측정값을 전체에 적용한 예상치"
+    },
+    "tiles": [
+     {
+      "value": "70",
+      "unit": "%",
+      "label": "평가 취합 시간 단축",
+      "delta": "▼ 5일 → 1.5일"
+     },
+     {
+      "value": "0",
+      "unit": "건",
+      "label": "수기 점수 재입력",
+      "delta": "전량 자동 반영"
+     },
+     {
+      "value": "3",
+      "unit": "클릭",
+      "label": "근거 조회까지",
+      "delta": "▼ 기존 4화면"
+     },
+     {
+      "value": "100",
+      "unit": "%",
+      "label": "평가 이력 이관",
+      "delta": "10년치"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "quadrant",
+   "name": "포지션 매트릭스",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "두 기준으로 대안·경쟁의 위치를 표시",
+   "slots": "점 3~6 · 설명 0~3",
+   "limits": "점 이름 10자 · 축 이름 8자",
+   "fromDraft": "대안 비교, 구축 방식 선택",
+   "height": 340,
+   "sample": {
+    "kind": "quadrant",
+    "xAxis": [
+     "제도 반영 낮음",
+     "제도 반영 높음"
+    ],
+    "yAxis": [
+     "구축 위험 높음",
+     "구축 위험 낮음"
+    ],
+    "points": [
+     {
+      "label": "패키지 도입",
+      "x": 28,
+      "y": 64
+     },
+     {
+      "label": "전면 신규 개발",
+      "x": 70,
+      "y": 26
+     },
+     {
+      "label": "기존 시스템 보수",
+      "x": 22,
+      "y": 30
+     },
+     {
+      "label": "제안 방식",
+      "x": 78,
+      "y": 76,
+      "size": 1.5,
+      "us": true
+     }
+    ],
+    "notes": [
+     {
+      "title": "제안 방식",
+      "body": "검증된 구조 위에 제도만 반영해 위험을 낮춤"
+     },
+     {
+      "title": "전면 신규 개발",
+      "body": "반영도는 높지만 일정·품질 위험이 큼"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "donuts",
+   "name": "비율 도넛",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "비율 2~3개를 도넛으로",
+   "slots": "도넛 2~3",
+   "limits": "라벨 10자 · 설명 24자",
+   "fromDraft": "요구사항 충족 비율, 재사용률",
+   "height": 250,
+   "sample": {
+    "kind": "donuts",
+    "items": [
+     {
+      "value": 80,
+      "label": "기본 기능 충족",
+      "note": "설정만으로 바로 쓰는 요구사항"
+     },
+     {
+      "value": 15,
+      "label": "설정 변경",
+      "note": "화면·규칙 설정으로 대응"
+     },
+     {
+      "value": 5,
+      "label": "맞춤 개발",
+      "note": "JDC 고유 제도 반영"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "org-chart",
+   "name": "수행 조직도",
+   "shape": "계층·순환",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "PM 아래 팀과 인력 구성",
+   "slots": "보조 0~2 · 팀 2~5 · 팀원 2~4",
+   "limits": "팀 이름 8자 · 인력 14자",
+   "fromDraft": "수행 조직, 투입 인력",
+   "height": 340,
+   "sample": {
+    "kind": "org-chart",
+    "top": {
+     "icon": "people-matte",
+     "role": "사업 책임 (PM)",
+     "name": "사업 총괄 · 일정·범위"
+    },
+    "sides": [
+     {
+      "role": "JDC 협의체",
+      "name": "의사결정 · 승인"
+     },
+     {
+      "role": "품질 보증 (QA)",
+      "name": "단계별 산출물 검토"
+     }
+    ],
+    "teams": [
+     {
+      "name": "컨설팅",
+      "members": [
+       "제도 설계 책임",
+       "직무 분석"
+      ]
+     },
+     {
+      "name": "분석·설계",
+      "members": [
+       "업무 분석",
+       "화면 설계",
+       "DB 설계"
+      ]
+     },
+     {
+      "name": "개발",
+      "members": [
+       "포털 개발",
+       "평가 개발",
+       "연계 개발"
+      ]
+     },
+     {
+      "name": "이관·운영",
+      "members": [
+       "데이터 이관",
+       "교육·안정화"
+      ]
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "tier-cards",
+   "name": "단계형 옵션 카드",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "지원 범위·옵션을 등급으로, 제안안 강조",
+   "slots": "옵션 2~4",
+   "limits": "이름 8자 · 기능 18자",
+   "fromDraft": "운영 지원 범위, 추가 제안",
+   "height": 340,
+   "sample": {
+    "kind": "tier-cards",
+    "pickLabel": "제안",
+    "tiers": [
+     {
+      "name": "기본 지원",
+      "value": "3",
+      "unit": "개월",
+      "note": "개통 후 하자 보수",
+      "features": [
+       "오류 조치",
+       "월 1회 점검"
+      ]
+     },
+     {
+      "name": "안정화 지원",
+      "value": "6",
+      "unit": "개월",
+      "note": "첫 평가 주기까지 상주",
+      "features": [
+       "평가 시즌 상주",
+       "담당자 실습",
+       "운영 안내서"
+      ],
+      "pick": true
+     },
+     {
+      "name": "확장 지원",
+      "value": "12",
+      "unit": "개월",
+      "note": "연간 운영 전담",
+      "features": [
+       "기능 개선 반영",
+       "분기 보고",
+       "추가 교육"
+      ]
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "bar-growth",
+   "name": "성장 막대 + 수치",
+   "shape": "수치 강조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "늘어나는 추세를 막대와 화살표로",
+   "slots": "막대 4~7 · 수치 2",
+   "limits": "라벨 6자 · 말풍선 12자",
+   "fromDraft": "수행 실적 추이, 사용자 증가",
+   "height": 300,
+   "sample": {
+    "kind": "bar-growth",
+    "labels": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "values": [
+     18,
+     26,
+     34,
+     47,
+     62
+    ],
+    "unit": "건",
+    "callout": "5년간 3.4배",
+    "stats": [
+     {
+      "value": "150+",
+      "label": "공공기관 성과관리 구축"
+     },
+     {
+      "value": "62건",
+      "label": "2025년 수행 프로젝트"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "keyword-compare",
+   "name": "키워드 대비",
+   "shape": "비교·전후",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "전·후 사이에 바뀌는 핵심어를 가운데",
+   "slots": "행 3~5 · 요약 0~1",
+   "limits": "좌우 24자 · 키워드 8자",
+   "fromDraft": "개선 방향, 제도 반영 전후",
+   "height": 300,
+   "sample": {
+    "kind": "keyword-compare",
+    "left": "지금",
+    "right": "개통 후",
+    "summary": "세 가지 변화가 모두 「한 화면에서 근거까지」로 모입니다",
+    "rows": [
+     {
+      "before": "부서마다 엑셀로 점수 취합",
+      "keyword": "자동 집계",
+      "after": "입력과 동시에 평가표 반영"
+     },
+     {
+      "before": "산식은 담당자만 알고 있음",
+      "keyword": "근거 공개",
+      "after": "점수 옆에서 산식·근거 조회"
+     },
+     {
+      "before": "연도별 이력이 흩어져 있음",
+      "keyword": "이력 통합",
+      "after": "10년 이력을 한 포털에서"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "qa-list",
+   "name": "질문과 답",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "예상 질문에 바로 답하기",
+   "slots": "질문 2~4",
+   "limits": "질문 30자 · 답 50자",
+   "fromDraft": "평가위원 예상 질의, 우려 해소",
+   "height": 380,
+   "sample": {
+    "kind": "qa-list",
+    "items": [
+     {
+      "q": "평가 시즌과 개통이 겹치면 어떻게 하나요?",
+      "a": "병행 운영 기간을 두고 시즌이 끝난 뒤 전환합니다."
+     },
+     {
+      "q": "기존 10년 이력은 그대로 볼 수 있나요?",
+      "a": "변환 기준으로 옮기고 원본은 별도 보관합니다."
+     },
+     {
+      "q": "제도가 바뀌면 다시 개발해야 하나요?",
+      "a": "가중치·등급은 화면에서 설정으로 바꿉니다."
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "stairs",
+   "name": "계단 로드맵",
+   "shape": "일정",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "단계가 올라가며 쌓이는 로드맵",
+   "slots": "단계 3~5 · 단계당 2~3줄",
+   "limits": "시기 8자 · 제목 12자 · 줄 16자",
+   "fromDraft": "단계별 확장 계획, 중장기 로드맵",
+   "height": 340,
+   "sample": {
+    "kind": "stairs",
+    "steps": [
+     {
+      "when": "1단계 · 8개월",
+      "title": "통합 포털 개통",
+      "items": [
+       "인사·성과 통합",
+       "10년 이력 이관"
+      ]
+     },
+     {
+      "when": "2단계 · 1년차",
+      "title": "운영 안정화",
+      "items": [
+       "평가 주기 지원",
+       "사용자 교육"
+      ]
+     },
+     {
+      "when": "3단계 · 2년차",
+      "title": "분석 고도화",
+      "items": [
+       "달성 예측",
+       "등급 시뮬레이션"
+      ]
+     },
+     {
+      "when": "4단계 · 3년차",
+      "title": "경영 의사결정",
+      "items": [
+       "교차 분석",
+       "경영 대시보드"
+      ]
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "시기별로 쌓이는 로드맵 3~5단계 (단계마다 항목 2~3)",
+    "「1단계·2단계·3단계」 확장"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "risk-response",
+   "name": "리스크와 대응",
+   "shape": "비교·전후",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "예상 위험과 등급, 대응을 짝지어",
+   "slots": "행 3~5",
+   "limits": "리스크 24자 · 대응 30자",
+   "fromDraft": "위험 관리, 이관·일정 리스크",
+   "height": 270,
+   "sample": {
+    "kind": "risk-response",
+    "rows": [
+     {
+      "risk": "평가 시즌과 개통 일정 충돌",
+      "level": "상",
+      "response": "병행 운영 후 시즌 종료 시점에 전환"
+     },
+     {
+      "risk": "레거시 코드 불일치",
+      "level": "중",
+      "response": "변환 기준표 + 예외 검토 단계 운영"
+     },
+     {
+      "risk": "현업 검토 지연",
+      "level": "하",
+      "response": "단계별 검토 일정을 착수 때 확정"
+     }
+    ]
+   },
+   "pptx": false,
+   "signals": [],
+   "pptxOnly": false
+  },
+  {
+   "id": "center-quad",
+   "name": "중심 + 네 칸",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "한 주제를 둘러싼 네 가지 관점",
+   "slots": "칸 4",
+   "limits": "칸 제목 10자 · 설명 26자",
+   "fromDraft": "사업 환경 분석, 고려 요소 정리",
+   "height": 300,
+   "sample": {
+    "kind": "center-quad",
+    "center": {
+     "icon": "strategy-compass",
+     "title": "사업 환경"
+    },
+    "cards": [
+     {
+      "icon": "standards-book",
+      "title": "제도 변화",
+      "body": "직무기반 인사제도 전면 시행"
+     },
+     {
+      "icon": "portal-dashboard",
+      "title": "사용 환경",
+      "body": "흩어진 포털을 하나로 통합 요구"
+     },
+     {
+      "icon": "data-server",
+      "title": "데이터",
+      "body": "10년 이력의 품질 편차"
+     },
+     {
+      "icon": "security-shield",
+      "title": "보안·규정",
+      "body": "공공기관 보안 기준 준수"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "가운데 주제 + 네 귀퉁이 카드 4개",
+    "네 가지 관점·역할 (2×2 + 중앙)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "raci",
+   "name": "역할 매트릭스 (RACI)",
+   "shape": "표",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "업무별 누가 실행·승인·협의·공유하는지",
+   "slots": "업무 3~7 · 역할 3~5",
+   "limits": "업무 14자 · 역할 6자",
+   "fromDraft": "추진 체계와 역할, 의사결정 구조",
+   "height": 300,
+   "sample": {
+    "kind": "raci",
+    "roles": [
+     "PM",
+     "컨설팅",
+     "개발",
+     "JDC"
+    ],
+    "tasks": [
+     {
+      "name": "제도 해석·설계",
+      "marks": [
+       "A",
+       "R",
+       "C",
+       "C"
+      ]
+     },
+     {
+      "name": "화면·기능 개발",
+      "marks": [
+       "A",
+       "C",
+       "R",
+       "I"
+      ]
+     },
+     {
+      "name": "데이터 이관 검증",
+      "marks": [
+       "A",
+       "I",
+       "R",
+       "C"
+      ]
+     },
+     {
+      "name": "개통 승인",
+      "marks": [
+       "C",
+       "I",
+       "I",
+       "A"
+      ]
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "업무 × 역할 R/A/C/I"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-soft",
+   "name": "연한 결론 상자",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": true,
+   "purpose": "반쪽 칸이나 표 아래 짧은 결론 (③ 박스)",
+   "slots": "1~2문장",
+   "limits": "라벨 10자 · 문장 70자",
+   "fromDraft": "ST-05 ③ 「고객이 체감하는 변화」 박스",
+   "height": 120,
+   "sample": {
+    "kind": "closing-soft",
+    "icon": "growth-chart",
+    "label": "고객이 체감하는 변화",
+    "text": "직원과 부서장은 같은 지표를 보며 목표 달성에 필요한 다음 행동을 정할 수 있습니다."
+   },
+   "pptx": true,
+   "signals": [
+    "③ 짧은 결론 상자 (반쪽 칸·표 아래)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-effects",
+   "name": "효과 3칸",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": false,
+   "purpose": "결론을 효과 2~3개로 나눠 보여줄 때",
+   "slots": "효과 2~3",
+   "limits": "제목 10자 · 설명 26자",
+   "fromDraft": "ST 장표 ③ 「고객이 얻는 효과」가 여러 항목일 때",
+   "height": 130,
+   "sample": {
+    "kind": "closing-effects",
+    "label": "고객이 얻는 효과",
+    "effects": [
+     {
+      "icon": "data-server",
+      "title": "정합성 검증",
+      "body": "원천·목표 건수와 집계값 대사"
+     },
+     {
+      "icon": "system-settings",
+      "title": "업무 연속성",
+      "body": "평가 시즌·실적 마감 병행 검증"
+     },
+     {
+      "icon": "security-shield",
+      "title": "개인정보 보호",
+      "body": "최소권한·암호화 전송·로그 관리"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "③ 효과 2~3개로 나뉜 결론"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-quote",
+   "name": "한 문장 강조",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": true,
+   "purpose": "장 마지막에 메시지 한 문장만 크게",
+   "slots": "1문장",
+   "limits": "문장 50자",
+   "fromDraft": "전략 방향 개요 마지막 문장, 간지 직전 장표",
+   "height": 110,
+   "sample": {
+    "kind": "closing-quote",
+    "text": "제도를 이해하고, 시스템으로 구현하며, 운영까지 책임지겠습니다.",
+    "highlight": "운영까지 책임지겠습니다",
+    "source": "JDC 인사포털 및 성과관리시스템 재구축"
+   },
+   "pptx": true,
+   "signals": [
+    "장 마지막 메시지 한 문장 크게"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-check",
+   "name": "체크 결론 띠",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": true,
+   "purpose": "확인된 결론을 체크와 함께 가운데 한 줄로",
+   "slots": "1문장",
+   "limits": "문장 44자",
+   "fromDraft": "분석 장표 마무리",
+   "height": 90,
+   "sample": {
+    "kind": "closing-check",
+    "text": "세 가지 지표 모두 개통 후 한 화면에서 확인할 수 있습니다",
+    "highlight": "한 화면에서"
+   },
+   "pptx": true,
+   "signals": [
+    "③ 「적용 기준」「확인 방법」 확인형 한 문장"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-split",
+   "name": "두 갈래 결론",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": false,
+   "purpose": "발주처가 얻는 것 / 사용자가 얻는 것을 나란히",
+   "slots": "2칸",
+   "limits": "라벨 8자 · 문장 34자",
+   "fromDraft": "기대 효과 마무리",
+   "height": 110,
+   "sample": {
+    "kind": "closing-split",
+    "left": {
+     "label": "JDC가 얻는 것",
+     "text": "제도 의도 그대로 운영되는 성과관리 체계"
+    },
+    "right": {
+     "label": "직원이 얻는 것",
+     "text": "내 목표와 평가 근거를 한 화면에서 확인"
+    }
+   },
+   "pptx": true,
+   "signals": [
+    "③ 발주처가 얻는 것 / 사용자가 얻는 것"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-formula",
+   "name": "결합 공식",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": false,
+   "purpose": "요소들이 합쳐져 하나의 결론",
+   "slots": "요소 2~4 · 결과 1",
+   "limits": "요소 8자 · 결과 20자",
+   "fromDraft": "차별화 요약, 전략 요약",
+   "height": 90,
+   "sample": {
+    "kind": "closing-formula",
+    "items": [
+     "제도 이해",
+     "구축 경험",
+     "현업 참여"
+    ],
+    "result": "처음부터 제도대로 동작하는 시스템"
+   },
+   "pptx": true,
+   "signals": [
+    "③ 요소 + 요소 = 결과"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-arrow",
+   "name": "화살 결론",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": true,
+   "purpose": "왼쪽 라벨 화살에서 오른쪽 결론 문장으로",
+   "slots": "라벨 1 · 1문장",
+   "limits": "라벨 8자 · 문장 40자",
+   "fromDraft": "고객 가치, So what",
+   "height": 100,
+   "sample": {
+    "kind": "closing-arrow",
+    "icon": "goal-target",
+    "label": "그래서",
+    "text": "평가 시즌에도 멈추지 않고 새 시스템으로 넘어갑니다",
+    "highlight": "멈추지 않고"
+   },
+   "pptx": true,
+   "signals": [
+    "③ 「관리 산출물」「수행 원칙」 라벨 + 문장"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-stats",
+   "name": "수치 결론 띠",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": false,
+   "purpose": "결론 문장 + 작은 수치 2~3개",
+   "slots": "수치 2~3 · 1문장",
+   "limits": "수치 6자 · 문장 30자",
+   "fromDraft": "기대 효과 정량 마무리",
+   "height": 100,
+   "sample": {
+    "kind": "closing-stats",
+    "label": "기대 효과",
+    "text": "취합·재입력·조회 시간이 함께 줄어듭니다",
+    "stats": [
+     {
+      "value": "70%",
+      "label": "취합 시간"
+     },
+     {
+      "value": "0건",
+      "label": "재입력"
+     },
+     {
+      "value": "3클릭",
+      "label": "근거 조회"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "③ 결론 문장 + 수치 2~3개"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-number",
+   "name": "숫자 결론 띠",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": false,
+   "purpose": "결론을 숫자 하나로 못 박을 때 (메인 색)",
+   "slots": "숫자 1 · 1문장",
+   "limits": "숫자 5자 · 라벨 8자 · 문장 44자",
+   "fromDraft": "약속 수치로 끝나는 장",
+   "height": 100,
+   "sample": {
+    "kind": "closing-number",
+    "value": "0",
+    "unit": "건",
+    "label": "점수 불일치",
+    "text": "협의 범위의 과거 점수·근거가 원천과 모두 일치하는지 대사표로 확인합니다",
+    "highlight": "모두 일치"
+   },
+   "pptx": true,
+   "signals": [
+    "결론을 숫자 하나로 못 박는 장 (0건, 48시간)",
+    "메인 색 결론"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-next",
+   "name": "다음 장 질문 띠",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": false,
+   "purpose": "장 끝에서 다음 장으로 넘기는 질문 (진한 바탕)",
+   "slots": "질문 1 · 다음 장 이름 0~1",
+   "limits": "질문 40자 · 장 이름 16자",
+   "fromDraft": "스토리의 「다음 장으로」 질문",
+   "height": 100,
+   "sample": {
+    "kind": "closing-next",
+    "text": "그렇다면 네 과제를 무엇으로 확실히 해낼 수 있을까요?",
+    "to": "02 제안 개요"
+   },
+   "pptx": true,
+   "signals": [
+    "장 마지막 장표, 다음 장으로 넘기는 질문",
+    "스토리의 「다음 장으로」",
+    "진한 바탕 결론"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-keywords",
+   "name": "키워드 결론 띠",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": false,
+   "purpose": "키워드 2~4개를 앞에 세우고 한 문장으로 맺기 (밝은 바탕)",
+   "slots": "키워드 2~4 · 1문장",
+   "limits": "라벨 8자 · 키워드 8자 · 문장 40자",
+   "fromDraft": "여러 요소를 묶어 말하는 결론",
+   "height": 100,
+   "sample": {
+    "kind": "closing-keywords",
+    "label": "세 가지 연결",
+    "keywords": [
+     "교육",
+     "이력",
+     "실적"
+    ],
+    "text": "세 기록이 한 시스템에서 이어져 담당자가 바로 확인합니다",
+    "highlight": "바로 확인"
+   },
+   "pptx": true,
+   "signals": [
+    "키워드 2~4개를 묶어 맺는 결론",
+    "「세 가지」 「연결」",
+    "밝은 바탕 결론"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "closing-standard",
+   "name": "기준 결론 띠",
+   "shape": "결론 띠",
+   "slot": "closing",
+   "fitsHalf": false,
+   "purpose": "적용 기준·판단 기준을 한 문장으로 선언 (진한 바탕, 체크 원 + 구분선)",
+   "slots": "라벨 1 · 1문장",
+   "limits": "라벨 8자 · 문장 50자",
+   "fromDraft": "「적용 기준」 「판단 기준」으로 끝나는 장",
+   "height": 90,
+   "sample": {
+    "kind": "closing-standard",
+    "label": "적용 기준",
+    "text": "핵심 업무의 시험 결과와 미해결 결함의 영향을 확인해 JDC와 개통 여부를 결정합니다.",
+    "highlight": "개통 여부를 결정"
+   },
+   "pptx": true,
+   "signals": [
+    "「적용 기준」 「판단 기준」 「원칙」을 선언하는 결론",
+    "진한 알약 결론"
+   ],
+   "pptxOnly": false
+  }
+ ]
+}

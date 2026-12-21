@@ -34,6 +34,10 @@ const split = (text: string, highlight?: string) => {
   const [a, b] = text.split(highlight)
   return [{t: a, h: false}, {t: highlight, h: true}, {t: b, h: false}]
 }
+/** 진행 탭: 「ST-01 이름」 → 코드 · 이름 */
+const stSplit = (t: string) => { const m = t.match(/^([A-Za-z]+-\d+)\s+(.*)$/); return m ? {code: m[1], name: m[2]} : {code: '', name: t} }
+/** 시간축 줄: 눈금 칸 수 */
+const tlCols = (d: {scale?: string[]; cols?: number}) => d.scale?.length ?? d.cols ?? 6
 const trend = computed(() => {
   if (props.data.kind !== 'line-trend') return undefined
   const d = props.data, all = d.series.flatMap(x => x.values).filter((v): v is number => v !== null)
@@ -646,6 +650,159 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
     <p class="hero sk-venn__result"><span class="sk-venn__eq" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 5.5h9M3.5 10.5h9" /></svg></span>{{ data.result }}</p>
   </div>
 
+  <!-- ───── 세부 전략 진행 탭 (PPTX 테스트에서 추가, 2026-12-18) ───── -->
+  <ol v-else-if="data.kind === 'st-tabs'" class="sk sk-sttabs" :style="{'--n': data.items.length}">
+    <li v-for="(t, i) in data.items" :key="i" :class="{on: (data.current ?? 0) === i}"><b v-if="stSplit(t).code">{{ stSplit(t).code }}</b><span>{{ stSplit(t).name }}</span></li>
+  </ol>
+
+  <!-- ───── 조건 알약 ───── -->
+  <ul v-else-if="data.kind === 'condition-pills'" class="sk sk-cpills" :class="{vert: data.vertical}" :style="{'--n': data.items.length}">
+    <li v-for="(it, i) in data.items" :key="i" class="card" :class="{hero: it.highlight}">
+      <span class="disc disc--xs"><PartIcon :name="it.icon" :size="24" /></span>
+      <p><template v-for="(p, j) in split(it.text, it.strong)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+    </li>
+  </ul>
+
+  <!-- ───── 결과 + 근거 태그 ───── -->
+  <div v-else-if="data.kind === 'evidence-tags'" class="sk sk-evid" :style="{'--n': data.tags.length}">
+    <div v-if="data.top" class="sk-evid__top">
+      <span class="sk-evid__from">{{ data.top.from }}</span>
+      <span class="sk-evid__arrow"><small v-if="data.top.label">{{ data.top.label }}</small><i /></span>
+      <span class="sk-evid__to">{{ data.top.to }}</span>
+    </div>
+    <span v-if="data.top" class="sk-evid__stem" />
+    <div class="hero sk-evid__res"><span class="disc disc--s"><PartIcon :name="data.result.icon" :size="30" /></span><b>{{ data.result.title }}</b></div>
+    <svg class="sk-evid__lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M50 0V20" />
+      <path :d="`M${50 / data.tags.length} 20H${100 - 50 / data.tags.length}`" />
+      <path v-for="(t, i) in data.tags" :key="i" :d="`M${(i + .5) / data.tags.length * 100} 20V40`" />
+    </svg>
+    <ul class="sk-evid__tags">
+      <li v-for="(t, i) in data.tags" :key="i" class="card"><span class="disc disc--s"><PartIcon :name="t.icon" :size="30" /></span><b>{{ t.title }}</b></li>
+    </ul>
+  </div>
+
+  <!-- ───── 시간축 줄 비교 ───── -->
+  <div v-else-if="data.kind === 'timeline-rows'" class="sk card sk-tl" :style="{'--m': tlCols(data)}">
+    <div class="sk-tl__grid">
+      <template v-if="data.scale"><span /><span v-for="(m, i) in data.scale" :key="'s' + i" class="sk-tl__scale">{{ m }}</span></template>
+      <template v-for="(r, i) in data.rows" :key="i">
+        <b class="sk-tl__label">{{ r.label }}</b>
+        <div class="sk-tl__lane">
+          <span v-for="(b, j) in r.bars" :key="j" class="sk-tl__bar" :class="b.style ?? 'dark'"
+            :style="{left: ((b.start - 1) / tlCols(data) * 100) + '%', width: ((b.end - b.start + 1) / tlCols(data) * 100) + '%'}">{{ b.text }}</span>
+        </div>
+      </template>
+      <span v-if="data.marker" class="sk-tl__mark" :style="{left: `calc(140px + (100% - 140px) * ${(data.marker.at - 1) / tlCols(data)})`}"><em>▲ {{ data.marker.text }}</em></span>
+    </div>
+    <p v-if="data.note" class="sk-tl__note">{{ data.note }}</p>
+  </div>
+
+  <!-- ───── 주인공 숫자 (2026-12-21) ───── -->
+  <div v-else-if="data.kind === 'hero-number'" class="sk sk-hnum">
+    <div class="card sk-hnum__num">
+      <span v-if="data.icon" class="disc disc--m"><PartIcon :name="data.icon" :size="44" /></span>
+      <p class="sk-hnum__value"><b>{{ data.value }}</b>{{ data.unit }}</p>
+      <p class="sk-hnum__label">{{ data.label }}</p>
+    </div>
+    <div class="sk-hnum__body">
+      <p class="sk-hnum__text"><template v-for="(p, j) in split(data.text, data.highlight)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+      <ul v-if="data.points?.length"><li v-for="(pt, i) in data.points" :key="i"><span class="check">✓</span>{{ pt }}</li></ul>
+    </div>
+  </div>
+
+  <!-- ───── 사진 + 메시지 ───── -->
+  <div v-else-if="data.kind === 'photo-split'" class="sk sk-psplit" :class="{rev: data.side === 'right'}">
+    <div class="sk-psplit__img" :style="{backgroundImage: `url(${presentationAssetUrl(data.photo)})`}"><span v-if="data.label" class="pill pill--accent">{{ data.label }}</span></div>
+    <div class="sk-psplit__body">
+      <h3>{{ data.title }}</h3>
+      <p v-if="data.text" class="sk-psplit__text">{{ data.text }}</p>
+      <ol>
+        <li v-for="(pt, i) in data.points" :key="i" class="card">
+          <span v-if="pt.icon" class="disc disc--s"><PartIcon :name="pt.icon" :size="30" /></span><span v-else class="pill">{{ num(i) }}</span>
+          <div><b>{{ pt.title }}</b><em>{{ pt.body }}</em></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ───── 쌓아 올리는 층 ───── -->
+  <div v-else-if="data.kind === 'stack-layers'" class="sk sk-stack" :style="{'--n': data.layers.length}">
+    <div class="sk-stack__tower">
+      <span v-if="data.top" class="sk-stack__top">{{ data.top }}</span>
+      <span v-for="k in data.layers.length" :key="k" class="sk-stack__layer"
+        :style="{'--i': data.layers.length - k, '--w': data.layers.length > 1 ? (k - 1) / (data.layers.length - 1) : 1}">{{ data.layers[data.layers.length - k].label }}</span>
+    </div>
+    <ol class="sk-stack__notes">
+      <li v-for="k in data.layers.length" :key="k"><span class="pill" :class="{'pill--accent': k === 1}">{{ num(data.layers.length - k) }}</span><div><b>{{ data.layers[data.layers.length - k].label }}</b><p>{{ data.layers[data.layers.length - k].text }}</p></div></li>
+    </ol>
+  </div>
+
+  <!-- ───── 이유 강조형 (reason-columns 변형) ───── -->
+  <div v-else-if="data.kind === 'reason-split'" class="sk sk-rsplit">
+    <article class="card sk-rsplit__main">
+      <header><span v-if="data.columns[0].icon" class="disc disc--m"><PartIcon :name="data.columns[0].icon" :size="40" /></span><h3>{{ data.columns[0].title }}</h3></header>
+      <p>{{ data.columns[0].body }}</p>
+    </article>
+    <div class="sk-rsplit__side">
+      <article v-for="(c, i) in data.columns.slice(1)" :key="i" class="card">
+        <header><span v-if="c.icon" class="disc disc--xs"><PartIcon :name="c.icon" :size="24" /></span><h3>{{ c.title }}</h3></header>
+        <p>{{ c.body }}</p>
+      </article>
+      <article class="card hero sk-rsplit__eff"><h3>{{ data.effects.title }}</h3><ul><li v-for="(e, i) in data.effects.items" :key="i"><span class="check">✓</span>{{ e }}</li></ul></article>
+    </div>
+  </div>
+
+  <!-- ───── 대표 카드 + 목록 (icon-cards 변형) ───── -->
+  <div v-else-if="data.kind === 'icon-feature'" class="sk sk-ifeat">
+    <article class="card hero sk-ifeat__main">
+      <span class="disc disc--l"><PartIcon :name="data.cards[data.feature ?? 0].icon" :size="70" /></span>
+      <span class="pill pill--accent">{{ num(data.feature ?? 0) }}</span>
+      <h3>{{ data.cards[data.feature ?? 0].title }}</h3>
+      <p>{{ data.cards[data.feature ?? 0].body }}</p>
+    </article>
+    <ul class="sk-ifeat__list">
+      <template v-for="(c, i) in data.cards" :key="i">
+        <li v-if="i !== (data.feature ?? 0)" class="card"><span class="disc disc--s"><PartIcon :name="c.icon" :size="32" /></span><span class="pill">{{ num(i) }}</span><div><b>{{ c.title }}</b><em>{{ c.body }}</em></div></li>
+      </template>
+    </ul>
+  </div>
+
+  <!-- ───── 원형 단계 흐름 ───── -->
+  <ol v-else-if="data.kind === 'circle-flow'" class="sk sk-cflow" :style="{'--n': data.steps.length}">
+    <li v-for="(st, i) in data.steps" :key="i" :class="{last: i === data.steps.length - 1}">
+      <span class="sk-cflow__node"><span class="disc disc--l"><PartIcon :name="st.icon" :size="64" /></span><em>{{ num(i) }}</em></span>
+      <span v-if="i < data.steps.length - 1" class="sk-cflow__bar" :class="{to: i === data.steps.length - 2}" :style="{'--k': data.steps.length > 2 ? i / (data.steps.length - 2) : 1}"><i>»</i></span>
+      <b>{{ st.title }}</b><small>{{ st.body }}</small>
+    </li>
+  </ol>
+
+  <!-- ───── 겹치는 세 원 ───── -->
+  <div v-else-if="data.kind === 'venn-overlap'" class="sk sk-vo">
+    <div class="sk-vo__stage">
+      <div v-for="(c, i) in data.circles.slice(0, 3)" :key="i" class="sk-vo__c" :class="`c${i}`">
+        <span v-if="c.icon" class="disc disc--s"><PartIcon :name="c.icon" :size="30" /></span>
+        <b>{{ c.title }}</b><small v-if="c.body">{{ c.body }}</small>
+      </div>
+      <span class="sk-vo__core">{{ data.core }}</span>
+    </div>
+    <p v-if="data.result" class="hero sk-vo__result"><template v-for="(p, j) in split(data.result, data.highlight)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+  </div>
+
+  <!-- ───── 더하기 공식 카드 ───── -->
+  <div v-else-if="data.kind === 'formula-cards'" class="sk sk-fc">
+    <template v-for="(it, i) in data.items" :key="i">
+      <article class="card sk-fc__item"><span class="disc disc--m"><PartIcon :name="it.icon" :size="42" /></span><b>{{ it.title }}</b><small v-if="it.body">{{ it.body }}</small></article>
+      <span class="sk-fc__op" aria-hidden="true"><svg viewBox="0 0 16 16"><path v-if="i < data.items.length - 1" d="M8 3.5v9M3.5 8h9" /><path v-else d="M3.5 5.5h9M3.5 10.5h9" /></svg></span>
+    </template>
+    <article class="hero sk-fc__res"><span v-if="data.result.icon" class="disc disc--m"><PartIcon :name="data.result.icon" :size="42" /></span><div><b>{{ data.result.title }}</b><small v-if="data.result.body">{{ data.result.body }}</small></div></article>
+  </div>
+
+  <!-- ───── 번호 목록 ───── -->
+  <ol v-else-if="data.kind === 'numbered-list'" class="sk sk-nlist">
+    <li v-for="(t, i) in data.items" :key="i" class="card"><span class="sk-nlist__no">{{ i + 1 }}</span><p>{{ t }}</p></li>
+  </ol>
+
   <!-- ───── 핵심 수치 타일 ───── -->
   <div v-else-if="data.kind === 'kpi-tiles'" class="sk sk-kpi" :style="{'--n': Math.ceil(data.tiles.length / 2)}">
     <div class="card hero sk-kpi__lead"><span class="disc disc--l"><PartIcon :name="data.lead.icon" :size="70" /></span><h3>{{ data.lead.title }}</h3><p>{{ data.lead.body }}</p></div>
@@ -845,6 +1002,33 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
     <p><template v-for="(p, i) in split(data.text, data.highlight)" :key="i"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
     <small v-if="data.source">{{ data.source }}</small>
   </div>
+  <!-- ───── 결론: 숫자 (2026-12-21) ───── -->
+  <div v-else-if="data.kind === 'closing-number'" class="sk hero sk-cnum">
+    <p class="sk-cnum__v"><b>{{ data.value }}</b>{{ data.unit }}<small>{{ data.label }}</small></p>
+    <p class="sk-cnum__t"><template v-for="(p, j) in split(data.text, data.highlight)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+  </div>
+
+  <!-- ───── 결론: 다음 장 질문 ───── -->
+  <div v-else-if="data.kind === 'closing-next'" class="sk sk-cnext">
+    <span class="sk-cnext__q" aria-hidden="true">?</span>
+    <div class="sk-cnext__txt"><small>{{ data.label ?? '다음 장으로' }}</small><p>{{ data.text }}</p></div>
+    <span v-if="data.to" class="sk-cnext__to">{{ data.to }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg></span>
+  </div>
+
+  <!-- ───── 결론: 키워드 ───── -->
+  <div v-else-if="data.kind === 'closing-keywords'" class="sk card sk-ckey">
+    <span class="sk-ckey__label">{{ data.label }}</span>
+    <span class="sk-ckey__words"><template v-for="(k, i) in data.keywords" :key="i"><b>{{ k }}</b><i v-if="i < data.keywords.length - 1">+</i></template></span>
+    <p><template v-for="(p, j) in split(data.text, data.highlight)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+  </div>
+
+  <!-- ───── 결론: 기준 ───── -->
+  <div v-else-if="data.kind === 'closing-standard'" class="sk sk-cstd">
+    <span class="sk-cstd__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" /></svg></span>
+    <b class="sk-cstd__label">{{ data.label }}</b>
+    <p><template v-for="(p, j) in split(data.text, data.highlight)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></p>
+  </div>
+
 </template>
 
 <style scoped>
@@ -961,6 +1145,166 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-track__marks{display:grid;margin-top:14px}
 .sk-track__mark{justify-self:center;display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--sk-accent) 12%,white);font-size:13px;font-weight:800;color:var(--sk-accent)}
 .sk-track__mark i{width:10px;height:10px;transform:rotate(45deg);background:var(--g-accent);border-radius:2px}
+
+/* ───── st-tabs · condition-pills · evidence-tags · timeline-rows (PPTX 테스트에서 추가, 2026-12-18) ───── */
+.sk-sttabs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;margin:0;padding:0;list-style:none}
+.sk-sttabs li{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;background:#fff;border:var(--edge);font-size:14px;color:var(--sk-muted);white-space:nowrap;overflow:hidden}
+.sk-sttabs li b{font-weight:800}
+.sk-sttabs li.on{background:var(--g-pill);border-color:transparent;color:#fff;box-shadow:var(--shadow)}
+.sk-sttabs li.on span{font-weight:800}
+.sk-cpills{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;margin:0;padding:0;list-style:none}
+.sk-cpills.vert{grid-template-columns:1fr;gap:10px}
+.sk-cpills li{display:flex;align-items:center;gap:12px;padding:9px 18px 9px 9px;border-radius:999px}
+.sk-cpills p{flex:1;font-size:15px;font-weight:700;line-height:1.35;text-align:center;text-wrap:balance}
+.sk-cpills em{font-style:normal;color:var(--sk-primary)}
+.sk-cpills li.hero em{color:#fff}
+.sk-evid{display:flex;flex-direction:column;align-items:center}
+.sk-evid__top{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;width:100%}
+.sk-evid__from,.sk-evid__to{padding:12px 16px;border-radius:999px;text-align:center;font-size:15px;font-weight:800}
+.sk-evid__from{background:var(--g-soft);border:var(--edge);color:var(--sk-deep)}
+.sk-evid__to{background:var(--g-pill);color:#fff;box-shadow:var(--shadow)}
+.sk-evid__arrow{position:relative;display:grid;justify-items:center;gap:4px;padding:0 10px}
+.sk-evid__arrow small{font-size:12px;font-weight:700;color:var(--sk-muted)}
+.sk-evid__arrow i{position:relative;width:100%;height:2px;background:var(--sk-primary)}
+.sk-evid__arrow i::after{content:'';position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid var(--sk-primary);border-right:0}
+.sk-evid__stem{width:2px;height:22px;background:var(--sk-secondary)}
+.sk-evid__res{display:flex;align-items:center;gap:12px;padding:12px 30px 12px 14px;border-radius:16px;font-size:19px;box-shadow:var(--shadow)}
+.sk-evid__lines{display:block;width:100%;height:44px;fill:none;stroke:var(--sk-secondary);stroke-width:2;vector-effect:non-scaling-stroke}
+.sk-evid__lines path{vector-effect:non-scaling-stroke}
+.sk-evid__tags{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;width:100%;margin:0;padding:0;list-style:none}
+.sk-evid__tags li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;text-align:center}
+.sk-evid__tags b{font-size:15px}
+.sk-tl{padding:16px 22px 14px}
+.sk-tl__grid{position:relative;display:grid;grid-template-columns:140px repeat(var(--m),1fr);row-gap:10px;align-items:center}
+.sk-tl__scale{justify-self:center;font-size:12.5px;font-weight:800;color:var(--sk-muted)}
+.sk-tl__label{grid-column:1;font-size:15px}
+.sk-tl__lane{grid-column:2 / -1;position:relative;height:44px;border-radius:999px;background:color-mix(in srgb,var(--sk-surface) 70%,white);border:var(--edge)}
+.sk-tl__bar{position:absolute;top:5px;bottom:5px;display:grid;place-items:center;margin:0 3px;padding:0 10px;border-radius:999px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;box-sizing:border-box}
+.sk-tl__bar.dark{background:linear-gradient(135deg,var(--sk-deep),color-mix(in srgb,var(--sk-deep) 78%,var(--sk-primary)));color:#fff;box-shadow:var(--shadow)}
+.sk-tl__bar.main{background:var(--g-pill);color:#fff;box-shadow:var(--shadow)}
+.sk-tl__bar.soft{background:color-mix(in srgb,var(--sk-primary) 14%,white);color:var(--sk-primary)}
+.sk-tl__bar.dash{background:color-mix(in srgb,var(--sk-accent) 8%,white);border:1.5px dashed var(--sk-accent);color:var(--sk-accent)}
+.sk-tl__mark{position:absolute;top:26px;bottom:-12px;width:0;border-left:2px dashed var(--sk-accent);pointer-events:none}
+.sk-tl__mark em{position:absolute;top:100%;margin-top:3px;left:0;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:12.5px;font-weight:800;color:var(--sk-accent)}
+.sk-tl__note{margin-top:34px!important;text-align:right;font-size:12.5px;color:var(--sk-muted)}
+
+/* ───── 무게가 다른 파츠 · 변형 · 결론 추가 (2026-12-21) ───── */
+.sk-hnum{display:grid;grid-template-columns:.9fr 1.3fr;gap:28px;align-items:center}
+.sk-hnum__num{display:grid;justify-items:center;gap:6px;padding:26px 20px 24px;text-align:center}
+.sk-hnum__value{font-size:28px;font-weight:800;color:var(--sk-primary);line-height:1}
+.sk-hnum__value b{font-size:118px;letter-spacing:-.05em;margin-right:4px;background:var(--g-accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-hnum__label{font-size:17px;font-weight:800;color:var(--sk-deep)}
+.sk-hnum__text{font-size:24px;font-weight:800;line-height:1.4;color:var(--sk-ink);word-break:keep-all}
+.sk-hnum__text em{font-style:normal;color:var(--sk-accent)}
+.sk-hnum__body ul{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.sk-hnum__body li{display:flex;align-items:center;font-size:15.5px;color:var(--sk-ink)}
+.sk-psplit{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:stretch}
+.sk-psplit.rev .sk-psplit__img{order:2}
+.sk-psplit__img{position:relative;min-height:300px;border-radius:18px;background-size:cover;background-position:center;box-shadow:var(--shadow)}
+.sk-psplit__img .pill{position:absolute;left:16px;top:16px}
+.sk-psplit__body{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sk-psplit__body h3{font-size:22px;line-height:1.35;color:var(--sk-ink);word-break:keep-all}
+.sk-psplit__text{font-size:15px;line-height:1.55;color:var(--sk-muted)}
+.sk-psplit ol{display:grid;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.sk-psplit li{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.sk-psplit li div{display:grid;gap:2px}
+.sk-psplit li b{font-size:15px;color:var(--sk-primary)}
+.sk-psplit li em{font-style:normal;font-size:13.5px;color:var(--sk-muted)}
+.sk-stack{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center}
+.sk-stack__tower{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sk-stack__top{padding:8px 20px;margin-bottom:4px;border-radius:999px;background:var(--g-accent);color:#fff;font-size:15px;font-weight:800;box-shadow:var(--shadow)}
+.sk-stack__layer{display:grid;place-items:center;width:calc(58% + 42% * var(--w));height:calc(250px / var(--n));min-height:42px;border-radius:12px;color:#fff;font-size:16px;font-weight:800;box-shadow:var(--shadow);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--sk-deep) calc(var(--w) * 100%),color-mix(in srgb,var(--sk-primary) 80%,white))}
+.sk-stack__notes{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.sk-stack__notes li{display:flex;align-items:flex-start;gap:12px}
+.sk-stack__notes b{font-size:16px;color:var(--sk-primary)}
+.sk-stack__notes p{margin-top:2px!important;font-size:14px;line-height:1.45;color:var(--sk-muted)}
+.sk-rsplit{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.sk-rsplit article{padding:18px 20px}
+.sk-rsplit header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sk-rsplit__main{display:flex;flex-direction:column}
+.sk-rsplit__main h3{font-size:21px;color:var(--sk-primary)}
+.sk-rsplit__main p{font-size:16px;line-height:1.75}
+.sk-rsplit__side{display:grid;gap:14px;align-content:stretch}
+.sk-rsplit__side h3{font-size:16px;color:var(--sk-primary)}
+.sk-rsplit__side p{font-size:14px;line-height:1.6}
+.sk-rsplit__eff.hero h3{color:#fff;margin-bottom:10px!important}
+.sk-rsplit__eff ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;position:relative;z-index:1}
+.sk-rsplit__eff li{display:flex;align-items:center;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13.5px}
+.sk-ifeat{display:grid;grid-template-columns:.95fr 1.2fr;gap:18px}
+.sk-ifeat__main{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px 24px}
+.sk-ifeat__main h3{font-size:22px;color:#fff}
+.sk-ifeat__main p{font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.88)}
+.sk-ifeat__list{display:grid;gap:12px;margin:0;padding:0;list-style:none;align-content:stretch}
+.sk-ifeat__list li{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.sk-ifeat__list div{display:grid;gap:3px}
+.sk-ifeat__list b{font-size:16px;color:var(--sk-primary)}
+.sk-ifeat__list em{font-style:normal;font-size:13.5px;color:var(--sk-muted)}
+.sk-cflow{display:grid;grid-template-columns:repeat(var(--n),1fr);margin:0;padding:0;list-style:none}
+.sk-cflow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.sk-cflow__node{position:relative;z-index:2;margin-bottom:8px}
+.sk-cflow__node em{position:absolute;z-index:3;left:-6px;top:-4px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--sk-ink),color-mix(in srgb,var(--sk-ink) 70%,white));color:#fff;font-style:normal;font-size:12px;font-weight:800;box-shadow:0 0 0 3px #fff}
+.sk-cflow li.last .sk-cflow__node em{background:var(--g-accent)}
+.sk-cflow__bar{position:absolute;z-index:1;left:calc(50% + 30px);right:calc(-50% + 58px);top:41px;height:22px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-primary) calc(22% + var(--k) * 40%),white),color-mix(in srgb,var(--sk-primary) calc(38% + var(--k) * 40%),white));clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.sk-cflow__bar.to{background:linear-gradient(90deg,var(--sk-deep),var(--sk-accent))}
+.sk-cflow__bar i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-style:normal;font-size:13px;font-weight:800}
+.sk-cflow b{font-size:17px;color:var(--sk-ink)}
+.sk-cflow li.last b{color:var(--sk-accent)}
+.sk-cflow small{font-size:13.5px;color:var(--sk-muted)}
+/* 겹치는 세 원 — 세 원이 서로 모두 겹치고, 겹친 곳은 색이 섞여 진해진다 (multiply) */
+.sk-vo{display:grid;gap:18px;justify-items:center}
+.sk-vo__stage{position:relative;width:min(100%,520px);height:330px;isolation:isolate}
+.sk-vo__c{--d:212px;--s:132px;position:absolute;width:var(--d);height:var(--d);border-radius:50%;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.sk-vo__c::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:50%;background:color-mix(in srgb,var(--vc) 30%,transparent);border:1px solid color-mix(in srgb,var(--vc) 45%,white);mix-blend-mode:multiply}
+.sk-vo__c b{font-size:16px;color:var(--sk-ink);word-break:keep-all}
+.sk-vo__c small{font-size:12.5px;color:color-mix(in srgb,var(--sk-ink) 70%,white)}
+.sk-vo__c.c0{--vc:var(--sk-primary);left:calc(50% - var(--d) / 2);top:0;justify-content:flex-start;padding-top:24px}
+.sk-vo__c.c1{--vc:var(--sk-accent);left:calc(50% - var(--d) / 2 + var(--s) / 2);top:calc(var(--s) * .866);justify-content:center;padding:62px 0 0 78px}
+.sk-vo__c.c2{--vc:var(--sk-secondary);left:calc(50% - var(--d) / 2 - var(--s) / 2);top:calc(var(--s) * .866);justify-content:center;padding:62px 78px 0 0}
+.sk-vo__core{position:absolute;z-index:3;left:50%;top:calc(212px / 2 + 132px * .866 * 2 / 3);transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--g-accent);color:#fff;font-size:14px;font-weight:800;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 22px -8px color-mix(in srgb,var(--sk-accent) 70%,transparent)}
+.sk-vo__core:empty{width:30px;height:30px}
+.sk-vo__result{padding:14px 34px;border-radius:999px;font-size:18px;font-weight:800}
+.sk-vo__result em{font-style:normal;color:var(--sk-accent-2,#ffd27a)}
+/* 더하기 공식 카드 */
+.sk-fc{display:flex;align-items:stretch;gap:12px}
+.sk-fc__item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 14px;text-align:center}
+.sk-fc__item b{font-size:18px;color:var(--sk-primary)}
+.sk-fc__item small{font-size:13px;color:var(--sk-muted);word-break:keep-all}
+.sk-fc__op{align-self:center;display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--sk-accent) 30%,white),0 6px 14px -8px color-mix(in srgb,var(--sk-accent) 60%,transparent)}
+.sk-fc__op svg{width:16px;height:16px;fill:none;stroke:var(--sk-accent);stroke-width:2.6;stroke-linecap:round}
+.sk-fc__res{flex:1.6;display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:16px}
+.sk-fc__res div{display:grid;gap:6px;position:relative;z-index:1}
+.sk-fc__res b{font-size:20px;line-height:1.3;word-break:keep-all}
+.sk-fc__res small{font-size:13.5px;opacity:.85}
+.sk-nlist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.sk-nlist li{display:flex;align-items:center;gap:14px;padding:11px 18px 11px 12px;border-radius:14px}
+.sk-nlist__no{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--g-accent);color:#fff;font-size:14px;font-weight:800;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--sk-accent) 70%,transparent)}
+.sk-nlist p{font-size:15px;line-height:1.45;color:var(--sk-ink)}
+.sk-cnum{display:flex;align-items:center;gap:26px;padding:14px 28px;border-radius:16px}
+.sk-cnum__v{display:flex;align-items:baseline;gap:4px;flex:none;padding-right:26px;border-right:1px solid rgba(255,255,255,.3);font-size:18px;font-weight:800;position:relative;z-index:1}
+.sk-cnum__v b{font-size:52px;line-height:1;letter-spacing:-.04em}
+.sk-cnum__v small{margin-left:10px;font-size:14px;font-weight:700;opacity:.85}
+.sk-cnum__t{font-size:18px;font-weight:700;position:relative;z-index:1}
+.sk-cnum__t em{font-style:normal;color:var(--sk-accent-2,#ffd27a)}
+.sk-cnext{display:flex;align-items:center;gap:18px;padding:14px 22px;border-radius:16px;background:linear-gradient(135deg,var(--sk-ink),color-mix(in srgb,var(--sk-ink) 78%,var(--sk-deep)));color:#fff;box-shadow:var(--shadow)}
+.sk-cnext__q{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--g-accent);font-size:24px;font-weight:800}
+.sk-cnext__txt{flex:1;display:grid;gap:2px}
+.sk-cnext__txt small{font-size:12.5px;font-weight:700;opacity:.7}
+.sk-cnext__txt p{font-size:18px;font-weight:700}
+.sk-cnext__to{display:flex;align-items:center;gap:8px;flex:none;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;font-weight:800}
+.sk-cnext__to svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sk-ckey{display:flex;align-items:center;gap:18px;padding:14px 22px}
+.sk-ckey__label{flex:none;font-size:15px;font-weight:800;color:var(--sk-primary)}
+.sk-ckey__words{display:flex;align-items:center;gap:6px;flex:none}
+.sk-ckey__words b{padding:6px 14px;border-radius:999px;background:var(--g-pill);color:#fff;font-size:14px}
+.sk-ckey__words i{font-style:normal;font-weight:800;color:var(--sk-muted)}
+.sk-ckey p{font-size:17px;font-weight:700;color:var(--sk-ink)}
+.sk-ckey p em{font-style:normal;color:var(--sk-accent)}
+.sk-cstd{display:flex;align-items:center;gap:16px;padding:12px 26px 12px 14px;border-radius:999px;background:linear-gradient(90deg,var(--sk-ink),color-mix(in srgb,var(--sk-ink) 72%,white));color:#fff;box-shadow:var(--shadow)}
+.sk-cstd__check{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--g-accent)}
+.sk-cstd__check svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sk-cstd__label{flex:none;min-width:150px;padding-right:18px;border-right:1px solid rgba(255,255,255,.35);font-size:15.5px}
+.sk-cstd p{font-size:16px}
+.sk-cstd p em{font-style:normal;color:var(--sk-accent-2,#ffb36b);font-weight:800}
 
 /* ───── tables ───── */
 .tbl table{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;font-size:15px;background:#fff;box-shadow:var(--shadow);border:var(--edge)}

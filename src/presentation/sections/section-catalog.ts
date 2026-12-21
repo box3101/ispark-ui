@@ -101,6 +101,23 @@ export type SectionData =
   | {kind: 'swot'; center?: string; cells: {letter: string; title: string; items: string[]}[]}
   | {kind: 'nested-scope'; rings: {label: string; name: string; value: string}[]; notes: {title: string; body: string}[]}
   | {kind: 'venn'; circles: {icon: Icon; title: string; body: string}[]; result: string}
+  | {kind: 'st-tabs'; items: string[]; current?: number}
+  | {kind: 'condition-pills'; items: {icon: Icon; text: string; strong?: string; highlight?: boolean}[]; vertical?: boolean}
+  | {kind: 'evidence-tags'; top?: {from: string; to: string; label?: string}; result: {icon: Icon; title: string}; tags: {icon: Icon; title: string}[]}
+  | {kind: 'timeline-rows'; scale?: string[]; cols?: number; rows: {label: string; bars: {start: number; end: number; text: string; style?: 'dark' | 'main' | 'soft' | 'dash'}[]}[]; marker?: {at: number; text: string}; note?: string}
+  | {kind: 'hero-number'; icon?: Icon; value: string; unit?: string; label: string; text: string; highlight?: string; points?: string[]}
+  | {kind: 'photo-split'; photo: string; side?: 'left' | 'right'; label?: string; title: string; text?: string; points: {icon?: Icon; title: string; body: string}[]}
+  | {kind: 'stack-layers'; layers: {label: string; text: string}[]; top?: string}
+  | {kind: 'reason-split'; columns: Box[]; effects: {title: string; items: string[]}}
+  | {kind: 'icon-feature'; cards: {icon: Icon; title: string; body: string}[]; feature?: number}
+  | {kind: 'circle-flow'; steps: {icon: Icon; title: string; body: string}[]}
+  | {kind: 'numbered-list'; items: string[]}
+  | {kind: 'venn-overlap'; circles: {icon?: Icon; title: string; body?: string}[]; core?: string; result?: string; highlight?: string}
+  | {kind: 'formula-cards'; items: {icon: Icon; title: string; body?: string}[]; result: {icon?: Icon; title: string; body?: string}}
+  | {kind: 'closing-number'; value: string; unit?: string; label: string; text: string; highlight?: string}
+  | {kind: 'closing-next'; label?: string; text: string; to?: string}
+  | {kind: 'closing-keywords'; label: string; keywords: string[]; text: string; highlight?: string}
+  | {kind: 'closing-standard'; label: string; text: string; highlight?: string}
   | {kind: 'kpi-tiles'; lead: {icon: Icon; title: string; body: string}; tiles: {value: string; unit?: string; label: string; delta?: string}[]}
   | {kind: 'quadrant'; xAxis: [string, string]; yAxis: [string, string]; points: {label: string; x: number; y: number; size?: number; us?: boolean}[]; notes?: {title: string; body: string}[]}
   | {kind: 'donuts'; items: {value: number; label: string; note: string}[]}
@@ -342,6 +359,35 @@ export const sectionCatalog: SectionEntry[] = [
       notes: [{title: '전체 범위', body: '포털 조회·신청 기능은 전 직원 대상'}, {title: '1차 개통', body: '성과평가 대상자부터 평가 기능 적용'}, {title: '시범 운영', body: '3개 부서에서 먼저 써 보고 보완'}]}},
   {id: 'venn', slot: 'body', fitsHalf: false, name: '세 요소 결합', shape: '관계·구조', purpose: '세 가지가 합쳐져 하나의 결과를 만든다', slots: '원 3 · 결과 1', limits: '원 제목 8자 · 설명 20자 · 결과 30자', fromDraft: '차별화 요인 결합, 성공 방정식', reference: '참고 템플릿 핵심 성공 방정식', height: 330,
     sample: {kind: 'venn', circles: [{icon: 'standards-book', title: '제도 이해', body: '컨설팅 원저자의 해석'}, {icon: 'system-settings', title: '구축 경험', body: '같은 구조의 시스템 구축'}, {icon: 'collaboration', title: '현업 참여', body: '단계마다 담당자 검토'}], result: '처음부터 제도 그대로 동작하는 시스템'}},
+  // ── PPTX 테스트(밭담 26장)에서 손으로 그려진 반복 패턴을 등록 (2026-12-18). PowerPoint 짝: presentation/pptx-parts ──
+  {id: 'st-tabs', slot: 'body', fitsHalf: false, name: '세부 전략 진행 탭', shape: '흐름·단계', purpose: '같은 전략 안 ST 2~5개 중 지금 장이 어디인지', slots: '탭 2~5', limits: '코드 6자 · 이름 14자', fromDraft: 'ST-01~ST-14 장 위쪽 진행 알약', reference: 'JDC 밭담 테스트 ST 진행 알약', height: 44,
+    sample: {kind: 'st-tabs', items: ['ST-01 설계 감수와 경력경로', 'ST-02 부족역량과 교육 연결', 'ST-03 3개월 차 시제품 검증', 'ST-04 역량 근거 이력'], current: 1}},
+  {id: 'condition-pills', slot: 'body', fitsHalf: true, name: '조건 알약', shape: '카드·목록', purpose: '순서 없는 짧은 조건·전제·조회 정보 2~5개', slots: '알약 2~5', limits: '글 24자', fromDraft: '사업 조건 3개, 함께 조회하는 정보, 추가 제안 칩', reference: 'JDC 밭담 테스트 사업 조건', height: 64,
+    sample: {kind: 'condition-pills', items: [{icon: 'milestone-calendar', text: '계약체결일로부터 8개월(240일)', strong: '8개월(240일)'}, {icon: 'standards-book', text: '전년도 직무성과 중심 컨설팅 결과 반영', strong: '컨설팅 결과 반영'}, {icon: 'portal-dashboard', text: '인사포털 + 성과관리시스템 함께 재구축', strong: '함께 재구축'}]}},
+  {id: 'evidence-tags', slot: 'body', fitsHalf: true, name: '결과 + 근거 태그', shape: '관계·구조', purpose: '결과 하나가 근거 3~6개로 뒷받침됨 (선택: 위에 대응 관계)', slots: '근거 3~6', limits: '결과 14자 · 근거 8자', fromDraft: 'ST-04 역량 측정 결과 + 근거 이력 5개', reference: 'JDC 밭담 테스트 ST-04', height: 300,
+    sample: {kind: 'evidence-tags', top: {from: '자사 평가·역량 데이터 모델 항목', to: 'JDC 직무요건', label: '대응'}, result: {icon: 'goal-target', title: '역량 측정 결과'}, tags: [{icon: 'milestone-calendar', title: '측정 시점'}, {icon: 'roadmap-route', title: '경력 근거 이력'}, {icon: 'award-ribbon-soft', title: '자격 근거 이력'}, {icon: 'cap-book-soft', title: '교육 근거 이력'}, {icon: 'standards-book', title: '산정 기준'}]}},
+  {id: 'timeline-rows', slot: 'body', fitsHalf: false, name: '시간축 줄 비교', shape: '일정', purpose: '같은 눈금 위에 일정 줄 2~4개를 나란히 (일정 비교·구축→안정화→인계)', slots: '줄 2~4 · 막대 줄당 1~5', limits: '줄 이름 8자 · 막대 10자', fromDraft: 'ST-08 JDC 평가 일정 vs 이관·전환, ST-13 구축→안정화→인수인계', reference: 'JDC 밭담 테스트 ST-08 · ST-13', height: 230,
+    sample: {kind: 'timeline-rows', scale: ['1~2월', '3월', '4월', '5월', '6월', '7월'], rows: [{label: 'JDC 평가 일정', bars: [{start: 1, end: 1, text: '개인실적 제출'}, {start: 2, end: 2, text: '1·2차 평가'}, {start: 3, end: 3, text: '결과 보정'}, {start: 4, end: 4, text: '결과 조회'}]}, {label: '이관·전환', bars: [{start: 5, end: 5, text: '최종 전환', style: 'main'}, {start: 6, end: 6, text: '병행 검증', style: 'dash'}]}], marker: {at: 5, text: '전환 시점'}, note: '예시 · 일정은 착수 시 확정'}},
+  // ── 무게가 다른 파츠 · 변형 · 자주 쓰인 모양 (장표 v1 테스트 후 추가, 2026-12-21) ──
+  {id: 'hero-number', slot: 'body', fitsHalf: false, name: '주인공 숫자', shape: '수치 강조', purpose: '숫자 하나가 장표의 주인공. 크게 보여 주고 옆에 뜻과 근거 2~3개', slots: '숫자 1 · 근거 0~3', limits: '숫자 5자 · 라벨 16자 · 문장 50자 · 근거 30자', fromDraft: '48시간 내 결정, 8개월 구축, 불일치 0건 같은 약속 수치', reference: '장표 v1 테스트 — 같은 밀도 반복을 깨는 쉬어 가는 장', height: 300,
+    sample: {kind: 'hero-number', icon: 'milestone-calendar', value: '48', unit: '시간', label: '쟁점 결정까지', text: '제도·설계·개발 책임자가 주 1회 협의해 쟁점을 48시간 안에 정합니다', highlight: '48시간 안에', points: ['주 1회 정기 협의', '쟁점 등록부터 결정까지 기록', 'JDC 승인 후 설계에 반영']}},
+  {id: 'photo-split', slot: 'body', fitsHalf: false, name: '사진 + 메시지', shape: '카드·목록', purpose: '큰 사진 한 장과 메시지·요점 2~3개를 나란히. 장 도입이나 현장감이 필요할 때', slots: '사진 1 · 요점 2~3', limits: '제목 30자 · 문장 60자 · 요점 제목 12자 · 설명 30자', fromDraft: '장 첫 장표, 사업 이해, 현장·운영 장면', reference: '장표 v1 테스트 — 사진 결합형 무게', height: 320,
+    sample: {kind: 'photo-split', photo: '/presentation/photos/jeju-batdam-field.webp', label: '운영 정착', title: '개통 뒤 한 달, 담당자 곁에서 지원합니다', text: '8개월 구축 뒤 1개월 동안 실제 신청·승인 업무를 함께 처리하며 조치합니다.', points: [{icon: 'collaboration', title: '현장 지원', body: '담당자 요청마다 조치 결과를 기록'}, {icon: 'doc-check-soft', title: '조치대장', body: '요청·조치·담당자를 한 장부에'}, {icon: 'goal-target', title: '인수인계', body: '운영 매뉴얼과 함께 마무리'}]}},
+  {id: 'stack-layers', slot: 'body', fitsHalf: false, name: '쌓아 올리는 층', shape: '계층·순환', purpose: '아래 기반부터 위 결과까지 층을 쌓는 큰 도식 (기반 → 결과)', slots: '층 3~5 · 맨 위 결과 0~1', limits: '층 이름 10자 · 설명 36자 · 결과 16자', fromDraft: '기반 데이터 → 기능 → 활용, 단계적 완성, 맞쌓기 테마', reference: '장표 v1 테스트 — 큰 도식형 무게', height: 320,
+    sample: {kind: 'stack-layers', top: '하나로 완성된 성과관리', layers: [{label: '기록 이관', text: '10년치 인사·평가 이력을 원천과 대사해 옮깁니다'}, {label: '직무·역량 기준', text: '전년도 컨설팅 결과로 직무·역량·교육을 잇습니다'}, {label: '목표·실적 연결', text: '경영평가부터 개인평가까지 지표를 연결합니다'}, {label: '운영 정착', text: '개통 뒤 1개월 안정화로 업무에 자리 잡습니다'}]}},
+  {id: 'reason-split', slot: 'body', fitsHalf: false, name: '이유 강조형', shape: '카드·목록', purpose: 'reason-columns 변형. 첫 글을 크게, 나머지 글과 기대효과는 오른쪽에 쌓는다', slots: '글 2 + 효과 3~5', limits: '단 제목 8자 · 본문 160자 · 효과 22자', fromDraft: '전략 개요 장이 여러 번 나올 때 reason-columns 와 번갈아', reference: '장표 v1 테스트 — 전략 개요 4장이 같은 3단으로 반복', height: 330,
+    sample: {kind: 'reason-split', columns: [{icon: 'strategy-compass', title: '전략 내용', body: '전년도 컨설팅에서 수립한 직무체계와 성과관리 기준을 화면, 승인 흐름, 데이터 항목으로 구현합니다. 요구사항마다 근거 문서를 연결해 설계 단계에서 확인합니다.'}, {icon: 'insight-idea', title: '선정 이유', body: '제도 의도가 화면에서 달라지지 않도록 원저자가 직접 참여하는 방식이 필요합니다.'}],
+      effects: {title: '기대효과', items: ['컨설팅 결과의 현업 적용', '제도 의도와 화면의 일치', '설계 변경 근거 확보']}}},
+  {id: 'icon-feature', slot: 'body', fitsHalf: false, name: '대표 카드 + 목록', shape: '카드·목록', purpose: 'icon-cards 변형. 가장 중요한 하나를 큰 강조 카드로, 나머지는 옆 목록으로', slots: '카드 3~5 (대표 1)', limits: '제목 10자 · 대표 설명 60자 · 목록 설명 36자', fromDraft: '대등하지만 하나가 핵심인 항목, 강점 중 대표 강점', reference: '장표 v1 테스트 — 카드 크기가 모두 같아 단조로움', height: 300,
+    sample: {kind: 'icon-feature', feature: 0, cards: [{icon: 'system-settings', title: '현행 시스템 운영사', body: 'JDC 인사평가 SaaS를 직접 구축해 지금도 운영 중이라, 데이터 구조와 운영 이력을 처음부터 압니다'}, {icon: 'standards-book', title: '컨설팅 원저자', body: '직무중심 인사관리 로드맵을 수립한 컨설턴트가 참여'}, {icon: 'growth-chart', title: '성과관리 구축', body: '공공기관 성과관리시스템 재구축 1·2차 수행'}, {icon: 'collaboration', title: '안정화 지원', body: '개통 뒤 1개월 현장 지원'}]}},
+  {id: 'circle-flow', slot: 'body', fitsHalf: false, name: '원형 단계 흐름', shape: '흐름·단계', purpose: '주체나 단계가 차례로 이어지는 흐름. 큰 원 아이콘 + 굵은 화살 띠, 마지막 단계 강조', slots: '단계 3~5', limits: '제목 8자 · 설명 18자', fromDraft: '신청 → 승인 → 기록 → 조회 같은 업무 흐름', reference: '장표 v1 테스트에서 잘 뽑혀 자주 쓰인 모양', height: 210,
+    sample: {kind: 'circle-flow', steps: [{icon: 'user-star-soft', title: '신청자', body: '직원이 휴가·교육 신청'}, {icon: 'user-gear-soft', title: '승인자', body: '승인 또는 반려 처리'}, {icon: 'doc-check-soft', title: '업무 기록', body: '잔여 일수·이수 이력 반영'}, {icon: 'portal-dashboard', title: '사용자 재조회', body: '권한에 따라 결과 재조회'}]}},
+  {id: 'venn-overlap', slot: 'body', fitsHalf: false, name: '겹치는 세 원', shape: '관계·구조', purpose: '세 주체·요소가 겹치는 지점에서 하나로 합의된다. 가운데 겹침 + 아래 결론', slots: '원 3 · 가운데 0~1 · 결론 0~1', limits: '원 제목 8자 · 설명 16자 · 가운데 6자 · 결론 36자', fromDraft: '제도·설계·개발 협업, 세 조직의 공동 책임', reference: '장표 v1 테스트에서 자주 쓰인 모양을 다듬음', height: 380,
+    sample: {kind: 'venn-overlap', core: '협의', circles: [{icon: 'standards-book', title: '제도 컨설턴트', body: '제도 의도와 기준'}, {icon: 'system-settings', title: '개발 리더', body: '구현 방식과 일정'}, {icon: 'collaboration', title: '업무 설계자', body: '화면과 업무 흐름'}], result: '쟁점은 48시간 안에 처리 방안을 정합니다', highlight: '48시간 안에'}},
+  {id: 'formula-cards', slot: 'body', fitsHalf: false, name: '더하기 공식 카드', shape: '관계·구조', purpose: '요소 카드들이 더해져 하나의 결과가 된다 (closing-formula 의 본문 크기판)', slots: '요소 2~4 · 결과 1', limits: '요소 제목 8자 · 설명 20자 · 결과 18자 · 결과 설명 30자', fromDraft: '협업 구성, 성공 요인 결합', reference: '장표 v1 테스트에서 자주 쓰인 모양을 다듬음', height: 220,
+    sample: {kind: 'formula-cards', items: [{icon: 'standards-book', title: '제도', body: '컨설팅 원저자의 기준'}, {icon: 'collaboration', title: '설계', body: '업무 흐름과 화면'}, {icon: 'system-settings', title: '개발', body: '현행 운영사의 구현'}], result: {icon: 'goal-target', title: '한 담을 함께 맞쌓습니다', body: '세 역할이 한 팀으로 같은 기준을 지킵니다'}}},
+  {id: 'numbered-list', slot: 'body', fitsHalf: true, name: '번호 목록', shape: '카드·목록', purpose: '순서가 있는 짧은 문장 2~5개를 번호 원과 함께 한 줄씩', slots: '줄 2~5', limits: '문장 60자', fromDraft: '조치 순서, 확인 절차, 처리 원칙', reference: '장표 v1 테스트에서 잘 뽑혀 자주 쓰인 모양', height: 220,
+    sample: {kind: 'numbered-list', items: ['발견한 문제에 재현 조건과 업무 영향을 기록합니다.', '수정 후 같은 조건으로 다시 시험하고 연결된 기능도 확인합니다.', '해결하지 못한 항목은 임시 대응과 조치 기한을 정해 개통 판단 자료에 포함합니다.']}},
   {id: 'kpi-tiles', slot: 'body', fitsHalf: false, name: '핵심 수치 타일', shape: '수치 강조', purpose: '설명 한 칸 + 수치 타일 4개', slots: '타일 2~4', limits: '수치 6자 · 라벨 12자', fromDraft: '기대 효과 정량, 수행 실적', reference: '참고 템플릿 한 눈에 보는 주요 수치', height: 290,
     sample: {kind: 'kpi-tiles', lead: {icon: 'growth-chart', title: '개통 후 달라지는 숫자', body: '평가 한 주기를 기준으로 시범 부서 측정값을 전체에 적용한 예상치'},
       tiles: [{value: '70', unit: '%', label: '평가 취합 시간 단축', delta: '▼ 5일 → 1.5일'}, {value: '0', unit: '건', label: '수기 점수 재입력', delta: '전량 자동 반영'}, {value: '3', unit: '클릭', label: '근거 조회까지', delta: '▼ 기존 4화면'}, {value: '100', unit: '%', label: '평가 이력 이관', delta: '10년치'}]}},
@@ -394,6 +440,14 @@ export const sectionCatalog: SectionEntry[] = [
     sample: {kind: 'closing-arrow', icon: 'goal-target', label: '그래서', text: '평가 시즌에도 멈추지 않고 새 시스템으로 넘어갑니다', highlight: '멈추지 않고'}},
   {id: 'closing-stats', slot: 'closing', fitsHalf: false, name: '수치 결론 띠', shape: '결론 띠', purpose: '결론 문장 + 작은 수치 2~3개', slots: '수치 2~3 · 1문장', limits: '수치 6자 · 문장 30자', fromDraft: '기대 효과 정량 마무리', reference: '참고 템플릿 요약 및 기대효과', height: 100,
     sample: {kind: 'closing-stats', label: '기대 효과', text: '취합·재입력·조회 시간이 함께 줄어듭니다', stats: [{value: '70%', label: '취합 시간'}, {value: '0건', label: '재입력'}, {value: '3클릭', label: '근거 조회'}]}},
+  {id: 'closing-number', slot: 'closing', fitsHalf: false, name: '숫자 결론 띠', shape: '결론 띠', purpose: '결론을 숫자 하나로 못 박을 때 (메인 색)', slots: '숫자 1 · 1문장', limits: '숫자 5자 · 라벨 8자 · 문장 44자', fromDraft: '약속 수치로 끝나는 장', reference: '장표 v1 테스트 — 결론 파츠 반복 줄이기', height: 100,
+    sample: {kind: 'closing-number', value: '0', unit: '건', label: '점수 불일치', text: '협의 범위의 과거 점수·근거가 원천과 모두 일치하는지 대사표로 확인합니다', highlight: '모두 일치'}},
+  {id: 'closing-next', slot: 'closing', fitsHalf: false, name: '다음 장 질문 띠', shape: '결론 띠', purpose: '장 끝에서 다음 장으로 넘기는 질문 (진한 바탕)', slots: '질문 1 · 다음 장 이름 0~1', limits: '질문 40자 · 장 이름 16자', fromDraft: '스토리의 「다음 장으로」 질문', reference: '장표 v1 테스트 — 결론 파츠 반복 줄이기', height: 100,
+    sample: {kind: 'closing-next', text: '그렇다면 네 과제를 무엇으로 확실히 해낼 수 있을까요?', to: '02 제안 개요'}},
+  {id: 'closing-keywords', slot: 'closing', fitsHalf: false, name: '키워드 결론 띠', shape: '결론 띠', purpose: '키워드 2~4개를 앞에 세우고 한 문장으로 맺기 (밝은 바탕)', slots: '키워드 2~4 · 1문장', limits: '라벨 8자 · 키워드 8자 · 문장 40자', fromDraft: '여러 요소를 묶어 말하는 결론', reference: '장표 v1 테스트 — 결론 파츠 반복 줄이기', height: 100,
+    sample: {kind: 'closing-keywords', label: '세 가지 연결', keywords: ['교육', '이력', '실적'], text: '세 기록이 한 시스템에서 이어져 담당자가 바로 확인합니다', highlight: '바로 확인'}},
+  {id: 'closing-standard', slot: 'closing', fitsHalf: false, name: '기준 결론 띠', shape: '결론 띠', purpose: '적용 기준·판단 기준을 한 문장으로 선언 (진한 바탕, 체크 원 + 구분선)', slots: '라벨 1 · 1문장', limits: '라벨 8자 · 문장 50자', fromDraft: '「적용 기준」 「판단 기준」으로 끝나는 장', reference: '장표 v1 테스트에서 잘 뽑혀 자주 쓰인 모양', height: 90,
+    sample: {kind: 'closing-standard', label: '적용 기준', text: '핵심 업무의 시험 결과와 미해결 결함의 영향을 확인해 JDC와 개통 여부를 결정합니다.', highlight: '개통 여부를 결정'}},
 ]
 
 export const partSlots: {id: PartSlot; name: string; note: string}[] = [

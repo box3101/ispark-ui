@@ -5,7 +5,7 @@ import {sectionThemes, themeStyle} from '../sections/section-catalog'
 import {presentationAssetUrl} from '../system/asset-url'
 import {illustrationAssets, illustrationUrl, type IllustrationId} from '../system/illustration-assets'
 import SlideTemplate from './SlideTemplate.vue'
-import {closingTemplates, coverTemplates, defaultSlideIcon, isFeaturedIconToc, extraTocItems, sampleArrowToc, sampleClosing, samplePhotos, sampleCover, sampleStairToc, sampleToc, slideBgs, tocTemplates, type SlideBg, type TemplateKind, type TocData} from './slide-templates'
+import {closingTemplates, coverTemplates, defaultSlideIcon, isFeaturedIconToc, extraTocItems, sampleArrowToc, sampleClosing, samplePhotos, sampleCover, sampleToc, slideBgs, tocTemplates, type SlideBg, type TemplateKind, type TocData} from './slide-templates'
 
 const props = defineProps<{kind: TemplateKind}>()
 const list = computed(() => props.kind === 'cover' ? coverTemplates : props.kind === 'toc' ? tocTemplates : closingTemplates)
@@ -57,7 +57,7 @@ onMounted(() => { syncEdges(); ro = new ResizeObserver(syncEdges); if (rail.valu
 onBeforeUnmount(() => ro?.disconnect())
 watch(() => props.kind, () => nextTick(() => { rail.value?.scrollTo({left: 0}); syncEdges() }))
 /** 목차 항목 수 (itemRange가 있는 템플릿만) */
-const tocExamples: Partial<Record<string, TocData>> = {'toc-arrow': sampleArrowToc, 'toc-icon-right': sampleArrowToc, 'toc-arrow-v2': sampleArrowToc, 'toc-stair': sampleStairToc}
+const tocExamples: Partial<Record<string, TocData>> = {'toc-arrow': sampleArrowToc, 'toc-icon-right': sampleArrowToc, 'toc-arrow-v2': sampleArrowToc}
 const tocExample = (id: string) => tocExamples[id] ?? sampleToc
 const allItems = [...sampleToc.items, ...extraTocItems]
 const itemCount = ref(sampleToc.items.length)
