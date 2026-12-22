@@ -38,7 +38,7 @@ def table_dark(S, d, x, y, w, h):
 
 @part('table-rowhead')
 def table_rowhead(S, d, x, y, w, h):
-    """왼쪽 머리글 표: 항목 이름(아이콘 선택)이 왼쪽 옅은 칸."""
+    """왼쪽 머리글 표: 메인색 머리글 + 항목 이름(아이콘 선택)이 왼쪽 옅은 색 칸."""
     head = d.get('head') or [''] * (1 + len(d['rows'][0]['cells']))
     rows = [head] + [[r['label']] + r['cells'] for r in d['rows']]
     rh, hh = _base(S, x, y, w, h, len(d['rows']))
@@ -49,12 +49,12 @@ def table_rowhead(S, d, x, y, w, h):
 
 @part('table-compare')
 def table_compare(S, d, x, y, w, h):
-    """비교 표: 제안안 열을 포인트 색으로 강조, 위에 「제안」 배지."""
+    """비교 표: 머리글은 연한 쪽 단색, 제안안 열만 진한 쪽 단색, 위에 「제안」 배지."""
     rows = [d['head']] + d['rows']
     top = 0.3
     rh, hh = _base(S, x, y + top, w, h - top, len(d['rows']))
     cols = d.get('cols', _cols(rows))
-    S.table(x, y + top, w, rows, cols, rh, hh, style='dark', pick=d['pick'], align=['l'] + ['c'] * (len(cols) - 1), name='비교 표')
+    S.table(x, y + top, w, rows, cols, rh, hh, style='soft', pick=d['pick'], align=['l'] + ['c'] * (len(cols) - 1), name='비교 표')
     tot = sum(cols); px = x + w * sum(cols[:d['pick']]) / tot; pw = w * cols[d['pick']] / tot
     S.label(px + pw / 2 - 0.4, y, 0.8, 0.26, d.get('pickLabel', '제안'), fill=P.POINT, size=9.5, name='제안 배지')
 
@@ -82,7 +82,7 @@ def table_matrix(S, d, x, y, w, h):
 
 @part('table-grouped')
 def table_grouped(S, d, x, y, w, h):
-    """묶음 표: 첫 칸 구분을 병합해 행을 묶는다. 첫 구분은 진한 색, 마지막 구분은 강조색."""
+    """묶음 표: 첫 칸 구분을 병합해 행을 묶는다. 머리글은 연한 쪽 단색, 구분 칸은 메인색과 강조색을 번갈아 (강조색이 메인색과 같은 테마는 진한 색)."""
     groups = d['groups']
     rows = [d['head']]; spans = []
     for g in groups:
@@ -92,12 +92,11 @@ def table_grouped(S, d, x, y, w, h):
         spans.append((r0, len(rows) - 1))
     rh, hh = _base(S, x, y, w, h, len(rows) - 1)
     cols = d.get('cols', [1.0] + [2.0] * (len(rows[0]) - 1))
-    S.table(x, y, w, rows, cols, rh, hh, style='dark', name='묶음 표', merge=[(a, 0, b, 0) for a, b in spans if b > a])
+    S.table(x, y, w, rows, cols, rh, hh, style='soft', name='묶음 표', merge=[(a, 0, b, 0) for a, b in spans if b > a])
     gw = w * cols[0] / sum(cols)
     for i, (a, b) in enumerate(spans):
-        last = i == len(spans) - 1 and len(spans) > 1
         gy = y + hh + rh * (a - 1)
-        S.box(x, gy, gw, rh * (b - a + 1), P.HERO if last else P.DARK, r=0, name=f'구분 · {groups[i]["label"]}')
+        S.box(x, gy, gw, rh * (b - a + 1), (P.DARK if P.POINT == P.HERO else P.POINT) if i % 2 else P.HERO, r=0, name=f'구분 · {groups[i]["label"]}')
         S.text(x, gy, gw, rh * (b - a + 1), groups[i]['label'], 11, WHITE, True, 'c', 'm', name='구분 이름')
 
 

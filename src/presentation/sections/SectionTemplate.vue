@@ -357,6 +357,22 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
     </article>
   </div>
 
+  <!-- ───── 담당자 카드 ───── -->
+  <div v-else-if="data.kind === 'profile-cards'" class="sk sk-prof" :style="{'--n': data.people.length}">
+    <article v-for="(p, i) in data.people" :key="i" class="card" :class="{lead: p.lead || data.people.length === 1}">
+      <header>
+        <span class="disc sk-prof__face" :style="p.photo ? {backgroundImage: `url(${presentationAssetUrl(p.photo)})`} : undefined"><PartIcon v-if="p.icon && !p.photo" :name="p.icon" :size="58" /></span>
+        <div><em>{{ p.role }}</em><h3>{{ p.name }}</h3></div>
+      </header>
+      <section v-if="p.basis || p.tags?.length">
+        <small>{{ data.basisLabel }}</small>
+        <p v-if="p.basis">{{ p.basis }}</p>
+        <ul v-if="p.tags?.length"><li v-for="t in p.tags" :key="t">{{ t }}</li></ul>
+      </section>
+      <footer><small>{{ data.dutyLabel }}</small><b>{{ p.duty }}</b></footer>
+    </article>
+  </div>
+
   <!-- ───── 물결 이야기 ───── -->
   <div v-else-if="data.kind === 'story-wave' && wave" class="sk sk-wave">
     <svg viewBox="0 0 944 400" aria-hidden="true">
@@ -1138,6 +1154,8 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
   --g-pill:linear-gradient(135deg,var(--sk-primary),color-mix(in srgb,var(--sk-primary) 55%,var(--sk-secondary)));
   /* 표 머리줄: 메인 + 보조 (알약과 같은 조합). 백업 — 2026-12-17 이전에는 var(--g-hero) (진한 배경 → 메인) */
   --g-th:var(--g-pill);
+  /* 머리글 그라데이션의 양 끝 색을 단색으로: 강조 칸은 진한 쪽, 나머지 머리글은 연한 쪽 */
+  --th-strong:var(--sk-th-strong,var(--sk-primary));--th-soft:var(--sk-th-soft,color-mix(in srgb,var(--sk-primary) 55%,var(--sk-secondary)));
   --g-accent:linear-gradient(135deg,var(--sk-accent),color-mix(in srgb,var(--sk-accent) 70%,var(--sk-accent-2,#ffd27a)));
   /* 그림자는 옅게. 백업 — 2026-12-18 이전: 0 14px 28px -16px deep 55%, 0 2px 6px -2px deep 12% */
   --shadow:0 8px 18px -12px color-mix(in srgb,var(--sk-deep) 30%,transparent),0 1px 3px -1px color-mix(in srgb,var(--sk-deep) 10%,transparent);
@@ -1415,13 +1433,14 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .tbl--hero td:first-child{width:30%}
 .tbl--dark thead th{background:linear-gradient(180deg,color-mix(in srgb,var(--sk-ink) 88%,white),var(--sk-ink));color:#fff}
 .tbl--dark td:first-child{font-weight:800;width:38%}
-.tbl--rowhead thead th{background:color-mix(in srgb,var(--sk-surface) 80%,white);color:var(--sk-primary)}
-.tbl--rowhead tbody th{width:26%;padding:10px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-surface) 95%,white),color-mix(in srgb,var(--sk-surface) 40%,white));color:var(--sk-primary);border-top:1px solid color-mix(in srgb,var(--sk-line) 70%,white);text-align:left}
-.tbl--rowhead .tbl__first{color:var(--sk-primary)}
+/* 머리글은 PPT로 띄워도 보이도록 옅은 색을 쓰지 않는다 */
+.tbl--rowhead thead th{background:var(--g-th);color:#fff}
+.tbl--rowhead tbody th{width:26%;padding:10px 16px;background:color-mix(in srgb,var(--sk-primary) 13%,white);color:var(--sk-deep);border-top:1px solid color-mix(in srgb,var(--sk-primary) 22%,white);text-align:left}
+.tbl--rowhead .tbl__first{color:var(--sk-deep)}
 .tbl--compare th,.tbl--compare td{text-align:center}
 .tbl--compare th:first-child,.tbl--compare td:first-child{text-align:left;width:22%;font-weight:800}
-.tbl--compare thead th{background:color-mix(in srgb,var(--sk-surface) 80%,white);color:var(--sk-muted)}
-.tbl--compare thead th.pick{background:var(--g-th);color:#fff;font-size:15px}
+.tbl--compare thead th{background:var(--th-soft);color:#fff}
+.tbl--compare thead th.pick{background:var(--th-strong);color:#fff;font-size:15px}
 .tbl--compare td.pick{background:color-mix(in srgb,var(--sk-primary) 9%,white)!important;color:var(--sk-primary);font-weight:800}
 .tbl--compare .pill{margin-right:8px;height:20px;font-size:11px;display:inline-grid}
 .tbl--matrix thead th{background:var(--g-th);color:#fff;text-align:center}
@@ -1435,7 +1454,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .tbl__legend{display:flex;justify-content:flex-end;gap:16px;margin-top:10px!important;font-size:12.5px;color:var(--sk-muted)}
 .tbl__legend span{display:flex;align-items:center;gap:6px}
 .tbl__legend .mk{width:12px;height:12px}
-.tbl--grouped thead th{background:color-mix(in srgb,var(--sk-surface) 80%,white);color:var(--sk-primary)}
+.tbl--grouped thead th{background:var(--th-soft);color:#fff}
 .tbl--grouped tbody th{width:15%;padding:10px 14px;background:var(--g-th);color:#fff;font-size:15px;vertical-align:middle;text-align:center}
 .tbl--grouped tbody.alt th{background:var(--g-accent)}
 .tbl--grouped tbody tr:nth-child(even) td{background:transparent}
@@ -1510,6 +1529,24 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-tri__who h3{margin-bottom:7px;font-size:20px;color:var(--sk-ink)}
 .sk-tri__who>b{margin-top:16px;font-size:16px;line-height:1.45}
 .sk-tri__who>p{box-sizing:border-box;min-height:56px;margin-top:14px;padding-top:12px;border-top:1px solid var(--sk-line);font-size:14px;line-height:1.5;color:var(--sk-muted)}
+
+/* ───── profile-cards ───── */
+.sk-prof{display:grid;grid-template-columns:repeat(var(--n),minmax(0,460px));justify-content:center;gap:20px;min-height:340px}
+.sk-prof article{display:flex;flex-direction:column;padding:24px 12px 12px}
+.sk-prof header{display:flex;align-items:center;gap:18px;padding:0 14px}
+.sk-prof__face{flex:none;width:84px;height:84px;background-size:cover;background-position:center 20%}
+.sk-prof header em{font-style:normal;font-size:15px;font-weight:800;color:var(--sk-primary)}
+.sk-prof h3{margin-top:2px;font-size:25px;line-height:1.25;letter-spacing:-.03em}
+.sk-prof section{padding:18px 14px 20px}
+.sk-prof small{display:block;font-size:13px;font-weight:700;color:var(--sk-muted)}
+.sk-prof section p{margin-top:4px;font-size:16px;line-height:1.45;font-weight:600}
+.sk-prof ul{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sk-prof li{padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--sk-primary) 10%,white);font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--sk-ink)}
+.sk-prof footer{margin-top:auto;padding:14px 18px 16px;border-radius:12px;background:color-mix(in srgb,var(--sk-primary) 14%,white)}
+.sk-prof footer b{display:block;margin-top:3px;font-size:19px;line-height:1.4;letter-spacing:-.02em;color:var(--sk-deep)}
+.sk-prof .lead footer{background:linear-gradient(135deg,var(--sk-primary),var(--sk-deep))}
+.sk-prof .lead footer small{color:rgba(255,255,255,.82)}
+.sk-prof .lead footer b{color:#fff}
 
 /* ───── story-wave ───── */
 .sk-wave{width:944px;height:400px}

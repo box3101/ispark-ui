@@ -41,6 +41,7 @@ class Palette:
         self.ink = _hex(t['ink']); self.muted = _hex(t['muted'])
         self.surface = _hex(t['surface']); self.line = _hex(t['line'])
         self.icons = t.get('icons')
+        self.th, self.th_soft = [_hex(c) for c in t.get('th') or (self.main, mix(self.main, self.main2, 0.45))]   # 표 머리글 단색: 진한 쪽(강조 칸) · 연한 쪽
         self.tint = mix(self.main, WHITE, 0.9)        # 아주 옅은 메인
         self.tint2 = mix(self.main, WHITE, 0.8)
         self.line2 = mix(self.line, self.ink, 0.12)
@@ -418,7 +419,7 @@ class Slide:
 
     def table(self, x, y, w, rows, cols_w, row_h=0.4, head_h=0.42, style='dark', size=10.5, head_size=10.5,
               first_bold=True, name='표', pick=None, align=None, pad0=None, merge=None):
-        """style: dark(진한 머리글) | rowhead(왼쪽 머리글) | soft(옅은 머리글) | main(메인색 머리글)
+        """style: dark(진한 머리글) | rowhead(왼쪽 머리글) | soft(머리글 그라데이션의 연한 쪽 단색, 강조 열은 진한 쪽) | main(메인색 머리글)
         pick: 강조 열 번호. merge: [(r0, c0, r1, c1), ...] 병합"""
         nr, nc = len(rows), len(rows[0])
         gf = self.sh.add_table(nr, nc, E(x), E(y), E(w), E(head_h + row_h * (nr - 1)))
@@ -444,12 +445,12 @@ class Slide:
                 elif style == 'main':
                     bg, fc = (P.HERO_H, WHITE) if head else (WHITE, P.ink)
                 elif style == 'rowhead':
-                    bg, fc = (WHITE, P.muted) if head else ((P.surface if c == 0 else WHITE), P.ink)
+                    bg, fc = (P.HERO_H, WHITE) if head else ((mix(P.main, WHITE, 0.87), P.deep) if c == 0 else (WHITE, P.ink))
                 else:
-                    bg, fc = (P.tint2, P.deep) if head else (WHITE, P.ink)
+                    bg, fc = (P.th_soft, WHITE) if head else (WHITE, P.ink)
                 b = head or (first_bold and c == 0)
                 if pick is not None and c == pick:
-                    bg, fc = (P.POINT, WHITE) if head else (mix(P.pt, WHITE, 0.88), P.pt)
+                    bg, fc = (P.th, WHITE) if head else (mix(P.main, WHITE, 0.9), P.th)
                     b = True
                 tcPr = cell._tc.get_or_add_tcPr()
                 for ch in list(tcPr):
@@ -465,11 +466,8 @@ class Slide:
                     else:
                         sub(l, 'a:noFill')
                 ln('a:lnL', None, 0); ln('a:lnR', None, 0)
-                if style == 'rowhead' and head:
-                    ln('a:lnT', None, 0); ln('a:lnB', P.ink, 1.25)
-                else:
-                    ln('a:lnT', None, 0) if r <= 1 else ln('a:lnT', P.line, 0.75)
-                    ln('a:lnB', None, 0) if head else ln('a:lnB', P.line, 0.75)
+                ln('a:lnT', None, 0) if r <= 1 else ln('a:lnT', P.line, 0.75)
+                ln('a:lnB', None, 0) if head else ln('a:lnB', P.line, 0.75)
                 tcPr.append(_fill_el(bg))
                 fill_tf(cell.text_frame, rows[r][c], head_size if head else size, fc, b, align[c] if align else 'l', 'm', 1.08)
                 tc = cell._tc

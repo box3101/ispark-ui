@@ -13,7 +13,8 @@ import type {IllustrationId} from '../system/illustration-assets'
 export type SectionShape = '흐름·단계' | '비교·전후' | '관계·구조' | '계층·순환' | '일정' | '수치 강조' | '카드·목록' | '표' | '결론 띠'
 export const sectionShapes: SectionShape[] = ['흐름·단계', '비교·전후', '관계·구조', '계층·순환', '일정', '수치 강조', '카드·목록', '표']
 
-export interface SectionTheme { name: string; primary: string; secondary: string; accent: string; ink: string; muted: string; surface: string; line: string; deep: string
+/** th: 표 머리글 단색 [진한 색, 연한 색]. 없으면 머리글 그라데이션의 양 끝 색. 두 끝이 비슷하거나 뒤바뀐 테마만 적는다 */
+export interface SectionTheme { th?: [string, string]; name: string; primary: string; secondary: string; accent: string; ink: string; muted: string; surface: string; line: string; deep: string
   /** 아이콘 색 버전 (icons/themed/<icons>). 없으면 기본 파랑 */
   icons?: 'green' | 'orange' | 'teal' | 'navy' | 'lavender'
   /** 강조 그라데이션의 밝은 쪽 (없으면 기본 노랑 #ffd27a) */
@@ -28,13 +29,13 @@ export const sectionThemes: SectionTheme[] = [
   {name: '파랑', primary: '#1F5FC4', secondary: '#58A3E8', accent: '#F07F2A', ink: '#122B49', muted: '#5B6E82', surface: '#EEF5FD', line: '#D3E3F4', deep: '#0F2E5C'},
   // 백업 (2026-12-17, 초록·차콜 참고 이미지 색 뽑기 전):
   // {name: '초록', primary: '#40BA72', secondary: '#195C42', accent: '#40BA72', accent2: '#8BDDA9', ink: '#000000', muted: '#5A6B63', surface: '#EEF8F2', line: '#D2EBDC', deep: '#0F3B2A', icons: 'green'},
-  {name: '초록', primary: '#5FBA43', secondary: '#4FA238', accent: '#343D42', accent2: '#6B7A74', ink: '#1F2528', muted: '#66706F', surface: '#F0F2F2', line: '#DDE3E3', deep: '#3D8A2B', icons: 'green', tobeAccent: true},
+  {name: '초록', primary: '#5FBA43', secondary: '#4FA238', accent: '#343D42', accent2: '#6B7A74', ink: '#1F2528', muted: '#66706F', surface: '#F0F2F2', line: '#DDE3E3', deep: '#3D8A2B', icons: 'green', tobeAccent: true, th: ['#3D8A2B', '#5FBA43']},
   // 백업 (2026-12-17, 하늘색 바꾸기 전): accent: '#3D7CC9', accent2: '#A8CBEF'
   {name: '남색/하늘', primary: '#17377A', secondary: '#6C9CD6', accent: '#2E9BE6', accent2: '#8FD3F7', ink: '#0F1E3D', muted: '#5A6880', surface: '#EEF4FB', line: '#D4E1F1', deep: '#0D2352', icons: 'navy'},
-  {name: '주황/차콜', primary: '#F2994A', secondary: '#F8BE85', accent: '#2E3135', accent2: '#55595F', ink: '#1F2326', muted: '#6B6F74', surface: '#F3F4F5', line: '#E0E2E5', deep: '#C8611F', icons: 'orange', heroLight: true, tobeAccent: true},
+  {name: '주황/차콜', primary: '#F2994A', secondary: '#F8BE85', accent: '#2E3135', accent2: '#55595F', ink: '#1F2326', muted: '#6B6F74', surface: '#F3F4F5', line: '#E0E2E5', deep: '#C8611F', icons: 'orange', heroLight: true, tobeAccent: true, th: ['#D9702A', '#F5A55E']},
   // 백업 (2026-12-17, Miri 화살표 색 뽑기 전):
   // {name: '청록 · 바다', primary: '#0F8F7E', secondary: '#3ED6BE', accent: '#18B89C', accent2: '#5EE6CD', ink: '#0B1A22', muted: '#56707A', surface: '#ECF8F6', line: '#CDEBE6', deep: '#0B1F27', icons: 'teal', darkMetrics: true},
-  {name: '청록', primary: '#34CDBE', secondary: '#1FB0A1', accent: '#023C46', accent2: '#0A5F66', ink: '#07101F', muted: '#56707A', surface: '#ECF8F6', line: '#CDEBE6', deep: '#061226', icons: 'teal', darkMetrics: true},
+  {name: '청록', primary: '#34CDBE', secondary: '#1FB0A1', accent: '#023C46', accent2: '#0A5F66', ink: '#07101F', muted: '#56707A', surface: '#ECF8F6', line: '#CDEBE6', deep: '#061226', icons: 'teal', darkMetrics: true, th: ['#0F7C74', '#2BC0B1']},
   // 백업 (2026-12-17, 포인트 노랑으로 바꾸기 전):
   // {name: '남색(공공)', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#E0711C', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
   // 백업 (2026-12-18, 주황으로 원복하기 전 노랑 포인트): accent: '#FDBF02', accent2: '#FFD95A' → 라벤더 포인트로 옮김
@@ -45,6 +46,7 @@ export const sectionThemes: SectionTheme[] = [
 export const themeStyle = (t: SectionTheme) => ({
   '--sk-primary': t.primary, '--sk-secondary': t.secondary, '--sk-accent': t.accent, '--sk-ink': t.ink,
   '--sk-muted': t.muted, '--sk-surface': t.surface, '--sk-line': t.line, '--sk-deep': t.deep, ...(t.accent2 ? {'--sk-accent-2': t.accent2} : {}),
+  ...(t.th ? {'--sk-th-strong': t.th[0], '--sk-th-soft': t.th[1]} : {}),
   ...(t.heroLight ? {'--sk-hero': `linear-gradient(135deg, ${t.primary} 0%, color-mix(in srgb, ${t.primary} 50%, ${t.deep}) 55%, ${t.deep} 100%)`} : {}),
   ...(t.tobeAccent ? {'--sk-tobe-bg': `linear-gradient(135deg, ${t.accent}, ${t.accent2 ?? t.accent})`, '--sk-tobe-check': `linear-gradient(135deg, ${t.primary}, ${t.deep})`} : {}),
   ...(t.darkMetrics ? {'--sk-metric-bg': `linear-gradient(135deg, ${t.deep}, color-mix(in srgb, ${t.deep} 82%, ${t.primary}))`, '--sk-metric-unit': t.primary, '--sk-metric-num': `linear-gradient(135deg, ${t.primary}, color-mix(in srgb, ${t.primary} 60%, white))`, '--sk-metric-label': 'rgba(255,255,255,.74)'} : {}),
@@ -76,6 +78,8 @@ export type SectionData =
   | {kind: 'gantt-results'; labelHead: string; resultHead: string; months: string[]; after?: string; hold?: {start: number; end: number; label: string}
     rows: {label: string; start: number; end: number; text: string; result: string; tone?: 'key' | 'extra'}[]}
   | {kind: 'decision-triangle'; top: {icon: Icon; title: string; body: string}; left: Person; right: Person; message: string; link: string}
+  /** photo 가 있으면 아이콘 대신 인물 사진. lead: 가장 중요한 사람(맡을 일 칸이 진해진다). 한 명이면 항상 진하다 */
+  | {kind: 'profile-cards'; basisLabel: string; dutyLabel: string; people: {icon?: Icon; photo?: string; role: string; name: string; tags?: string[]; basis?: string; duty: string; lead?: boolean}[]}
   | {kind: 'story-wave'; items: Box[]}
   | {kind: 'relay-rows'; leftHead: string; rightHead: string; rows: {icon: Icon; from: string; who: string; to: string}[]}
   | {kind: 'icon-rows'; head?: string; rows: Box[]}
@@ -254,6 +258,10 @@ export const sectionCatalog: SectionEntry[] = [
       left: {icon: 'roadmap-route', name: '제도 컨설팅 책임자', role: 'PMO', duty: '제도 쟁점의 일정 영향 정리 · 의사결정 지원', basis: '직무중심 인사관리 추진 로드맵 수립 · 조직인력 진단 자문'},
       right: {icon: 'user-gear-soft', name: '구축 책임자', role: 'PM', duty: '전체 일정·범위·품질 책임', basis: '공공기관 인사·성과관리시스템 구축 다수 수행'},
       message: '제도 쟁점이 일정에 미치는\n영향을 대안과 함께 올립니다', link: '함께 조율'}},
+  {id: 'profile-cards', slot: 'body', fitsHalf: true, name: '담당자 카드', shape: '카드·목록', purpose: '사람마다 근거 경험(기관 태그)과 이번에 맡을 일을 한 장에. 맡을 일이 가장 먼저 읽힌다', slots: '사람 1~3 · 태그 0~5', limits: '이름 10자 · 태그 10자 · 경험 26자 · 맡을 일 24자', fromDraft: '투입 인력 · 의사결정자 카드', reference: '장표 레이아웃 담당자 칸', height: 356,
+    sample: {kind: 'profile-cards', basisLabel: '근거 경험', dutyLabel: '맡을 일', people: [
+      {icon: 'user-gear-soft', role: 'PM', name: '홍길동 수석', tags: ['공항 운영 기관', '에너지 공기업', '수자원 관리 기관'], basis: '인사·성과관리시스템 구축', duty: '전체 일정·범위·품질 책임', lead: true},
+      {icon: 'roadmap-route', role: 'PMO', name: '성춘향 매니저', tags: ['직무중심 로드맵 수립', '조직인력 진단'], basis: '공공기관 인사제도 컨설팅', duty: '제도 쟁점 정리 · 의사결정 지원'}]}},
   {id: 'story-wave', slot: 'body', fitsHalf: false, name: '물결 이야기', shape: '흐름·단계', purpose: '하나의 값·기록이 여러 사람을 거쳐 이어지는 장면. 카드가 위아래로 엇갈리고 마지막만 강조', slots: '장면 3~5', limits: '제목 8자 · 설명 55자(3줄)', fromDraft: '10쪽 사업 완료 후 업무 장면', reference: '장표 v3 10쪽', height: 400,
     sample: {kind: 'story-wave', items: [
       {icon: 'user-star-soft', title: '직원', body: '희망 직무를 고르면 부족한 역량과 관련 교육이 보이고, 같은 경로에서 교육을 신청합니다.'},

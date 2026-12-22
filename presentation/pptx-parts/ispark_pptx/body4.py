@@ -1,6 +1,6 @@
 """장표 v3 에서 잘 나온 모양을 등록한 본문 파츠 (2026-12-22).
 Vue 짝: src/presentation/sections (같은 id). 데이터 형식·샘플은 catalog.json."""
-from .core import P, WHITE, mix, set_shadow
+from .core import P, WHITE, mix, photo, set_shadow
 from .registry import part
 from .body2 import _em
 
@@ -38,6 +38,48 @@ def decision_triangle(S, d, x, y, w, h):
         if p.get('basis'):
             by = cy + 1.2 + dh + .1; _ln(S, ix, by, px + cw - .28, by, P.line, .75, name='구분선')
             S.text(ix, by + .04, cw - .5, cy + ch - by - .12, p['basis'], 11.5, P.muted, anchor='m', name=f'근거 · {nm}', lsp=1.15)
+
+
+@part('profile-cards')
+def profile_cards(S, d, x, y, w, h):
+    """담당자 카드 1~3명: 얼굴(아이콘·사진) + 직함·이름 → 근거 경험(기관 태그) → 맡을 일(아래 칸, lead 는 진하게). 태그가 여러 줄이면 h 보다 카드가 길어진다 (한 줄 3.75 · 두 줄 4.15)."""
+    ps = d['people']; n = len(ps); g = .26; cw = min(5.95, (w - g * (n - 1)) / n); x0 = x + (w - cw * n - g * (n - 1)) / 2; iw = cw - .68
+
+    def tag_rows(p):
+        rows = []; used = 0
+        for t in p.get('tags', []):
+            tw = _em(t) * 11 / 72 + .36
+            if not rows or used + tw > iw:
+                rows.append([]); used = 0
+            rows[-1].append((t, used, tw)); used += tw + .08
+        return rows
+
+    basis_h = lambda p: 0 if not p.get('basis') else .3 if _em(p['basis']) * 12.5 / 72 <= iw - .1 else .52
+    duty_h = lambda p: .98 if _em(p['duty']) * 15 / 72 <= cw - .85 else 1.22
+    h = max([h] + [1.52 + .27 + basis_h(p) + .08 + .38 * len(tag_rows(p)) + .08 + duty_h(p) + .16 for p in ps])   # 맡을 일 칸이 태그를 가리지 않게
+    for i, p in enumerate(ps):
+        cx = x0 + i * (cw + g); ix = cx + .34; q = 1.06; nm = p['name']; lead = p.get('lead') or n == 1
+        S.card(cx, y, cw, h, name=f'담당자 칸 · {nm}', r=.18)
+        if p.get('photo'):
+            photo(S, p['photo'], ix, y + .28, q, q, name=f'인물 사진 · {nm}', oval=True)
+        else:
+            S.icon(p.get('icon'), ix + q / 2, y + .28 + q / 2, q)
+        S.text(ix + q + .24, y + .36, iw - q - .24, .3, p['role'], 12.5, P.main, True, anchor='m', name=f'직함 · {nm}')
+        S.text(ix + q + .24, y + .68, iw - q - .24, .5, nm, 20, P.ink, True, anchor='m', name=f'이름 · {nm}')
+        fh = duty_h(p); fy = y + h - fh - .16
+        ty = y + 1.52
+        if p.get('basis') or p.get('tags'):
+            S.text(ix, ty, iw, .24, d['basisLabel'], 10.5, P.muted, True, anchor='m', name=f'근거 머리 · {nm}'); ty += .27
+        if p.get('basis'):
+            bh = basis_h(p)
+            S.text(ix, ty, iw, bh, p['basis'], 12.5, P.ink, True, anchor='m', name=f'근거 경험 · {nm}', lsp=1.1); ty += bh + .08
+        for k, row in enumerate(tag_rows(p)):
+            for t, dx, tw in row:
+                S.box(ix + dx, ty + .38 * k, tw, .31, mix(P.main, WHITE, .9), r=.155, name='태그 바탕')
+                S.text(ix + dx, ty + .38 * k, tw, .31, t, 11, P.ink, True, 'c', 'm', name=f'태그 · {t}', wrap=False)
+        S.box(cx + .16, fy, cw - .32, fh, P.HERO if lead else mix(P.main, WHITE, .86), r=.13, name=f'맡을 일 칸 · {nm}')
+        S.text(cx + .38, fy + .13, cw - .76, .26, d['dutyLabel'], 10.5, mix(WHITE, P.main, .15) if lead else P.muted, True, anchor='m', name=f'맡을 일 머리 · {nm}')
+        S.text(cx + .38, fy + .39, cw - .76, fh - .5, p['duty'], 15, WHITE if lead else P.deep, True, anchor='m', name=f'맡을 일 · {nm}', lsp=1.1)
 
 
 @part('story-wave')
