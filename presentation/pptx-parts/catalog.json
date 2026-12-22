@@ -665,6 +665,186 @@
    "pptxOnly": false
   },
   {
+   "id": "decision-triangle",
+   "name": "삼각 의사결정",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "두 책임자가 함께 조율해 의사결정자에게 올리는 구조",
+   "slots": "결정자 1 · 책임자 2 · 가운데 메시지 1",
+   "limits": "이름 10자 · 맡은 일 24자 · 근거 40자 · 메시지 26자",
+   "fromDraft": "36쪽 자사 강점 (로드맵 수립자 + 구축 책임자)",
+   "height": 392,
+   "sample": {
+    "kind": "decision-triangle",
+    "top": {
+     "icon": "award-ribbon-soft",
+     "title": "발주처 의사결정자",
+     "body": "업무 기준과 변경 범위 승인"
+    },
+    "left": {
+     "icon": "roadmap-route",
+     "name": "제도 컨설팅 책임자",
+     "role": "PMO",
+     "duty": "제도 쟁점의 일정 영향 정리 · 의사결정 지원",
+     "basis": "직무중심 인사관리 추진 로드맵 수립 · 조직인력 진단 자문"
+    },
+    "right": {
+     "icon": "user-gear-soft",
+     "name": "구축 책임자",
+     "role": "PM",
+     "duty": "전체 일정·범위·품질 책임",
+     "basis": "공공기관 인사·성과관리시스템 구축 다수 수행"
+    },
+    "message": "제도 쟁점이 일정에 미치는\n영향을 대안과 함께 올립니다",
+    "link": "함께 조율"
+   },
+   "pptx": true,
+   "signals": [
+    "두 책임자·두 조직이 조율해 결정자에게 올리는 구조",
+    "「의사결정자 · PM · PMO」 삼각 관계",
+    "위 1칸 + 아래 좌우 2칸, 가운데 메시지"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "story-wave",
+   "name": "물결 이야기",
+   "shape": "흐름·단계",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "하나의 값·기록이 여러 사람을 거쳐 이어지는 장면. 카드가 위아래로 엇갈리고 마지막만 강조",
+   "slots": "장면 3~5",
+   "limits": "제목 8자 · 설명 55자(3줄)",
+   "fromDraft": "10쪽 사업 완료 후 업무 장면",
+   "height": 400,
+   "sample": {
+    "kind": "story-wave",
+    "items": [
+     {
+      "icon": "user-star-soft",
+      "title": "직원",
+      "body": "희망 직무를 고르면 부족한 역량과 관련 교육이 보이고, 같은 경로에서 교육을 신청합니다."
+     },
+     {
+      "icon": "doc-check-soft",
+      "title": "부서장",
+      "body": "직원이 선택한 현재 직무를 승인하고, 직무별 역량 현황을 직무부여·평가에 활용합니다."
+     },
+     {
+      "icon": "analysis-search",
+      "title": "인사담당자",
+      "body": "승진·전보를 검토할 때 역량 분석과 과거 평가 결과를 포털 한 곳에서 확인합니다."
+     },
+     {
+      "icon": "calendar-soft",
+      "title": "근태담당자",
+      "body": "연차촉진 대상자가 자동으로 산출되고, 통보와 회신 기한을 시스템이 관리합니다."
+     },
+     {
+      "icon": "growth-chart",
+      "title": "성과담당자",
+      "body": "개인 실적이 연계된 부서지표에 반영되고, 득점과 추이를 연중 확인합니다."
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "여러 사용자·담당자 장면 3~5개가 하나의 값으로 이어짐",
+    "「사업 완료 후 업무 장면」 「달라지는 하루」",
+    "문장형 설명(2~3줄)이 붙은 사람별 이야기, 결론 띠 없이 한 장을 크게 쓸 때"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "relay-rows",
+   "name": "이어달리기 줄",
+   "shape": "관계·구조",
+   "slot": "body",
+   "fitsHalf": false,
+   "purpose": "근거 경험이 사람을 거쳐 이번 역할로 이어진다 (왼쪽 옅게 → 오른쪽 진하게)",
+   "slots": "줄 2~4",
+   "limits": "경험 40자(3줄) · 이름 12자(2줄) · 역할 24자",
+   "fromDraft": "13쪽 투입 인력 근거 경험 → 역할",
+   "height": 356,
+   "sample": {
+    "kind": "relay-rows",
+    "leftHead": "근거 경험",
+    "rightHead": "이번 사업 역할",
+    "rows": [
+     {
+      "icon": "strategy-compass",
+      "from": "전년도 직무기반 인사관리\n컨설팅 수행",
+      "who": "제도 컨설턴트",
+      "to": "컨설팅 파트 리드 ·\n직무분류·역량모델 감수"
+     },
+     {
+      "icon": "roadmap-route",
+      "from": "직무중심 인사관리 추진 로드맵 수립 ·\n조직인력 진단 자문",
+      "who": "컨설팅 책임자",
+      "to": "컨설팅 총괄 겸 PMO"
+     },
+     {
+      "icon": "user-gear-soft",
+      "from": "공공기관 인사·성과관리시스템\n구축 다수 수행",
+      "who": "구축 책임자",
+      "to": "PM(프로젝트 책임자)"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "근거 경험 → 사람 → 맡을 역할",
+    "투입 인력의 실적과 이번 사업 역할을 줄마다 잇기",
+    "왼쪽 원인·근거가 가운데를 거쳐 오른쪽 결과로 가는 2~4줄"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "icon-rows",
+   "name": "아이콘 줄 목록",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "이름 + 한 줄 설명을 아이콘과 함께 나열. 수행 실적·기능·산출물 목록에 (반쪽 칸 권장)",
+   "slots": "줄 3~5",
+   "limits": "이름 20자 · 설명 28자",
+   "fromDraft": "24쪽 관련 수행 실적",
+   "height": 330,
+   "sample": {
+    "kind": "icon-rows",
+    "head": "관련 수행 실적",
+    "rows": [
+     {
+      "icon": "institution-soft",
+      "title": "공항 운영 기관",
+      "body": "성과관리시스템 재구축 사업 1차·2차"
+     },
+     {
+      "icon": "security-shield",
+      "title": "안전 관리 기관",
+      "body": "인사·성과관리시스템 고도화 및 재구축"
+     },
+     {
+      "icon": "notepad-pen-soft",
+      "title": "기술 인증 기관",
+      "body": "인사성과관리시스템 재구축"
+     },
+     {
+      "icon": "headset-soft",
+      "title": "중앙부처 · 지자체 · 지방공기업",
+      "body": "성과관리시스템 유지관리·유지보수"
+     }
+    ]
+   },
+   "pptx": true,
+   "signals": [
+    "이름 + 한 줄 설명 목록 3~5개 (수행 실적·기능·산출물)",
+    "반쪽 칸에 세우는 짧은 목록, 옆에 도식을 둘 때"
+   ],
+   "pptxOnly": false
+  },
+  {
    "id": "gantt-results",
    "name": "간트 + 확인 결과",
    "shape": "일정",

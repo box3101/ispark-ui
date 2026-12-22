@@ -72,7 +72,7 @@ const zoom = ref(0.9)
 
     <div class="la__stage" :style="{width: 1040 * zoom + 'px', height: 720 * zoom + 'px'}">
       <section class="la__slide" :class="`la__slide--${state.frame}`" :style="[style, {transform: `scale(${zoom})`}]">
-        <div v-if="state.bg" class="la__bg" :style="{backgroundImage: `url(${bg})`}" aria-hidden="true" />
+        <div v-if="state.bg && state.titleVariant !== 'scenery'" class="la__bg" :style="{backgroundImage: `url(${bg})`}" aria-hidden="true" />
         <DeckTitle class="la__title" :variant="state.titleVariant" :chapter-number="state.chapterNumber" :chapter-label="state.chapterLabel"
           :title="state.title" :subtitle="state.subtitle" :path="state.path" :meta="state.meta" icon="strategy-compass" />
         <div class="la__body">
@@ -102,6 +102,9 @@ const zoom = ref(0.9)
 .la__bg{position:absolute;right:0;top:0;width:58%;height:46%;background-size:cover;background-position:right top;opacity:.45;
   -webkit-mask-image:radial-gradient(120% 110% at 100% 0%,#000 25%,transparent 70%);mask-image:radial-gradient(120% 110% at 100% 0%,#000 25%,transparent 70%)}
 .la__title{position:relative}
+/* 풍경 머리형: 풍경은 장표 위쪽 끝까지, 글자는 다른 제목 파츠와 같은 자리 */
+.la__title.sk-title--scenery{position:static;padding:0;background:none;overflow:visible}
+.la__title.sk-title--scenery :deep(.sk-title__scene){inset:0 0 auto;height:270px}
 .la__body{position:relative;flex:1;min-height:0;display:grid;gap:16px 28px}
 .la__slot{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:10px;container-type:inline-size}
 .la__slot h2{margin:0;font-size:17px;font-weight:800;color:var(--sk-ink);outline:none}

@@ -53,6 +53,18 @@ const ganttResults = computed(() => {
   })
   return {n, rows, hold: d.hold && {left: pct(d.hold.start), width: pct(d.hold.end - d.hold.start)}}
 })
+/** 물결 이야기: 944×400 좌표. 홀수 번째 카드는 아래, 짝수 번째는 위. PPTX 짝: body4.py story_wave */
+const wave = computed(() => {
+  if (props.data.kind !== 'story-wave') return undefined
+  const it = props.data.items, n = it.length, cw = (944 - 31 * Math.floor(n / 2)) / (Math.floor(n / 2) + 1), step = (944 - cw) / Math.max(1, n - 1)
+  const nodes = it.map((t, i) => ({...t, x: cw / 2 + i * step, y: i % 2 ? 212 : 182, up: i % 2 === 1, last: i === n - 1}))
+  const p = [{x: 0, y: 197}, ...nodes, {x: 944, y: 197}]
+  const d = p.slice(0, -1).reduce((a, b, i) => {
+    const p0 = p[i - 1] ?? b, q = p[i + 1], p3 = p[i + 2] ?? q
+    return a + ` C${b.x + (q.x - p0.x) / 6},${b.y + (q.y - p0.y) / 6} ${q.x - (p3.x - b.x) / 6},${q.y - (p3.y - b.y) / 6} ${q.x},${q.y}`
+  }, 'M0,197')
+  return {nodes, d, cw}
+})
 const trend = computed(() => {
   if (props.data.kind !== 'line-trend') return undefined
   const d = props.data, all = d.series.flatMap(x => x.values).filter((v): v is number => v !== null)
@@ -321,6 +333,55 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
       </template>
     </div>
     <div v-if="data.footer" class="sk-gp__footer"><b>{{ data.footer.label }}</b><span>{{ data.footer.text }}</span></div>
+  </div>
+
+  <!-- ───── 삼각 의사결정 ───── -->
+  <div v-else-if="data.kind === 'decision-triangle'" class="sk sk-tri">
+    <svg class="sk-tri__base" viewBox="0 0 944 392" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient :id="uid + '-tri'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sk-primary) 24%,white)" /><stop offset="1" style="stop-color:color-mix(in srgb,var(--sk-primary) 6%,white)" /></linearGradient></defs>
+      <path d="M372 60 H572 L846 356 H98 Z" :fill="g('tri')" />
+    </svg>
+    <div class="card hero sk-tri__top"><span class="disc disc--m"><PartIcon :name="data.top.icon" :size="42" /></span><div><h3>{{ data.top.title }}</h3><p>{{ data.top.body }}</p></div></div>
+    <div class="sk-tri__mid">
+      <svg viewBox="0 0 40 34" aria-hidden="true"><path d="M20 1 L38 18 H28 V33 H12 V18 H2 Z" style="fill:var(--sk-accent)" /></svg>
+      <b>{{ data.message }}</b>
+      <span class="sk-tri__link"><em>{{ data.link }}</em></span>
+    </div>
+    <article v-for="(p, i) in [data.left, data.right]" :key="i" class="card sk-tri__who" :class="{r: i === 1}">
+      <header><span class="disc disc--m"><PartIcon :name="p.icon" :size="42" /></span><div><h3>{{ p.name }}</h3><span class="pill">{{ p.role }}</span></div></header>
+      <b>{{ p.duty }}</b>
+      <p v-if="p.basis">{{ p.basis }}</p>
+    </article>
+  </div>
+
+  <!-- ───── 물결 이야기 ───── -->
+  <div v-else-if="data.kind === 'story-wave' && wave" class="sk sk-wave">
+    <svg viewBox="0 0 944 400" aria-hidden="true">
+      <defs><linearGradient :id="uid + '-wv'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="944" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sk-secondary) 70%,white)" /><stop offset=".6" style="stop-color:var(--sk-primary)" /><stop offset="1" style="stop-color:var(--sk-deep)" /></linearGradient></defs>
+      <path :d="wave.d" fill="none" stroke-width="16" stroke-linecap="round" style="stroke:color-mix(in srgb,var(--sk-primary) 20%,white)" />
+      <path :d="wave.d" fill="none" stroke-width="3.5" stroke-linecap="round" :stroke="g('wv')" />
+      <path v-for="(p, i) in wave.nodes" :key="i" :d="p.up ? `M${p.x},116 V${p.y}` : `M${p.x},${p.y} V284`" fill="none" stroke-width="1.5" stroke-dasharray="4 3" style="stroke:var(--sk-secondary)" />
+    </svg>
+    <template v-for="(p, i) in wave.nodes" :key="i">
+      <span class="disc sk-wave__disc" :style="{left: p.x + 'px', top: p.y + 'px'}"><PartIcon v-if="p.icon" :name="p.icon" :size="52" /></span>
+      <article class="card" :class="{hero: p.last, up: p.up}" :style="{left: p.x - wave.cw / 2 + 'px', width: wave.cw + 'px'}"><h3>{{ p.title }}</h3><p>{{ p.body }}</p></article>
+    </template>
+  </div>
+
+  <!-- ───── 이어달리기 줄 ───── -->
+  <div v-else-if="data.kind === 'relay-rows'" class="sk sk-relay">
+    <div class="sk-relay__head"><b>{{ data.leftHead }}</b><span /><b>{{ data.rightHead }}</b></div>
+    <div v-for="(r, i) in data.rows" :key="i" class="sk-relay__row">
+      <p>{{ r.from }}</p>
+      <div class="sk-relay__who"><PartIcon :name="r.icon" :size="46" /><b>{{ r.who }}</b></div>
+      <strong>{{ r.to }}</strong>
+    </div>
+  </div>
+
+  <!-- ───── 아이콘 줄 목록 ───── -->
+  <div v-else-if="data.kind === 'icon-rows'" class="sk sk-irows">
+    <b v-if="data.head" class="sk-irows__head">{{ data.head }}</b>
+    <ul><li v-for="(r, i) in data.rows" :key="i" class="card"><span v-if="r.icon" class="disc disc--s"><PartIcon :name="r.icon" :size="32" /></span><div><b>{{ r.title }}</b><p>{{ r.body }}</p></div></li></ul>
   </div>
 
   <!-- ───── 간트 + 확인 결과 ───── -->
@@ -1424,6 +1485,56 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-gp__note{position:absolute;top:50%;transform:translateY(-50%);padding:0 10px;font-size:12.5px;color:var(--sk-muted);white-space:nowrap}
 .sk-gp__footer{display:flex;gap:16px;align-items:center;margin-top:20px;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--sk-surface) 70%,white);border:1.5px dashed var(--sk-secondary);font-size:13.5px}
 .sk-gp__footer b{flex:none;color:var(--sk-primary)}
+
+/* ───── decision-triangle ───── */
+.sk-tri{height:392px}
+.sk-tri__base{position:absolute;inset:0;width:100%;height:100%}
+.sk-tri__top{position:absolute;left:50%;top:0;width:336px;height:94px;margin-left:-168px;display:flex;align-items:center;gap:16px;padding:0 20px}
+.sk-tri__top>div{position:relative;z-index:1}
+.sk-tri__top h3{font-size:19px}
+.sk-tri__top p{margin-top:4px;font-size:14.5px;opacity:.92}
+.sk-tri__mid{position:absolute;left:334px;right:334px;top:108px;bottom:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sk-tri__mid svg{width:40px;height:34px}
+.sk-tri__mid>b{margin-top:14px;font-size:18px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--sk-deep);white-space:pre-line}
+.sk-tri__link{position:absolute;left:12px;right:12px;bottom:74px;height:30px;display:grid;place-items:center}
+.sk-tri__link::before{content:'';position:absolute;left:8px;right:8px;top:50%;height:2.5px;margin-top:-1.25px;background:var(--sk-primary)}
+.sk-tri__link::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--sk-primary),var(--sk-primary)) left/10px 100% no-repeat,linear-gradient(var(--sk-primary),var(--sk-primary)) right/10px 100% no-repeat;clip-path:polygon(0 50%,10px 28%,10px 72%,0 50%,100% 50%,calc(100% - 10px) 28%,calc(100% - 10px) 72%,100% 50%)}
+.sk-tri__link em{position:relative;z-index:1;padding:5px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--sk-primary);font-style:normal;font-size:14px;font-weight:800;color:var(--sk-primary)}
+.sk-tri__who{position:absolute;left:0;top:150px;bottom:0;width:330px;padding:22px 24px;display:flex;flex-direction:column;box-sizing:border-box}
+.sk-tri__who.r{left:auto;right:0}
+.sk-tri__who header{display:flex;align-items:center;gap:16px}
+.sk-tri__who h3{margin-bottom:7px;font-size:20px;color:var(--sk-ink)}
+.sk-tri__who>b{margin-top:16px;font-size:16px;line-height:1.45}
+.sk-tri__who>p{box-sizing:border-box;min-height:56px;margin-top:auto;padding-top:12px;border-top:1px solid var(--sk-line);font-size:14px;line-height:1.5;color:var(--sk-muted)}
+
+/* ───── story-wave ───── */
+.sk-wave{width:944px;height:400px}
+.sk-wave>svg{position:absolute;inset:0;width:944px;height:400px}
+.sk-wave__disc{position:absolute;width:80px;height:80px;margin:-40px 0 0 -40px}
+.sk-wave article{position:absolute;bottom:0;height:122px;box-sizing:border-box;padding:14px 18px 10px}
+.sk-wave article.up{bottom:auto;top:0}
+.sk-wave h3{font-size:18.5px;color:var(--sk-primary)}
+.sk-wave article p{position:relative;z-index:1;margin-top:6px;font-size:14.5px;line-height:1.48}
+
+/* ───── relay-rows ───── */
+.sk-relay{display:grid;gap:14px}
+.sk-relay__head,.sk-relay__row{display:grid;grid-template-columns:41% 22% 1fr;align-items:center}
+.sk-relay__head{height:18px;font-size:16px;font-weight:800;color:var(--sk-muted)}
+.sk-relay__head b{padding-left:22px}
+.sk-relay__head b:last-child{color:var(--sk-primary)}
+.sk-relay__row{position:relative;height:98px}
+.sk-relay__row::before{content:'';position:absolute;inset:9px 0;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-primary) 9%,white),color-mix(in srgb,var(--sk-primary) 24%,white) 41%,var(--sk-primary) 60%,var(--sk-deep));box-shadow:var(--shadow)}
+.sk-relay__row p{position:relative;padding:0 18px 0 22px;font-size:15px;line-height:1.5;white-space:pre-line}
+.sk-relay__row strong{position:relative;padding:0 18px 0 22px;font-size:16.5px;line-height:1.45;color:#fff;white-space:pre-line}
+.sk-relay__who{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:14px;background:#fff;text-align:center;font-size:15.5px;line-height:1.25;white-space:pre-line;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--sk-deep) 38%,transparent),0 1px 4px color-mix(in srgb,var(--sk-deep) 10%,transparent)}
+
+/* ───── icon-rows ───── (반쪽 칸용: 넓은 칸에서도 늘어지지 않게) */
+.sk-irows{width:100%;max-width:600px;margin-inline:auto}
+.sk-irows__head{display:block;margin-bottom:12px;font-size:16px;color:var(--sk-muted)}
+.sk-irows ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk-irows li{display:flex;align-items:center;gap:16px;height:64px;padding:0 18px 0 12px}
+.sk-irows li b{font-size:16.5px;letter-spacing:-.01em}
+.sk-irows li p{margin-top:3px;font-size:14px;color:var(--sk-muted)}
 
 /* ───── gantt-results ───── */
 .sk-gr{--l:108px;--r:186px;--g:16px;--top:40px}

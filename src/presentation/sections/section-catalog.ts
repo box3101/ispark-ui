@@ -52,6 +52,8 @@ export const themeStyle = (t: SectionTheme) => ({
 
 type Icon = IllustrationId
 type Box = {icon?: Icon; title: string; body: string}
+/** decision-triangle 의 담당자 칸: 이름 · 직함 · 맡은 일 · 근거 경력 */
+type Person = {icon: Icon; name: string; role: string; duty: string; basis?: string}
 export type SectionData =
   | {kind: 'step-flow'; steps: {icon: Icon; title: string; body: string}[]}
   | {kind: 'asis-tobe'; rows: {icon: Icon; label: string; asis: string; tobe: string}[]}
@@ -73,6 +75,10 @@ export type SectionData =
   /** start·end 는 착수부터 지난 개월 수(0 = 착수, 2.9 = 2.9개월 지점). after 칸은 months.length ~ +1. 글자의 \n 은 줄바꿈 */
   | {kind: 'gantt-results'; labelHead: string; resultHead: string; months: string[]; after?: string; hold?: {start: number; end: number; label: string}
     rows: {label: string; start: number; end: number; text: string; result: string; tone?: 'key' | 'extra'}[]}
+  | {kind: 'decision-triangle'; top: {icon: Icon; title: string; body: string}; left: Person; right: Person; message: string; link: string}
+  | {kind: 'story-wave'; items: Box[]}
+  | {kind: 'relay-rows'; leftHead: string; rightHead: string; rows: {icon: Icon; from: string; who: string; to: string}[]}
+  | {kind: 'icon-rows'; head?: string; rows: Box[]}
   | {kind: 'gantt-phases'; months: string[]; focus?: number; focusLabel?: string; rows: {label: string; start: number; end: number; bar: string; note?: string; highlight?: boolean}[]; footer?: {label: string; text: string}}
   | {kind: 'vertical-steps'; steps: Box[]}
   | {kind: 'index-cards'; cards: {code: string; tag: string; title: string; icon?: Icon}[]; current?: number}
@@ -243,6 +249,29 @@ export const sectionCatalog: SectionEntry[] = [
       {label: '4~6개월 차', start: 4, end: 6, bar: '기능 개발과 모의 이관', note: '기능별 시험 결과와 전환 소요 시간'},
       {label: '7~8개월 차', start: 7, end: 8, bar: '통합 검증·교육·개통 준비', note: '현업 검증 결과와 개통 판단 자료'}],
       footer: {label: '평가·전환 일정', text: 'JDC 평가 개시일·실적 마감일을 확인해 표시하고, 전환 일정이 겹치지 않게 조정'}}},
+  {id: 'decision-triangle', slot: 'body', fitsHalf: false, name: '삼각 의사결정', shape: '관계·구조', purpose: '두 책임자가 함께 조율해 의사결정자에게 올리는 구조', slots: '결정자 1 · 책임자 2 · 가운데 메시지 1', limits: '이름 10자 · 맡은 일 24자 · 근거 40자 · 메시지 26자', fromDraft: '36쪽 자사 강점 (로드맵 수립자 + 구축 책임자)', reference: '장표 레이아웃 36쪽', height: 392,
+    sample: {kind: 'decision-triangle', top: {icon: 'award-ribbon-soft', title: '발주처 의사결정자', body: '업무 기준과 변경 범위 승인'},
+      left: {icon: 'roadmap-route', name: '제도 컨설팅 책임자', role: 'PMO', duty: '제도 쟁점의 일정 영향 정리 · 의사결정 지원', basis: '직무중심 인사관리 추진 로드맵 수립 · 조직인력 진단 자문'},
+      right: {icon: 'user-gear-soft', name: '구축 책임자', role: 'PM', duty: '전체 일정·범위·품질 책임', basis: '공공기관 인사·성과관리시스템 구축 다수 수행'},
+      message: '제도 쟁점이 일정에 미치는\n영향을 대안과 함께 올립니다', link: '함께 조율'}},
+  {id: 'story-wave', slot: 'body', fitsHalf: false, name: '물결 이야기', shape: '흐름·단계', purpose: '하나의 값·기록이 여러 사람을 거쳐 이어지는 장면. 카드가 위아래로 엇갈리고 마지막만 강조', slots: '장면 3~5', limits: '제목 8자 · 설명 55자(3줄)', fromDraft: '10쪽 사업 완료 후 업무 장면', reference: '장표 v3 10쪽', height: 400,
+    sample: {kind: 'story-wave', items: [
+      {icon: 'user-star-soft', title: '직원', body: '희망 직무를 고르면 부족한 역량과 관련 교육이 보이고, 같은 경로에서 교육을 신청합니다.'},
+      {icon: 'doc-check-soft', title: '부서장', body: '직원이 선택한 현재 직무를 승인하고, 직무별 역량 현황을 직무부여·평가에 활용합니다.'},
+      {icon: 'analysis-search', title: '인사담당자', body: '승진·전보를 검토할 때 역량 분석과 과거 평가 결과를 포털 한 곳에서 확인합니다.'},
+      {icon: 'calendar-soft', title: '근태담당자', body: '연차촉진 대상자가 자동으로 산출되고, 통보와 회신 기한을 시스템이 관리합니다.'},
+      {icon: 'growth-chart', title: '성과담당자', body: '개인 실적이 연계된 부서지표에 반영되고, 득점과 추이를 연중 확인합니다.'}]}},
+  {id: 'relay-rows', slot: 'body', fitsHalf: false, name: '이어달리기 줄', shape: '관계·구조', purpose: '근거 경험이 사람을 거쳐 이번 역할로 이어진다 (왼쪽 옅게 → 오른쪽 진하게)', slots: '줄 2~4', limits: '경험 40자(3줄) · 이름 12자(2줄) · 역할 24자', fromDraft: '13쪽 투입 인력 근거 경험 → 역할', reference: '장표 v3 13쪽', height: 356,
+    sample: {kind: 'relay-rows', leftHead: '근거 경험', rightHead: '이번 사업 역할', rows: [
+      {icon: 'strategy-compass', from: '전년도 직무기반 인사관리\n컨설팅 수행', who: '제도 컨설턴트', to: '컨설팅 파트 리드 ·\n직무분류·역량모델 감수'},
+      {icon: 'roadmap-route', from: '직무중심 인사관리 추진 로드맵 수립 ·\n조직인력 진단 자문', who: '컨설팅 책임자', to: '컨설팅 총괄 겸 PMO'},
+      {icon: 'user-gear-soft', from: '공공기관 인사·성과관리시스템\n구축 다수 수행', who: '구축 책임자', to: 'PM(프로젝트 책임자)'}]}},
+  {id: 'icon-rows', slot: 'body', fitsHalf: true, name: '아이콘 줄 목록', shape: '카드·목록', purpose: '이름 + 한 줄 설명을 아이콘과 함께 나열. 수행 실적·기능·산출물 목록에 (반쪽 칸 권장)', slots: '줄 3~5', limits: '이름 20자 · 설명 28자', fromDraft: '24쪽 관련 수행 실적', reference: '장표 v3 24쪽 왼쪽 목록', height: 330,
+    sample: {kind: 'icon-rows', head: '관련 수행 실적', rows: [
+      {icon: 'institution-soft', title: '공항 운영 기관', body: '성과관리시스템 재구축 사업 1차·2차'},
+      {icon: 'security-shield', title: '안전 관리 기관', body: '인사·성과관리시스템 고도화 및 재구축'},
+      {icon: 'notepad-pen-soft', title: '기술 인증 기관', body: '인사성과관리시스템 재구축'},
+      {icon: 'headset-soft', title: '중앙부처 · 지자체 · 지방공기업', body: '성과관리시스템 유지관리·유지보수'}]}},
   {id: 'gantt-results', slot: 'body', fitsHalf: false, name: '간트 + 확인 결과', shape: '일정', purpose: '글이 많은 일정표: 비워 둘 기간을 먼저 표시하고, 줄마다 할 일과 확인 결과를 함께', slots: '줄 4~7 · 월 4~12 · 비워 둘 기간 0~1', limits: '시기 8자 · 할 일 22자(2줄) · 결과 16자', fromDraft: '37쪽 8개월 주요 일정', reference: '장표 v3 37쪽', height: 366,
     sample: {kind: 'gantt-results', labelHead: '시기', resultHead: '확인 결과', months: ['1개월', '2개월', '3개월', '4개월', '5개월', '6개월', '7개월', '8개월'], after: '구축 후', hold: {start: 4.12, end: 5.57, label: '평가 기간'}, rows: [
       {label: '착수', start: 0, end: .55, text: '과업수행계획서 제출 · 착수보고회', result: '일정·산출물·보고 체계 확정'},
@@ -467,10 +496,10 @@ export const partSlots: {id: PartSlot; name: string; note: string}[] = [
   {id: 'closing', name: '하단 결론 파츠', note: '③ 블록. 장표를 한 문장으로 닫는다'},
 ]
 
-export type TitleVariant = 'bar' | 'jdc' | 'eyebrow' | 'badge' | 'center' | 'side' | 'keyword' | 'tab' | 'course' | 'number' | 'chip' | 'stack'
+export type TitleVariant = 'scenery' | 'bar' | 'eyebrow' | 'badge' | 'center' | 'side' | 'keyword' | 'tab' | 'course' | 'number' | 'chip' | 'stack'
   | 'icon' | 'crumb' | 'navtabs' | 'headmsg' | 'progress' | 'ghost' | 'ribbon'
 export const titleVariants: {id: TitleVariant; name: string; note: string}[] = [
-  {id: 'jdc', name: 'JDC 완성본형', note: '심볼 + 「3코스 · 챕터」 + 그라데이션 선 + 강조 상자 제목 + 영문 줄'},
+  {id: 'scenery', name: '풍경 머리형', note: '위쪽에 넓고 밝은 풍경, 「02 장 이름 | 장표 유형」 + 제목 + (선택) 소제목. 같은 장(챕터)은 같은 풍경'},
   {id: 'eyebrow', name: '영문 머리말형', note: '자간 넓은 영문 한 줄 + 강조어 그라데이션'},
   {id: 'badge', name: '번호 배지형', note: '둥근 사각 번호 + 작은 라벨 + 제목'},
   {id: 'center', name: '가운데 정렬형', note: '알약 라벨 + 가운데 제목, 표·도식이 넓은 장에'},

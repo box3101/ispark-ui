@@ -2,14 +2,19 @@
 from .core import P, WHITE, mix
 
 
-def header(S, title, subtitle=None, kicker=None, path=None, photo=None, mark=None):
+def header(S, title, subtitle=None, kicker=None, path=None, photo=None, mark=None, photo_top=None):
     """kicker: 「ST-01 · 유형」(강조색), path: 「전략 01 · 이름」(회색), mark: 왼쪽 작은 표식 글자(예 「1단」).
-    photo: 상단 전체 폭 배경 사진 경로(jpg·png 모두 됨 — 왼쪽·아래는 흰 막으로 사라지게 처리). 장이 시작되는 첫 장에만 쓰기를 권장."""
+    photo: 상단 전체 폭 배경 사진(Vue 제목 파츠 「풍경 머리형 scenery」의 짝). 넓고 밝게 깔고 왼쪽·아래로 사라진다.
+    같은 장(챕터)은 같은 사진. 소제목이 없으면 더 일찍 사라진다. photo_top: 0~1, 사진에서 보일 높이(비우면 가운데)."""
     if photo:
         from .core import photo as _photo
         _photo(S, photo, 0, 0, 13.333, 3.0, name='배경 사진')   # 비율 유지해 자름
-        S.box(0, 0, 10.5, 3.0, ('grad', 0, [(0, WHITE, 82), (60, WHITE, 55), (100, WHITE, 0)]), r=0, name='글자 가독용 막')
-        S.box(0, 1.7, 13.333, 1.32, ('grad', 90, [(0, WHITE, 0), (100, WHITE, 100)]), r=0, name='아래로 사라지는 막')
+        if photo_top is not None:
+            pic = [s for s in S.sh if s.name == '배경 사진'][-1]; hid = pic.crop_top + pic.crop_bottom
+            pic.crop_top = hid * photo_top; pic.crop_bottom = hid * (1 - photo_top)
+        end = 2.6 if subtitle else 2.1      # 사진이 다 사라지는 높이
+        S.box(0, 0, 13.333, 3.0, ('grad', 0, [(0, WHITE, 100), (42, WHITE, 90), (74, WHITE, 48), (100, WHITE, 28)]), r=0, name='글자 가독용 막')
+        S.box(0, end - 1.5, 13.333, 4.52 - end, ('grad', 90, [(0, WHITE, 0), (round(150 / (4.52 - end)), WHITE, 100), (100, WHITE, 100)]), r=0, name='아래로 사라지는 막')
     x = 0.6
     if mark:
         S.label(x, 0.44, 0.5, 0.3, mark, fill=P.HERO, size=9.5, name='표식')

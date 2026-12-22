@@ -1,0 +1,87 @@
+"""장표 v3 에서 잘 나온 모양을 등록한 본문 파츠 (2026-12-22).
+Vue 짝: src/presentation/sections (같은 id). 데이터 형식·샘플은 catalog.json."""
+from .core import P, WHITE, mix, set_shadow
+from .registry import part
+
+
+def _ln(S, *a, **k):
+    c = S.line(*a, **k); set_shadow(c, None); return c
+
+
+@part('decision-triangle')
+def decision_triangle(S, d, x, y, w, h):
+    """삼각 의사결정: 아래 두 책임자가 함께 조율해 위 의사결정자에게 올린다. h 3.6 이상 권장."""
+    cx = x + w / 2; tw = min(4.4, w * .36); th = min(1.2, h * .24); cw = w * .35; ch = h * .62; cy = y + h - ch
+    S.path([('M', (cx - tw * .3, y + th * .6)), ('L', (cx + tw * .3, y + th * .6)), ('L', (x + w * .896, y + h * .91)), ('L', (x + w * .104, y + h * .91))], closed=True, name='의사결정 바탕',
+           fill=('grad', 90, [(0, mix(P.main, WHITE, .76)), (100, mix(P.main, WHITE, .94))]))
+    t = d['top']; q = min(.82, th - .2)
+    S.box(cx - tw / 2, y, tw, th, P.HERO, r=.16, shadow='card', name='의사결정자 칸')
+    S.icon(t['icon'], cx - tw / 2 + .25 + q / 2, y + th / 2, q)
+    S.text(cx - tw / 2 + q + .45, y, tw - q - .6, th, [[(t['title'], {'bold': True, 'size': 15.5})], t['body']], 12, WHITE, anchor='m', name='의사결정자', lsp=1.2)
+    mx = x + cw; mw = w - 2 * cw; ay = y + th + .14; aw, ah = .5, .42
+    S.path([('M', (cx, ay)), ('L', (cx + aw / 2, ay + ah * .52)), ('L', (cx + aw * .21, ay + ah * .52)), ('L', (cx + aw * .21, ay + ah)), ('L', (cx - aw * .21, ay + ah)), ('L', (cx - aw * .21, ay + ah * .52)), ('L', (cx - aw / 2, ay + ah * .52))],
+           fill=P.point, closed=True, name='올림 화살표')
+    S.text(mx + .08, ay + ah + .12, mw - .16, .72, d['message'], 14, P.deep, True, 'c', 'm', name='올리는 내용', lsp=1.2)
+    ly = y + h - ch * .39; lw_ = min(mw - .6, .42 + .19 * len(d['link']))
+    c = _ln(S, mx + .16, ly, mx + mw - .16, ly, P.main, 2, head='triangle', tail='triangle', name='함께 조율 화살표')
+    S.label(cx - lw_ / 2, ly - .19, lw_, .38, d['link'], fill=WHITE, color=P.main, size=11.5, line=P.main, name='함께 조율')
+    for i, p in enumerate((d['left'], d['right'])):
+        px = x if i == 0 else x + w - cw; nm = p['name']; q = .82; ix = px + .28
+        S.box(px, cy, cw, ch, P.CARD, line=P.line, r=.16, shadow='card', name=f'책임자 칸 · {nm}')
+        S.icon(p['icon'], ix + q / 2, cy + .24 + q / 2, q)
+        S.text(ix + q + .2, cy + .22, cw - q - .65, .42, nm, 16, P.ink, True, anchor='m', name=f'이름 · {nm}')
+        S.label(ix + q + .2, cy + .7, .36 + .105 * sum(2 if '가' <= c <= '힣' else 1 for c in p['role']), .3, p['role'], fill=P.main, size=10.5, name=f'직함 · {nm}')
+        S.text(ix, cy + 1.2, cw - .5, .56, p['duty'], 13, P.ink, True, anchor='m', name=f'맡은 일 · {nm}', lsp=1.15)
+        if p.get('basis'):
+            by = cy + 1.2 + .62; _ln(S, ix, by, px + cw - .28, by, P.line, .75, name='구분선')
+            S.text(ix, by + .04, cw - .5, cy + ch - by - .12, p['basis'], 11.5, P.muted, anchor='m', name=f'근거 · {nm}', lsp=1.15)
+
+
+@part('story-wave')
+def story_wave(S, d, x, y, w, h):
+    """물결 이야기: 한 줄로 이어진 물결 위 장면 3~5개, 카드가 아래·위로 엇갈리고 마지막만 강조. 전체 폭이면 물결이 장표 끝까지 이어진다. h 4.3 이상 권장."""
+    it = d['items']; n = len(it); cy = y + h * .49; amp = min(.2, h * .042); R = min(.98, h * .2)
+    cw = (w - .4 * (n // 2)) / (n // 2 + 1); step = (w - cw) / max(1, n - 1); ch = min(1.55, h * .315)
+    xs = [x + cw / 2 + i * step for i in range(n)]
+    x0, x1 = (0, 13.333) if w > 12 else (x, x + w)
+    pts = [(x0, cy)] + [(xx, cy + (amp if i % 2 else -amp)) for i, xx in enumerate(xs)] + [(x1, cy)]
+    S.smooth(pts, lw=15, grad_line=('grad', 0, [(0, mix(P.main, WHITE, .86)), (100, mix(P.main, WHITE, .7))]), name='물결 바탕')
+    S.smooth(pts, lw=3, grad_line=('grad', 0, [(0, mix(P.main2, WHITE, .3)), (60, P.main), (100, P.deep)]), name='하나로 이어진 값')
+    for i, (t, xx) in enumerate(zip(it, xs)):
+        yy = pts[i + 1][1]; up = i % 2; last = i == n - 1; top = y if up else y + h - ch; nm = t['title']
+        _ln(S, xx, top + ch if up else top, xx, yy, P.main2, 1.25, dash='sysDash', name='이음선')
+        S.box(xx - cw / 2, top, cw, ch, P.HERO if last else P.CARD, line=None if last else P.line, r=.16, shadow='card', name=f'장면 · {nm}')
+        S.text(xx - cw / 2 + .24, top + .12, cw - .48, .38, nm, 15.5, WHITE if last else P.main, True, anchor='m', name=f'인물 · {nm}')
+        S.text(xx - cw / 2 + .24, top + .53, cw - .42, ch - .6, t['body'], 12.5, WHITE if last else P.ink, name=f'장면 글 · {nm}', lsp=1.18)
+        S.icon(t.get('icon'), xx, yy, R)
+
+
+@part('relay-rows')
+def relay_rows(S, d, x, y, w, h):
+    """이어달리기 줄: 옅은 근거 경험 → 가운데 흰 사람 칸 → 진한 역할. 줄 2~4, 줄마다 h 1.0 이상 권장."""
+    rows = d['rows']; n = len(rows); g = .16; hd = .4; rh = (h - hd - g * (n - 1)) / n
+    a = w * .41; pw = w * .22; b = a + pw; k = min(1, w / 10)
+    S.text(x + .25, y, a - .3, hd - .06, d['leftHead'], 13.5, P.muted, True, anchor='m', name='왼쪽 머리')
+    S.text(x + b + .25, y, w - b - .3, hd - .06, d['rightHead'], 13.5, P.main, True, anchor='m', name='오른쪽 머리')
+    for i, r in enumerate(rows):
+        ry = y + hd + i * (rh + g)
+        S.box(x, ry + .1, w, rh - .2, ('grad', 0, [(0, mix(P.main, WHITE, .91)), (41, mix(P.main, WHITE, .76)), (60, P.main), (100, P.deep)]), r=.16, shadow='soft', name=f'이어지는 길 {i + 1}')
+        S.text(x + .25, ry, a - .4, rh, r['from'], 11 + 1.5 * k, P.ink, anchor='m', name=f'경험 {i + 1}', lsp=1.18)
+        S.box(x + a, ry, pw, rh, WHITE, r=.16, shadow='card', name=f'사람 {i + 1}')
+        two = 1 + r['who'].count('\n')
+        S.icon(r['icon'], x + a + pw / 2, ry + rh * (.36 if two == 1 else .32), rh * .5, ring=False, ratio=1)
+        S.text(x + a, ry + rh * .61, pw, rh * .32, r['who'], 13 if two == 1 else 11, P.ink, True, 'c', 'm', name=f'이름 {i + 1}', lsp=1.02)
+        S.text(x + b + .25, ry, w - b - .4, rh, r['to'], 12 + 1.5 * k, WHITE, True, anchor='m', name=f'역할 {i + 1}', lsp=1.18)
+
+
+@part('icon-rows')
+def icon_rows(S, d, x, y, w, h):
+    """아이콘 줄 목록: 줄마다 아이콘 원 + 이름 + 한 줄 설명. 반쪽 칸 권장, 줄 3~5."""
+    R = d['rows']; hd = .42 if d.get('head') else 0; g = .12; rh = min(.95, (h - hd - g * (len(R) - 1)) / len(R)); q = min(.62, rh - .12)
+    if hd:
+        S.text(x, y, w, .34, d['head'], 13.5, P.muted, True, anchor='m', name='목록 머리')
+    for i, r in enumerate(R):
+        ry = y + hd + i * (rh + g); tx = x + .2 + (q + .2 if r.get('icon') else 0)
+        S.box(x, ry, w, rh, P.CARD, line=P.line, r=.14, shadow='card', name=f'줄 {i + 1}')
+        S.icon(r.get('icon'), x + .16 + q / 2, ry + rh / 2, q)
+        S.text(tx, ry, x + w - tx - .12, rh, [[(r['title'], {'bold': True, 'size': 13, 'color': P.ink})], r['body']], 11, P.muted, anchor='m', name=f'줄 글 {i + 1}', lsp=1.15)

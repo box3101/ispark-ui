@@ -3,6 +3,7 @@
 import {computed} from 'vue'
 import IllustrationIcon from '../system/IllustrationIcon.vue'
 import PartIcon from './PartIcon.vue'
+import {presentationAssetUrl} from '../system/asset-url'
 import type {IllustrationId} from '../system/illustration-assets'
 import type {TitleVariant} from './section-catalog'
 const props = withDefaults(defineProps<{
@@ -12,7 +13,9 @@ const props = withDefaults(defineProps<{
   title: string
   subtitle?: string
   path?: string
-  /** stack: 오른쪽 위 보조 경로 */
+  /** scenery: 상단 배경 풍경. 같은 장(챕터)은 같은 사진 */
+  photo?: string
+  /** stack: 오른쪽 위 보조 경로 · scenery: 장 이름 옆 장표 유형 */
   meta?: string
   icon?: IllustrationId
   tagline?: string
@@ -27,7 +30,7 @@ const props = withDefaults(defineProps<{
   chapters?: string[]
   /** crumb: 경로 맨 앞 큰 부문 (예: Ⅲ. 기술 부문) */
   part?: string
-}>(), {english: 'STRATEGY & SYSTEM', variant: 'course', tagline: 'A NEW PATH FOR A BETTER TOMORROW',
+}>(), {photo: '/presentation/samples/photo-jeju-olle.webp', english: 'STRATEGY & SYSTEM', variant: 'course', tagline: 'A NEW PATH FOR A BETTER TOMORROW',
   chapters: () => ['사업 이해', '컨설팅과 제도의 반영', '시스템 구축', '데이터 이관', '수행 관리'], part: 'Ⅲ. 기술 부문'})
 const parts = computed(() => {
   const a = props.accent
@@ -44,11 +47,10 @@ const ghostWord = computed(() => props.english.split(/[\s&]+/)[0] || 'STRATEGY')
 
 <template>
   <header class="sk-title" :class="`sk-title--${variant}`">
-    <template v-if="variant === 'jdc'">
-      <p class="sk-title__jdc-label"><b>{{ chapterNumber }}코스</b><span>·</span>{{ chapterLabel }}</p>
-      <span class="sk-title__glow-line" aria-hidden="true" />
+    <template v-if="variant === 'scenery'">
+      <span class="sk-title__scene" :style="{backgroundImage: `url(${presentationAssetUrl(photo)})`}" aria-hidden="true" />
+      <p class="sk-title__scene-path"><b>{{ n2 }}</b><b>{{ chapterLabel }}</b><span v-if="meta">{{ meta }}</span></p>
       <h1 contenteditable="true">{{ title }}</h1>
-      <p class="sk-title__tagline sk-title__tagline--line">{{ tagline }}</p>
       <p v-if="subtitle" class="sk-title__sub" contenteditable="true">{{ subtitle }}</p>
     </template>
     <template v-else-if="variant === 'eyebrow'">
@@ -213,15 +215,6 @@ const ghostWord = computed(() => props.english.split(/[\s&]+/)[0] || 'STRATEGY')
 .sk-title__disc{display:grid;place-items:center;flex:none;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,color-mix(in srgb,var(--sk-surface) 70%,white) 50%,color-mix(in srgb,var(--sk-secondary) 32%,white));box-shadow:0 0 0 3px #fff,0 10px 20px -10px var(--sk-deep,var(--sk-primary))}
 .sk-title--tab h1,.sk-title--icon h1{font-size:30px}
 .sk-title--icon .sk-title__sub{margin-top:6px}
-/* jdc: 심볼 + 코스 라벨 + 그라데이션 선 + 강조 상자 제목 + 영문 줄 */
-.sk-title__jdc-label{display:flex;align-items:center;gap:8px;margin:0 0 10px 18px;font-size:19px;font-weight:800;color:var(--sk-deep,var(--sk-primary))}
-.sk-title__jdc-label b{color:var(--sk-accent)}
-.sk-title__jdc-label span{color:var(--sk-muted);font-weight:600}
-.sk-title__glow-line{display:block;width:62%;height:3px;margin-bottom:16px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--sk-primary) 14%,var(--sk-deep,var(--sk-primary)) 55%,transparent);box-shadow:0 3px 10px -2px color-mix(in srgb,var(--sk-primary) 50%,transparent)}
-.sk-title--jdc h1{margin-left:18px;font-size:34px}
-.sk-title--jdc .sk-title__sub{margin-left:18px}
-.sk-title__tagline--line{display:flex;align-items:center;gap:12px;margin-left:18px!important;margin-top:10px!important;color:var(--sk-muted)}
-.sk-title__tagline--line::after{content:'';width:64px;height:1px;background:var(--sk-secondary)}
 /* bar: 얇은 상단 띠 하나로 제목 영역을 대신한다 (회사 · 문서명 · 쪽) */
 .sk-title__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:38px;padding:0 16px;border-radius:9px;background:linear-gradient(90deg,var(--sk-deep),color-mix(in srgb,var(--sk-deep) 82%,var(--sk-primary)));color:#fff;box-shadow:0 8px 16px -12px var(--sk-deep)}
 .sk-title__brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.02em}
@@ -259,6 +252,15 @@ const ghostWord = computed(() => props.english.split(/[\s&]+/)[0] || 'STRATEGY')
 .sk-title--ghost{position:relative;padding-top:18px}
 .sk-title__ghost{position:absolute;left:-6px;top:-30px;z-index:0;font-size:96px;line-height:1;font-weight:900;letter-spacing:-.03em;color:color-mix(in srgb,var(--sk-secondary) 13%,transparent);white-space:nowrap;pointer-events:none;user-select:none}
 .sk-title--ghost > :not(.sk-title__ghost){position:relative;z-index:1}
+/* scenery: 위쪽에 넓고 밝은 풍경, 왼쪽(글자 쪽)과 아래로 사라진다. 글자는 상자 없이 */
+.sk-title--scenery{position:relative;padding:34px 46px 40px;background:#fff;overflow:hidden}
+.sk-title--scenery>:not(.sk-title__scene){position:relative}
+.sk-title__scene{position:absolute;inset:0;background-size:cover;background-position:center 38%;opacity:.62;-webkit-mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,.16) 45%,rgba(0,0,0,.8) 76%,#000),linear-gradient(180deg,#000 42%,transparent 97%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,.16) 45%,rgba(0,0,0,.8) 76%,#000),linear-gradient(180deg,#000 42%,transparent 97%);mask-composite:intersect}
+.sk-title__scene-path{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;color:var(--sk-muted)}
+.sk-title__scene-path b{font-weight:800;color:var(--sk-deep,var(--sk-ink))}
+.sk-title__scene-path span{padding-left:10px;font-weight:600;border-left:1.5px solid color-mix(in srgb,var(--sk-muted) 55%,white);line-height:1}
+.sk-title--scenery h1{font-size:33px}
+.sk-title--scenery .sk-title__sub{margin-top:12px;color:color-mix(in srgb,var(--sk-ink) 88%,white)}
 /* ribbon: 화살표 리본 라벨 + 같은 줄 제목 */
 .sk-title__rib-row{display:flex;align-items:center;gap:20px}
 .sk-title__rib{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 30px 0 16px;background:linear-gradient(135deg,var(--sk-deep,var(--sk-primary)),var(--sk-primary));color:#fff;font-size:14px;font-weight:800;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);border-radius:8px 0 0 8px}
