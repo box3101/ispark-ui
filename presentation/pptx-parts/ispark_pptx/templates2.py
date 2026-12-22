@@ -73,11 +73,8 @@ def cover_photo(S, c, photos):
     if c.get('eyebrow'):
         _pill(S, 0.83, 2.1, c['eyebrow'], size=9.5, h=0.36, shadow='orange')
     S.text(0.83, 2.75, 7, 1.6, _title_runs(c['title'], c.get('accent'), P.ink, P.main, 34), 34, P.ink, True, name='제목', lsp=1.08)
-    if c.get('english'):
-        S.line(0.83, 4.6, 1.45, 4.6, P.main, 1.25)
-        S.text(1.6, 4.47, 6, 0.26, c['english'], 9, P.muted, True, anchor='m', name='영문 줄', spc=2.5)
     if c.get('subtitle'):
-        S.text(0.83, 4.95, 7, 0.4, c['subtitle'], 12, P.muted, name='소제목')
+        S.text(0.83, 4.47, 7, 0.4, c['subtitle'], 12, P.muted, name='소제목')
     if _info(c):
         S.text(0.83, 6.6, 6, 0.3, _info(c), 9.5, P.muted, name='발표 정보')
 
@@ -93,11 +90,8 @@ def cover_photo_dark(S, c, photos):
     if c.get('eyebrow'):
         _pill(S, 0.83, 2.1, c['eyebrow'], fill=(WHITE, 14), color=WHITE, size=10, h=0.38, line=mix(pd, WHITE, 0.45), shadow=None)
     S.text(0.83, 2.75, 7.2, 1.6, _title_runs(c['title'], c.get('accent'), WHITE, P.main2, 34), 34, WHITE, True, name='제목', lsp=1.08)
-    if c.get('english'):
-        S.line(0.83, 4.6, 1.45, 4.6, WHITE, 1.0)
-        S.text(1.6, 4.47, 6, 0.26, c['english'], 9, mix(WHITE, pd, 0.2), True, anchor='m', name='영문 줄', spc=2.5)
     if c.get('subtitle'):
-        S.text(0.83, 4.95, 7, 0.4, c['subtitle'], 12.5, mix(WHITE, pd, 0.22), name='소제목')
+        S.text(0.83, 4.47, 7, 0.4, c['subtitle'], 12.5, mix(WHITE, pd, 0.22), name='소제목')
     if _info(c):
         S.text(0.83, 6.6, 6, 0.3, _info(c), 10, mix(WHITE, pd, 0.22), name='발표 정보')
 

@@ -319,7 +319,6 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         <div class="st__main st__main--left st__main--wide">
           <p class="st__eyebrow st__eyebrow--chip" contenteditable="true">{{ cover.eyebrow }}</p>
           <h1 contenteditable="true" class="st__h-lg"><span v-for="(l, i) in cover.title" :key="i" class="st__line"><template v-for="(p, j) in split(l)" :key="j"><em v-if="p.h">{{ p.t }}</em><template v-else>{{ p.t }}</template></template></span></h1>
-          <p class="st__rule" contenteditable="true"><span />{{ cover.english }}</p>
           <p v-if="cover.subtitle" class="st__sub" contenteditable="true">{{ cover.subtitle }}</p>
         </div>
         <p class="st__foot" contenteditable="true">{{ cover.presenter }} · {{ cover.date }}</p>
@@ -524,6 +523,8 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bg--photo .st__bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 30%,rgba(255,255,255,.72) 46%,rgba(255,255,255,.32) 60%,rgba(255,255,255,0) 74%),radial-gradient(70% 90% at 0% 50%,color-mix(in srgb,var(--sk-surface) 70%,transparent),transparent 70%)}
 .st--cover-photo .st__sub{max-width:520px}
+/* 영문 줄을 뺀 만큼(45px) 아래를 비워 제목 자리는 그대로 두고 소제목만 올린다 */
+.st--cover-photo .st__main,.st--cover-photo-dark .st__main{padding-bottom:45px}
 /* 어두운 사진 배경형: 사진 배경형과 같은 배치, 왼쪽을 흰색 대신 어둡게 흐린다 */
 .st--cover-photo-dark{--pd:color-mix(in srgb,var(--sk-deep) 35%,#0b0f17);color:#fff}
 .st--cover-photo-dark .st__bg{background:var(--pd)}
@@ -533,8 +534,7 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st--cover-photo-dark .st__logo i{background:#fff}.st--cover-photo-dark .st__logo i + i{background:var(--sk-secondary)}
 .st--cover-photo-dark em{color:color-mix(in srgb,var(--sk-secondary) 55%,#fff)}
 .st--cover-photo-dark .st__eyebrow--chip{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-.st--cover-photo-dark .st__rule,.st--cover-photo-dark .st__foot{color:rgba(255,255,255,.7)}
-.st--cover-photo-dark .st__rule span{background:color-mix(in srgb,var(--sk-secondary) 60%,#fff)}
+.st--cover-photo-dark .st__foot{color:rgba(255,255,255,.7)}
 .st__wave,.st__geo{position:absolute;inset:0;width:100%;height:100%}
 .st > *:not(.st__bg){position:absolute;z-index:1}
 .dark{color:#fff}
