@@ -674,7 +674,7 @@
    "slots": "결정자 1 · 책임자 2 · 가운데 메시지 1",
    "limits": "이름 10자 · 맡은 일 24자 · 근거 40자 · 메시지 26자",
    "fromDraft": "36쪽 자사 강점 (로드맵 수립자 + 구축 책임자)",
-   "height": 392,
+   "height": 368,
    "sample": {
     "kind": "decision-triangle",
     "top": {

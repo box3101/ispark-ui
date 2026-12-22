@@ -249,7 +249,7 @@ export const sectionCatalog: SectionEntry[] = [
       {label: '4~6개월 차', start: 4, end: 6, bar: '기능 개발과 모의 이관', note: '기능별 시험 결과와 전환 소요 시간'},
       {label: '7~8개월 차', start: 7, end: 8, bar: '통합 검증·교육·개통 준비', note: '현업 검증 결과와 개통 판단 자료'}],
       footer: {label: '평가·전환 일정', text: 'JDC 평가 개시일·실적 마감일을 확인해 표시하고, 전환 일정이 겹치지 않게 조정'}}},
-  {id: 'decision-triangle', slot: 'body', fitsHalf: false, name: '삼각 의사결정', shape: '관계·구조', purpose: '두 책임자가 함께 조율해 의사결정자에게 올리는 구조', slots: '결정자 1 · 책임자 2 · 가운데 메시지 1', limits: '이름 10자 · 맡은 일 24자 · 근거 40자 · 메시지 26자', fromDraft: '36쪽 자사 강점 (로드맵 수립자 + 구축 책임자)', reference: '장표 레이아웃 36쪽', height: 392,
+  {id: 'decision-triangle', slot: 'body', fitsHalf: false, name: '삼각 의사결정', shape: '관계·구조', purpose: '두 책임자가 함께 조율해 의사결정자에게 올리는 구조', slots: '결정자 1 · 책임자 2 · 가운데 메시지 1', limits: '이름 10자 · 맡은 일 24자 · 근거 40자 · 메시지 26자', fromDraft: '36쪽 자사 강점 (로드맵 수립자 + 구축 책임자)', reference: '장표 레이아웃 36쪽', height: 368,
     sample: {kind: 'decision-triangle', top: {icon: 'award-ribbon-soft', title: '발주처 의사결정자', body: '업무 기준과 변경 범위 승인'},
       left: {icon: 'roadmap-route', name: '제도 컨설팅 책임자', role: 'PMO', duty: '제도 쟁점의 일정 영향 정리 · 의사결정 지원', basis: '직무중심 인사관리 추진 로드맵 수립 · 조직인력 진단 자문'},
       right: {icon: 'user-gear-soft', name: '구축 책임자', role: 'PM', duty: '전체 일정·범위·품질 책임', basis: '공공기관 인사·성과관리시스템 구축 다수 수행'},

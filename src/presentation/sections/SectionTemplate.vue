@@ -336,14 +336,17 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
   </div>
 
   <!-- ───── 삼각 의사결정 ───── -->
-  <div v-else-if="data.kind === 'decision-triangle'" class="sk sk-tri">
+  <div v-else-if="data.kind === 'decision-triangle'" class="sk sk-tri" :class="{'sk-tri--two': [data.left, data.right].some(p => emWidth(p.duty) * 16 > 280)}">
     <svg class="sk-tri__base" viewBox="0 0 944 392" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient :id="uid + '-tri'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sk-primary) 24%,white)" /><stop offset="1" style="stop-color:color-mix(in srgb,var(--sk-primary) 6%,white)" /></linearGradient></defs>
       <path d="M372 60 H572 L846 356 H98 Z" :fill="g('tri')" />
     </svg>
     <div class="card hero sk-tri__top"><span class="disc disc--m"><PartIcon :name="data.top.icon" :size="42" /></span><div><h3>{{ data.top.title }}</h3><p>{{ data.top.body }}</p></div></div>
     <div class="sk-tri__mid">
-      <svg viewBox="0 0 40 34" aria-hidden="true"><path d="M20 1 L38 18 H28 V33 H12 V18 H2 Z" style="fill:var(--sk-accent)" /></svg>
+      <svg viewBox="0 0 76 70" aria-hidden="true">
+        <defs><linearGradient :id="uid + '-up'" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" style="stop-color:var(--sk-accent)" /><stop offset="1" style="stop-color:var(--sk-accent);stop-opacity:.35" /></linearGradient></defs>
+        <path d="M38 2 L74 40 H55 V69 H21 V40 H2 Z" :fill="g('up')" stroke-linejoin="round" />
+      </svg>
       <b>{{ data.message }}</b>
       <span class="sk-tri__link"><em>{{ data.link }}</em></span>
     </div>
@@ -1487,16 +1490,17 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-gp__footer b{flex:none;color:var(--sk-primary)}
 
 /* ───── decision-triangle ───── */
-.sk-tri{height:392px}
+.sk-tri{height:368px}
+.sk-tri--two{height:391px}
 .sk-tri__base{position:absolute;inset:0;width:100%;height:100%}
 .sk-tri__top{position:absolute;left:50%;top:0;width:336px;height:94px;margin-left:-168px;display:flex;align-items:center;gap:16px;padding:0 20px}
 .sk-tri__top>div{position:relative;z-index:1}
 .sk-tri__top h3{font-size:19px}
 .sk-tri__top p{margin-top:4px;font-size:14.5px;opacity:.92}
-.sk-tri__mid{position:absolute;left:334px;right:334px;top:108px;bottom:0;display:flex;flex-direction:column;align-items:center;text-align:center}
-.sk-tri__mid svg{width:40px;height:34px}
-.sk-tri__mid>b{margin-top:14px;font-size:18px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--sk-deep);white-space:pre-line}
-.sk-tri__link{position:absolute;left:12px;right:12px;bottom:74px;height:30px;display:grid;place-items:center}
+.sk-tri__mid{position:absolute;left:334px;right:334px;top:104px;bottom:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sk-tri__mid svg{width:76px;height:70px}
+.sk-tri__mid>b{position:absolute;left:0;right:0;bottom:118px;font-size:18px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--sk-deep);white-space:pre-line}
+.sk-tri__link{position:absolute;left:12px;right:12px;bottom:52px;height:30px;display:grid;place-items:center}
 .sk-tri__link::before{content:'';position:absolute;left:8px;right:8px;top:50%;height:2.5px;margin-top:-1.25px;background:var(--sk-primary)}
 .sk-tri__link::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--sk-primary),var(--sk-primary)) left/10px 100% no-repeat,linear-gradient(var(--sk-primary),var(--sk-primary)) right/10px 100% no-repeat;clip-path:polygon(0 50%,10px 28%,10px 72%,0 50%,100% 50%,calc(100% - 10px) 28%,calc(100% - 10px) 72%,100% 50%)}
 .sk-tri__link em{position:relative;z-index:1;padding:5px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--sk-primary);font-style:normal;font-size:14px;font-weight:800;color:var(--sk-primary)}
@@ -1505,7 +1509,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-tri__who header{display:flex;align-items:center;gap:16px}
 .sk-tri__who h3{margin-bottom:7px;font-size:20px;color:var(--sk-ink)}
 .sk-tri__who>b{margin-top:16px;font-size:16px;line-height:1.45}
-.sk-tri__who>p{box-sizing:border-box;min-height:56px;margin-top:auto;padding-top:12px;border-top:1px solid var(--sk-line);font-size:14px;line-height:1.5;color:var(--sk-muted)}
+.sk-tri__who>p{box-sizing:border-box;min-height:56px;margin-top:14px;padding-top:12px;border-top:1px solid var(--sk-line);font-size:14px;line-height:1.5;color:var(--sk-muted)}
 
 /* ───── story-wave ───── */
 .sk-wave{width:944px;height:400px}

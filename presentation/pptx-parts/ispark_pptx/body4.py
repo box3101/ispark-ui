@@ -2,6 +2,7 @@
 Vue 짝: src/presentation/sections (같은 id). 데이터 형식·샘플은 catalog.json."""
 from .core import P, WHITE, mix, set_shadow
 from .registry import part
+from .body2 import _em
 
 
 def _ln(S, *a, **k):
@@ -11,18 +12,20 @@ def _ln(S, *a, **k):
 @part('decision-triangle')
 def decision_triangle(S, d, x, y, w, h):
     """삼각 의사결정: 아래 두 책임자가 함께 조율해 위 의사결정자에게 올린다. h 3.6 이상 권장."""
-    cx = x + w / 2; tw = min(4.4, w * .36); th = min(1.2, h * .24); cw = w * .35; ch = h * .62; cy = y + h - ch
+    cx = x + w / 2; tw = min(4.4, w * .36); th = min(1.1, h * .24); cw = w * .35
+    dh = .52 if max(_em(p['duty']) for p in (d['left'], d['right'])) * 13 / 72 > cw - .55 else .28   # 맡은 일이 두 줄이면 칸을 늘린다
+    ch = min(1.2 + dh + .84, h * .66); h = min(h, th + .85 + ch); cy = y + h - ch
     S.path([('M', (cx - tw * .3, y + th * .6)), ('L', (cx + tw * .3, y + th * .6)), ('L', (x + w * .896, y + h * .91)), ('L', (x + w * .104, y + h * .91))], closed=True, name='의사결정 바탕',
            fill=('grad', 90, [(0, mix(P.main, WHITE, .76)), (100, mix(P.main, WHITE, .94))]))
     t = d['top']; q = min(.82, th - .2)
     S.box(cx - tw / 2, y, tw, th, P.HERO, r=.16, shadow='card', name='의사결정자 칸')
     S.icon(t['icon'], cx - tw / 2 + .25 + q / 2, y + th / 2, q)
     S.text(cx - tw / 2 + q + .45, y, tw - q - .6, th, [[(t['title'], {'bold': True, 'size': 15.5})], t['body']], 12, WHITE, anchor='m', name='의사결정자', lsp=1.2)
-    mx = x + cw; mw = w - 2 * cw; ay = y + th + .14; aw, ah = .5, .42
-    S.path([('M', (cx, ay)), ('L', (cx + aw / 2, ay + ah * .52)), ('L', (cx + aw * .21, ay + ah * .52)), ('L', (cx + aw * .21, ay + ah)), ('L', (cx - aw * .21, ay + ah)), ('L', (cx - aw * .21, ay + ah * .52)), ('L', (cx - aw / 2, ay + ah * .52))],
-           fill=P.point, closed=True, name='올림 화살표')
-    S.text(mx + .08, ay + ah + .12, mw - .16, .72, d['message'], 14, P.deep, True, 'c', 'm', name='올리는 내용', lsp=1.2)
-    ly = y + h - ch * .39; lw_ = min(mw - .6, .42 + .19 * len(d['link']))
+    mx = x + cw; mw = w - 2 * cw; ly = y + h - .82; my = ly - .33 - .56 - min(.24, h * .055); ay = y + th + .1; ah = min(.9, my - ay - .12); aw = ah * 1.08
+    S.path([('M', (cx, ay)), ('L', (cx + aw / 2, ay + ah * .56)), ('L', (cx + aw * .22, ay + ah * .56)), ('L', (cx + aw * .22, ay + ah)), ('L', (cx - aw * .22, ay + ah)), ('L', (cx - aw * .22, ay + ah * .56)), ('L', (cx - aw / 2, ay + ah * .56))],
+           fill=('grad', 90, [(0, P.point), (50, P.point), (100, P.point, 35)]), closed=True, name='올림 화살표')
+    S.text(mx + .08, my, mw - .16, .56, d['message'], 14, P.deep, True, 'c', 'm', name='올리는 내용', lsp=1.2)
+    lw_ = min(mw - .6, .42 + .19 * len(d['link']))
     c = _ln(S, mx + .16, ly, mx + mw - .16, ly, P.main, 2, head='triangle', tail='triangle', name='함께 조율 화살표')
     S.label(cx - lw_ / 2, ly - .19, lw_, .38, d['link'], fill=WHITE, color=P.main, size=11.5, line=P.main, name='함께 조율')
     for i, p in enumerate((d['left'], d['right'])):
@@ -31,9 +34,9 @@ def decision_triangle(S, d, x, y, w, h):
         S.icon(p['icon'], ix + q / 2, cy + .24 + q / 2, q)
         S.text(ix + q + .2, cy + .22, cw - q - .65, .42, nm, 16, P.ink, True, anchor='m', name=f'이름 · {nm}')
         S.label(ix + q + .2, cy + .7, .36 + .105 * sum(2 if '가' <= c <= '힣' else 1 for c in p['role']), .3, p['role'], fill=P.main, size=10.5, name=f'직함 · {nm}')
-        S.text(ix, cy + 1.2, cw - .5, .56, p['duty'], 13, P.ink, True, anchor='m', name=f'맡은 일 · {nm}', lsp=1.15)
+        S.text(ix, cy + 1.2, cw - .5, dh, p['duty'], 13, P.ink, True, anchor='m', name=f'맡은 일 · {nm}', lsp=1.15)
         if p.get('basis'):
-            by = cy + 1.2 + .62; _ln(S, ix, by, px + cw - .28, by, P.line, .75, name='구분선')
+            by = cy + 1.2 + dh + .1; _ln(S, ix, by, px + cw - .28, by, P.line, .75, name='구분선')
             S.text(ix, by + .04, cw - .5, cy + ch - by - .12, p['basis'], 11.5, P.muted, anchor='m', name=f'근거 · {nm}', lsp=1.15)
 
 
