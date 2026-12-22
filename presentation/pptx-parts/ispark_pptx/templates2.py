@@ -68,7 +68,7 @@ def cover_tiles(S, c, photos):
 @template('cover-photo', 'cover', 'photo')
 def cover_photo(S, c, photos):
     photo(S, _ph(photos, 0, '/presentation/samples/jeju-sunset.webp'), 3.5, 0, W - 3.5, H, name='배경 사진')
-    S.box(0, 0, 10.0, H, ('grad', 0, [(0, WHITE, 100), (52, WHITE, 96), (100, WHITE, 0)]), r=0, name='글자 가독용 막')
+    S.box(0, 0, 10.0, H, ('grad', 0, [(0, WHITE, 100), (37, WHITE, 100), (54, WHITE, 90), (78, WHITE, 42), (100, WHITE, 0)]), r=0, name='글자 가독용 막')   # 사진이 시작되는 3.5in 까지는 완전히 덮어 경계선이 안 보이게
     logo(S, 0.83, 0.62, c.get('org', ''))
     if c.get('eyebrow'):
         _pill(S, 0.83, 2.1, c['eyebrow'], size=9.5, h=0.36, shadow='orange')
