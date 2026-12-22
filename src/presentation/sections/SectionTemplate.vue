@@ -38,6 +38,21 @@ const split = (text: string, highlight?: string) => {
 const stSplit = (t: string) => { const m = t.match(/^([A-Za-z]+-\d+)\s+(.*)$/); return m ? {code: m[1], name: m[2]} : {code: '', name: t} }
 /** 시간축 줄: 눈금 칸 수 */
 const tlCols = (d: {scale?: string[]; cols?: number}) => d.scale?.length ?? d.cols ?? 6
+/** 간트 + 확인 결과: 글자 길이를 재서 막대 안 → 오른쪽 → 왼쪽 순으로 자리를 고른다 (비워 둔 기간과 겹치지 않는 쪽 우선). PPTX 짝: body2.py gantt_results */
+const emWidth = (s: string) => Math.max(...s.split('\n').map(l => [...l].reduce((a, c) => a + (/[가-힣]/.test(c) ? .87 : c === ' ' ? .25 : c === '·' ? .3 : .6), 0)))
+const ganttResults = computed(() => {
+  if (props.data.kind !== 'gantt-results') return undefined
+  const d = props.data, n = d.months.length + (d.after ? 1 : 0), unit = 634 / n, pct = (v: number) => v / n * 100 + '%'
+  const rows = d.rows.map(r => {
+    const need = emWidth(r.text), out = (need * 13 + 14) / unit
+    const clear = (a: number, b: number) => !d.hold || b <= d.hold.start || a >= d.hold.end
+    const right = r.end + out <= n, left = r.start - out >= 0
+    const side = need * 12.5 + 12 <= (r.end - r.start) * unit ? 'in'
+      : right && clear(r.end, r.end + out) ? 'right' : left && clear(r.start - out, r.start) ? 'left' : right || !left ? 'right' : 'left'
+    return {...r, side, bar: {left: pct(r.start), width: pct(r.end - r.start)}, at: side === 'right' ? {left: pct(r.end)} : {right: pct(n - r.start)}}
+  })
+  return {n, rows, hold: d.hold && {left: pct(d.hold.start), width: pct(d.hold.end - d.hold.start)}}
+})
 const trend = computed(() => {
   if (props.data.kind !== 'line-trend') return undefined
   const d = props.data, all = d.series.flatMap(x => x.values).filter((v): v is number => v !== null)
@@ -306,6 +321,26 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
       </template>
     </div>
     <div v-if="data.footer" class="sk-gp__footer"><b>{{ data.footer.label }}</b><span>{{ data.footer.text }}</span></div>
+  </div>
+
+  <!-- ───── 간트 + 확인 결과 ───── -->
+  <div v-else-if="data.kind === 'gantt-results' && ganttResults" class="sk sk-gr" :class="{'sk-gr--hold': data.hold}" :style="{'--m': ganttResults.n, '--k': data.months.length}">
+    <span class="sk-gr__panel" aria-hidden="true" />
+    <div class="sk-gr__plot" aria-hidden="true"><i v-for="k in ganttResults.n - 1" :key="k" :style="{left: k / ganttResults.n * 100 + '%'}" /></div>
+    <div v-if="data.hold" class="sk-gr__plot"><span class="sk-gr__hold" :style="ganttResults.hold"><em>{{ data.hold.label }}</em></span></div>
+    <div class="sk-gr__head">
+      <b>{{ data.labelHead }}</b>
+      <div class="sk-gr__months"><span class="sk-gr__strip"><span v-for="m in data.months" :key="m">{{ m }}</span></span><span v-if="data.after" class="sk-gr__after">{{ data.after }}</span></div>
+      <b class="sk-gr__rhead">{{ data.resultHead }}</b>
+    </div>
+    <div v-for="(r, i) in ganttResults.rows" :key="i" class="sk-gr__row">
+      <b>{{ r.label }}</b>
+      <div class="sk-gr__lane">
+        <span class="sk-gr__bar" :class="r.tone" :style="r.bar"><template v-if="r.side === 'in'">{{ r.text }}</template></span>
+        <span v-if="r.side !== 'in'" class="sk-gr__text" :class="r.side" :style="r.at">{{ r.text }}</span>
+      </div>
+      <span class="sk-gr__result" :class="r.tone">{{ r.result }}</span>
+    </div>
   </div>
 
   <!-- ───── 세로 단계 (아이콘 타임라인) ───── -->
@@ -1389,6 +1424,34 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-gp__note{position:absolute;top:50%;transform:translateY(-50%);padding:0 10px;font-size:12.5px;color:var(--sk-muted);white-space:nowrap}
 .sk-gp__footer{display:flex;gap:16px;align-items:center;margin-top:20px;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--sk-surface) 70%,white);border:1.5px dashed var(--sk-secondary);font-size:13.5px}
 .sk-gp__footer b{flex:none;color:var(--sk-primary)}
+
+/* ───── gantt-results ───── */
+.sk-gr{--l:108px;--r:186px;--g:16px;--top:40px}
+.sk-gr--hold{--top:74px}
+.sk-gr__head,.sk-gr__row{position:relative;display:grid;grid-template-columns:var(--l) 1fr var(--r);column-gap:0;align-items:center}
+.sk-gr__head{height:40px;margin-bottom:calc(var(--top) - 40px);font-size:14px;color:var(--sk-muted)}
+.sk-gr__months,.sk-gr__lane{margin-right:var(--g)}
+.sk-gr__months{display:grid;grid-template-columns:repeat(var(--m),1fr);height:40px;font-size:13.5px;font-weight:800}
+.sk-gr__strip{grid-column:1 / span var(--k);display:grid;grid-template-columns:repeat(var(--k),1fr);align-items:center;justify-items:center;border-radius:999px;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-primary) 72%,var(--sk-secondary)),var(--sk-primary) 55%,color-mix(in srgb,var(--sk-primary) 62%,var(--sk-deep)))}
+.sk-gr__after{display:grid;place-items:center;margin-left:6px;border-radius:999px;background:color-mix(in srgb,var(--sk-primary) 14%,white);color:var(--sk-deep)}
+.sk-gr__rhead{padding-left:20px;font-size:15px;color:var(--sk-primary)}
+.sk-gr__panel{position:absolute;right:0;top:0;bottom:0;width:var(--r);border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--sk-primary) 13%,white),color-mix(in srgb,var(--sk-primary) 6%,white))}
+.sk-gr__plot{position:absolute;left:var(--l);right:calc(var(--r) + var(--g));top:46px;bottom:0}
+.sk-gr__plot i{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--sk-muted) 14%,white)}
+.sk-gr__hold{position:absolute;top:0;bottom:0;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--sk-accent) 62%,white);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sk-accent) 20%,white) 0 1.5px,color-mix(in srgb,var(--sk-accent) 6%,white) 1.5px 7px)}
+.sk-gr__hold em{position:absolute;left:-1.5px;right:-1.5px;top:-1.5px;height:26px;display:grid;place-items:center;border-radius:10px 10px 0 0;background:var(--sk-accent);color:#fff;font-style:normal;font-size:13.5px;font-weight:800;white-space:nowrap}
+.sk-gr__row{height:48px;border-top:1px solid var(--sk-line)}
+.sk-gr__row>b{font-size:14.5px;white-space:nowrap}
+.sk-gr__lane{position:relative;height:100%}
+.sk-gr__bar{position:absolute;top:5px;bottom:5px;display:grid;place-items:center;text-align:center;border-radius:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-primary) 74%,var(--sk-secondary)),var(--sk-primary));color:#fff;font-size:12.5px;line-height:1.25;font-weight:700;white-space:pre;box-shadow:var(--shadow)}
+.sk-gr__bar.key{background:linear-gradient(135deg,var(--sk-primary),var(--sk-deep))}
+.sk-gr__bar.extra{background:color-mix(in srgb,var(--sk-primary) 12%,white);border:1.5px dashed color-mix(in srgb,var(--sk-primary) 65%,white);color:var(--sk-deep);box-shadow:none}
+.sk-gr__text{position:absolute;top:50%;transform:translateY(-50%);padding:0 10px;font-size:13px;line-height:1.3;font-weight:700;white-space:pre}
+.sk-gr__text.left{text-align:right}
+.sk-gr__result{position:relative;display:block;padding:0 12px 0 32px;font-size:13px;line-height:1.35;color:var(--sk-ink)}
+.sk-gr__result::before{content:'';position:absolute;left:20px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:color-mix(in srgb,var(--sk-primary) 60%,white)}
+.sk-gr__result.key{font-weight:800}
+.sk-gr__result.key::before{background:var(--sk-primary)}
 
 /* ───── vertical-steps ───── */
 .sk-index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}

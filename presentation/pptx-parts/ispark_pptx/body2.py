@@ -1,7 +1,10 @@
 """PPTX 전용 파츠 (ispark Storybook 에 아직 없음). 장표 AI 테스트에서 손으로 그려진 반복 패턴을 등록한 것.
 데이터 형식·샘플은 parts-extra.json."""
 import math
-from .core import P, WHITE, mix
+from lxml import etree
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.oxml.ns import qn
+from .core import P, WHITE, mix, set_fill, set_shadow
 from .registry import part, runs
 
 
@@ -160,3 +163,69 @@ def dual_track(S, d, x, y, w, h):
     ms = d.get('milestones') or []
     timeline_rows(S, {'scale': d['months'], 'rows': rows, 'marker': ({'at': ms[0]['at'], 'text': ms[0]['label']} if ms else None),
                       'note': ' · '.join(f"◆ {m['label']}" for m in ms[1:]) or None}, x, y, w, h)
+
+
+# ───────────── 간트 + 확인 결과 (글이 많은 일정표) ─────────────
+def _em(s):
+    """가장 긴 줄의 글자 폭(em). Vue 짝(SectionTemplate.vue emWidth)과 같은 어림값."""
+    return max(sum(.87 if '가' <= c <= '힣' else .25 if c == ' ' else .3 if c == '·' else .6 for c in ln) for ln in s.split('\n'))
+
+
+def _hatch(sp, fg, bg):
+    """편집 가능한 빗금 무늬 채우기"""
+    set_fill(sp, bg)
+    old = sp._element.spPr.find(qn('a:solidFill')); p = etree.Element(qn('a:pattFill'), prst='wdUpDiag')
+    for t, c in (('a:fgClr', fg), ('a:bgClr', bg)):
+        etree.SubElement(etree.SubElement(p, qn(t)), qn('a:srgbClr')).set('val', c)
+    old.addprevious(p); old.getparent().remove(old)
+
+
+@part('gantt-results')
+def gantt_results(S, d, x, y, w, h):
+    """간트 + 확인 결과: 비워 둘 기간(빗금)을 먼저 표시하고, 줄마다 막대·할 일·확인 결과.
+    start·end 는 착수부터 지난 개월 수. 글자는 막대 안 → 오른쪽 → 왼쪽 순으로 자리를 고른다. 줄 6개면 h 3.3 이상."""
+    M, R, hold = d['months'], d['rows'], d.get('hold')
+    k = len(M); n = k + (1 if d.get('after') else 0)
+    lw, rw, g = w * .1145, w * .197, w * .017
+    gx = x + lw; gw = w - lw - rw - g; u = gw / n; rx = x + w - rw
+    hd = min(.42, h * .12); y0 = y + hd + (min(.36, h * .097) if hold else .08); rh = (y + h - y0) / len(R)
+
+    def line(x1, y1, x2, y2, c, name, dash=None):
+        set_shadow(S.line(x1, y1, x2, y2, c, .75, name=name, **({'dash': dash} if dash else {})), None)
+
+    S.box(rx, y, rw, h, ('grad', 90, [(0, mix(P.main, WHITE, .87)), (100, mix(P.main, WHITE, .94))]), r=.14, name='확인 결과 바탕')
+    for i in range(1, n):
+        line(gx + i * u, y + hd + .06, gx + i * u, y + h, mix(P.muted, WHITE, .62), '월 눈금선', 'sysDot')
+    for i in range(len(R)):
+        line(x, y0 + i * rh, x + w, y0 + i * rh, P.line, '줄 구분선')
+    if hold:
+        hx, hw = gx + hold['start'] * u, (hold['end'] - hold['start']) * u
+        sp = S.box(hx, y + hd + .06, hw, h - hd - .06, WHITE, line=mix(P.point, WHITE, .38), lw=1.25, dash='dash', r=.08, name='비워 둔 기간')
+        _hatch(sp, mix(P.point, WHITE, .72), mix(P.point, WHITE, .94))
+        tb = S.box(hx, y + hd + .06, hw, y0 - y - hd - .1, P.point, r=.08, shape=MSO_SHAPE.ROUND_2_SAME_RECTANGLE, name='비워 둔 기간 이름표')
+        S.put(tb, hold['label'], 12, WHITE, True, 'c', inset=(0, 0, 0, 0), lsp=1.0)
+    S.text(x, y, lw, hd, d['labelHead'], 12.5, P.muted, True, anchor='m', name='시기 머리')
+    S.box(gx, y, u * k, hd, ('grad', 0, [(0, mix(P.main, P.main2, .28)), (55, P.main), (100, mix(P.main, P.deep, .38))]), r=hd / 2, name='개월 띠')
+    for i, m in enumerate(M):
+        S.text(gx + i * u, y, u, hd, m, 12, WHITE, True, 'c', 'm', name=f'시기 · {m}')
+    if d.get('after'):
+        S.box(gx + k * u + .07, y, u - .07, hd, mix(P.main, WHITE, .86), r=hd / 2, name='개월 뒤 칸'); S.text(gx + k * u + .07, y, u - .07, hd, d['after'], 12 if u > .8 else 11, P.deep, True, 'c', 'm', name='시기 · ' + d['after'], wrap=False)
+    S.text(rx + .25, y, rw - .35, hd, d['resultHead'], 13.5, P.main, True, anchor='m', name='확인 결과 머리')
+    clear = lambda a, b: not hold or b <= hold['start'] or a >= hold['end']
+    for i, r in enumerate(R):
+        ry = y0 + i * rh; a, b, tone, nm = r['start'], r['end'], r.get('tone'), r['label']
+        S.text(x, ry, lw, rh, nm, 12.5, P.ink, True, anchor='m', name=f'시기 이름 · {nm}')
+        bx, bw, m_ = gx + a * u, (b - a) * u, min(.05, max(.02, (rh - .38) / 2))
+        fill = P.HERO if tone == 'key' else mix(P.main, WHITE, .88) if tone == 'extra' else ('grad', 0, [(0, mix(P.main, P.main2, .26)), (100, P.main)])
+        ex = dict(line=mix(P.main, WHITE, .35), lw=1.25, dash='dash') if tone == 'extra' else dict(shadow='soft')
+        sp = S.box(bx, ry + m_, bw, rh - 2 * m_, fill, r=.1, name=f'일정 막대 · {nm}', **ex)
+        em = _em(r['text']); tw = em * 11.5 / 72 + .2; out = tw / u
+        if em * 11 / 72 + .15 <= bw:
+            S.put(sp, r['text'], 11, P.deep if tone == 'extra' else WHITE, True, 'c', inset=(0, 0, 0, 0), lsp=.95)
+        else:
+            right, left = b + out <= n, a - out >= 0
+            side = ('r' if right and clear(b, b + out) else 'l' if left and clear(a - out, a) else 'r' if right or not left else 'l')
+            tw += .15   # 글꼴 차이 여유
+            S.text(bx + bw + .12 if side == 'r' else bx - .12 - tw, ry, tw, rh, r['text'], 11.5, P.ink, True, 'l' if side == 'r' else 'r', 'm', name=f'할 일 · {nm}', lsp=1.05)
+        S.oval(rx + .25, ry + rh / 2 - .035, .07, .07, P.main if tone == 'key' else mix(P.main, WHITE, .4), name='결과 점')
+        S.text(rx + .4, ry, rw - .5, rh, r['result'], 11.5, P.ink, tone == 'key', anchor='m', name=f'확인 결과 · {nm}', lsp=1.05)

@@ -70,6 +70,9 @@ export type SectionData =
   | {kind: 'table-grouped'; head: string[]; groups: {label: string; rows: string[][]}[]}
   | {kind: 'fan-out'; source: {icon?: Icon; title: string; body: string}; branches: {icon?: Icon; title: string; body: string; highlight?: boolean}[]; note?: {icon?: Icon; title: string; body: string}}
   | {kind: 'convert-flow'; source: Box; rule: Box; result: Box; exception: Box}
+  /** start·end 는 착수부터 지난 개월 수(0 = 착수, 2.9 = 2.9개월 지점). after 칸은 months.length ~ +1. 글자의 \n 은 줄바꿈 */
+  | {kind: 'gantt-results'; labelHead: string; resultHead: string; months: string[]; after?: string; hold?: {start: number; end: number; label: string}
+    rows: {label: string; start: number; end: number; text: string; result: string; tone?: 'key' | 'extra'}[]}
   | {kind: 'gantt-phases'; months: string[]; focus?: number; focusLabel?: string; rows: {label: string; start: number; end: number; bar: string; note?: string; highlight?: boolean}[]; footer?: {label: string; text: string}}
   | {kind: 'vertical-steps'; steps: Box[]}
   | {kind: 'index-cards'; cards: {code: string; tag: string; title: string; icon?: Icon}[]; current?: number}
@@ -240,6 +243,14 @@ export const sectionCatalog: SectionEntry[] = [
       {label: '4~6개월 차', start: 4, end: 6, bar: '기능 개발과 모의 이관', note: '기능별 시험 결과와 전환 소요 시간'},
       {label: '7~8개월 차', start: 7, end: 8, bar: '통합 검증·교육·개통 준비', note: '현업 검증 결과와 개통 판단 자료'}],
       footer: {label: '평가·전환 일정', text: 'JDC 평가 개시일·실적 마감일을 확인해 표시하고, 전환 일정이 겹치지 않게 조정'}}},
+  {id: 'gantt-results', slot: 'body', fitsHalf: false, name: '간트 + 확인 결과', shape: '일정', purpose: '글이 많은 일정표: 비워 둘 기간을 먼저 표시하고, 줄마다 할 일과 확인 결과를 함께', slots: '줄 4~7 · 월 4~12 · 비워 둘 기간 0~1', limits: '시기 8자 · 할 일 22자(2줄) · 결과 16자', fromDraft: '37쪽 8개월 주요 일정', reference: '장표 v3 37쪽', height: 366,
+    sample: {kind: 'gantt-results', labelHead: '시기', resultHead: '확인 결과', months: ['1개월', '2개월', '3개월', '4개월', '5개월', '6개월', '7개월', '8개월'], after: '구축 후', hold: {start: 4.12, end: 5.57, label: '평가 기간'}, rows: [
+      {label: '착수', start: 0, end: .55, text: '과업수행계획서 제출 · 착수보고회', result: '일정·산출물·보고 체계 확정'},
+      {label: '초기', start: 0, end: 2.87, text: '컨설팅과 분석·설계 병행', result: '우선 구현 업무와 제도 쟁점'},
+      {label: '3개월 차', start: 2, end: 2.95, text: '직무·CDP·교육\n프로토타입 현업 워크숍', result: '설계 보완 사항', tone: 'key'},
+      {label: '개발 단계', start: 3, end: 6.27, text: '기능 개발 · 단위테스트 · 모의 이관', result: '결함 추세와 이관 소요 시간'},
+      {label: '구축 후반', start: 5.92, end: 7.73, text: '통합테스트 ·\n사용자 교육 · 최종 전환', result: '개통 판단 자료', tone: 'key'},
+      {label: '구축 후 1개월', start: 8.08, end: 9, text: '안정화 지원(추가 제안)', result: '문의·장애 조치와 운영 인계', tone: 'extra'}]}},
   {id: 'vertical-steps', slot: 'body', fitsHalf: true, name: '세로 단계', shape: '흐름·단계', purpose: '처리 순서를 위에서 아래로, 마지막 단계 강조', slots: '단계 3~6', limits: '제목 8자 · 설명 20자', fromDraft: 'ST-25 문의 처리 5단계, ST-19 집계 흐름', reference: '초안 ST-25', height: 366,
     sample: {kind: 'vertical-steps', steps: [{icon: 'operations-support', title: '문의 접수', body: '반복 문의·오류 접수'}, {icon: 'doc-search-soft', title: '원인 확인', body: '권한·소속·적용일 점검'}, {icon: 'gear-play-soft', title: '조치', body: '재현 조건·담당자·후속 일정'}, {icon: 'notepad-pen-soft', title: '안내서 반영', body: '화면 위치와 처리 순서'}, {icon: 'cap-book-soft', title: '담당자 실습', body: '대표 사례 직접 처리'}]}},
   {id: 'step-chips', slot: 'body', fitsHalf: false, name: '가로 단계 칩', shape: '흐름·단계', purpose: '짧은 단계 3~5개를 한 줄로, 마지막이 결과', slots: '단계 3~5', limits: '제목 8자 · 설명 24자', fromDraft: 'ST-02 · 11 · 13 · 14 · 24 상단 단계 (초안에 가장 많음)', reference: '초안 ST-14 「근거 조회」', height: 130,
