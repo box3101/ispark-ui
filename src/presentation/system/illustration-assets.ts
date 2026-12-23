@@ -98,6 +98,17 @@ const allIllustrationAssets = [
  {id:'lightbulb-soft',label:'아이디어 · 통찰',concept:'understanding',tags:['아이디어','통찰','제안','프로토타입'],file:'lightbulb-soft.webp'},
  {id:'compass-soft',label:'전략 방향',concept:'strategy',tags:['전략','방향','나침반','컨설팅'],file:'compass-soft.webp'},
  {id:'target-soft',label:'목표 달성',concept:'goal',tags:['목표','과녁','전략목표','KPI'],file:'target-soft.webp'},
+ // 반광 4차(2026-12-23) — 사업관리 장표(통합 컨트롤 타워)에서 자주 쓰는 의미. 상체만 나온 인물·노트북·관제탑
+ {id:'control-tower-soft',label:'총괄 · 관제',concept:'organization',tags:['총괄','관제','컨트롤타워','통합관리','PMO'],file:'control-tower-soft.webp'},
+ {id:'person-bust-soft',label:'책임자 · PM',concept:'staffing',tags:['PM','책임자','담당자','인물'],file:'person-bust-soft.webp'},
+ {id:'team-bust-soft',label:'수행 조직',concept:'organization',tags:['수행조직','팀','구성원','인력'],file:'team-bust-soft.webp'},
+ {id:'laptop-code-soft',label:'개발 · 납품 S/W',concept:'deliverable',tags:['개발','소프트웨어','납품','코드'],file:'laptop-code-soft.webp'},
+ {id:'laptop-docs-soft',label:'업무 관리 · 문서',concept:'knowledge-search',tags:['업무','문서','관리','노트북'],file:'laptop-docs-soft.webp'},
+ {id:'control-hub-soft',label:'통합 관제 · 컨트롤 타워',concept:'organization',tags:['통합관리','관제','컨트롤타워','모니터링','PMO'],file:'control-hub-soft.webp'},
+ {id:'monitor-analytics-soft',label:'분석 · 모니터링',concept:'performance',tags:['분석','모니터링','대시보드','통계'],file:'monitor-analytics-soft.webp'},
+ {id:'certificate-doc-soft',label:'인증 · 확인 문서',concept:'verified',tags:['인증','확인서','검수','산출물'],file:'certificate-doc-soft.webp'},
+ {id:'printer-soft',label:'출력 · 인쇄',concept:'deliverable',tags:['출력','인쇄','보고서','문서'],file:'printer-soft.webp'},
+ {id:'schedule-mail-soft',label:'일정 · 알림',concept:'schedule',tags:['일정','알림','메일','체크리스트'],file:'schedule-mail-soft.webp'},
  // 반광 3차(2026-12-17) — 유광 개선 시험본이 클레이 느낌이라 반광으로 편입
  {id:'db-stack-soft',label:'데이터 저장',concept:'data-migration',tags:['데이터','DB','저장','이관'],file:'db-stack-soft.webp'},
  {id:'clipboard-star-soft',label:'품질 점검',concept:'quality',tags:['품질','점검','체크리스트','우수'],file:'clipboard-star-soft.webp'},
@@ -169,7 +180,7 @@ export type IllustrationSet='matte'|'soft'|'clean'|'studio'|'glass'
 export type IllustrationFinish='gloss'|'semi'|'matte'|'clean'
 export type Finish='all'|IllustrationFinish
 export const finishOf=(set:IllustrationSet):IllustrationFinish=>set==='matte'?'matte':set==='soft'?'semi':set==='clean'?'clean':'gloss'
-const softIcons = new Set<string>(['db-stack-soft','clipboard-star-soft','doc-cubes-soft','calendar-pencil-soft','target-bars-soft','check-badge-soft','arrow-right-soft','server-timer-soft','doc-search-soft','data-check-soft','monitor-gear-soft','cycle-coins-soft','doc-check-soft','gear-play-soft','lock-shield-soft','bar-chart-soft','team-soft','org-tree-soft','notepad-pen-soft','growth-arrow-soft','user-gear-soft','chart-flag-soft','cap-book-soft','user-star-soft','walking-path-soft','award-ribbon-soft','chat-bubbles-soft','server-hourglass-soft','hourglass-soft','data-sync-soft','blueprint-pen-soft','dashboard-check-soft','people-network-soft','final-cutover-soft','calendar-soft','institution-soft','trophy-soft','headset-soft','finish-flag-soft','lightbulb-soft','compass-soft','target-soft'])
+const softIcons = new Set<string>(['db-stack-soft','clipboard-star-soft','doc-cubes-soft','calendar-pencil-soft','target-bars-soft','check-badge-soft','arrow-right-soft','server-timer-soft','doc-search-soft','data-check-soft','monitor-gear-soft','cycle-coins-soft','doc-check-soft','gear-play-soft','lock-shield-soft','bar-chart-soft','team-soft','org-tree-soft','notepad-pen-soft','growth-arrow-soft','user-gear-soft','chart-flag-soft','cap-book-soft','user-star-soft','walking-path-soft','award-ribbon-soft','chat-bubbles-soft','server-hourglass-soft','hourglass-soft','data-sync-soft','blueprint-pen-soft','dashboard-check-soft','people-network-soft','final-cutover-soft','calendar-soft','institution-soft','trophy-soft','headset-soft','finish-flag-soft','lightbulb-soft','compass-soft','target-soft','control-tower-soft','person-bust-soft','team-bust-soft','laptop-code-soft','laptop-docs-soft','control-hub-soft','monitor-analytics-soft','certificate-doc-soft','printer-soft','schedule-mail-soft'])
 const cleanIcons = new Set<string>(['org-tree-clean','clipboard-check-clean','graduation-cap-clean','headset-clean','cloud-clean','handshake-clean','puzzle-clean','flag-clean','hourglass-clean','compass-clean','folder-clean','megaphone-clean','doc-check-clean','gear-play-clean','lock-shield-clean','data-check-clean','monitor-gear-clean','growth-bars-clean','team-clean','calendar-clean','target-clean','lightbulb-clean','chat-clean','doc-search-clean','lightning-clean','award-clean','building-clean','percent-badge-clean'])
 export const illustrationAssets = allIllustrationAssets.map(asset => ({
   ...asset,

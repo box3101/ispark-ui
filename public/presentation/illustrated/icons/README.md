@@ -41,3 +41,24 @@
 2026-10-28: 역할 및 범용 아이콘 8개를 추가해 총 33개입니다. 기존 의미별 기본 아이콘은 유지하고 새 아이콘은 명시적인 ID로 선택합니다. 내장 imagegen으로 개별 생성했으며 프롬프트와 원본 경로는 `roles-common-generation.json`에 기록합니다.
 
 생성 방식: built-in `image_gen`, `transparent_background: true`. 재사용 시 생성 호출 없음. 초기 프롬프트는 `generation.json`, 추가 19종의 참조 이미지와 최종 프롬프트는 `expansion-generation.json`에 기록합니다. 기본 SVG 색상 토큰과 달리 입체 PNG 내부 명암·색은 고정입니다. 임의의 CSS 필터로 재색칠하지 않습니다. 물결/배경은 상위 폴더에서 별도로 관리합니다.
+
+## 새 아이콘 만들기 (누구나 같은 느낌으로)
+
+`scripts/make-icon.py` 로 기존 세트와 같은 질감·크기·바닥 그림자의 아이콘을 만든다. 질감별 스타일 문장은 각 세트의 `generation.json` → `styleTemplate` 하나만 기준으로 쓴다.
+
+| 세트 | 질감 | 예 |
+|---|---|---|
+| `soft` | 반광 (부드러운 광, 불투명) | `team-soft`, `control-tower-soft` |
+| `matte` | 무광 (클레이) | `people-matte` |
+| `clean` | 클린 (파스텔 무광) | `*-clean` |
+
+```bash
+pip install pillow numpy scipy
+ssh -N ta-tunnel                      # TeamAgent AI 이미지 서버(127.0.0.1:9000). 다른 주소면 ICON_API 환경 변수
+python scripts/make-icon.py soft control-tower-soft "an airport air traffic control tower with blue windows" --tries 2
+python scripts/make-icon.py soft control-tower-soft --pick 1   # 후보를 보고 확정 → soft/ + themed/4색 저장
+```
+
+- 설명은 영어로 "무엇이 어떻게 놓였는지"만 쓴다. 질감·색·배경은 스타일 문장이 정한다.
+- 터널이 없으면: `styleTemplate` 의 `{subject}` 에 설명을 넣어 다른 생성기(ChatGPT 등)에 그대로 요청하고, 받은 그림을 `--from-image 그림.png` 로 넘기면 배경 제거·크기·그림자만 맞춰 저장한다.
+- 확정 뒤 `src/presentation/system/illustration-assets.ts` 에 id 를 등록하고(반광이면 `softIcons` 목록에도), 그 세트 `generation.json` 의 `icons` 에 설명을 남긴다.

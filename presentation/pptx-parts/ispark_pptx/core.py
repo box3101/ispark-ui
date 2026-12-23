@@ -88,7 +88,7 @@ def icon_path(key):
     if src.endswith('.png'):
         return src
     out = os.path.join(CACHE, 'icons', P.icons or 'base', key + '.png')
-    if not os.path.exists(out):
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):   # 아이콘을 다시 만들면 캐시도 새로
         from PIL import Image
         os.makedirs(os.path.dirname(out), exist_ok=True)
         im = Image.open(src).convert('RGBA')

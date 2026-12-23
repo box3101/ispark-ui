@@ -12,24 +12,6 @@
    "deep": "#0F2E5C"
   },
   {
-   "name": "초록",
-   "primary": "#5FBA43",
-   "secondary": "#4FA238",
-   "accent": "#343D42",
-   "accent2": "#6B7A74",
-   "ink": "#1F2528",
-   "muted": "#66706F",
-   "surface": "#F0F2F2",
-   "line": "#DDE3E3",
-   "deep": "#3D8A2B",
-   "icons": "green",
-   "tobeAccent": true,
-   "th": [
-    "#3D8A2B",
-    "#5FBA43"
-   ]
-  },
-  {
    "name": "남색/하늘",
    "primary": "#17377A",
    "secondary": "#6C9CD6",
@@ -78,18 +60,6 @@
     "#0F7C74",
     "#2BC0B1"
    ]
-  },
-  {
-   "name": "남색(공공)",
-   "primary": "#2B4C8C",
-   "secondary": "#6F8FC9",
-   "accent": "#E0711C",
-   "ink": "#16233D",
-   "muted": "#5F6B7A",
-   "surface": "#F0F3F9",
-   "line": "#D8DFEC",
-   "deep": "#14254A",
-   "icons": "navy"
   },
   {
    "name": "라벤더",

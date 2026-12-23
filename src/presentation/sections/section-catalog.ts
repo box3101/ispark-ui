@@ -16,7 +16,7 @@ export const sectionShapes: SectionShape[] = ['흐름·단계', '비교·전후'
 /** th: 표 머리글 단색 [진한 색, 연한 색]. 없으면 머리글 그라데이션의 양 끝 색. 두 끝이 비슷하거나 뒤바뀐 테마만 적는다 */
 export interface SectionTheme { th?: [string, string]; name: string; primary: string; secondary: string; accent: string; ink: string; muted: string; surface: string; line: string; deep: string
   /** 아이콘 색 버전 (icons/themed/<icons>). 없으면 기본 파랑 */
-  icons?: 'green' | 'orange' | 'teal' | 'navy' | 'lavender'
+  icons?: 'orange' | 'teal' | 'navy' | 'lavender'
   /** 강조 그라데이션의 밝은 쪽 (없으면 기본 노랑 #ffd27a) */
   accent2?: string
   /** 큰 숫자 카드를 진한 바탕으로 (숫자는 포인트 색) */
@@ -27,19 +27,12 @@ export interface SectionTheme { th?: [string, string]; name: string; primary: st
   tobeAccent?: boolean }
 export const sectionThemes: SectionTheme[] = [
   {name: '파랑', primary: '#1F5FC4', secondary: '#58A3E8', accent: '#F07F2A', ink: '#122B49', muted: '#5B6E82', surface: '#EEF5FD', line: '#D3E3F4', deep: '#0F2E5C'},
-  // 백업 (2026-12-17, 초록·차콜 참고 이미지 색 뽑기 전):
-  // {name: '초록', primary: '#40BA72', secondary: '#195C42', accent: '#40BA72', accent2: '#8BDDA9', ink: '#000000', muted: '#5A6B63', surface: '#EEF8F2', line: '#D2EBDC', deep: '#0F3B2A', icons: 'green'},
-  {name: '초록', primary: '#5FBA43', secondary: '#4FA238', accent: '#343D42', accent2: '#6B7A74', ink: '#1F2528', muted: '#66706F', surface: '#F0F2F2', line: '#DDE3E3', deep: '#3D8A2B', icons: 'green', tobeAccent: true, th: ['#3D8A2B', '#5FBA43']},
   // 백업 (2026-12-17, 하늘색 바꾸기 전): accent: '#3D7CC9', accent2: '#A8CBEF'
   {name: '남색/하늘', primary: '#17377A', secondary: '#6C9CD6', accent: '#2E9BE6', accent2: '#8FD3F7', ink: '#0F1E3D', muted: '#5A6880', surface: '#EEF4FB', line: '#D4E1F1', deep: '#0D2352', icons: 'navy'},
   {name: '주황/차콜', primary: '#F2994A', secondary: '#F8BE85', accent: '#2E3135', accent2: '#55595F', ink: '#1F2326', muted: '#6B6F74', surface: '#F3F4F5', line: '#E0E2E5', deep: '#C8611F', icons: 'orange', heroLight: true, tobeAccent: true, th: ['#D9702A', '#F5A55E']},
   // 백업 (2026-12-17, Miri 화살표 색 뽑기 전):
   // {name: '청록 · 바다', primary: '#0F8F7E', secondary: '#3ED6BE', accent: '#18B89C', accent2: '#5EE6CD', ink: '#0B1A22', muted: '#56707A', surface: '#ECF8F6', line: '#CDEBE6', deep: '#0B1F27', icons: 'teal', darkMetrics: true},
   {name: '청록', primary: '#34CDBE', secondary: '#1FB0A1', accent: '#023C46', accent2: '#0A5F66', ink: '#07101F', muted: '#56707A', surface: '#ECF8F6', line: '#CDEBE6', deep: '#061226', icons: 'teal', darkMetrics: true, th: ['#0F7C74', '#2BC0B1']},
-  // 백업 (2026-12-17, 포인트 노랑으로 바꾸기 전):
-  // {name: '남색(공공)', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#E0711C', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
-  // 백업 (2026-12-18, 주황으로 원복하기 전 노랑 포인트): accent: '#FDBF02', accent2: '#FFD95A' → 라벤더 포인트로 옮김
-  {name: '남색(공공)', primary: '#2B4C8C', secondary: '#6F8FC9', accent: '#E0711C', ink: '#16233D', muted: '#5F6B7A', surface: '#F0F3F9', line: '#D8DFEC', deep: '#14254A', icons: 'navy'},
   // 백업 (2026-12-18, 노랑 포인트로 바꾸기 전): accent: '#F08A5D'
   {name: '라벤더', primary: '#6B5BB8', secondary: '#A598E6', accent: '#FDBF02', accent2: '#FFD95A', ink: '#25233D', muted: '#666479', surface: '#F3F1FB', line: '#DEDAF2', deep: '#2E2660', icons: 'lavender'},
 ]

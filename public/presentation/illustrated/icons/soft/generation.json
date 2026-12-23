@@ -200,6 +200,56 @@
    "id": "server-timer-soft",
    "subject": "a stack of server units with a small orange hourglass in front",
    "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "control-tower-soft",
+   "subject": "a simple airport air traffic control tower icon: a short plain white round column with no stripes and no bands, a wide rounded control cab on top with a row of four large tilted blue windows separated by thin white frames, a simple rounded white roof, and one small simple radar dish on the roof; one small orange light; few parts, bold rounded shapes, no small details; overall height about 1.2 times its width",
+   "added": "2026-12-23 (사업관리 장표 참고 4차, 같은 날 다시 만듦: 관제탑 짧게·인물 눈코입 없이)"
+  },
+  {
+   "id": "person-bust-soft",
+   "subject": "the upper body only (head, shoulders and chest, cut off at the chest, no legs) of one business person in a navy suit, white shirt and blue tie, front view, minimal avatar icon style: the face is a smooth plain skin-colored oval with no eyes, no nose, no mouth, no eyebrows, no facial features at all; hair is one simple smooth rounded shape in warm dark chocolate brown (brown, not blue, not navy, not black-blue); plain suit jacket with no lapel pin, no badge, no pocket square, no orange detail anywhere (ignore the accent badge rule for this icon)",
+   "added": "2026-12-23 (사업관리 장표 참고 4차, 같은 날 다시 만듦: 관제탑 짧게·인물 눈코입 없이)"
+  },
+  {
+   "id": "team-bust-soft",
+   "subject": "the upper bodies only (head, shoulders and chest, cut off at the chest, no legs) of three business people side by side, the middle one slightly in front and taller, one woman with a short bob haircut and two men, navy and royal blue suits with white shirts, minimal avatar icon style: the face is a smooth plain skin-colored oval with no eyes, no nose, no mouth, no eyebrows, no facial features at all; hair is one simple smooth rounded shape in warm dark chocolate brown (brown, not blue, not navy, not black-blue); plain suit jacket with no lapel pin, no badge, no pocket square, no orange detail anywhere (ignore the accent badge rule for this icon)",
+   "added": "2026-12-23 (사업관리 장표 참고 4차, 같은 날 다시 만듦: 관제탑 짧게·인물 눈코입 없이)"
+  },
+  {
+   "id": "laptop-code-soft",
+   "subject": "an open laptop seen from the front three-quarter view, its screen showing two simple angle-bracket code symbols, with a small round orange gear badge at the lower right corner",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "laptop-docs-soft",
+   "subject": "an open laptop with two or three paper documents with lines stacked beside and partly in front of it",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "control-hub-soft",
+   "subject": "a large airport control tower head (big wide round control cab with blue windows, small radar dish antenna and small orange light on the roof) on a very short stem, standing in the center of a wide round platform; around it on the platform stand four small curved blue dashboard screen panels showing simple bar and line chart shapes; the whole composition is wide and square, about as wide as it is tall",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "monitor-analytics-soft",
+   "subject": "a desktop computer monitor showing a simple rising bar chart and a small pie chart on its screen, with a large magnifying glass leaning in front of the lower right corner",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "certificate-doc-soft",
+   "subject": "two stacked paper documents with text lines, the front one with a round blue award seal ribbon rosette at the lower right",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "printer-soft",
+   "subject": "a simple office printer with a sheet of white paper coming out of the top and a printed sheet in the front tray",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "schedule-mail-soft",
+   "subject": "a closed envelope in front, a calendar page with check marks behind it on the left, and a small checklist card with orange check marks behind it on the right",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
   }
  ]
 }
