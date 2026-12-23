@@ -91,6 +91,8 @@ export const coverTemplates: SlideTemplateDef[] = [
 export const tocTemplates: SlideTemplateDef[] = [
   {id: 'toc-panel', kind: 'toc', name: '떠 있는 패널형', note: '왼쪽 Contents, 오른쪽 진한 목록 패널, 아래 사진 띠', bg: 'plain', photos: 1, usesIcon: false},
   {id: 'toc-timeline', kind: 'toc', name: '세로 타임라인형', note: '왼쪽 대표 아이콘, 오른쪽 선으로 이은 목록', bg: 'soft', photos: 0, usesIcon: true},
+  {id: 'toc-photo', kind: 'toc', name: '사진 배경형', note: '사진 배경형 표지와 같은 사진·흐림 · 왼쪽 제목 아래 번호 목록', bg: 'photo', photos: 1, usesIcon: false},
+  {id: 'toc-photo-dark', kind: 'toc', name: '어두운 사진 배경형', note: '어두운 사진 배경형 표지와 같은 배치 · 왼쪽이 어둡게 흐려지고 흰 목록', bg: 'photo', photos: 1, usesIcon: false, photo: '/presentation/samples/photo-batdam-sunset.webp'},
   {id: 'toc-split', kind: 'toc', name: '왼쪽 사진형', note: '왼쪽 사진 카드 · 오른쪽 번호 목록 · 첫 장은 말풍선 배지로 강조', bg: 'plain', photos: 1, usesIcon: false, photo: '/presentation/samples/photo-jeju-coast.webp'},
   {id: 'toc-arrow-v2', kind: 'toc', name: '상승 화살표형', note: '표지의 곡선 화살표와 막대를 왼쪽 아래에 배치한 목차', bg: 'plain', photos: 0, usesIcon: false},
   {id: 'toc-arrow', kind: 'toc', name: '대표 아이콘형', note: '왼쪽 아래 대표 아이콘을 선택하고 오른쪽에 목차를 3열로 배치', bg: 'plain', photos: 0, usesIcon: true},
@@ -101,6 +103,8 @@ export const tocTemplates: SlideTemplateDef[] = [
   {id: 'toc-rows', kind: 'toc', name: '큰 번호 행형', note: '큰 번호 + 챕터 + 세부 칩', bg: 'plain', photos: 0, usesIcon: false},
 ]
 export const closingTemplates: SlideTemplateDef[] = [
+  {id: 'closing-photo', kind: 'closing', name: '사진 배경형', note: '사진 배경형 표지와 같은 자리에 THANK YOU 알약 · 감사합니다 · 한 줄 · 연락처', bg: 'photo', photos: 1, usesIcon: false},
+  {id: 'closing-photo-dark', kind: 'closing', name: '어두운 사진 배경형', note: '어두운 사진 배경형 표지와 같은 배치의 마무리 · 흰 글자', bg: 'photo', photos: 1, usesIcon: false, photo: '/presentation/samples/photo-batdam-sunset.webp'},
   {id: 'closing-split', kind: 'closing', name: '왼쪽 사진형', note: '왼쪽 사진 카드 · 오른쪽 감사 인사와 연락처', bg: 'plain', photos: 1, usesIcon: false, photo: '/presentation/samples/photo-jeju-coast.webp'},
   {id: 'closing-arrow', kind: 'closing', name: '상승 화살표형', note: '감사 인사와 연락처 옆으로 표지의 입체 화살표가 올라가는 마무리', bg: 'plain', photos: 0, usesIcon: false},
   {id: 'closing-thanks', kind: 'closing', name: '아이콘 중앙 정렬형', note: '가운데 큰 「감사합니다」 + 대표 아이콘 + 연락처 알약', bg: 'soft', photos: 0, usesIcon: true},

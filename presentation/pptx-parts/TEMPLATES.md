@@ -11,7 +11,7 @@
 | **상승 화살표** `arrow` | `cover-arrow` | `toc-arrow-v2` `toc-arrow` `toc-icon-right` | `divider-arrow` | `closing-arrow` | 진한 바탕 · 입체 상승 화살표 + 막대, 사진 없음 | 0 | 사진이 없거나 시스템·성과·성장 주제 / 성과관리·KPI·혁신처럼 '오른다'가 메시지 / 목차 6개(3열 2줄) |
 | **밝은 아이콘** `icon` | `cover-icon-circle` `cover-ring` `cover-wave` `cover-icon-grid` `cover-hero-icon` `cover-big-word` | `toc-timeline` `toc-cards` `toc-rows` | `divider-icon` | `closing-thanks` | 밝은 바탕 · 입체 아이콘이 주인공, 사진 없음 | 0 (cover-ring 만 원 사진 1) | 사진이 없고 밝은 톤 / 시스템·서비스 소개처럼 아이콘으로 말할 수 있는 주제 / 목차를 카드·행·타임라인으로 |
 | **원형 패널** `circle` | `cover-circle` | `toc-arc` | `divider-circle` | `closing-circle` | 큰 메인 색 원 + 진한 작은 원, 그래픽형 | 목차 1 (반원 질감) | 사진이 없고 색으로 강하게 / 짧은 덱·내부 보고 |
-| **사진 중심** `photo` | `cover-tiles` `cover-photo` `cover-photo-dark` | `toc-panel` | `divider-photo` | `closing-message` | 사진 타일·배경·어두운 사진 배경 — 사진을 크게 | 1~2 | 좋은 사진이 여러 장 있음 / 테마 은유가 풍경·장소(돌담·밭담·오름·바다)이고 진한 톤을 원할 때 cover-photo-dark / 현장·장소가 중요한 사업 / 마무리에서 다짐(세 가지 힘)을 말하고 싶을 때 closing-message |
+| **사진 중심** `photo` | `cover-tiles` `cover-photo` `cover-photo-dark` | `toc-panel` `toc-photo` `toc-photo-dark` | `divider-photo` | `closing-message` `closing-photo` `closing-photo-dark` | 사진 타일·배경·어두운 사진 배경 — 사진을 크게 (cover-photo → toc-photo · closing-photo / cover-photo-dark → toc-photo-dark · closing-photo-dark (같은 사진·흐림·글자 자리라 넘겨도 한 벌로 보임)) | 1~2 | 좋은 사진이 여러 장 있음 / 테마 은유가 풍경·장소(돌담·밭담·오름·바다)이고 진한 톤을 원할 때 cover-photo-dark / 현장·장소가 중요한 사업 / 마무리에서 다짐(세 가지 힘)을 말하고 싶을 때 closing-message |
 | **진한 색 바탕** `solid` | `cover-solid` | `toc-index` | `divider-solid` | — | 메인 색 그라데이션 + 큰 영문, 선 도형 (마무리는 circle) | 0 | 사진 없이 단색으로 단단하게 / 목차를 2단 인덱스로 |
 
 ## 2. 고르는 규칙
@@ -41,6 +41,8 @@
 | ✅ | `cover-solid` | 표지 | solid |  | 진한 바탕형 | 메인 컬러 전면 + 선 도형 |
 | ✅ | `toc-panel` | 목차 | photo | 3~10 | 떠 있는 패널형 | 왼쪽 Contents, 오른쪽 진한 목록 패널, 아래 사진 띠 |
 | ✅ | `toc-timeline` | 목차 | icon | 3~9 | 세로 타임라인형 | 왼쪽 대표 아이콘, 오른쪽 선으로 이은 목록 |
+| ✅ | `toc-photo` | 목차 | photo |  | 사진 배경형 | 사진 배경형 표지와 같은 사진·흐림 · 왼쪽 제목 아래 번호 목록 |
+| ✅ | `toc-photo-dark` | 목차 | photo |  | 어두운 사진 배경형 | 어두운 사진 배경형 표지와 같은 배치 · 왼쪽이 어둡게 흐려지고 흰 목록 |
 | ✅ | `toc-split` | 목차 | split | 3~10 | 왼쪽 사진형 | 왼쪽 사진 카드 · 오른쪽 번호 목록 · 첫 장은 말풍선 배지로 강조 |
 | ✅ | `toc-arrow-v2` | 목차 | arrow | 4~6 | 상승 화살표형 | 표지의 곡선 화살표와 막대를 왼쪽 아래에 배치한 목차 |
 | ✅ | `toc-arrow` | 목차 | arrow | 4~6 | 대표 아이콘형 | 왼쪽 아래 대표 아이콘을 선택하고 오른쪽에 목차를 3열로 배치 |
@@ -49,6 +51,8 @@
 | ✅ | `toc-arc` | 목차 | circle | 3~7 | 반원 목차형 | 왼쪽 반원 속 사진(바꿀 수 있음) 위로 메인 색 · 원호를 따라 번호 원 · 항목 3~6개 |
 | ✅ | `toc-cards` | 목차 | icon | 4~6 | 아이콘 카드형 | 챕터마다 아이콘 카드 |
 | ✅ | `toc-rows` | 목차 | icon | 3~10 | 큰 번호 행형 | 큰 번호 + 챕터 + 세부 칩 |
+| ✅ | `closing-photo` | 마무리 | photo |  | 사진 배경형 | 사진 배경형 표지와 같은 자리에 THANK YOU 알약 · 감사합니다 · 한 줄 · 연락처 |
+| ✅ | `closing-photo-dark` | 마무리 | photo |  | 어두운 사진 배경형 | 어두운 사진 배경형 표지와 같은 배치의 마무리 · 흰 글자 |
 | ✅ | `closing-split` | 마무리 | split |  | 왼쪽 사진형 | 왼쪽 사진 카드 · 오른쪽 감사 인사와 연락처 |
 | ✅ | `closing-arrow` | 마무리 | arrow |  | 상승 화살표형 | 감사 인사와 연락처 옆으로 표지의 입체 화살표가 올라가는 마무리 |
 | ✅ | `closing-thanks` | 마무리 | icon |  | 아이콘 중앙 정렬형 | 가운데 큰 「감사합니다」 + 대표 아이콘 + 연락처 알약 |

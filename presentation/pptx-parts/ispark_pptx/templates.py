@@ -24,6 +24,7 @@ def draw_template(D, tid, data, photos=None, notes=None):
     if tid not in TEMPLATES:
         raise KeyError(f'PPTX 템플릿 미구현: {tid} — TEMPLATES.md 의 ✅ 템플릿 중에서 고르라.')
     S = D.slide(notes=notes)
+    S.template = tid
     TEMPLATES[tid](S, data, photos or [])
     return S
 

@@ -699,7 +699,8 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
       <div class="sk-sb__text"><p class="sk-sb__head"><span class="pill" :class="{'pill--accent': i === data.steps.length - 1}">Step {{ i + 1 }}</span>{{ st.title }}</p><p v-for="t in st.lines" :key="t">{{ t }}</p></div>
       <div class="sk-sb__block" :class="{light: i / Math.max(1, data.steps.length - 1) < .4}" :style="{background: blockColor(i, data.steps.length)}">
         <span class="sk-sb__icon"><PartIcon :name="st.icon" :size="34" /></span>
-        <small>Step {{ i + 1 }}.</small><b>{{ st.title }}</b>
+        <template v-if="st.note"><small>{{ data.noteLabel }}</small><b class="sk-sb__note">{{ st.note }}</b></template>
+        <template v-else><small>Step {{ i + 1 }}.</small><b>{{ st.title }}</b></template>
       </div>
     </li>
   </ol>
@@ -1911,6 +1912,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 /* 블록 글자는 단계 상관없이 흰색. 첫 단계 블록도 흰 글자가 읽히도록 최소 메인 50% 농도에서 시작 */
 .sk-sb__block small{font-size:12px;font-weight:700;opacity:.85}
 .sk-sb__block b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sk-sb__block .sk-sb__note{font-size:16px;line-height:1.35}
 .sk-sb__icon{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,color-mix(in srgb,var(--sk-surface) 88%,white));box-shadow:0 0 0 3px rgba(255,255,255,.28),0 8px 16px -8px rgba(0,0,0,.35)}
 /* 아이콘 원: 진한 블록에서도 아이콘이 묻히지 않게 반투명 대신 거의 흰 원으로 */
 .sk-sb__block.light .sk-sb__icon{box-shadow:0 0 0 3px rgba(255,255,255,.6),0 8px 16px -10px color-mix(in srgb,var(--sk-deep) 40%,transparent)}

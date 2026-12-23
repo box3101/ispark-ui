@@ -494,6 +494,88 @@ def closing_message(S, d, photos):
         S.text(1.25, 6.08, 6, 0.6, d['quote'], 11, WHITE, name='슬로건')
 
 
+# ───────────── 사진 배경형 목차·마무리 (cover-photo / cover-photo-dark 와 같은 사진·흐림·글자 자리) ─────────────
+def _photo_bg(S, photos, dark):
+    """사진 배경형 바탕. dark 면 어두운 판 색을, 아니면 None 을 돌려준다."""
+    if not dark:
+        photo(S, _ph(photos, 0, '/presentation/samples/jeju-sunset.webp'), 3.5, 0, W - 3.5, H, name='배경 사진')
+        S.box(0, 0, 10.0, H, ('grad', 0, [(0, WHITE, 100), (37, WHITE, 100), (54, WHITE, 90), (78, WHITE, 42), (100, WHITE, 0)]), r=0, name='글자 가독용 막')
+        return None
+    pd = mix(P.deep, '0B0F17', 0.65)
+    S.box(0, 0, W, H, pd, r=0, name='어두운 바탕')
+    photo(S, _ph(photos, 0, '/presentation/samples/photo-batdam-sunset.webp'), 0, 0, W, H, name='배경 사진')
+    S.box(0, 0, W, H, ('grad', 0, [(0, pd, 100), (30, pd, 94), (46, pd, 72), (60, pd, 32), (74, pd, 0)]), r=0, name='글자 가독용 막')
+    return pd
+
+
+def _toc_photo(S, t, photos, dark):
+    pd = _photo_bg(S, photos, dark)
+    fc = WHITE if dark else P.ink
+    sc = mix(WHITE, pd, 0.22) if dark else P.muted
+    nc = mix(P.main2, WHITE, 0.45) if dark else P.main
+    lc = mix(pd, WHITE, 0.25) if dark else P.line
+    logo(S, 0.83, 0.62, t.get('org', ''), dark=dark)
+    S.text(0.83, 1.1, 6.2, 0.8, [[(t.get('heading', 'Contents'), {'color': fc}), ('.', {'color': nc})]], 38, fc, True, name='목차 제목')
+    if t.get('desc'):
+        S.text(0.83, 1.95, 6.2, 0.35, t['desc'], 12, sc, name='목차 설명')
+    items = t['items']; n = len(items); x, y, w = 0.83, 2.72, 6.25
+    row = min(0.78, 4.25 / n)
+    for i, it in enumerate(items):
+        ry = y + i * row
+        S.line(x, ry, x + w, ry, lc, 0.75, name='나눔 선')
+        S.text(x, ry, 0.6, row, f'{i + 1:02d}', 16, nc, True, anchor='m', name='번호')
+        sub = ' · '.join(it.get('sub', []))
+        if sub and row >= 0.62:
+            S.text(x + 0.72, ry + row / 2 - 0.33, w - 1.5, 0.36, it['title'], 15, fc, True, anchor='b', name='항목 제목')
+            S.text(x + 0.72, ry + row / 2 + 0.04, w - 1.5, 0.28, sub, 10, sc, name='세부')
+        else:
+            S.text(x + 0.72, ry, w - 1.5, row, it['title'] + (f'   {sub}' if sub else ''), 14, fc, True, anchor='m', name='항목 제목')
+        if it.get('page'):
+            S.text(x + w - 0.7, ry, 0.7, row, it['page'], 10.5, sc, True, 'r', 'm', name='쪽')
+
+
+@template('toc-photo', 'toc', 'photo')
+def toc_photo(S, t, photos):
+    """사진 배경형 목차: 표지 cover-photo 와 같은 사진·흰 흐림, 왼쪽 Contents 아래 번호 목록"""
+    _toc_photo(S, t, photos, False)
+
+
+@template('toc-photo-dark', 'toc', 'photo')
+def toc_photo_dark(S, t, photos):
+    """어두운 사진 배경형 목차: 표지 cover-photo-dark 와 같은 어두운 흐림 + 흰 목록"""
+    _toc_photo(S, t, photos, True)
+
+
+def _closing_photo(S, d, photos, dark):
+    pd = _photo_bg(S, photos, dark)
+    fc = WHITE if dark else P.ink
+    sc = mix(WHITE, pd, 0.22) if dark else P.muted
+    logo(S, 0.83, 0.62, d.get('org', ''), dark=dark)
+    th = d.get('thanks', 'THANK YOU')
+    if dark:
+        _pill(S, 0.83, 2.1, th, fill=(WHITE, 14), color=WHITE, size=10, h=0.38, line=mix(pd, WHITE, 0.45), shadow=None)
+    else:
+        _pill(S, 0.83, 2.1, th, size=9.5, h=0.36, shadow='orange')
+    S.text(0.83, 2.75, 7.2, 0.85, d.get('thanksKo', '감사합니다'), 40, fc, True, name='감사 인사')
+    if d.get('line'):
+        S.text(0.83, 3.8, 7, 0.4, d['line'], 12.5, sc, name='감사 한 줄')
+    info = '     '.join(v for v in [d.get('presenter')] + list(d.get('contacts', [])) if v)
+    if info:
+        S.text(0.83, 6.6, 8, 0.3, info, 10, sc, name='연락처')
+
+
+@template('closing-photo', 'closing', 'photo')
+def closing_photo(S, d, photos):
+    """사진 배경형 마무리: 표지 cover-photo 와 같은 자리에 THANK YOU 알약 · 감사합니다 · 한 줄 · 연락처"""
+    _closing_photo(S, d, photos, False)
+
+
+@template('closing-photo-dark', 'closing', 'photo')
+def closing_photo_dark(S, d, photos):
+    """어두운 사진 배경형 마무리: 표지 cover-photo-dark 와 같은 배치 · 흰 글자"""
+    _closing_photo(S, d, photos, True)
+
+
 # ═════════════ 간지 (계열별 전략 구분 장) ═════════════
 def _progress(S, x, y, n, cur, dark=True):
     for k in range(n):

@@ -1575,8 +1575,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "PHASE 1~4 처럼 큰 단계 이름과 설명",
+    "위 아이콘 + 화살 띠 + 아래 설명 구조"
+   ],
    "pptxOnly": false
   },
   {
@@ -1611,8 +1614,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "단계 이름만 한 줄로 (아래에 표·카드가 따로 올 때)",
+    "얇은 진행 띠"
+   ],
    "pptxOnly": false
   },
   {
@@ -1696,8 +1702,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "위에서 아래로 내려가는 처리 순서 3~6 (반쪽 칸)",
+    "첫 단계가 출발점으로 강조될 때"
+   ],
    "pptxOnly": false
   },
   {
@@ -1878,8 +1887,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "연간 주기·계획→환류처럼 한 바퀴 도는 6~8단계",
+    "단계마다 세부 항목이 붙는 순환"
+   ],
    "pptxOnly": false
   },
   {
@@ -1915,8 +1927,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "여러 영역이 하나의 DB·기준을 함께 쓴다",
+    "큰 그림 아래 까는 기반 띠"
+   ],
    "pptxOnly": false
   },
   {
@@ -2072,8 +2087,11 @@
      ]
     }
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "시스템 구성도·목표 아키텍처 (사용자 → 채널 → 업무 → 공통 → 기반)",
+    "층마다 네모가 여러 개인 큰 구성도, 한 장을 다 쓸 때"
+   ],
    "pptxOnly": false
   },
   {
@@ -2222,8 +2240,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "주제 하나 → 영역 3~5 → 항목 목록",
+    "구축 범위, 기능 분류, 과제 다섯 기둥"
+   ],
    "pptxOnly": false
   },
   {
@@ -2266,8 +2287,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "추진 방향 3~4단계 + 단계마다 할 일 2~3줄",
+    "「STEP 1·2·3」 머리가 붙은 세로 카드, 화살표로 이어짐"
+   ],
    "pptxOnly": false
   },
   {
@@ -2304,8 +2328,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "과제·시책 3~4개를 큰 제목과 큰 아이콘으로",
+    "카드마다 「과제 01」 태그"
+   ],
    "pptxOnly": false
   },
   {
@@ -2394,8 +2421,11 @@
      ]
     }
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "행 4~8의 업무·산출물·시기·인력 표",
+    "마지막에 합계 행이 있는 표"
+   ],
    "pptxOnly": false
   },
   {
@@ -2472,8 +2502,11 @@
     ],
     "text": "컨설팅 원저자가 제도를 해석하고(Understand), 같은 구조를 구축한 팀이 화면으로 옮기며(Build), 첫 평가 주기까지 곁에서 운영합니다(Sustain)."
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "원칙·가치 3~4개가 겹쳐 이어진다",
+    "짧은 낱말 + 부제, 아래 한 문단"
+   ],
    "pptxOnly": false
   },
   {
@@ -2507,8 +2540,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "사진이 있는 이야기 3~4단계",
+    "테마 풍경과 단계 설명을 함께"
+   ],
    "pptxOnly": false
   },
   {
@@ -2518,9 +2554,9 @@
    "slot": "body",
    "fitsHalf": false,
    "purpose": "단계가 올라갈수록 블록이 높아지고 색이 깊어지는 로드맵, 설명은 블록 위",
-   "slots": "단계 3~5 · 단계당 1~2줄",
-   "limits": "제목 8자 · 줄 20자",
-   "fromDraft": "학습·정착 로드맵, 단계별 확장",
+   "slots": "단계 3~5 · 단계당 1~2줄 · 블록 안 글 0~1",
+   "limits": "제목 8자 · 줄 20자 · 블록 안 글 16자",
+   "fromDraft": "학습·정착 로드맵, 단계별 확장, 단계별 완료 조건",
    "height": 360,
    "sample": {
     "kind": "stair-blocks",
@@ -2559,8 +2595,12 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "갈수록 높아지는 네모 3~5개 (오르는 계단, 단계별 완료 조건)",
+    "「단계마다 조건을 채워야 다음으로」 — 조건·산출물은 note 로 블록 안에",
+    "정착 로드맵, 성숙도·확장 단계"
+   ],
    "pptxOnly": false
   },
   {
@@ -2604,8 +2644,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "요구사항 충족률처럼 합이 100%인 구성비",
+    "행마다 같은 범례의 누적 막대"
+   ],
    "pptxOnly": false
   },
   {
@@ -2669,8 +2712,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "추이 그래프 + 해석 2~4개",
+    "예측·모니터링·분석 기능 설명"
+   ],
    "pptxOnly": false
   },
   {
@@ -2722,8 +2768,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "강점·약점·기회·위협 네 칸",
+    "가운데 주제 + 네 귀퉁이 분석"
+   ],
    "pptxOnly": false
   },
   {
@@ -2771,8 +2820,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "전체 ⊃ 1차 ⊃ 시범처럼 안긴 범위 3단",
+    "큰 원 안에 작은 원, 목표가 서로 안긴 관계"
+   ],
    "pptxOnly": false
   },
   {
@@ -3419,8 +3471,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "정량 기대효과 2~4개 + 측정 기준 설명 한 칸",
+    "「n% 단축」 「0건」 처럼 수치와 전후 변화를 함께"
+   ],
    "pptxOnly": false
   },
   {
@@ -3479,8 +3534,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "두 축 위에서 대안을 비교하고 제안 위치를 보여 줄 때",
+    "낮음~높음 매트릭스"
+   ],
    "pptxOnly": false
   },
   {
@@ -3514,8 +3572,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "0~100% 비율 2~3개를 크게",
+    "충족률·구성비 요약"
+   ],
    "pptxOnly": false
   },
   {
@@ -3579,8 +3640,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "수행 조직·투입 인력: 책임자 아래 팀 2~5",
+    "PM 옆에 협의체·품질보증처럼 점선으로 붙는 조직"
+   ],
    "pptxOnly": false
   },
   {
@@ -3633,8 +3697,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "옵션 2~4안 중 제안안 하나를 강조",
+    "기간·금액 숫자가 큰 선택지"
+   ],
    "pptxOnly": false
   },
   {
@@ -3677,8 +3744,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "연도별 증가 실적 막대 + 핵심 수치 2개",
+    "「n배 성장」 실적"
+   ],
    "pptxOnly": false
   },
   {
@@ -3715,8 +3785,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "지금 → 핵심어 → 개통 후, 행마다 바뀌는 낱말 하나",
+    "전후 비교의 이유를 가운데 낱말로"
+   ],
    "pptxOnly": false
   },
   {
@@ -3747,8 +3820,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "예상 질문과 답 2~4",
+    "고객 걱정을 먼저 묻고 답하기"
+   ],
    "pptxOnly": false
   },
   {
@@ -3837,8 +3913,11 @@
      }
     ]
    },
-   "pptx": false,
-   "signals": [],
+   "pptx": true,
+   "signals": [
+    "예상 위험 → 대응 짝 3~5행 (위험도 상·중·하)",
+    "「위험 관리」 「리스크」 「예방 대책」 표"
+   ],
    "pptxOnly": false
   },
   {

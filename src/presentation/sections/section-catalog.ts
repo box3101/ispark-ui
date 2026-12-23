@@ -109,7 +109,8 @@ export type SectionData =
   | {kind: 'cycle-ring'; center: string; steps: {icon: Icon; title: string; body: string}[]}
   | {kind: 'value-circles'; label?: string; circles: {title: string; sub: string}[]; text?: string}
   | {kind: 'photo-cards'; cards: {photo: string; title: string; body: string}[]}
-  | {kind: 'stair-blocks'; steps: {title: string; lines: string[]; icon: Icon}[]}
+  /** note: 블록 안 짧은 글(산출물·다음 단계 조건). 없으면 블록 안에 단계 이름을 다시 쓴다 */
+  | {kind: 'stair-blocks'; noteLabel?: string; steps: {title: string; lines: string[]; icon: Icon; note?: string}[]}
   | {kind: 'coverage-bars'; title: string; subtitle?: string; legend: string[]; rows: {label: string; code?: string; parts: number[]}[]}
   | {kind: 'swot'; center?: string; cells: {letter: string; title: string; items: string[]}[]}
   | {kind: 'nested-scope'; rings: {label: string; name: string; value: string}[]; notes: {title: string; body: string}[]}
@@ -391,7 +392,7 @@ export const sectionCatalog: SectionEntry[] = [
     sample: {kind: 'value-circles', label: '수행 원칙', circles: [{title: 'Understand', sub: '제도를 이해하고'}, {title: 'Build', sub: '시스템으로 구현하며'}, {title: 'Sustain', sub: '운영까지 책임집니다'}], text: '컨설팅 원저자가 제도를 해석하고(Understand), 같은 구조를 구축한 팀이 화면으로 옮기며(Build), 첫 평가 주기까지 곁에서 운영합니다(Sustain).'}},
   {id: 'photo-cards', slot: 'body', fitsHalf: false, name: '사진 카드 흐름', shape: '카드·목록', purpose: '테마에 맞는 사진 3~4장을 가로로 긴 사진 칸에 넣고 설명 칸을 아래에', slots: '카드 3~4', limits: '제목 10자 · 설명 30자', fromDraft: '사업 이해, 추진 단계 소개, 장 도입 장표', reference: '참고 시안 「금융시장의 구조」 (사진은 가로로 긴 직사각형)', height: 300,
     sample: {kind: 'photo-cards', cards: [{photo: '/presentation/photos/jeju-batdam-day.webp', title: '돌을 고르다', body: '10년 인사·평가 이력을 확인하고 옮길 기록을 고릅니다'}, {photo: '/presentation/photos/jeju-batdam-field.webp', title: '돌을 쌓다', body: '제도 기준에 맞춰 인사포털과 성과관리를 하나로 구축합니다'}, {photo: '/presentation/photos/jeju-batdam-dusk.webp', title: '담을 지키다', body: '첫 평가 주기까지 곁에서 운영하고 다음 해에 반영합니다'}]}},
-  {id: 'stair-blocks', slot: 'body', fitsHalf: false, name: '오르는 단계 블록', shape: '흐름·단계', purpose: '단계가 올라갈수록 블록이 높아지고 색이 깊어지는 로드맵, 설명은 블록 위', slots: '단계 3~5 · 단계당 1~2줄', limits: '제목 8자 · 줄 20자', fromDraft: '학습·정착 로드맵, 단계별 확장', reference: '참고 시안 「학습 로드맵」', height: 360,
+  {id: 'stair-blocks', slot: 'body', fitsHalf: false, name: '오르는 단계 블록', shape: '흐름·단계', purpose: '단계가 올라갈수록 블록이 높아지고 색이 깊어지는 로드맵, 설명은 블록 위', slots: '단계 3~5 · 단계당 1~2줄 · 블록 안 글 0~1', limits: '제목 8자 · 줄 20자 · 블록 안 글 16자', fromDraft: '학습·정착 로드맵, 단계별 확장, 단계별 완료 조건', reference: '참고 시안 「학습 로드맵」', height: 360,
     sample: {kind: 'stair-blocks', steps: [{title: '현황 이해', icon: 'doc-search-soft', lines: ['현행 제도와 화면 흐름 파악', '이관 대상 이력 확정']}, {title: '설계 확정', icon: 'notepad-pen-soft', lines: ['평가 산식·권한 설계', '현업 검토로 확정']}, {title: '구축·이관', icon: 'gear-play-soft', lines: ['포털·평가 기능 개발', '모의 이관과 검증']}, {title: '운영 정착', icon: 'growth-arrow-soft', lines: ['평가 시즌 상주 지원', '다음 해 지표 반영']}]}},
   {id: 'coverage-bars', slot: 'body', fitsHalf: true, name: '커버리지 막대', shape: '수치 강조', purpose: '항목별 비율 구성을 막대로 (충족·변경·개발 등)', slots: '행 2~5 · 구성 2~4', limits: '행 이름 14자 · 범례 6자', fromDraft: '요구사항 충족률, 이관 대상 비율', reference: '3코스 「SFR 요구사항 커버리지」', height: 340,
     sample: {kind: 'coverage-bars', title: 'SFR 요구사항 커버리지', subtitle: '제안서 상세 매트릭스 수록', legend: ['기본기능 충족', '설정 변경', '맞춤 개발'], rows: [{label: '성과관리', code: 'SFR-019~029', parts: [80, 15, 5]}, {label: '인사평가', code: 'SFR-007~013', parts: [75, 15, 10]}]}},

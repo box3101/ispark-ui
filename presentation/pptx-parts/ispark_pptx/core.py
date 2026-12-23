@@ -275,6 +275,7 @@ class Deck:
     def __init__(self, template=None, theme=None):
         if theme:
             set_theme(theme)
+        self.made = []
         self.prs = Presentation(template) if template else Presentation()
         if not template:
             self.prs.slide_width = E(13.333); self.prs.slide_height = E(7.5)
@@ -291,16 +292,29 @@ class Deck:
             ph._element.getparent().remove(ph._element)
         if notes:
             s.notes_slide.notes_text_frame.text = notes
-        return Slide(s)
+        S = Slide(s)
+        self.made.append(S)
+        return S
 
     def save(self, path):
         self.prs.save(path)
+
+    def usage(self):
+        """쪽마다 실제로 부른 파츠·템플릿을 세어 출력한다. 돌려주는 값: [(쪽, 템플릿 id 또는 None, [본문 파츠], [결론 파츠])]"""
+        out = [(i, S.template, [k for k in S.used if not k.startswith('closing-')], [k for k in S.used if k.startswith('closing-')]) for i, S in enumerate(self.made, 1)]
+        for i, t, b, c in out:
+            print(f'{i:>3}쪽  ' + (f'템플릿 {t}' if t else '본문 ' + (', '.join(b) or '직접 그림') + (f'  /  결론 {", ".join(c)}' if c else '')))
+        body = [r for r in out if not r[1]]
+        print(f'템플릿 {len(out) - len(body)}쪽 · 본문 {len(body)}쪽 중 파츠를 쓴 쪽 {sum(1 for r in body if r[2])}')
+        return out
 
 
 class Slide:
     def __init__(self, s):
         self.s = s
         self.sh = s.shapes
+        self.used = []          # draw() 로 부른 파츠 id (Deck.usage 가 센다)
+        self.template = None    # draw_template() 로 그린 장이면 템플릿 id
 
     def box(self, x, y, w, h, fill=WHITE, line=None, lw=0.75, r=0.12, shadow=None, name='카드', shape=None, dash=None, adj=None):
         if shape is None:

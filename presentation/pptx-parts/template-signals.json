@@ -45,7 +45,7 @@
    "name": "사진 중심",
    "mood": "사진 타일·배경·어두운 사진 배경 — 사진을 크게",
    "photos": "1~2",
-   "pairs": "",
+   "pairs": "cover-photo → toc-photo · closing-photo / cover-photo-dark → toc-photo-dark · closing-photo-dark (같은 사진·흐림·글자 자리라 넘겨도 한 벌로 보임)",
    "fits": [
     "좋은 사진이 여러 장 있음",
     "테마 은유가 풍경·장소(돌담·밭담·오름·바다)이고 진한 톤을 원할 때 cover-photo-dark",

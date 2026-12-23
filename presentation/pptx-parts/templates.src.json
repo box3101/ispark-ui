@@ -140,6 +140,25 @@
    "usesIcon": true
   },
   {
+   "id": "toc-photo",
+   "kind": "toc",
+   "name": "사진 배경형",
+   "note": "사진 배경형 표지와 같은 사진·흐림 · 왼쪽 제목 아래 번호 목록",
+   "bg": "photo",
+   "photos": 1,
+   "usesIcon": false
+  },
+  {
+   "id": "toc-photo-dark",
+   "kind": "toc",
+   "name": "어두운 사진 배경형",
+   "note": "어두운 사진 배경형 표지와 같은 배치 · 왼쪽이 어둡게 흐려지고 흰 목록",
+   "bg": "photo",
+   "photos": 1,
+   "usesIcon": false,
+   "photo": "/presentation/samples/photo-batdam-sunset.webp"
+  },
+  {
    "id": "toc-split",
    "kind": "toc",
    "name": "왼쪽 사진형",
@@ -216,6 +235,25 @@
    "bg": "plain",
    "photos": 0,
    "usesIcon": false
+  },
+  {
+   "id": "closing-photo",
+   "kind": "closing",
+   "name": "사진 배경형",
+   "note": "사진 배경형 표지와 같은 자리에 THANK YOU 알약 · 감사합니다 · 한 줄 · 연락처",
+   "bg": "photo",
+   "photos": 1,
+   "usesIcon": false
+  },
+  {
+   "id": "closing-photo-dark",
+   "kind": "closing",
+   "name": "어두운 사진 배경형",
+   "note": "어두운 사진 배경형 표지와 같은 배치의 마무리 · 흰 글자",
+   "bg": "photo",
+   "photos": 1,
+   "usesIcon": false,
+   "photo": "/presentation/samples/photo-batdam-sunset.webp"
   },
   {
    "id": "closing-split",

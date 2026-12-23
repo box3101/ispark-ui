@@ -45,7 +45,7 @@
    "name": "사진 중심",
    "mood": "사진 타일·배경·어두운 사진 배경 — 사진을 크게",
    "photos": "1~2",
-   "pairs": "",
+   "pairs": "cover-photo → toc-photo · closing-photo / cover-photo-dark → toc-photo-dark · closing-photo-dark (같은 사진·흐림·글자 자리라 넘겨도 한 벌로 보임)",
    "fits": [
     "좋은 사진이 여러 장 있음",
     "테마 은유가 풍경·장소(돌담·밭담·오름·바다)이고 진한 톤을 원할 때 cover-photo-dark",
@@ -257,6 +257,31 @@
    "items": "3~9"
   },
   {
+   "id": "toc-photo",
+   "kind": "toc",
+   "name": "사진 배경형",
+   "note": "사진 배경형 표지와 같은 사진·흐림 · 왼쪽 제목 아래 번호 목록",
+   "bg": "photo",
+   "photos": 1,
+   "usesIcon": false,
+   "pptx": true,
+   "family": "photo",
+   "items": null
+  },
+  {
+   "id": "toc-photo-dark",
+   "kind": "toc",
+   "name": "어두운 사진 배경형",
+   "note": "어두운 사진 배경형 표지와 같은 배치 · 왼쪽이 어둡게 흐려지고 흰 목록",
+   "bg": "photo",
+   "photos": 1,
+   "usesIcon": false,
+   "photo": "/presentation/samples/photo-batdam-sunset.webp",
+   "pptx": true,
+   "family": "photo",
+   "items": null
+  },
+  {
    "id": "toc-split",
    "kind": "toc",
    "name": "왼쪽 사진형",
@@ -357,6 +382,31 @@
    "pptx": true,
    "family": "icon",
    "items": "3~10"
+  },
+  {
+   "id": "closing-photo",
+   "kind": "closing",
+   "name": "사진 배경형",
+   "note": "사진 배경형 표지와 같은 자리에 THANK YOU 알약 · 감사합니다 · 한 줄 · 연락처",
+   "bg": "photo",
+   "photos": 1,
+   "usesIcon": false,
+   "pptx": true,
+   "family": "photo",
+   "items": null
+  },
+  {
+   "id": "closing-photo-dark",
+   "kind": "closing",
+   "name": "어두운 사진 배경형",
+   "note": "어두운 사진 배경형 표지와 같은 배치의 마무리 · 흰 글자",
+   "bg": "photo",
+   "photos": 1,
+   "usesIcon": false,
+   "photo": "/presentation/samples/photo-batdam-sunset.webp",
+   "pptx": true,
+   "family": "photo",
+   "items": null
   },
   {
    "id": "closing-split",

@@ -494,9 +494,13 @@ def convert_flow(S, d, x, y, w, h):
             S.box(rx, ry, rw, rh, mix(P.pt, WHITE, 0.92), line=P.pt, lw=1, dash='dash', r=0.1, name=name)
         else:
             S.box(rx, ry, rw, rh, fill, r=0.1, shadow='card', name=name)
-        S.icon(b.get('icon'), rx + 0.36, ry + rh / 2, min(0.5, rh - 0.1))
-        S.text(rx + 0.7, ry + 0.06, rw - 0.8, 0.3, b['title'], 12, fc, True, name=name + ' 제목')
-        S.text(rx + 0.7, ry + 0.36, rw - 0.8, rh - 0.4, b.get('body', ''), 10, sub_c, name=name + ' 설명')
+        d_ = min(0.5, rh - 0.1)
+        S.icon(b.get('icon'), rx + 0.24 + d_ / 2, ry + rh / 2, d_)
+        # 제목·설명을 한 글상자에 넣어 카드 안에서 세로 가운데로 (Vue .sk-conv__box align-items:center)
+        paras = [[(b['title'], {'size': 12, 'bold': True, 'color': fc})]]
+        if b.get('body'):
+            paras.append([(b['body'], {'size': 10, 'bold': False, 'color': sub_c})])
+        S.text(rx + 0.24 + d_ + 0.2, ry + 0.1, rw - (0.24 + d_ + 0.2) - 0.25, rh - 0.2, paras, 12, fc, anchor='m', after=3, name=name + ' 글')
     row(d['source'], y, x, w, 'card', P.ink, P.muted, '원천')
     S.arrow(x + w / 2, y + rh + 0.03, x + w / 2, y + rh + 0.22, P.gray, 1.5)
     row(d['rule'], y + rh + 0.25, x, w, P.SOFT, P.deep, P.muted, '변환 기준')

@@ -5,4 +5,4 @@ New-Item -ItemType Directory -Force $outdir | Out-Null
 $i = 1
 foreach ($s in $p.Slides) { $s.Export("$outdir\s$i.png", "PNG", 1600, 900); $i++ }
 $p.Close()
-$app.Quit()
+if ($app.Presentations.Count -eq 0) { $app.Quit() }   # keep PowerPoint open if the user has files open

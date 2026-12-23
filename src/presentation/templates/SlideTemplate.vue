@@ -377,6 +377,16 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
         <p v-if="closing.quote?.length" class="st__cm-quote" contenteditable="true"><span v-for="(l, i) in closing.quote" :key="i" class="st__line">{{ l }}</span></p>
       </template>
 
+      <!-- 사진 배경형 마무리 (표지 cover-photo / cover-photo-dark 와 같은 자리) -->
+      <template v-else-if="template === 'closing-photo' || template === 'closing-photo-dark'">
+        <div class="st__main st__main--left st__main--wide">
+          <p class="st__eyebrow st__eyebrow--chip" contenteditable="true">{{ closing.thanks }}</p>
+          <h1 contenteditable="true" class="st__h-lg">{{ closing.thanksKo }}</h1>
+          <p v-if="closing.line" class="st__sub" contenteditable="true">{{ closing.line }}</p>
+        </div>
+        <p class="st__foot st__ph-foot"><span v-if="closing.presenter" contenteditable="true">{{ closing.presenter }}</span><span v-for="(c, i) in closing.contacts" :key="i" contenteditable="true">{{ c }}</span></p>
+      </template>
+
       <template v-else-if="template === 'closing-split'">
         <div class="st__sp-main">
           <p class="st__sp-english" contenteditable="true">{{ closing.thanks }}</p>
@@ -462,6 +472,14 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 
 
 
+      <!-- 사진 배경형 목차 (표지 cover-photo / cover-photo-dark 와 같은 사진·흐림) -->
+      <template v-else-if="template === 'toc-photo' || template === 'toc-photo-dark'">
+        <div class="st__ph-head"><h1 contenteditable="true" class="st__contents">{{ toc.heading }}<em>.</em></h1><p v-if="toc.desc" class="st__sub" contenteditable="true">{{ toc.desc }}</p></div>
+        <ol class="st__ph-list" :class="{sm: toc.items.length > 5}">
+          <li v-for="(it, i) in toc.items" :key="i"><span class="n">{{ num(i) }}</span><span class="t"><b contenteditable="true">{{ it.title }}</b><small v-if="it.sub?.length" contenteditable="true">{{ it.sub.join(' · ') }}</small></span><span class="p" contenteditable="true">{{ it.page }}</span></li>
+        </ol>
+      </template>
+
       <!-- 반원 목차형 (왼쪽 반원 속 사진 위로 메인 색 · 원호를 따라 번호 원 · 항목 3~6개) -->
       <template v-else-if="template === 'toc-arc'">
         <div class="st__arc-panel" aria-hidden="true"><img v-if="photo(0)" :src="photo(0)" alt="" /></div>
@@ -523,18 +541,37 @@ const gridIcons: IllustrationId[] = ['system-settings', 'portal-dashboard', 'col
 .st__bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bg--photo .st__bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 30%,rgba(255,255,255,.72) 46%,rgba(255,255,255,.32) 60%,rgba(255,255,255,0) 74%),radial-gradient(70% 90% at 0% 50%,color-mix(in srgb,var(--sk-surface) 70%,transparent),transparent 70%)}
 .st--cover-photo .st__sub{max-width:520px}
-/* 영문 줄을 뺀 만큼(45px) 아래를 비워 제목 자리는 그대로 두고 소제목만 올린다 */
-.st--cover-photo .st__main,.st--cover-photo-dark .st__main{padding-bottom:45px}
-/* 어두운 사진 배경형: 사진 배경형과 같은 배치, 왼쪽을 흰색 대신 어둡게 흐린다 */
-.st--cover-photo-dark{--pd:color-mix(in srgb,var(--sk-deep) 35%,#0b0f17);color:#fff}
-.st--cover-photo-dark .st__bg{background:var(--pd)}
-.st--cover-photo-dark .st__bg::after{background:linear-gradient(90deg,var(--pd) 0%,color-mix(in srgb,var(--pd) 94%,transparent) 30%,color-mix(in srgb,var(--pd) 72%,transparent) 46%,color-mix(in srgb,var(--pd) 32%,transparent) 60%,transparent 74%)}
-.st--cover-photo-dark .st__sub{max-width:520px;color:rgba(255,255,255,.78)}
-.st--cover-photo-dark .st__org,.st--cover-photo-dark h1{color:#fff}
-.st--cover-photo-dark .st__logo i{background:#fff}.st--cover-photo-dark .st__logo i + i{background:var(--sk-secondary)}
-.st--cover-photo-dark em{color:color-mix(in srgb,var(--sk-secondary) 55%,#fff)}
-.st--cover-photo-dark .st__eyebrow--chip{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-.st--cover-photo-dark .st__foot{color:rgba(255,255,255,.7)}
+/* 영문 줄을 뺀 만큼(45px) 아래를 비워 제목 자리는 그대로 두고 소제목만 올린다 (마무리도 같은 자리) */
+:is(.st--cover-photo,.st--cover-photo-dark,.st--closing-photo,.st--closing-photo-dark) .st__main{padding-bottom:45px}
+/* 어두운 사진 배경형(표지·목차·마무리): 사진 배경형과 같은 배치, 왼쪽을 흰색 대신 어둡게 흐린다 */
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark){--pd:color-mix(in srgb,var(--sk-deep) 35%,#0b0f17);color:#fff}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) .st__bg{background:var(--pd)}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) .st__bg::after{background:linear-gradient(90deg,var(--pd) 0%,color-mix(in srgb,var(--pd) 94%,transparent) 30%,color-mix(in srgb,var(--pd) 72%,transparent) 46%,color-mix(in srgb,var(--pd) 32%,transparent) 60%,transparent 74%)}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) .st__sub{max-width:520px;color:rgba(255,255,255,.78)}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) :is(.st__org,h1){color:#fff}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) .st__logo i{background:#fff}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) .st__logo i + i{background:var(--sk-secondary)}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) em{color:color-mix(in srgb,var(--sk-secondary) 55%,#fff)}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) .st__eyebrow--chip{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+:is(.st--cover-photo-dark,.st--toc-photo-dark,.st--closing-photo-dark) .st__foot{color:rgba(255,255,255,.7)}
+/* 사진 배경형 목차: 표지 제목 자리에 Contents, 아래로 번호 목록 (흐림이 진한 왼쪽 600px 안) */
+.st__ph-head{left:80px;top:112px;display:flex;flex-direction:column;gap:12px;width:600px}
+.st__ph-head .st__contents{font-size:56px!important}
+.st__ph-head .st__sub{font-size:18px}
+.st__ph-list{left:80px;top:266px;width:600px}
+.st__ph-list li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:18px;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--sk-ink) 12%,transparent)}
+.st__ph-list .n{font-size:22px;font-weight:900;letter-spacing:-.02em;color:var(--sk-primary)}
+.st__ph-list .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.st__ph-list b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.st__ph-list small{font-size:14px;color:var(--sk-muted)}
+.st__ph-list .p{font-size:15px;font-weight:700;color:var(--sk-muted)}
+.st__ph-list.sm li{padding:7px 0}
+.st__ph-list.sm b{font-size:19px}
+.st--toc-photo-dark .st__ph-list li{border-top-color:rgba(255,255,255,.18)}
+.st--toc-photo-dark .st__ph-list .n{color:color-mix(in srgb,var(--sk-secondary) 55%,#fff)}
+.st--toc-photo-dark .st__ph-list :is(small,.p){color:rgba(255,255,255,.66)}
+/* 사진 배경형 마무리: 발표팀 · 연락처를 표지 발표 정보 자리에 */
+.st__ph-foot{display:flex;gap:22px}
 .st__wave,.st__geo{position:absolute;inset:0;width:100%;height:100%}
 .st > *:not(.st__bg){position:absolute;z-index:1}
 .dark{color:#fff}
