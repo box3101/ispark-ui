@@ -21,6 +21,9 @@ const stackColor = (i: number, n: number) => {
   return `color-mix(in srgb, var(--sk-primary) ${Math.round(68 + t * 32)}%, white)`
 }
 
+/** scene-card 색. PPTX 짝: body7.py */
+const sceneTone = (d: {tone?: string; color?: string}) => d.color ?? (d.tone === 'accent' ? 'var(--sk-accent)' : d.tone === 'secondary' ? 'color-mix(in srgb, var(--sk-secondary) 65%, var(--sk-primary))' : 'var(--sk-primary)')
+
 const orbit = computed(() => {
   if (props.data.kind !== 'hub-orbit') return []
   const n = props.data.nodes.length
@@ -930,6 +933,38 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
       </article>
     </div>
   </div>
+
+  <!-- ───── 문장형 지표 카드 ───── PPTX 짝: body5.py kpi_text -->
+  <div v-else-if="data.kind === 'kpi-text'" class="sk sk-kpit" :class="{'sk-kpit--top': data.head === 'top'}">
+    <h3 class="sk-kpit__head">{{ data.title }}</h3>
+    <div class="sk-kpit__items" :style="{'--n': data.items.length}">
+      <article v-for="(t, i) in data.items" :key="i" class="card">
+        <span v-if="t.icon" class="disc sk-kpit__disc"><PartIcon :name="t.icon" :size="40" /></span>
+        <div class="sk-kpit__text">
+          <span v-if="t.tag" class="sk-kpit__tag">{{ t.tag }}</span>
+          <p class="sk-kpit__label">{{ t.label }}</p>
+          <p class="sk-kpit__value"><template v-for="(s, k) in split(t.value, t.highlight)" :key="k"><b v-if="s.h">{{ s.t }}</b><template v-else>{{ s.t }}</template></template></p>
+          <p v-if="t.note" class="sk-kpit__note">{{ t.note }}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ───── 입체 장면 카드 ───── PPTX 짝: body7.py scene_card -->
+  <article v-else-if="data.kind === 'scene-card'" class="sk sk-scene" :style="{'--c': sceneTone(data)}">
+    <span v-if="data.tag" class="sk-scene__tag"><b v-if="data.no">{{ data.no }}</b>{{ data.tag }}</span>
+    <h3>{{ data.title }}</h3>
+    <p v-if="data.asis" class="sk-scene__asis"><b>As-is</b> {{ data.asis }}</p>
+    <div class="sk-scene__dome"><i aria-hidden="true" /><PartIcon :name="data.icon" :size="104" :set="data.iconSet" /><PartIcon v-if="data.sub" class="sk-scene__sub" :name="data.sub" :size="64" :set="data.iconSet" /></div>
+    <ol class="sk-scene__steps">
+      <template v-for="(s, j) in data.steps" :key="j">
+        <li><svg v-if="s.glyph && phosphorGlyphs[s.glyph]" :viewBox="phosphorGlyphs[s.glyph].viewBox" aria-hidden="true"><path v-for="(p, k) in phosphorGlyphs[s.glyph].paths" :key="k" :d="p" /></svg><span>{{ s.text }}</span></li>
+        <li v-if="j < data.steps.length - 1" class="sk-scene__chev" aria-hidden="true"><i /></li>
+      </template>
+    </ol>
+    <p v-if="data.body" class="sk-scene__body">{{ data.body }}</p>
+    <p v-if="data.result" class="sk-scene__result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M7 13l5 5 5-5" /></svg>{{ data.result }}</p>
+  </article>
 
   <!-- ───── 포지션 매트릭스 ───── -->
   <div v-else-if="data.kind === 'quadrant'" class="sk sk-quad" :class="{'sk-quad--notes': data.notes?.length}">
@@ -2042,6 +2077,44 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-kpi__value b{font-size:42px;line-height:1;letter-spacing:-.04em;margin-right:2px;background:var(--g-pill);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sk-kpi__label{margin-top:4px!important;font-size:14.5px;font-weight:700}
 .sk-kpi__delta{position:absolute;right:14px;top:14px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--sk-accent) 13%,white);color:var(--sk-accent);font-size:12px;font-weight:800}
+
+/* ───── kpi-text ───── */
+.sk-kpit{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;padding:12px 12px 12px 22px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-primary) 17%,white),color-mix(in srgb,var(--sk-primary) 7%,white))}
+.sk-kpit__head{white-space:pre-line;font-size:18px;line-height:1.35;color:var(--sk-primary)}
+.sk-kpit__items{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;align-self:stretch}
+.sk-kpit article{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.sk-kpit__disc{flex:none;width:54px;height:54px}
+.sk-kpit__text{min-width:0}
+.sk-kpit__tag{display:inline-block;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--sk-primary) 18%,white);color:var(--sk-deep);font-size:12px;font-weight:800}
+.sk-kpit .sk-kpit__label{margin-top:5px;font-size:13px;color:var(--sk-muted)}
+.sk-kpit .sk-kpit__value{margin-top:2px;font-size:16.5px;line-height:1.3;font-weight:800;white-space:pre-line}
+.sk-kpit__value b{white-space:nowrap;font-size:17.5px;color:var(--sk-primary)}
+.sk-kpit .sk-kpit__note{margin-top:2px;font-size:13px;color:var(--sk-muted)}
+.sk-kpit--top{grid-template-columns:1fr;gap:10px;padding:12px}
+.sk-kpit--top .sk-kpit__head{white-space:normal;padding-left:8px}
+.sk-kpit--top article{position:relative;align-items:flex-start}
+.sk-kpit--top .sk-kpit__disc{position:absolute;right:12px;top:10px;width:42px;height:42px}
+.sk-kpit--top .sk-kpit__disc :deep(img){width:30px!important;height:30px!important}
+.sk-kpit--top .sk-kpit__label{margin-top:9px}
+
+/* ───── scene-card ───── */
+.sk-scene{--ink:color-mix(in srgb,var(--c) 80%,var(--sk-ink));display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:440px;margin:0 auto}
+.sk-scene__tag{display:inline-flex;align-items:center;gap:12px;padding:4px 18px;overflow:hidden;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,white),color-mix(in srgb,var(--c) 10%,white));font-size:13px;font-weight:800}
+.sk-scene__tag b{margin:-4px 0 -4px -18px;padding:4px 13px;border-radius:999px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 82%,white),var(--c));color:#fff}
+.sk-scene h3{margin-top:8px;font-size:23px;color:var(--ink)}
+.sk-scene .sk-scene__asis{margin-top:3px;font-size:13px;color:var(--sk-muted)}
+.sk-scene__dome{position:relative;display:flex;justify-content:center;align-items:flex-end;width:88%;height:128px;margin-top:6px;padding-bottom:20px;box-sizing:border-box;border-radius:90px 90px 0 0;background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent),linear-gradient(180deg,color-mix(in srgb,var(--c) 34%,white),color-mix(in srgb,var(--c) 8%,white))}
+.sk-scene__dome i{position:absolute;left:19%;right:19%;bottom:12px;height:28px;border-radius:50%;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,white),#fff);box-shadow:0 7px 0 color-mix(in srgb,var(--c) 30%,white),0 14px 14px -6px color-mix(in srgb,var(--sk-deep) 25%,transparent)}
+.sk-scene__dome .sk-icon{position:relative}
+.sk-scene__dome .sk-scene__sub{margin-left:-22px;margin-bottom:-4px}
+.sk-scene__steps{position:relative;display:flex;align-items:stretch;gap:2px;width:100%;box-sizing:border-box;margin:0;padding:8px;list-style:none;border-radius:16px;border:1px solid #fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,white),color-mix(in srgb,var(--c) 14%,white));box-shadow:var(--shadow)}
+.sk-scene__steps li:not(.sk-scene__chev){flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:7px 3px;border-radius:9px;background:#fff;font-size:12px;letter-spacing:-.02em;line-height:1.3;font-weight:700;white-space:pre;box-shadow:var(--shadow)}
+.sk-scene__steps svg{flex:none;width:19px;height:19px;fill:var(--c)}
+.sk-scene__chev{display:grid;place-items:center;width:12px}
+.sk-scene__chev i{width:6px;height:6px;margin-left:-3px;border-top:2.5px solid var(--c);border-right:2.5px solid var(--c);transform:rotate(45deg)}
+.sk-scene .sk-scene__body{margin-top:9px;font-size:14px;line-height:1.45;white-space:pre-line}
+.sk-scene .sk-scene__result{display:inline-flex;align-items:center;gap:10px;margin-top:9px;padding:5px 20px 5px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 50%,white);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 20%,white),color-mix(in srgb,var(--c) 7%,white));font-size:16px;font-weight:800;color:var(--ink);box-shadow:var(--shadow)}
+.sk-scene__result svg{width:26px;height:26px;padding:3px;box-sizing:border-box;border-radius:50%;background:var(--c);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* ───── quadrant ───── */
 .sk-quad{display:grid;grid-template-columns:1fr;gap:20px}

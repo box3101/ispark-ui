@@ -12,7 +12,7 @@
 """
 from .core import Deck, Slide, P, THEMES, set_theme, mix, icon_path
 from .registry import PARTS, draw, part, runs
-from . import body, body2, body3, body4, body5, body6, tables, closing  # noqa: F401  (등록)
+from . import body, body2, body3, body4, body5, body6, body7, tables, closing  # noqa: F401  (등록)
 from .title import header, sec, BODY
 from .templates import TEMPLATES, draw_template
 from . import templates2  # noqa: F401  (등록)

@@ -66,6 +66,65 @@ def step_header_cards(S, d, x, y, w, h):
             S.chev(cx + cw + g / 2 - .08, cy + (h - .17) / 2 - .14, .16, .28, P.main2)
 
 
+def _rows(s, size, w):
+    """낱말 단위로 줄을 채웠을 때의 줄 수. \\u00a0 로 이은 낱말은 한 덩어리로 본다."""
+    n = 0
+    for ln in s.split('\n'):
+        cur = ''; n += 1
+        for wd in ln.split(' '):
+            nxt = f'{cur} {wd}' if cur else wd
+            if cur and _em(nxt.replace('\u00a0', ' ')) * size / 72 > w:
+                n += 1; cur = wd
+            else:
+                cur = nxt
+    return n
+
+
+@part('kpi-text')
+def kpi_text(S, d, x, y, w, h):
+    """문장형 지표 카드 2~4: 옅은 판 + 구분 배지 · 지표 이름 · 목표 문장(강조 낱말) · 조건(선택).
+    head: left(기본, 전폭 낮은 띠, h 1.2~1.5) | top(좁은 칸·두 줄 문장, h 1.8~2.1)."""
+    it = d['items']; n = len(it); top = d.get('head') == 'top'; pad = .12; g = .13
+    S.box(x, y, w, h, P.SOFT, r=.16, name='지표 판')
+    if top:
+        S.text(x + pad + .08, y + .06, w - .4, .34, d['title'].replace('\n', ' '), 14, P.main, True, anchor='m', name='지표 제목')
+        ax, ay, aw, ah = x + pad, y + .44, w - 2 * pad, h - .44 - pad
+    else:
+        hw = max(_em(t) for t in d['title'].split('\n')) * 14 / 72 + .12
+        S.text(x + .24, y, hw, h, d['title'], 14, P.main, True, anchor='m', name='지표 제목', lsp=1.18)
+        ax = x + .24 + hw + .14; ay, aw, ah = y + pad, x + w - pad - ax, h - 2 * pad
+    cw = (aw - g * (n - 1)) / n; q = min(.38 if top else .52, ah - .2)
+    ox = .16 if top else .12 + q + .1      # 글이 시작하는 자리 (아이콘이 없는 칸은 .16)
+    left = lambda t: ox if t.get('icon') else .16
+    row = lambda s, size, t: _rows(s, size, cw - left(t) - .06)
+    val = lambda t: t['value'].replace(t['highlight'], t['highlight'].replace(' ', '\u00a0')) if t.get('highlight') else t['value']
+    lr = max(row(t['label'], 11, t) for t in it); vr = max(row(val(t), 14.3, t) for t in it)
+    nr = max((row(t['note'], 11, t) for t in it if t.get('note')), default=0)
+    tg = (max(.25, q + .02) if top else .29) if any(t.get('tag') or (top and t.get('icon')) for t in it) else 0
+    need = tg + .2 * lr + .27 * vr + .2 * nr + .04
+    if need > ah:
+        import sys; print(f'[ispark_pptx] kpi-text 글이 칸보다 {need - ah:.2f}in 깁니다. h 를 키우거나 head=top 으로.', file=sys.stderr)
+    y0 = ay + max(.04, (ah - need) / 2)
+    for i, t in enumerate(it):
+        cx = ax + i * (cw + g); nm = t['label'].replace('\n', ' '); tx = cx + left(t); tw = cw - left(t) - .06; yy = y0
+        S.card(cx, ay, cw, ah, name=f'지표 칸 · {nm}', r=.12, shadow='soft')
+        if t.get('icon'):
+            S.icon(t['icon'], cx + cw - .1 - q / 2 if top else cx + .12 + q / 2, y0 + q / 2 - .03 if top else ay + ah / 2, q)
+        if t.get('tag'):
+            S.label(tx, yy, _em(t['tag']) * 10 / 72 + .26, .24, t['tag'], fill=mix(P.main, WHITE, .82), color=P.deep, size=10, name=f'구분 · {nm}')
+        yy += tg
+        S.text(tx, yy, tw, .2 * lr, t['label'], 11, P.muted, anchor='b', name=f'지표 이름 · {nm}', lsp=1.05); yy += .2 * lr + .02
+        hl = t.get('highlight'); ps = []
+        for ln in t['value'].split('\n'):
+            if hl and hl in ln:
+                a, b = ln.split(hl, 1); ps.append([s for s in (a, (hl.replace(' ', '\u00a0'), {'size': 14.5, 'color': P.main}), b) if s])   # 강조 낱말은 중간에서 줄이 바뀌지 않게
+            else:
+                ps.append([ln])
+        S.text(tx, yy, tw, .27 * vr, ps, 14, P.ink, True, name=f'목표 · {nm}', lsp=1.05); yy += .27 * row(val(t), 14.3, t)
+        if t.get('note'):
+            S.text(tx, yy, tw, .2 * nr, t['note'], 11, P.muted, name=f'조건 · {nm}', lsp=1.05)
+
+
 @part('kpi-tiles')
 def kpi_tiles(S, d, x, y, w, h):
     """핵심 수치 타일: 왼쪽 설명 한 칸 + 수치 2~4. h 2.4 이상 권장."""

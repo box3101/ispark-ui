@@ -126,6 +126,10 @@ export type SectionData =
   | {kind: 'closing-keywords'; label: string; keywords: string[]; text: string; highlight?: string}
   | {kind: 'closing-standard'; label: string; text: string; highlight?: string}
   | {kind: 'kpi-tiles'; lead: {icon: Icon; title: string; body: string}; tiles: {value: string; unit?: string; label: string; delta?: string}[]}
+  /** 숫자가 아닌 문장 목표. head: 제목 자리(left 기본 = 낮은 전폭 띠, top = 좁은 칸·긴 문장) */
+  | {kind: 'kpi-text'; title: string; head?: 'left' | 'top'; items: {icon?: Icon; tag?: string; label: string; value: string; highlight?: string; note?: string}[]}
+  /** 과제 한 개짜리 카드. 1~4개를 나란히 놓아 쓴다. 색은 tone 또는 color, 입체 아이콘 색 묶음은 iconSet. glyph 는 phosphorGlyphs 이름. 글자의 \n 은 줄바꿈 */
+  | {kind: 'scene-card'; no?: string; tag?: string; title: string; asis?: string; icon: Icon; sub?: Icon; steps: {glyph?: string; text: string}[]; body?: string; result?: string; tone?: 'primary' | 'accent' | 'secondary'; color?: string; iconSet?: 'orange' | 'teal' | 'lavender' | 'navy'}
   | {kind: 'quadrant'; xAxis: [string, string]; yAxis: [string, string]; points: {label: string; x: number; y: number; size?: number; us?: boolean}[]; notes?: {title: string; body: string}[]}
   | {kind: 'donuts'; items: {value: number; label: string; note: string}[]}
   | {kind: 'org-chart'; top: {icon: Icon; role: string; name: string}; sides?: {role: string; name: string}[]; teams: {name: string; members: string[]}[]}
@@ -433,6 +437,10 @@ export const sectionCatalog: SectionEntry[] = [
   {id: 'kpi-tiles', slot: 'body', fitsHalf: false, name: '핵심 수치 타일', shape: '수치 강조', purpose: '설명 한 칸 + 수치 타일 4개', slots: '타일 2~4', limits: '수치 6자 · 라벨 12자', fromDraft: '기대 효과 정량, 수행 실적', reference: '참고 템플릿 한 눈에 보는 주요 수치', height: 290,
     sample: {kind: 'kpi-tiles', lead: {icon: 'growth-chart', title: '개통 후 달라지는 숫자', body: '평가 한 주기를 기준으로 시범 부서 측정값을 전체에 적용한 예상치'},
       tiles: [{value: '70', unit: '%', label: '평가 취합 시간 단축', delta: '▼ 5일 → 1.5일'}, {value: '0', unit: '건', label: '수기 점수 재입력', delta: '전량 자동 반영'}, {value: '3', unit: '클릭', label: '근거 조회까지', delta: '▼ 기존 4화면'}, {value: '100', unit: '%', label: '평가 이력 이관', delta: '10년치'}]}},
+  {id: 'kpi-text', slot: 'body', fitsHalf: false, name: '문장형 지표 카드', shape: '수치 강조', purpose: '숫자가 아니라 문장으로 정한 목표 2~4개. 구분 배지 + 지표 이름 + 목표 문장', slots: '지표 2~4', limits: '지표 이름 16자 · 목표 24자 · 조건 24자 · 구분 7자', fromDraft: '전략 개요 장의 핵심 성과지표(지표·목표·구분)', reference: '제안 장표 14·20쪽 시험에서 kpi-tiles 로 담지 못한 문장형 KPI', height: 128,
+    sample: {kind: 'kpi-text', title: '핵심\n성과지표', items: [{icon: 'hourglass-soft', tag: '제안 목표', label: '실적 취합 소요 기간', value: '현행 기준선 대비 단축', highlight: '단축'}, {icon: 'gear-play-soft', tag: '요구사항 기준', label: '검색 응답시간', value: '3초 이내 응답률 90% 이상', highlight: '90% 이상'}, {icon: 'clipboard-star-soft', tag: '제안 목표', label: '미달 위험 지표 점검', value: '점검 주기마다 조치 기록', highlight: '조치 기록'}]}},
+  {id: 'scene-card', slot: 'body', fitsHalf: true, name: '입체 장면 카드', shape: '카드·목록', purpose: '개선 과제 하나를 입체 장면 + 단계 + 설명으로. 1~4개를 나란히 놓고 색·아이콘만 바꿔 쓴다', slots: '카드 1 · 아이콘 1~2 · 단계 2~3 · 효과 0~1', limits: '제목 14자 · 구분 14자 · 단계 6자×2줄 · 설명 20자×2줄 · 효과 14자', fromDraft: '인사포털 중점개선처럼 기존 방식 → 온라인 절차로 바뀌는 과제', reference: '4코스 인사포털 중점개선 장표의 한 갈래', height: 300,
+    sample: {kind: 'scene-card', no: '02', tag: '온라인 신청·발급 지원', title: '증명서 신청·발급 온라인화', asis: '이메일 신청·수작업 발급', icon: 'doc-check-soft', sub: 'award-ribbon-soft', steps: [{glyph: 'pen-nib', text: '온라인\n신청'}, {glyph: 'check-circle', text: '신청내용\n확인'}, {glyph: 'files', text: '리포트\n출력'}], body: '직원은 온라인으로 신청하고\n담당자는 확인 후 리포트로 발급'}},
   {id: 'quadrant', slot: 'body', fitsHalf: false, name: '포지션 매트릭스', shape: '관계·구조', purpose: '두 기준으로 대안·경쟁의 위치를 표시', slots: '점 3~6 · 설명 0~3', limits: '점 이름 10자 · 축 이름 8자', fromDraft: '대안 비교, 구축 방식 선택', reference: '참고 템플릿 경쟁 포지션', height: 340,
     sample: {kind: 'quadrant', xAxis: ['제도 반영 낮음', '제도 반영 높음'], yAxis: ['구축 위험 높음', '구축 위험 낮음'], points: [{label: '패키지 도입', x: 28, y: 64}, {label: '전면 신규 개발', x: 70, y: 26}, {label: '기존 시스템 보수', x: 22, y: 30}, {label: '제안 방식', x: 78, y: 76, size: 1.5, us: true}],
       notes: [{title: '제안 방식', body: '검증된 구조 위에 제도만 반영해 위험을 낮춤'}, {title: '전면 신규 개발', body: '반영도는 높지만 일정·품질 위험이 큼'}]}},

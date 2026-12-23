@@ -3,12 +3,12 @@
 import {computed, inject, type Ref} from 'vue'
 import {presentationAssetUrl} from '../system/asset-url'
 import {illustrationById, illustrationUrl, type IllustrationId} from '../system/illustration-assets'
-const props = withDefaults(defineProps<{name: IllustrationId; size?: number}>(), {size: 64})
+const props = withDefaults(defineProps<{name: IllustrationId; size?: number; /** 테마 대신 쓸 색 묶음 */ set?: string}>(), {size: 64})
 const theme = inject<Ref<string | undefined> | undefined>('sk-icon-theme', undefined)
 const src = computed(() => {
   const a = illustrationById[props.name]
   if (!a) throw Error(`Unknown illustration: ${props.name}`)
-  const t = theme?.value
+  const t = props.set ?? theme?.value
   return t && (a.set === 'matte' || a.set === 'soft') ? presentationAssetUrl(`/presentation/illustrated/icons/themed/${t}/${a.id}.webp`) : illustrationUrl(a.id)
 })
 </script>
