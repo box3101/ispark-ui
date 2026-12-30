@@ -1,0 +1,294 @@
+{
+ "set": "matte",
+ "created": "2026-12-16 (2차: 밝은 파랑 + 반광보다 약한 은은한 광)",
+ "model": "gpt-image-2.5-sunburst (TEAMAGENT /image_query, quality high, 1:1, 1k)",
+ "pipeline": "solid #FF00FF background -> chroma key (scratchpad gen.py) -> crop, fit 78% of 512px canvas -> one shared soft contact-shadow ellipse drawn in code -> webp q90",
+ "why": "1차 무광은 남색이 탁해 잘 안 보여 밝은 파랑으로, 광은 반광보다 약하게. 유리·투명·크롬·반짝임 제외.",
+ "styleTemplate": "A single clean, simple 3D icon of {subject}, in the style of a modern Korean presentation icon set. Material: smooth satin plastic, mostly matte with only a faint, soft sheen on the top edges; less shiny than glossy plastic. Fully opaque. Not glass, not transparent, no chrome, no mirror reflections, no sparkles, no glow, no pedestal or base plate. Front three-quarter view, soft studio lighting from the upper left. Palette: bright royal blue #2F6FD6, medium blue #4F8BEA, light sky blue #C7DCF7, clean white, and one small accent detail in warm orange #F08A24. Avoid dark navy and avoid purple tones. Bold, simple, rounded shapes with minimal detail, clearly readable at 40 pixels. Centered, the object fills about 75 percent of the frame. No text, no letters, no numbers, no logo. No shadow, no floor. Background: perfectly flat solid pure magenta #FF00FF over the entire image, no gradient, no vignette.",
+ "icons": [
+  {
+   "id": "quality-matte",
+   "subject": "a clipboard checklist with three check marks and a small award ribbon badge in the corner"
+  },
+  {
+   "id": "strategy-compass",
+   "subject": "a navigation compass with a direction needle pointing to the upper right"
+  },
+  {
+   "id": "standards-book",
+   "subject": "a closed thick reference book standing upright with a bookmark ribbon"
+  },
+  {
+   "id": "data-server",
+   "subject": "a stack of three rounded server database cylinders"
+  },
+  {
+   "id": "security-shield",
+   "subject": "a rounded shield with a keyhole in the middle"
+  },
+  {
+   "id": "insight-idea",
+   "subject": "a light bulb, matte and opaque, not glowing"
+  },
+  {
+   "id": "milestone-calendar",
+   "subject": "a desk calendar page with a small flag pin planted on it"
+  },
+  {
+   "id": "goal-target",
+   "subject": "a round archery target with one arrow in the center"
+  },
+  {
+   "id": "collaboration",
+   "subject": "two hands in a handshake"
+  },
+  {
+   "id": "organization-chart",
+   "subject": "a small organization chart with one box on top connected to three boxes below"
+  },
+  {
+   "id": "growth-chart",
+   "subject": "a bar chart with four rising bars and an upward arrow"
+  },
+  {
+   "id": "system-settings",
+   "subject": "two interlocking gears"
+  },
+  {
+   "id": "deliverable-docs",
+   "subject": "a neat stack of three documents with a folded corner"
+  },
+  {
+   "id": "analysis-search",
+   "subject": "a magnifying glass over a small bar chart sheet"
+  },
+  {
+   "id": "training-cap",
+   "subject": "a graduation cap resting on a closed book"
+  },
+  {
+   "id": "portal-dashboard",
+   "subject": "a computer monitor showing a simple dashboard with a donut chart and bars"
+  },
+  {
+   "id": "roadmap-route",
+   "subject": "a winding path road with two map pins along it"
+  },
+  {
+   "id": "integration-puzzle",
+   "subject": "two puzzle pieces fitting together"
+  },
+  {
+   "id": "operations-support",
+   "subject": "a customer support headset with microphone"
+  },
+  {
+   "id": "ai-assistant-matte",
+   "subject": "a rounded friendly robot head with simple eyes"
+  },
+  {
+   "id": "evaluation-review",
+   "subject": "a document with a star rating row and a pen"
+  },
+  {
+   "id": "migration-transfer",
+   "subject": "two database cylinders with a curved arrow from left to right between them"
+  },
+  {
+   "id": "walking-path-matte",
+   "subject": "a simple rounded person figure walking forward on a short winding path, with a small orange flag at the end of the path",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "award-ribbon-matte",
+   "subject": "a round award rosette medal with a star in the center and two ribbon tails hanging below, orange star",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "chat-bubbles-matte",
+   "subject": "two overlapping speech bubbles, the front one with three small dots inside",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "server-hourglass-matte",
+   "subject": "a stack of three server units with a small orange hourglass standing in front of the lower right corner",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "hourglass-matte",
+   "subject": "an hourglass with sand flowing from top to bottom, orange sand",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "data-sync-matte",
+   "subject": "two database cylinders side by side with two curved arrows circling between them",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "blueprint-pen-matte",
+   "subject": "a rolled-open blueprint sheet with grid lines, a fountain pen nib standing on it and a small orange gear",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "dashboard-check-matte",
+   "subject": "a computer monitor showing a rising line chart and bars, with a small round orange check mark badge",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "people-network-matte",
+   "subject": "three simple people figures arranged in a circle connected by a ring line",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "final-cutover-matte",
+   "subject": "a stack of database cylinders in the center with two circular arrows wrapping around it, one arrow orange",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "calendar-matte",
+   "subject": "a desk calendar with two rings on top and a grid of date squares, one square highlighted orange",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "institution-matte",
+   "subject": "a classical public institution building with columns and a triangular roof",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "trophy-matte",
+   "subject": "a winner trophy cup on a small stand, with a small orange star on the cup",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "headset-matte",
+   "subject": "a customer support headset with a microphone, with a small orange speech dot",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "finish-flag-matte",
+   "subject": "an orange flag on a pole planted on a small round light blue hill, no green",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "shield-lock-matte",
+   "subject": "a rounded shield with an orange padlock in front of it",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "ai-assistant-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "analysis-search-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "collaboration-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "data-server-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "deliverable-docs-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "evaluation-review-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "goal-target-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "growth-chart-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "insight-idea-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "integration-puzzle-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "migration-transfer-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "milestone-calendar-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "operations-support-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "organization-chart-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "people-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "portal-dashboard-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "quality-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "roadmap-route-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "security-shield-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "standards-book-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "strategy-compass-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "system-settings-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  },
+  {
+   "id": "training-cap-navy",
+   "subject": "(1차 남색본과 동일 주제)",
+   "added": "2026-12-17 복원 — 2026-12-16 1차 무광(진한 남색) 결과물"
+  }
+ ],
+ "navyStyleTemplate": "A single isolated 3D icon of {subject}. Material: soft matte clay and satin plastic, fully opaque. Absolutely no glass, no transparency, no glossy reflections, no specular highlights, no sparkles, no glow, no chrome, no metallic or glass pedestal, no base plate. Gentle soft studio lighting from the upper left, slight three-quarter view. Palette: deep navy #1E3A5F, muted blue #4A78B5, light blue-gray #DCE6F2, warm white #F4F4F1, with one small accent of muted orange #E07B39. Rounded simple forms, minimal detail, clearly readable at small size. Centered, the object fills about 75 percent of the frame. No text, no letters, no numbers, no logo. No shadow, no floor. Background: perfectly flat solid pure magenta #FF00FF over the entire image, no gradient, no vignette."
+}

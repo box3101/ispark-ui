@@ -3,6 +3,11 @@
 본 프로젝트는 [Keep a Changelog](https://keepachangelog.com/ko/) 형식과 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
 
+## [0.15.7] - 2026-12-30
+
+### Changed
+- 발표 장표 카드·목차·마무리 템플릿 및 아이콘 개선, UiChart dataLabelAutoFit 옵션 추가
+
 ## [0.15.6] - 2026-12-09
 
 ### Fixed

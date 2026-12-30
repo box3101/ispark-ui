@@ -1992,7 +1992,7 @@ const o2 = {
       }, null, 8, ["size"])
     ], 10, Gw));
   }
-}), Xw = /* @__PURE__ */ Ue(Yw, [["__scopeId", "data-v-b8f9723e"]]), Zw = ["role"], Jw = { class: "ui-alert-body" }, Qw = { class: "ui-alert-icon-box" }, eE = { class: "ui-alert-content" }, tE = {
+}), Xw = /* @__PURE__ */ Ue(Yw, [["__scopeId", "data-v-cc175487"]]), Zw = ["role"], Jw = { class: "ui-alert-body" }, Qw = { class: "ui-alert-icon-box" }, eE = { class: "ui-alert-content" }, tE = {
   key: 0,
   class: "ui-alert-title"
 }, nE = {
@@ -2057,7 +2057,7 @@ const o2 = {
       ])
     ], 10, Zw)) : J("", !0);
   }
-}), B7 = /* @__PURE__ */ Ue(rE, [["__scopeId", "data-v-8ee6aa50"]]), sE = ["aria-label"], oE = ["src", "alt"], aE = {
+}), B7 = /* @__PURE__ */ Ue(rE, [["__scopeId", "data-v-74c0a719"]]), sE = ["aria-label"], oE = ["src", "alt"], aE = {
   key: 1,
   class: "ui-avatar__initials"
 }, lE = {
@@ -3133,7 +3133,7 @@ const o2 = {
       ], 46, sC)
     ], 2));
   }
-}), Y7 = /* @__PURE__ */ Ue(uC, [["__scopeId", "data-v-7fcfa23d"]]), cC = 5, po = de([]);
+}), Y7 = /* @__PURE__ */ Ue(uC, [["__scopeId", "data-v-4a247ed8"]]), cC = 5, po = de([]);
 let dC = 0;
 function X7(t) {
   const e = typeof t == "string" ? { message: t } : t, n = ++dC, i = {
@@ -54448,7 +54448,7 @@ const l7 = {
           font: x ? (O) => {
             const V = Number(t.dataLabelFontSize), se = Number.isFinite(V) && V > 0 ? V : 12, ae = O.chart.getDatasetMeta(O.datasetIndex ?? 0).data[O.dataIndex];
             let Le = se;
-            if ((ae == null ? void 0 : ae.outerRadius) > 0 && ae.innerRadius !== void 0) {
+            if (t.dataLabelAutoFit !== !1 && (ae == null ? void 0 : ae.outerRadius) > 0 && ae.innerRadius !== void 0) {
               const H = ae.outerRadius - ae.innerRadius, te = Math.min(Math.PI, Math.abs(ae.endAngle - ae.startAngle)), N = (ae.outerRadius + ae.innerRadius) * Math.sin(te / 2), Y = O.chart.ctx;
               Y.save(), Y.font = `500 ${se}px ${p.fontFamily}, sans-serif`;
               const fe = Y.measureText(k(O.dataset.data[O.dataIndex], O)).width;

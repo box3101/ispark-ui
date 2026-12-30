@@ -1,0 +1,255 @@
+{
+ "set": "soft",
+ "finish": "반광",
+ "created": "2026-12-16",
+ "model": "gpt-image-2.5-sunburst (TEAMAGENT /image_query, quality high, 1:1, 1k)",
+ "pipeline": "solid #FF00FF background -> chroma key -> fit 78% of 512px -> shared soft contact shadow in code -> webp q90",
+ "why": "JDC 완성본의 작은 입체 아이콘처럼 적당한 광. 유리·투명·크롬·반짝임은 제외.",
+ "styleTemplate": "A single clean, simple 3D icon of {subject}, in the style of a modern Korean presentation icon set. Material: smooth semi-gloss plastic with soft, subtle highlights and gentle shading. Fully opaque. Not glass, not transparent, no chrome, no mirror reflections, no sparkles, no glow, no lens flare, no pedestal or base plate. Front three-quarter view, soft studio lighting from the upper left. Palette: bright royal blue #2F6FD6, deep navy #1E3A8A, light sky blue #BFD7F5, white, and one small accent badge or detail in warm orange #F08A24. Bold, simple, rounded shapes with minimal detail, clearly readable at 40 pixels. Centered, the object fills about 75 percent of the frame. No text, no letters, no numbers, no logo. No shadow, no floor. Background: perfectly flat solid pure magenta #FF00FF over the entire image, no gradient, no vignette.",
+ "icons": [
+  {
+   "id": "doc-search-soft",
+   "subject": "a document sheet with lines and a magnifying glass in front of it"
+  },
+  {
+   "id": "data-check-soft",
+   "subject": "a stack of database cylinders with a small round orange check mark badge"
+  },
+  {
+   "id": "monitor-gear-soft",
+   "subject": "a computer monitor with a small orange gear badge in the lower corner"
+  },
+  {
+   "id": "cycle-coins-soft",
+   "subject": "two circular arrows going around a small stack of coins"
+  },
+  {
+   "id": "doc-check-soft",
+   "subject": "a document with lines and a round orange check mark badge"
+  },
+  {
+   "id": "gear-play-soft",
+   "subject": "a gear with a small round orange play button badge"
+  },
+  {
+   "id": "lock-shield-soft",
+   "subject": "a shield with a small orange padlock in front of it"
+  },
+  {
+   "id": "bar-chart-soft",
+   "subject": "a simple bar chart with three rising bars"
+  },
+  {
+   "id": "team-soft",
+   "subject": "three simple people figures standing together"
+  },
+  {
+   "id": "org-tree-soft",
+   "subject": "an organization chart of four connected boxes, one on top and three below"
+  },
+  {
+   "id": "notepad-pen-soft",
+   "subject": "a notepad with lines and a pen leaning on it"
+  },
+  {
+   "id": "growth-arrow-soft",
+   "subject": "rising bar chart with a curved arrow going up to the right"
+  },
+  {
+   "id": "user-gear-soft",
+   "subject": "a single person figure with a small orange gear badge"
+  },
+  {
+   "id": "chart-flag-soft",
+   "subject": "a bar chart with a small orange flag on the top bar"
+  },
+  {
+   "id": "cap-book-soft",
+   "subject": "a graduation cap resting on a closed book"
+  },
+  {
+   "id": "user-star-soft",
+   "subject": "a single person figure with a small orange star badge"
+  },
+  {
+   "id": "walking-path-soft",
+   "subject": "a simple rounded person figure walking forward on a short winding path, with a small orange flag at the end of the path",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "award-ribbon-soft",
+   "subject": "a round award rosette medal with a star in the center and two ribbon tails hanging below, orange star",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "chat-bubbles-soft",
+   "subject": "two overlapping speech bubbles, the front one with three small dots inside",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "server-hourglass-soft",
+   "subject": "a stack of three server units with a small orange hourglass standing in front of the lower right corner",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "hourglass-soft",
+   "subject": "an hourglass with sand flowing from top to bottom, orange sand",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "data-sync-soft",
+   "subject": "two database cylinders side by side with two curved arrows circling between them",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "blueprint-pen-soft",
+   "subject": "a rolled-open blueprint sheet with grid lines, a fountain pen nib standing on it and a small orange gear",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "dashboard-check-soft",
+   "subject": "a computer monitor showing a rising line chart and bars, with a small round orange check mark badge",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "people-network-soft",
+   "subject": "three simple people figures arranged in a circle connected by a ring line",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "final-cutover-soft",
+   "subject": "a stack of database cylinders in the center with two circular arrows wrapping around it, one arrow orange",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "calendar-soft",
+   "subject": "a desk calendar with two rings on top and a grid of date squares, one square highlighted orange",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "institution-soft",
+   "subject": "a classical public institution building with columns and a triangular roof",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "trophy-soft",
+   "subject": "a winner trophy cup on a small stand, with a small orange star on the cup",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "headset-soft",
+   "subject": "a customer support headset with a microphone, with a small orange speech dot",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "finish-flag-soft",
+   "subject": "an orange flag on a pole planted on a small round light blue hill, no green",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "lightbulb-soft",
+   "subject": "a solid white opaque light bulb like milky plastic, not glass, not glowing, with a blue screw base and a small orange accent ring",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "compass-soft",
+   "subject": "a navigation compass with a direction needle pointing to the upper right, orange needle tip",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "target-soft",
+   "subject": "a round archery target with one arrow in the center, orange center ring",
+   "added": "2026-12-17 (JDC 제안요약서 참고 2차)"
+  },
+  {
+   "id": "db-stack-soft",
+   "subject": "a stack of three database cylinders",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "clipboard-star-soft",
+   "subject": "a clipboard checklist with check marks and a small orange star badge",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "doc-cubes-soft",
+   "subject": "a document sheet connected to two small stacked cubes by a flowing arrow",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "calendar-pencil-soft",
+   "subject": "a desk calendar with rings on top and a small orange pencil",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "target-bars-soft",
+   "subject": "a round target with an arrow in the center and small rising orange bars beside it",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "check-badge-soft",
+   "subject": "a round badge with a bold check mark",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "arrow-right-soft",
+   "subject": "a bold rightward arrow",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "server-timer-soft",
+   "subject": "a stack of server units with a small orange hourglass in front",
+   "added": "2026-12-17 (유광 개선 시험본 → 반광으로 편입, 프롬프트는 glossy lacquered plastic)"
+  },
+  {
+   "id": "control-tower-soft",
+   "subject": "a simple airport air traffic control tower icon: a short plain white round column with no stripes and no bands, a wide rounded control cab on top with a row of four large tilted blue windows separated by thin white frames, a simple rounded white roof, and one small simple radar dish on the roof; one small orange light; few parts, bold rounded shapes, no small details; overall height about 1.2 times its width",
+   "added": "2026-12-23 (사업관리 장표 참고 4차, 같은 날 다시 만듦: 관제탑 짧게·인물 눈코입 없이)"
+  },
+  {
+   "id": "person-bust-soft",
+   "subject": "the upper body only (head, shoulders and chest, cut off at the chest, no legs) of one business person in a navy suit, white shirt and blue tie, front view, minimal avatar icon style: the face is a smooth plain skin-colored oval with no eyes, no nose, no mouth, no eyebrows, no facial features at all; hair is one simple smooth rounded shape in warm dark chocolate brown (brown, not blue, not navy, not black-blue); plain suit jacket with no lapel pin, no badge, no pocket square, no orange detail anywhere (ignore the accent badge rule for this icon)",
+   "added": "2026-12-23 (사업관리 장표 참고 4차, 같은 날 다시 만듦: 관제탑 짧게·인물 눈코입 없이)"
+  },
+  {
+   "id": "team-bust-soft",
+   "subject": "the upper bodies only (head, shoulders and chest, cut off at the chest, no legs) of three business people side by side, the middle one slightly in front and taller, one woman with a short bob haircut and two men, navy and royal blue suits with white shirts, minimal avatar icon style: the face is a smooth plain skin-colored oval with no eyes, no nose, no mouth, no eyebrows, no facial features at all; hair is one simple smooth rounded shape in warm dark chocolate brown (brown, not blue, not navy, not black-blue); plain suit jacket with no lapel pin, no badge, no pocket square, no orange detail anywhere (ignore the accent badge rule for this icon)",
+   "added": "2026-12-23 (사업관리 장표 참고 4차, 같은 날 다시 만듦: 관제탑 짧게·인물 눈코입 없이)"
+  },
+  {
+   "id": "laptop-code-soft",
+   "subject": "an open laptop seen from the front three-quarter view, its screen showing two simple angle-bracket code symbols, with a small round orange gear badge at the lower right corner",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "laptop-docs-soft",
+   "subject": "an open laptop with two or three paper documents with lines stacked beside and partly in front of it",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "control-hub-soft",
+   "subject": "a large airport control tower head (big wide round control cab with blue windows, small radar dish antenna and small orange light on the roof) on a very short stem, standing in the center of a wide round platform; around it on the platform stand four small curved blue dashboard screen panels showing simple bar and line chart shapes; the whole composition is wide and square, about as wide as it is tall",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "monitor-analytics-soft",
+   "subject": "a desktop computer monitor showing a simple rising bar chart and a small pie chart on its screen, with a large magnifying glass leaning in front of the lower right corner",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "certificate-doc-soft",
+   "subject": "two stacked paper documents with text lines, the front one with a round blue award seal ribbon rosette at the lower right",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "printer-soft",
+   "subject": "a simple office printer with a sheet of white paper coming out of the top and a printed sheet in the front tray",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  },
+  {
+   "id": "schedule-mail-soft",
+   "subject": "a closed envelope in front, a calendar page with check marks behind it on the left, and a small checklist card with orange check marks behind it on the right",
+   "added": "2026-12-23 (사업관리 장표 참고 4차)"
+  }
+ ]
+}
