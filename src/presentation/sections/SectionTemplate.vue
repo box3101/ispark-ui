@@ -338,25 +338,33 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
     <div v-if="data.footer" class="sk-gp__footer"><b>{{ data.footer.label }}</b><span>{{ data.footer.text }}</span></div>
   </div>
 
-  <!-- ───── 삼각 의사결정 ───── -->
+  <!-- ───── 삼각 의사결정 (위 = decider-card, 양옆 = role-card 와 같은 카드) ───── -->
   <div v-else-if="data.kind === 'decision-triangle'" class="sk sk-tri" :class="{'sk-tri--two': [data.left, data.right].some(p => emWidth(p.duty) * 16 > 280)}">
-    <svg class="sk-tri__base" viewBox="0 0 944 392" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient :id="uid + '-tri'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sk-primary) 24%,white)" /><stop offset="1" style="stop-color:color-mix(in srgb,var(--sk-primary) 6%,white)" /></linearGradient></defs>
-      <path d="M372 60 H572 L846 356 H98 Z" :fill="g('tri')" />
-    </svg>
-    <div class="card hero sk-tri__top"><span class="disc disc--m"><PartIcon :name="data.top.icon" :size="42" /></span><div><h3>{{ data.top.title }}</h3><p>{{ data.top.body }}</p></div></div>
+    <div class="card hero sk-dcard sk-tri__top"><span class="disc disc--m"><PartIcon :name="data.top.icon" :size="42" /></span><div><h3>{{ data.top.title }}</h3><p>{{ data.top.body }}</p></div></div>
+    <span class="sk-tri__wire" aria-hidden="true" />
+    <span class="sk-tri__up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 9.5 8 5.5l4 4" /></svg></span>
     <div class="sk-tri__mid">
-      <svg viewBox="0 0 76 70" aria-hidden="true">
-        <defs><linearGradient :id="uid + '-up'" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" style="stop-color:var(--sk-accent)" /><stop offset="1" style="stop-color:var(--sk-accent);stop-opacity:.35" /></linearGradient></defs>
-        <path d="M38 2 L74 40 H55 V69 H21 V40 H2 Z" :fill="g('up')" stroke-linejoin="round" />
-      </svg>
       <b>{{ data.message }}</b>
       <span class="sk-tri__link"><em>{{ data.link }}</em></span>
     </div>
-    <article v-for="(p, i) in [data.left, data.right]" :key="i" class="card sk-tri__who" :class="{r: i === 1}">
+    <article v-for="(p, i) in [data.left, data.right]" :key="i" class="card sk-rcard sk-tri__who" :class="{r: i === 1}">
       <header><span class="disc disc--m"><PartIcon :name="p.icon" :size="42" /></span><div><h3>{{ p.name }}</h3><span class="pill">{{ p.role }}</span></div></header>
       <b>{{ p.duty }}</b>
       <p v-if="p.basis">{{ p.basis }}</p>
+    </article>
+  </div>
+
+  <!-- ───── 의사결정자 카드 ───── -->
+  <div v-else-if="data.kind === 'decider-card'" class="sk sk-decider">
+    <div class="card hero sk-dcard"><span class="disc disc--m"><PartIcon :name="data.icon" :size="42" /></span><div><h3>{{ data.title }}</h3><p>{{ data.body }}</p></div></div>
+  </div>
+
+  <!-- ───── 책임자 카드 ───── -->
+  <div v-else-if="data.kind === 'role-card'" class="sk sk-rolecard">
+    <article class="card sk-rcard">
+      <header><span class="disc disc--m"><PartIcon :name="data.icon" :size="42" /></span><div><h3>{{ data.name }}</h3><span class="pill">{{ data.role }}</span></div></header>
+      <b>{{ data.duty }}</b>
+      <p v-if="data.basis">{{ data.basis }}</p>
     </article>
   </div>
 
@@ -1544,27 +1552,35 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-gp__footer{display:flex;gap:16px;align-items:center;margin-top:20px;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--sk-surface) 70%,white);border:1.5px dashed var(--sk-secondary);font-size:13.5px}
 .sk-gp__footer b{flex:none;color:var(--sk-primary)}
 
-/* ───── decision-triangle ───── */
-.sk-tri{height:368px}
+/* ───── decider-card · role-card (decision-triangle 도 같은 카드) ───── */
+.sk-decider,.sk-rolecard{display:flex;justify-content:center}
+.sk-dcard{display:flex;align-items:center;gap:16px;min-height:94px;padding:0 22px;box-sizing:border-box}
+.sk-dcard>div{position:relative;z-index:1}
+.sk-dcard h3{font-size:19px}
+.sk-dcard p{margin-top:4px;font-size:14.5px;opacity:.92}
+.sk-decider .sk-dcard{width:100%;max-width:420px}
+.sk-rcard{display:flex;flex-direction:column;padding:22px 24px;box-sizing:border-box}
+.sk-rolecard .sk-rcard{width:100%;max-width:420px}
+.sk-rcard header{display:flex;align-items:center;gap:16px}
+.sk-rcard h3{margin-bottom:7px;font-size:20px;color:var(--sk-ink)}
+.sk-rcard>b{margin-top:16px;font-size:16px;line-height:1.45}
+.sk-rcard>p{box-sizing:border-box;min-height:56px;margin-top:14px;padding-top:12px;border-top:1px solid var(--sk-line);font-size:14px;line-height:1.5;color:var(--sk-muted)}
+
+/* ───── decision-triangle: 바탕 면·큰 화살표 없이, 두 카드에서 올라온 선이 모여 결정자에게 ───── */
+.sk-tri{height:368px;--tri-wire:color-mix(in srgb,var(--sk-primary) 50%,white)}
 .sk-tri--two{height:391px}
-.sk-tri__base{position:absolute;inset:0;width:100%;height:100%}
-.sk-tri__top{position:absolute;left:50%;top:0;width:336px;height:94px;margin-left:-168px;display:flex;align-items:center;gap:16px;padding:0 20px}
-.sk-tri__top>div{position:relative;z-index:1}
-.sk-tri__top h3{font-size:19px}
-.sk-tri__top p{margin-top:4px;font-size:14.5px;opacity:.92}
-.sk-tri__mid{position:absolute;left:334px;right:334px;top:104px;bottom:0;display:flex;flex-direction:column;align-items:center;text-align:center}
-.sk-tri__mid svg{width:76px;height:70px}
-.sk-tri__mid>b{position:absolute;left:0;right:0;bottom:118px;font-size:18px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--sk-deep);white-space:pre-line}
-.sk-tri__link{position:absolute;left:12px;right:12px;bottom:52px;height:30px;display:grid;place-items:center}
-.sk-tri__link::before{content:'';position:absolute;left:8px;right:8px;top:50%;height:2.5px;margin-top:-1.25px;background:var(--sk-primary)}
-.sk-tri__link::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--sk-primary),var(--sk-primary)) left/10px 100% no-repeat,linear-gradient(var(--sk-primary),var(--sk-primary)) right/10px 100% no-repeat;clip-path:polygon(0 50%,10px 28%,10px 72%,0 50%,100% 50%,calc(100% - 10px) 28%,calc(100% - 10px) 72%,100% 50%)}
+.sk-tri__top{position:absolute;left:50%;top:0;width:336px;height:94px;margin-left:-168px}
+.sk-tri__wire{position:absolute;left:250px;right:250px;top:124px;height:26px;border:2px solid var(--tri-wire);border-bottom:0;border-radius:14px 14px 0 0}
+.sk-tri__wire::before{content:'';position:absolute;left:50%;top:-30px;width:2px;height:30px;margin-left:-1px;background:var(--tri-wire)}
+.sk-tri__up{position:absolute;left:50%;top:107px;width:34px;height:34px;margin-left:-17px;display:grid;place-items:center;border-radius:50%;background:var(--g-hero);border:3px solid #fff;box-sizing:border-box;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--sk-deep) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--sk-primary) 25%,white)}
+.sk-tri__up svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sk-tri__mid{position:absolute;left:330px;right:330px;top:150px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.sk-tri__mid>b{padding:0 10px;font-size:18px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--sk-deep);white-space:pre-line}
+.sk-tri__link{position:relative;align-self:stretch;height:30px;display:grid;place-items:center}
+.sk-tri__link::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--tri-wire)}
 .sk-tri__link em{position:relative;z-index:1;padding:5px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--sk-primary);font-style:normal;font-size:14px;font-weight:800;color:var(--sk-primary)}
-.sk-tri__who{position:absolute;left:0;top:150px;bottom:0;width:330px;padding:22px 24px;display:flex;flex-direction:column;box-sizing:border-box}
+.sk-tri__who{position:absolute;left:0;top:150px;bottom:0;width:330px}
 .sk-tri__who.r{left:auto;right:0}
-.sk-tri__who header{display:flex;align-items:center;gap:16px}
-.sk-tri__who h3{margin-bottom:7px;font-size:20px;color:var(--sk-ink)}
-.sk-tri__who>b{margin-top:16px;font-size:16px;line-height:1.45}
-.sk-tri__who>p{box-sizing:border-box;min-height:56px;margin-top:14px;padding-top:12px;border-top:1px solid var(--sk-line);font-size:14px;line-height:1.5;color:var(--sk-muted)}
 
 /* ───── profile-cards ───── */
 .sk-prof{display:grid;grid-template-columns:repeat(var(--n),minmax(0,460px));justify-content:center;gap:20px;min-height:340px}
@@ -1600,7 +1616,7 @@ const segColors = ['var(--sk-deep)', 'var(--sk-primary)', 'var(--sk-accent)', 'v
 .sk-relay__head b{padding-left:22px}
 .sk-relay__head b:last-child{color:var(--sk-primary)}
 .sk-relay__row{position:relative;height:98px}
-.sk-relay__row::before{content:'';position:absolute;inset:9px 0;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--sk-primary) 9%,white),color-mix(in srgb,var(--sk-primary) 24%,white) 41%,var(--sk-primary) 60%,var(--sk-deep));box-shadow:var(--shadow)}
+.sk-relay__row::before{content:'';position:absolute;inset:9px 0;border-radius:14px;border:1px solid var(--sk-line);background:linear-gradient(90deg,#fff,#fff 41%,var(--sk-primary) 60%,var(--sk-deep));box-shadow:var(--shadow)}
 .sk-relay__row p{position:relative;padding:0 18px 0 22px;font-size:15px;line-height:1.5;white-space:pre-line}
 .sk-relay__row strong{position:relative;padding:0 18px 0 22px;font-size:16.5px;line-height:1.45;color:#fff;white-space:pre-line}
 .sk-relay__who{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:14px;background:#fff;text-align:center;font-size:15.5px;line-height:1.25;white-space:pre-line;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--sk-deep) 38%,transparent),0 1px 4px color-mix(in srgb,var(--sk-deep) 10%,transparent)}

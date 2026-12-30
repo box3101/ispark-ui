@@ -668,7 +668,7 @@
    "shape": "관계·구조",
    "slot": "body",
    "fitsHalf": false,
-   "purpose": "두 책임자가 함께 조율해 의사결정자에게 올리는 구조",
+   "purpose": "두 책임자가 함께 조율해 의사결정자에게 올리는 구조 (두 카드에서 올라온 선이 하나로 모여 결정자에게)",
    "slots": "결정자 1 · 책임자 2 · 가운데 메시지 1",
    "limits": "이름 10자 · 맡은 일 24자 · 근거 40자 · 메시지 26자",
    "fromDraft": "36쪽 자사 강점 (로드맵 수립자 + 구축 책임자)",
@@ -701,7 +701,57 @@
    "signals": [
     "두 책임자·두 조직이 조율해 결정자에게 올리는 구조",
     "「의사결정자 · PM · PMO」 삼각 관계",
-    "위 1칸 + 아래 좌우 2칸, 가운데 메시지"
+    "위 1칸 + 아래 좌우 2칸, 가운데 메시지 (카드만 필요하면 decider-card · role-card)"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "decider-card",
+   "name": "의사결정자 카드",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "진한 강조 카드에 결정자 한 명(아이콘 · 이름 · 결정하는 일). 관계도 맨 위나 반쪽 칸 머리에 (decision-triangle 의 위 카드)",
+   "slots": "카드 1",
+   "limits": "이름 12자 · 설명 20자",
+   "fromDraft": "삼각 의사결정 위 칸",
+   "height": 120,
+   "sample": {
+    "kind": "decider-card",
+    "icon": "award-ribbon-soft",
+    "title": "발주처 의사결정자",
+    "body": "업무 기준과 변경 범위 승인"
+   },
+   "pptx": true,
+   "signals": [
+    "결정자·승인자 한 명을 진한 카드로 (아이콘 · 이름 · 결정하는 일)",
+    "관계도·조직 설명의 맨 위 칸, 반쪽 칸 머리"
+   ],
+   "pptxOnly": false
+  },
+  {
+   "id": "role-card",
+   "name": "책임자 카드",
+   "shape": "카드·목록",
+   "slot": "body",
+   "fitsHalf": true,
+   "purpose": "한 사람의 직함 알약 · 맡은 일 · 근거 경력을 흰 카드 하나에. 반쪽 칸이나 관계도 양옆에 (decision-triangle 의 아래 카드)",
+   "slots": "사람 1",
+   "limits": "이름 10자 · 직함 6자 · 맡은 일 24자 · 근거 40자",
+   "fromDraft": "삼각 의사결정 아래 칸",
+   "height": 240,
+   "sample": {
+    "kind": "role-card",
+    "icon": "roadmap-route",
+    "name": "제도 컨설팅 책임자",
+    "role": "PMO",
+    "duty": "제도 쟁점의 일정 영향 정리 · 의사결정 지원",
+    "basis": "직무중심 인사관리 추진 로드맵 수립 · 조직인력 진단 자문"
+   },
+   "pptx": true,
+   "signals": [
+    "한 사람의 직함(PM·PMO) · 맡은 일 · 근거 경력을 카드 하나로",
+    "반쪽 칸이나 직접 그린 관계도 양옆에 두는 책임자 칸 / 여러 명이면 profile-cards"
    ],
    "pptxOnly": false
   },
@@ -810,7 +860,7 @@
    "shape": "관계·구조",
    "slot": "body",
    "fitsHalf": false,
-   "purpose": "근거 경험이 사람을 거쳐 이번 역할로 이어진다 (왼쪽 옅게 → 오른쪽 진하게)",
+   "purpose": "근거 경험이 사람을 거쳐 이번 역할로 이어진다 (왼쪽 흰 칸 → 오른쪽 진하게)",
    "slots": "줄 2~4",
    "limits": "경험 40자(3줄) · 이름 12자(2줄) · 역할 24자",
    "fromDraft": "13쪽 투입 인력 근거 경험 → 역할",

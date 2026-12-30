@@ -9,35 +9,72 @@ def _ln(S, *a, **k):
     c = S.line(*a, **k); set_shadow(c, None); return c
 
 
+def _decider(S, t, x, y, w, h):
+    """의사결정자 카드 (decider-card · decision-triangle 위 칸): 진한 강조 카드 + 흰 원 아이콘 + 이름 · 하는 일"""
+    q = min(.82, h - .2)
+    S.box(x, y, w, h, P.HERO, r=.16, shadow='card', name='의사결정자 칸')
+    S.icon(t['icon'], x + .25 + q / 2, y + h / 2, q)
+    S.text(x + q + .45, y, w - q - .6, h, [[(t['title'], {'bold': True, 'size': 15.5})], t['body']], 12, WHITE, anchor='m', name='의사결정자', lsp=1.2)
+
+
+def _role_dh(p, cw):
+    return .52 if _em(p['duty']) * 13 / 72 > cw - .55 else .28   # 맡은 일이 두 줄이면 칸을 늘린다
+
+
+def _role_h(p, cw):
+    return 1.2 + _role_dh(p, cw) + (.84 if p.get('basis') else .2)
+
+
+def _role(S, p, px, cy, cw, ch, dh):
+    """책임자 카드 (role-card · decision-triangle 양옆 칸): 아이콘 · 이름 · 직함 알약 · 맡은 일 · 근거"""
+    nm = p['name']; q = .82; ix = px + .28
+    S.box(px, cy, cw, ch, P.CARD, line=P.line, r=.16, shadow='card', name=f'책임자 칸 · {nm}')
+    S.icon(p['icon'], ix + q / 2, cy + .24 + q / 2, q)
+    S.text(ix + q + .2, cy + .22, cw - q - .65, .42, nm, 16, P.ink, True, anchor='m', name=f'이름 · {nm}')
+    S.label(ix + q + .2, cy + .7, .36 + .105 * sum(2 if '가' <= c <= '힣' else 1 for c in p['role']), .3, p['role'], fill=P.main, size=10.5, name=f'직함 · {nm}')
+    S.text(ix, cy + 1.2, cw - .5, dh, p['duty'], 13, P.ink, True, anchor='m', name=f'맡은 일 · {nm}', lsp=1.15)
+    if p.get('basis'):
+        by = cy + 1.2 + dh + .1; _ln(S, ix, by, px + cw - .28, by, P.line, .75, name='구분선')
+        S.text(ix, by + .04, cw - .5, cy + ch - by - .12, p['basis'], 11.5, P.muted, anchor='m', name=f'근거 · {nm}', lsp=1.15)
+
+
+@part('decider-card')
+def decider_card(S, d, x, y, w, h):
+    """의사결정자 카드 1장 (decision-triangle 위 칸을 떼어 낸 것). 영역 가운데에 너비 4.6·높이 1.1 까지."""
+    cw = min(w, 4.6); ch = min(h, 1.1)
+    _decider(S, d, x + (w - cw) / 2, y + (h - ch) / 2, cw, ch)
+
+
+@part('role-card')
+def role_card(S, d, x, y, w, h):
+    """책임자 카드 1장 (decision-triangle 양옆 칸을 떼어 낸 것). 영역 가운데에 너비 4.6 까지, 높이는 글에 맞춤."""
+    cw = min(w, 4.6); dh = _role_dh(d, cw); ch = min(h, _role_h(d, cw))
+    _role(S, d, x + (w - cw) / 2, y + (h - ch) / 2, cw, ch, dh)
+
+
 @part('decision-triangle')
 def decision_triangle(S, d, x, y, w, h):
-    """삼각 의사결정: 아래 두 책임자가 함께 조율해 위 의사결정자에게 올린다. h 3.6 이상 권장."""
+    """삼각 의사결정: 아래 두 책임자(role-card)에서 올라온 선이 하나로 모여 위 의사결정자(decider-card)에게 올라간다.
+    가운데 = 올리는 내용, 아래 점선 = 함께 조율. 바탕 면·큰 화살표 없음. h 3.6 이상 권장."""
     cx = x + w / 2; tw = min(4.4, w * .36); th = min(1.1, h * .24); cw = w * .35
-    dh = .52 if max(_em(p['duty']) for p in (d['left'], d['right'])) * 13 / 72 > cw - .55 else .28   # 맡은 일이 두 줄이면 칸을 늘린다
+    dh = max(_role_dh(p, cw) for p in (d['left'], d['right']))
     ch = min(1.2 + dh + .84, h * .66); h = min(h, th + .85 + ch); cy = y + h - ch
-    S.path([('M', (cx - tw * .3, y + th * .6)), ('L', (cx + tw * .3, y + th * .6)), ('L', (x + w * .896, y + h * .91)), ('L', (x + w * .104, y + h * .91))], closed=True, name='의사결정 바탕',
-           fill=('grad', 90, [(0, mix(P.main, WHITE, .76)), (100, mix(P.main, WHITE, .94))]))
-    t = d['top']; q = min(.82, th - .2)
-    S.box(cx - tw / 2, y, tw, th, P.HERO, r=.16, shadow='card', name='의사결정자 칸')
-    S.icon(t['icon'], cx - tw / 2 + .25 + q / 2, y + th / 2, q)
-    S.text(cx - tw / 2 + q + .45, y, tw - q - .6, th, [[(t['title'], {'bold': True, 'size': 15.5})], t['body']], 12, WHITE, anchor='m', name='의사결정자', lsp=1.2)
-    mx = x + cw; mw = w - 2 * cw; ly = y + h - .82; my = ly - .33 - .56 - min(.24, h * .055); ay = y + th + .1; ah = min(.9, my - ay - .12); aw = ah * 1.08
-    S.path([('M', (cx, ay)), ('L', (cx + aw / 2, ay + ah * .56)), ('L', (cx + aw * .22, ay + ah * .56)), ('L', (cx + aw * .22, ay + ah)), ('L', (cx - aw * .22, ay + ah)), ('L', (cx - aw * .22, ay + ah * .56)), ('L', (cx - aw / 2, ay + ah * .56))],
-           fill=('grad', 90, [(0, P.point), (50, P.point), (100, P.point, 35)]), closed=True, name='올림 화살표')
-    S.text(mx + .08, my, mw - .16, .56, d['message'], 14, P.deep, True, 'c', 'm', name='올리는 내용', lsp=1.2)
-    lw_ = min(mw - .6, .42 + .19 * len(d['link']))
-    c = _ln(S, mx + .16, ly, mx + mw - .16, ly, P.main, 2, head='triangle', tail='triangle', name='함께 조율 화살표')
+    _decider(S, d['top'], cx - tw / 2, y, tw, th)
+    # 두 카드 → 모이는 선 → 결정자
+    wire = mix(P.main, WHITE, .5); a1 = x + cw * .76; a2 = x + w - cw * .76; jy = y + th + (cy - y - th) * .55; r = .14
+    S.path([('M', (a1, cy)), ('L', (a1, jy + r)), ('C', (a1, jy + r * .45), (a1 + r * .45, jy), (a1 + r, jy)), ('L', (a2 - r, jy)),
+            ('C', (a2 - r * .45, jy), (a2, jy + r * .45), (a2, jy + r)), ('L', (a2, cy))], line=wire, lw=1.75, name='모이는 선')
+    _ln(S, cx, jy, cx, y + th, wire, 1.75, name='올리는 선')
+    bd = .36; S.oval(cx - bd / 2, jy - bd / 2, bd, bd, P.HERO, line=WHITE, lw=2.25, shadow='soft', name='올림 표시')   # 모이는 자리의 둥근 올림 표시
+    S.path([('M', (cx - .075, jy + .04)), ('L', (cx, jy - .035)), ('L', (cx + .075, jy + .04))], line=WHITE, lw=2, name='올림 화살')
+    # 가운데: 올리는 내용 + 함께 조율 점선
+    mx = x + cw; mw = w - 2 * cw; zh = y + h - cy
+    S.text(mx + .1, cy + zh * .16, mw - .2, .62, d['message'], 14, P.deep, True, 'c', 'm', name='올리는 내용', lsp=1.2)
+    ly = cy + zh * .66; lw_ = min(mw - .6, .42 + .19 * len(d['link']))
+    _ln(S, mx, ly, mx + mw, ly, wire, 1.5, dash='dash', name='함께 조율 선')
     S.label(cx - lw_ / 2, ly - .19, lw_, .38, d['link'], fill=WHITE, color=P.main, size=11.5, line=P.main, name='함께 조율')
     for i, p in enumerate((d['left'], d['right'])):
-        px = x if i == 0 else x + w - cw; nm = p['name']; q = .82; ix = px + .28
-        S.box(px, cy, cw, ch, P.CARD, line=P.line, r=.16, shadow='card', name=f'책임자 칸 · {nm}')
-        S.icon(p['icon'], ix + q / 2, cy + .24 + q / 2, q)
-        S.text(ix + q + .2, cy + .22, cw - q - .65, .42, nm, 16, P.ink, True, anchor='m', name=f'이름 · {nm}')
-        S.label(ix + q + .2, cy + .7, .36 + .105 * sum(2 if '가' <= c <= '힣' else 1 for c in p['role']), .3, p['role'], fill=P.main, size=10.5, name=f'직함 · {nm}')
-        S.text(ix, cy + 1.2, cw - .5, dh, p['duty'], 13, P.ink, True, anchor='m', name=f'맡은 일 · {nm}', lsp=1.15)
-        if p.get('basis'):
-            by = cy + 1.2 + dh + .1; _ln(S, ix, by, px + cw - .28, by, P.line, .75, name='구분선')
-            S.text(ix, by + .04, cw - .5, cy + ch - by - .12, p['basis'], 11.5, P.muted, anchor='m', name=f'근거 · {nm}', lsp=1.15)
+        _role(S, p, x if i == 0 else x + w - cw, cy, cw, ch, dh)
 
 
 @part('profile-cards')
@@ -110,7 +147,7 @@ def relay_rows(S, d, x, y, w, h):
     S.text(x + b + .25, y, w - b - .3, hd - .06, d['rightHead'], 13.5, P.main, True, anchor='m', name='오른쪽 머리')
     for i, r in enumerate(rows):
         ry = y + hd + i * (rh + g)
-        S.box(x, ry + .1, w, rh - .2, ('grad', 0, [(0, mix(P.main, WHITE, .91)), (41, mix(P.main, WHITE, .76)), (60, P.main), (100, P.deep)]), r=.16, shadow='soft', name=f'이어지는 길 {i + 1}')
+        S.box(x, ry + .1, w, rh - .2, ('grad', 0, [(0, WHITE), (41, WHITE), (60, P.main), (100, P.deep)]), line=P.line, lw=.75, r=.16, shadow='soft', name=f'이어지는 길 {i + 1}')   # 왼쪽은 흰색(연한 색 그라데이션 없음), 오른쪽만 진한 그라데이션
         S.text(x + .25, ry, a - .4, rh, r['from'], 11 + 1.5 * k, P.ink, anchor='m', name=f'경험 {i + 1}', lsp=1.18)
         S.box(x + a, ry, pw, rh, WHITE, r=.16, shadow='card', name=f'사람 {i + 1}')
         two = 1 + r['who'].count('\n')

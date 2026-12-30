@@ -71,6 +71,8 @@ export type SectionData =
   | {kind: 'gantt-results'; labelHead: string; resultHead: string; months: string[]; after?: string; hold?: {start: number; end: number; label: string}
     rows: {label: string; start: number; end: number; text: string; result: string; tone?: 'key' | 'extra'}[]}
   | {kind: 'decision-triangle'; top: {icon: Icon; title: string; body: string}; left: Person; right: Person; message: string; link: string}
+  | {kind: 'decider-card'; icon: Icon; title: string; body: string}
+  | ({kind: 'role-card'} & Person)
   /** photo 가 있으면 아이콘 대신 인물 사진. lead: 가장 중요한 사람(맡을 일 칸이 진해진다). 한 명이면 항상 진하다 */
   | {kind: 'profile-cards'; basisLabel: string; dutyLabel: string; people: {icon?: Icon; photo?: string; role: string; name: string; tags?: string[]; basis?: string; duty: string; lead?: boolean}[]}
   | {kind: 'story-wave'; items: Box[]}
@@ -251,11 +253,15 @@ export const sectionCatalog: SectionEntry[] = [
       {label: '4~6개월 차', start: 4, end: 6, bar: '기능 개발과 모의 이관', note: '기능별 시험 결과와 전환 소요 시간'},
       {label: '7~8개월 차', start: 7, end: 8, bar: '통합 검증·교육·개통 준비', note: '현업 검증 결과와 개통 판단 자료'}],
       footer: {label: '평가·전환 일정', text: 'JDC 평가 개시일·실적 마감일을 확인해 표시하고, 전환 일정이 겹치지 않게 조정'}}},
-  {id: 'decision-triangle', slot: 'body', fitsHalf: false, name: '삼각 의사결정', shape: '관계·구조', purpose: '두 책임자가 함께 조율해 의사결정자에게 올리는 구조', slots: '결정자 1 · 책임자 2 · 가운데 메시지 1', limits: '이름 10자 · 맡은 일 24자 · 근거 40자 · 메시지 26자', fromDraft: '36쪽 자사 강점 (로드맵 수립자 + 구축 책임자)', reference: '장표 레이아웃 36쪽', height: 368,
+  {id: 'decision-triangle', slot: 'body', fitsHalf: false, name: '삼각 의사결정', shape: '관계·구조', purpose: '두 책임자가 함께 조율해 의사결정자에게 올리는 구조 (두 카드에서 올라온 선이 하나로 모여 결정자에게)', slots: '결정자 1 · 책임자 2 · 가운데 메시지 1', limits: '이름 10자 · 맡은 일 24자 · 근거 40자 · 메시지 26자', fromDraft: '36쪽 자사 강점 (로드맵 수립자 + 구축 책임자)', reference: '장표 레이아웃 36쪽', height: 368,
     sample: {kind: 'decision-triangle', top: {icon: 'award-ribbon-soft', title: '발주처 의사결정자', body: '업무 기준과 변경 범위 승인'},
       left: {icon: 'roadmap-route', name: '제도 컨설팅 책임자', role: 'PMO', duty: '제도 쟁점의 일정 영향 정리 · 의사결정 지원', basis: '직무중심 인사관리 추진 로드맵 수립 · 조직인력 진단 자문'},
       right: {icon: 'user-gear-soft', name: '구축 책임자', role: 'PM', duty: '전체 일정·범위·품질 책임', basis: '공공기관 인사·성과관리시스템 구축 다수 수행'},
       message: '제도 쟁점이 일정에 미치는\n영향을 대안과 함께 올립니다', link: '함께 조율'}},
+  {id: 'decider-card', slot: 'body', fitsHalf: true, name: '의사결정자 카드', shape: '카드·목록', purpose: '진한 강조 카드에 결정자 한 명(아이콘 · 이름 · 결정하는 일). 관계도 맨 위나 반쪽 칸 머리에 (decision-triangle 의 위 카드)', slots: '카드 1', limits: '이름 12자 · 설명 20자', fromDraft: '삼각 의사결정 위 칸', reference: 'decision-triangle 에서 분리', height: 120,
+    sample: {kind: 'decider-card', icon: 'award-ribbon-soft', title: '발주처 의사결정자', body: '업무 기준과 변경 범위 승인'}},
+  {id: 'role-card', slot: 'body', fitsHalf: true, name: '책임자 카드', shape: '카드·목록', purpose: '한 사람의 직함 알약 · 맡은 일 · 근거 경력을 흰 카드 하나에. 반쪽 칸이나 관계도 양옆에 (decision-triangle 의 아래 카드)', slots: '사람 1', limits: '이름 10자 · 직함 6자 · 맡은 일 24자 · 근거 40자', fromDraft: '삼각 의사결정 아래 칸', reference: 'decision-triangle 에서 분리', height: 240,
+    sample: {kind: 'role-card', icon: 'roadmap-route', name: '제도 컨설팅 책임자', role: 'PMO', duty: '제도 쟁점의 일정 영향 정리 · 의사결정 지원', basis: '직무중심 인사관리 추진 로드맵 수립 · 조직인력 진단 자문'}},
   {id: 'profile-cards', slot: 'body', fitsHalf: true, name: '담당자 카드', shape: '카드·목록', purpose: '사람마다 근거 경험(기관 태그)과 이번에 맡을 일을 한 장에. 맡을 일이 가장 먼저 읽힌다', slots: '사람 1~3 · 태그 0~5', limits: '이름 10자 · 태그 10자 · 경험 26자 · 맡을 일 24자', fromDraft: '투입 인력 · 의사결정자 카드', reference: '장표 레이아웃 담당자 칸', height: 356,
     sample: {kind: 'profile-cards', basisLabel: '근거 경험', dutyLabel: '맡을 일', people: [
       {icon: 'user-gear-soft', role: 'PM', name: '홍길동 수석', tags: ['공항 운영 기관', '에너지 공기업', '수자원 관리 기관'], basis: '인사·성과관리시스템 구축', duty: '전체 일정·범위·품질 책임', lead: true},
@@ -267,7 +273,7 @@ export const sectionCatalog: SectionEntry[] = [
       {icon: 'analysis-search', title: '인사담당자', body: '승진·전보를 검토할 때 역량 분석과 과거 평가 결과를 포털 한 곳에서 확인합니다.'},
       {icon: 'calendar-soft', title: '근태담당자', body: '연차촉진 대상자가 자동으로 산출되고, 통보와 회신 기한을 시스템이 관리합니다.'},
       {icon: 'growth-chart', title: '성과담당자', body: '개인 실적이 연계된 부서지표에 반영되고, 득점과 추이를 연중 확인합니다.'}]}},
-  {id: 'relay-rows', slot: 'body', fitsHalf: false, name: '이어달리기 줄', shape: '관계·구조', purpose: '근거 경험이 사람을 거쳐 이번 역할로 이어진다 (왼쪽 옅게 → 오른쪽 진하게)', slots: '줄 2~4', limits: '경험 40자(3줄) · 이름 12자(2줄) · 역할 24자', fromDraft: '13쪽 투입 인력 근거 경험 → 역할', reference: '장표 v3 13쪽', height: 356,
+  {id: 'relay-rows', slot: 'body', fitsHalf: false, name: '이어달리기 줄', shape: '관계·구조', purpose: '근거 경험이 사람을 거쳐 이번 역할로 이어진다 (왼쪽 흰 칸 → 오른쪽 진하게)', slots: '줄 2~4', limits: '경험 40자(3줄) · 이름 12자(2줄) · 역할 24자', fromDraft: '13쪽 투입 인력 근거 경험 → 역할', reference: '장표 v3 13쪽', height: 356,
     sample: {kind: 'relay-rows', leftHead: '근거 경험', rightHead: '이번 사업 역할', rows: [
       {icon: 'strategy-compass', from: '전년도 직무기반 인사관리\n컨설팅 수행', who: '제도 컨설턴트', to: '컨설팅 파트 리드 ·\n직무분류·역량모델 감수'},
       {icon: 'roadmap-route', from: '직무중심 인사관리 추진 로드맵 수립 ·\n조직인력 진단 자문', who: '컨설팅 책임자', to: '컨설팅 총괄 겸 PMO'},
