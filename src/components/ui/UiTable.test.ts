@@ -295,3 +295,32 @@ it('preserves mergeRows for adjacent nonempty cells after data changes', async (
  expect(container.querySelectorAll('tbody td')).toHaveLength(4)
  expect((container.querySelector('tbody td') as HTMLTableCellElement)?.rowSpan).toBe(1)
 })
+
+function cellSlot(key: string, renderCell: () => ReturnType<typeof h>) {
+  return { [`cell-${key}`]: renderCell }
+}
+
+it('keeps uncontrolled cell edits with the same row after reordering', async () => {
+  const data = [{ code: 0 }, { code: 1 }]
+  const { container, rerender } = render(UiTable, {
+    props: { columns: [{ key: 'code', label: 'Code' }], data, itemKey: 'code' },
+    slots: cellSlot('code', () => h('input')),
+  })
+  await fireEvent.update(container.querySelector('input')!, 'memo')
+  await rerender({ data: [...data].reverse().map(row => ({ ...row })) })
+  expect(Array.from(container.querySelectorAll('input'), el => el.value)).toEqual(['', 'memo'])
+})
+
+it('activates rows only outside interactive cell controls', async () => {
+  const { container, emitted } = render(UiTable, {
+    props: { columns: [{ key: 'id', label: 'ID' }], data: [{ id: 1 }], clickable: true },
+    slots: cellSlot('id', () => h('button', [h('span', 'Edit')])),
+  })
+  const row = container.querySelector('tbody tr')!
+  await fireEvent.click(row.querySelector('span')!)
+  await fireEvent.keyDown(row.querySelector('button')!, { key: 'Enter' })
+  expect(emitted()['row-click']).toBeUndefined()
+  await fireEvent.click(row.querySelector('td')!)
+  await fireEvent.keyDown(row, { key: ' ' })
+  expect(emitted()['row-click']).toHaveLength(2)
+})

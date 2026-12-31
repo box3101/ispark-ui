@@ -16,7 +16,9 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: `
+        component: `펼친 항목의 배경과 제목은 테마 색을 따릅니다.
+
+
 ispark-ui 표준 아코디언 — radix-vue 기반. FAQ/설정 그룹/긴 콘텐츠 접기에 사용.
 
 ## API

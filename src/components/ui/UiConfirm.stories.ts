@@ -1,3 +1,4 @@
+import { ref } from 'vue'
 import type { Meta, StoryObj } from '@storybook/vue3'
 import { expect } from '@storybook/test'
 import UiConfirm from './UiConfirm.vue'
@@ -20,7 +21,9 @@ const meta = {
       canvas: { layout: 'fullscreen' },
       story: { inline: false, iframeHeight: 360 },
       description: {
-        component: `
+        component: `본문과 취소 버튼은 테마 색을 따릅니다. 포털 사용 시 html에 data-theme을 지정하세요.
+
+
 \`UiConfirm\`은 모듈 싱글톤 기반 확인 다이얼로그. \`openConfirm()\`으로 어디서든 호출, \`Promise<boolean>\`을 반환.
 
 ## 사용
@@ -176,4 +179,30 @@ export const AutoFire: Story = {
     const title = document.querySelector('.ui-confirm-title')
     await expect(title?.textContent).toBe('테스트')
   },
+}
+
+export const Sequential: Story = {
+  name: '여러 요청 순서대로 확인',
+  tags: ['!autodocs'],
+  render: () => ({
+    components: { UiConfirm, UiButton },
+    setup() {
+      const result = ref('')
+      async function ask() {
+        result.value = ''
+        const answers = await Promise.all([
+          openConfirm({ message: '변경 사항을 저장할까요?' }),
+          openConfirm({ message: '완료 알림을 보낼까요?' }),
+        ])
+        result.value = answers.map(value => value ? '확인' : '취소').join(' → ')
+      }
+      return { ask, result }
+    },
+    template: `
+      <div>
+        <UiConfirm />
+        <UiButton @click="ask">두 요청 확인</UiButton>
+        <output>{{ result }}</output>
+      </div>`,
+  }),
 }

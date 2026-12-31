@@ -6,7 +6,9 @@ import type { FileItem } from './UiFileList.vue'
 
 const meta = {
   title: 'Components/Data/UiFileUpload', component: UiFileUpload, tags: ['autodocs'],
-  parameters: { layout: 'padded', docs: { description: { component: `버튼형과 드래그형 파일 선택 UI입니다. 실제 서버 업로드는 부모 화면에서 처리합니다.
+  parameters: { layout: 'padded', docs: { description: { component: `드롭 영역의 테두리와 배경은 테마에 따라 바뀝니다.
+
+버튼형과 드래그형 파일 선택 UI입니다. 실제 서버 업로드는 부모 화면에서 처리합니다.
 
 - **variant**: button (기본) / dropzone / horizontal. 기본은 단일 파일입니다.
 - **loading / disabled**: 파일 선택과 드롭을 차단합니다.

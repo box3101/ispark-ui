@@ -17,7 +17,7 @@
         v-if="showFirstLast"
         type="button"
         class="ui-pagination-btn ui-pagination-btn--edge"
-        :disabled="modelValue <= 1"
+        :disabled="currentPage <= 1"
         aria-label="처음 페이지"
         @click="onPageChange(1)"
       >
@@ -26,9 +26,9 @@
       <button
         type="button"
         class="ui-pagination-btn"
-        :disabled="modelValue <= 1"
+        :disabled="currentPage <= 1"
         aria-label="이전 페이지"
-        @click="onPageChange(modelValue - 1)"
+        @click="onPageChange(currentPage - 1)"
       >
         {{ prevLabel }}
       </button>
@@ -47,8 +47,8 @@
             v-else
             type="button"
             class="ui-pagination-page"
-            :class="{ 'is-active': item === modelValue }"
-            :aria-current="item === modelValue ? 'page' : undefined"
+            :class="{ 'is-active': item === currentPage }"
+            :aria-current="item === currentPage ? 'page' : undefined"
             :aria-label="`${item} 페이지`"
             @click="onPageChange(item as number)"
           >
@@ -127,29 +127,37 @@ const emit = defineEmits<{
   change: [page: number]
 }>()
 
-const totalPages = computed(() => Math.max(1, Math.ceil(props.totalCount / props.pageSize)))
-const pageStart = computed(() => (props.totalCount === 0 ? 0 : (props.modelValue - 1) * props.pageSize + 1))
-const pageEnd = computed(() => Math.min(props.modelValue * props.pageSize, props.totalCount))
+const size = computed(() => Number.isInteger(props.pageSize) && props.pageSize > 0 ? props.pageSize : 10)
+const totalPages = computed(() => Math.max(1, Math.ceil(props.totalCount / size.value)))
+// 조회 중 임시로 0건이 되어도 외부 v-model을 덮어쓰거나 재조회를 유발하지 않는다.
+const currentPage = computed(() => {
+  const page = Number.isInteger(props.modelValue) ? props.modelValue : 1
+  return Math.max(1, Math.min(page, totalPages.value))
+})
+const pageStart = computed(() => props.totalCount === 0 ? 0 : (currentPage.value - 1) * size.value + 1)
+const pageEnd = computed(() => Math.min(currentPage.value * size.value, props.totalCount))
 
 // 페이지 번호 + 말줄임('...') 자동 생성
 //  - 총 7페이지 이하: 전체 표시
 //  - 그 이상: [1, ..., cur-1, cur, cur+1, ..., total]
 const pageItems = computed<Array<number | string>>(() => {
   const total = totalPages.value
-  const cur = props.modelValue
+  const cur = currentPage.value
 
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1)
   }
 
   const items: Array<number | string> = [1]
-  if (cur > 4) items.push('...')
+  if (cur === 4) items.push(2)
+  else if (cur > 4) items.push('...')
 
   const start = Math.max(2, cur - 1)
   const end = Math.min(total - 1, cur + 1)
   for (let i = start; i <= end; i++) items.push(i)
 
-  if (cur < total - 3) items.push('...')
+  if (cur === total - 3) items.push(total - 1)
+  else if (cur < total - 3) items.push('...')
   items.push(total)
   return items
 })
@@ -186,7 +194,7 @@ const onPageChange = (page: number) => {
 
 .ui-pagination-total {
   @include typo($body-small);
-  color: $color-text-primary;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
@@ -216,11 +224,11 @@ const onPageChange = (page: number) => {
   min-width: 32px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid $color-border;
+  border: 1px solid var(--color-border);
   border-radius: $border-radius-base;
   background: var(--color-bg-elevated);
   @include typo($body-small);
-  color: $color-text-primary;
+  color: var(--color-text-primary);
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 
@@ -288,13 +296,13 @@ const onPageChange = (page: number) => {
   min-width: 24px;
   height: 32px;
   @include typo($body-small);
-  color: $color-text-muted;
+  color: var(--color-text-muted);
   user-select: none;
 }
 
 .ui-pagination-range {
   @include typo($body-xsmall);
-  color: $color-text-muted;
+  color: var(--color-text-muted);
   white-space: nowrap;
 }
 

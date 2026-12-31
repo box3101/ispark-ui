@@ -477,7 +477,7 @@ defineExpose({
   &.variant-outline {
     background-color: var(--color-bg-elevated);
     border-color: var(--color-border);
-    color: #2d3139;
+    color: var(--color-outline-text, #2d3139);
 
     @include desktop-hover {
       border-color: var(--color-primary);

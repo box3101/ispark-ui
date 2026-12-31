@@ -74,17 +74,25 @@
   --color-info-hover: #3b82f6;
 
   --color-border: #374151;
-  --color-border-light: #1f2937;
+  --color-border-light: #39475c;
   --color-text-primary: #d1d5db;
   --color-text-secondary: #9ca3af;
   --color-text-heading: #f3f4f6;
   --color-text-heading-sub: #e5e7eb;
   --color-text-dark: #e5e7eb;
-  --color-text-muted: #6b7280;
-  --color-text-disabled: #4b5563;
+  --color-text-muted: #aab7ca;
+  --color-text-disabled: #8391a6;
   --color-background: #111827;
   --color-surface: #1f2937;
   --color-bg-elevated: #1f2937;
+
+  --color-outline-text: var(--color-text-heading);
+  --file-highlight: var(--color-primary-bg);
+  --file-icon-bg: var(--color-primary-bg);
+  --file-dropzone: var(--color-bg-elevated);
+  --file-border: #63748e;
+  --file-pdf-bg: var(--color-danger-bg);
+  --file-icon: var(--color-info);
 
   color-scheme: dark;
 }

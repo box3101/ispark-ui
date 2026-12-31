@@ -5,6 +5,10 @@
 import './styles/main.scss'
 
 // 컴포넌트
+export { default as UiFilterBar } from './components/ui/UiFilterBar.vue'
+export { default as UiTableToolbar } from './components/ui/UiTableToolbar.vue'
+export { default as UiFormField } from './components/ui/UiFormField.vue'
+export { default as UiSkeleton } from './components/ui/UiSkeleton.vue'
 export { default as UiButton } from './components/ui/UiButton.vue'
 export { default as UiTransfer } from './components/ui/UiTransfer.vue'
 export type { TransferItem } from './components/ui/UiTransfer.vue'

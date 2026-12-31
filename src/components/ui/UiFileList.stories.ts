@@ -17,7 +17,9 @@ const meta = {
   args: { files: sampleFiles, getUrl, deletable: true, layout: 'list' },
   parameters: {
     layout: 'padded',
-    docs: { description: { component: `파일 아이콘·미리보기, 파일명, 형식과 크기를 표시하는 첨부파일 목록입니다.
+    docs: { description: { component: `파일명과 용량, 다운로드 버튼에 테마 색을 적용합니다.
+
+파일 아이콘·미리보기, 파일명, 형식과 크기를 표시하는 첨부파일 목록입니다.
 
 - 기본은 목록형, \`layout="grid"\`로 썸네일 격자형을 사용합니다.
 - \`FileItem.size\`는 선택 사항이며 bytes 단위입니다. 예제의 크기는 표시용 샘플 값입니다.

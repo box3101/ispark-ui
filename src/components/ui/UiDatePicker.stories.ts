@@ -10,7 +10,9 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `
+        component: `포털로 열리는 달력까지 다크 모드를 적용하려면 html에 data-theme="dark"를 지정하세요.
+
+
 radix-vue \`DatePicker\` + \`@internationalized/date\` 기반.
 
 ## type

@@ -137,7 +137,7 @@ withDefaults(defineProps<Props>(), {
 
 .ui-loading-text {
   @include typo($body-small);
-  color: $color-text-muted;
+  color: var(--color-text-muted);
 }
 
 @keyframes ui-loading-bar-fade {

@@ -50,7 +50,7 @@ withDefaults(defineProps<{
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.025em;
-  color: $color-text-heading;
+  color: var(--color-text-heading);
   overflow-wrap: anywhere;
 }
 .ui-page-header-details { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; }
@@ -58,10 +58,10 @@ withDefaults(defineProps<{
   margin: 0;
   font-size: 13px;
   line-height: 1.6;
-  color: $color-text-secondary;
+  color: var(--color-text-secondary);
   overflow-wrap: anywhere;
 }
-.ui-page-header-meta { min-width: 0; font-size: 12px; color: $color-text-secondary; overflow-wrap: anywhere; }
+.ui-page-header-meta { min-width: 0; font-size: 12px; color: var(--color-text-secondary); overflow-wrap: anywhere; }
 .ui-page-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ui-page-header.size-sm {
   align-items: center;

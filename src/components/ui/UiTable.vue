@@ -141,13 +141,13 @@
       <tbody v-else>
         <tr
           v-for="(row, rowIdx) in displayedData"
-          :key="rowIdx"
+          :key="rowKeys[rowIdx]"
           :class="{ 'is-clickable': clickable, 'is-selected': isRowSelected(row) }"
           :tabindex="clickable ? 0 : undefined"
           :role="clickable ? 'button' : undefined"
           :aria-pressed="clickable && isRowSelected(row) ? 'true' : undefined"
-          @click="clickable && onRowClick(row, rowIdx)"
-          @keydown="clickable && onRowKeydown($event, row, rowIdx)"
+          @click="clickable && onRowPointer($event, row, rowIdx)"
+          @keydown.self="clickable && onRowKeydown($event, row, rowIdx)"
         >
           <template v-for="(col, colIdx) in visibleColumns" :key="col.key">
           <td
@@ -246,7 +246,7 @@ export interface UiTableProps<TRow extends Record<string, unknown> = Record<stri
    * (vuedraggable 지연 로드 — 이 모드일 때만 번들 로드)
    */
   draggable?: boolean
-  /** draggable 모드 행 고유키 (기본 'id') */
+  /** 행 고유키 (일반·드래그 공통) (기본 'id') */
   itemKey?: string
   /** draggable 핸들 셀렉터 (예: '.drag-handle') — 미지정 시 행 전체 드래그 */
   dragHandle?: string
@@ -507,6 +507,31 @@ const displayedData = computed(() => {
   })
 })
 
+// 인덱스로 키를 지정하면 정렬 후 슬롯 내부 입력값이 다른 행으로 이동한다.
+const fallbackKeys = new WeakMap<TRow, symbol>()
+const rowKeys = computed(() => {
+  const used = new Set<PropertyKey>()
+  return displayedData.value.map((row) => {
+    const key = row[props.itemKey]
+    if (typeof key === 'string' || typeof key === 'number' || typeof key === 'symbol') {
+      if (!used.has(key)) {
+        used.add(key)
+        return key
+      }
+      if (import.meta.env.DEV) console.warn('[UiTable] 중복된 itemKey:', key)
+    }
+    // 식별자가 없는 기존 데이터는 동일 객체의 재정렬까지만 보존한다.
+    let fallback = fallbackKeys.get(row)
+    if (!fallback) {
+      fallback = Symbol()
+      fallbackKeys.set(row, fallback)
+    }
+    if (used.has(fallback)) return Symbol()
+    used.add(fallback)
+    return fallback
+  })
+})
+
 // 실제 표시 순서 기준으로 계산한다. 가려진 셀은 렌더하지 않고 HTML rowspan을 사용한다.
 const rowSpans = computed(() => {
   const rows = displayedData.value
@@ -576,6 +601,16 @@ const onFilterChange = (col: TableColumn, val: string | number) => {
   emit('filter-change', { ...filterState.value })
 }
 
+const onRowPointer = (e: MouseEvent, row: TRow, index: number) => {
+  if (e.defaultPrevented) return
+  const control = e.target instanceof Element && e.target.closest(
+    'a[href], button, input, select, textarea, label, summary, [contenteditable], [tabindex], ' +
+    '[role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="combobox"]',
+  )
+  if (control && control !== e.currentTarget) return
+  onRowClick(row, index)
+}
+
 // 키보드 활성화 — Enter/Space로 row-click 발생 (Space는 페이지 스크롤 방지)
 const onRowKeydown = (e: KeyboardEvent, row: TRow, index: number) => {
   if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
@@ -616,11 +651,11 @@ watch(
     margin: 12px 0;
   }
   &::-webkit-scrollbar-thumb {
-    background: $color-border;
+    background: var(--color-border);
     border-radius: $border-radius-100;
   }
   &::-webkit-scrollbar-thumb:hover {
-    background: $color-text-disabled;
+    background: var(--color-text-disabled);
   }
 }
 
@@ -647,11 +682,11 @@ watch(
     width: 28px;
     height: 28px;
     padding: 0;
-    border: 1px solid $color-border;
+    border: 1px solid var(--color-border);
     border-radius: 50%;
     background: var(--color-bg-elevated);
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
-    color: $color-text-secondary;
+    color: var(--color-text-secondary);
     font-size: 22px;
     line-height: 1;
     svg { display: block; flex-shrink: 0; }
@@ -686,16 +721,16 @@ watch(
       position: relative;
       height: 44px;
       padding: 0 12px;
-      background: $color-background;
+      background: var(--color-background);
       @include typo($body-medium-bold);
       font-weight: 600;
-      color: $color-text-dark;
+      color: var(--color-text-dark);
       white-space: nowrap;
       vertical-align: middle;
 
       // 컬럼 구분선 (마지막 제외)
       &:not(.is-last) {
-        border-right: 1px solid $color-border;
+        border-right: 1px solid var(--color-border);
       }
     }
   }
@@ -737,14 +772,14 @@ watch(
       height: 44px;
       padding: 8px 12px;
       background: var(--color-bg-elevated);
-      border-bottom: 1px solid $color-border-light;
+      border-bottom: 1px solid var(--color-border-light);
       @include typo($body-medium);
-      color: $color-text-primary;
+      color: var(--color-text-primary);
       vertical-align: middle;
 
       // 컬럼 구분선 (마지막 제외)
       &:not(:last-of-type) {
-        border-right: 1px solid $color-border-light;
+        border-right: 1px solid var(--color-border-light);
       }
     }
   }
@@ -795,10 +830,10 @@ watch(
 
 .ui-table-sort-mark {
   flex-shrink: 0;
-  color: $color-text-disabled;
+  color: var(--color-text-disabled);
 
   &.is-active {
-    color: $color-primary;
+    color: var(--color-primary);
   }
 
   &.is-desc {
@@ -821,7 +856,7 @@ watch(
 .ui-table tbody td.ui-table-empty {
   height: 180px;
   text-align: center !important;
-  color: $color-text-disabled;
+  color: var(--color-text-disabled);
   @include typo($body-medium);
 }
 
@@ -876,28 +911,28 @@ watch(
       padding: 6px 12px;
       @include typo($body-medium-bold);
       font-weight: 500;
-      color: $color-text-primary;
-      background: $color-background;
-      border-right-color: $color-border;
+      color: var(--color-text-primary);
+      background: var(--color-background);
+      border-right-color: var(--color-border);
     }
 
     tbody td {
       height: 28px;
       padding: 4px 12px;
       @include typo($body-medium);
-      color: $color-text-primary;
-      border-bottom-color: $color-border-light;
+      color: var(--color-text-primary);
+      border-bottom-color: var(--color-border-light);
 
       &:not(:last-of-type) {
-        border-right-color: $color-border-light;
+        border-right-color: var(--color-border-light);
       }
     }
   }
 
   // 헤더/바디 상하 구분선
   .ui-table thead th {
-    border-top: 1px solid $color-border;
-    border-bottom: 1px solid $color-border;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
   }
 
   // sm + borderless 조합
@@ -920,7 +955,7 @@ watch(
 .ui-table-wrap .ui-table .is-pinned {
   position: sticky;
   z-index: 2;
-  border-right: 1px solid $color-border;
+  border-right: 1px solid var(--color-border);
 }
 .ui-table-wrap .ui-table thead th.is-pinned { z-index: 3; }
 .ui-table-wrap.is-scrolled-x .ui-table .is-pinned {

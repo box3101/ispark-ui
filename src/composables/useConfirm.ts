@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { onScopeDispose, ref } from 'vue'
 
 /** openConfirm 호출 옵션 */
 export interface ConfirmOptions {
@@ -34,7 +34,13 @@ const confirmState = ref<ConfirmState>({
   variant: 'primary',
 })
 
-let resolvePromise: ((value: boolean) => void) | null = null
+interface Request {
+  options: ConfirmOptions
+  resolve: (value: boolean) => void
+}
+
+const requests: Request[] = []
+let hosts = 0
 
 /**
  * 확인/취소 다이얼로그 표시. Promise<boolean> 반환.
@@ -57,6 +63,13 @@ let resolvePromise: ((value: boolean) => void) | null = null
  * })
  */
 export function openConfirm(options: ConfirmOptions): Promise<boolean> {
+  return new Promise<boolean>((resolve) => {
+    requests.push({ options: { ...options }, resolve })
+    if (requests.length === 1) showRequest(requests[0].options)
+  })
+}
+
+function showRequest(options: ConfirmOptions) {
   confirmState.value = {
     open: true,
     title: options.title ?? '확인',
@@ -65,22 +78,24 @@ export function openConfirm(options: ConfirmOptions): Promise<boolean> {
     cancelText: options.cancelText ?? '취소',
     variant: options.variant ?? 'primary',
   }
-
-  return new Promise<boolean>((resolve) => {
-    resolvePromise = resolve
-  })
 }
 
 /** 내부 전용 — UiConfirm.vue에서 호출 */
 export function resolveConfirm(value: boolean): void {
-  confirmState.value.open = false
-  if (resolvePromise) {
-    resolvePromise(value)
-    resolvePromise = null
-  }
+  const request = requests.shift()
+  if (!request) return
+  request.resolve(value)
+  if (requests.length) showRequest(requests[0].options)
+  else confirmState.value.open = false
 }
 
 /** UiConfirm.vue 내부 전용 — 상태 reactive ref 노출 */
 export function useConfirmState() {
+  hosts++
+  onScopeDispose(() => {
+    if (--hosts > 0) return
+    confirmState.value.open = false
+    for (const request of requests.splice(0)) request.resolve(false)
+  })
   return { confirmState }
 }

@@ -13,7 +13,9 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `
+        component: `제목과 설명은 서로 다른 테마 글자색을 사용합니다.
+
+
 ispark-ui 표준 빈 상태(Empty State) 컴포넌트. 데이터가 없거나, 검색·필터 결과가 0건이거나, 좌측 트리에서 항목이 미선택일 때 자리표시(placeholder)로 렌더한다.
 
 ## Empty vs Error vs Loading vs Permission

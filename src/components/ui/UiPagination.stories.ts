@@ -17,7 +17,9 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `
+        component: `번호와 범위 표시는 테마 글자색을 따릅니다.
+
+
 ispark-ui 표준 페이지네이션. UiTable과 짝으로 자주 쓰이는 리스트 네비게이션.
 
 ## API
@@ -255,5 +257,20 @@ export const WithUiTable: Story = {
         </div>
       </div>
     `,
+  }),
+}
+
+export const FilteredCount: Story = {
+  name: '필터 적용 후 페이지 범위',
+  args: { modelValue: 4, totalCount: 100 },
+  parameters: { docs: { description: { story: '표시 범위만 보정합니다. 조회 중 건수가 바뀌어도 change가 발생하지 않습니다. 필터를 확정할 때는 부모에서 조회 페이지를 초기화하세요.' } } },
+  render: () => ({
+    components: { UiPagination },
+    setup: () => ({ page: ref(4), filtered: ref(false) }),
+    template: `
+      <div>
+        <label><input type="checkbox" v-model="filtered" /> 3건만 표시</label>
+        <UiPagination v-model="page" :total-count="filtered ? 3 : 100" />
+      </div>`,
   }),
 }

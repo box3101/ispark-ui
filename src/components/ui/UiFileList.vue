@@ -55,31 +55,31 @@ function formatSize(size?: number) {
 .ui-file-list { display: flex; flex-direction: column; gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
 .ui-file-item {
   display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 72px; box-sizing: border-box;
-  padding: 12px 14px; border: 1px solid $color-border-light; border-radius: 8px; background: #fff;
+  padding: 12px 14px; border: 1px solid var(--color-border-light); border-radius: 8px; background: var(--color-bg-elevated);
   transition: background $transition-fast;
-  &:hover { background: #f8fafc; }
+  &:hover { background: var(--color-surface); }
 }
 .ui-file-item__preview {
   display: flex; align-items: center; justify-content: center; flex: 0 0 44px; height: 44px;
-  overflow: hidden; border-radius: 6px; background: #eff6ff; color: #3b82f6;
-  &--pdf { background: #fff1f2; color: $color-danger; }
+  overflow: hidden; border-radius: 6px; background: var(--file-highlight, #eff6ff); color: var(--file-icon, #3b82f6);
+  &--pdf { background: var(--file-pdf-bg, #fff1f2); color: var(--color-danger); }
 }
 .ui-file-item__img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ui-file-item__info { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
 .ui-file-item__name {
   @include typo($body-small);
-  font-weight: 600; color: $color-text-primary; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none;
+  font-weight: 600; color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none;
   &:hover { text-decoration: underline; }
 }
-.ui-file-item__meta { font-size: 12px; line-height: 18px; color: $color-text-muted; }
+.ui-file-item__meta { font-size: 12px; line-height: 18px; color: var(--color-text-muted); }
 .ui-file-item__actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .ui-file-item__download, .ui-file-item__delete {
   display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
-  border: 0; border-radius: 6px; background: transparent; color: $color-text-muted; cursor: pointer;
+  border: 0; border-radius: 6px; background: transparent; color: var(--color-text-muted); cursor: pointer;
   transition: background $transition-fast, color $transition-fast;
 }
-.ui-file-item__download:hover { background: $color-border-light; color: $color-text-primary; }
-.ui-file-item__delete:hover { background: rgba($color-danger, .08); color: $color-danger; }
+.ui-file-item__download:hover { background: var(--color-border-light); color: var(--color-text-primary); }
+.ui-file-item__delete:hover { background: rgba($color-danger, .08); color: var(--color-danger); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .ui-file-list--grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px;

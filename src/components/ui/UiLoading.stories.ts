@@ -15,7 +15,9 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: `
+        component: `로딩 안내는 테마의 보조 글자색을 사용합니다.
+
+
 ispark-ui 표준 로딩 인디케이터. 응답 대기 중인 비동기 상태를 시각화한다.
 
 ## Empty vs Loading vs Error — 비동기 상태 3종

@@ -97,38 +97,38 @@ function onDragEnter(event: DragEvent) {
 </template>
 
 <style lang="scss" scoped>
-.ui-file-upload-horizontal { display:flex; align-items:center; gap:16px; padding:20px; border:1px dashed $color-border; border-radius:8px; background:color-mix(in srgb, var(--color-primary) 3%, var(--color-bg-elevated)); color:$color-text-primary; flex-wrap:wrap; cursor:pointer; transition:background-color 180ms ease, border-color 180ms ease; }
+.ui-file-upload-horizontal { display:flex; align-items:center; gap:16px; padding:20px; border:1px dashed var(--color-border); border-radius:8px; background:color-mix(in srgb, var(--color-primary) 3%, var(--color-bg-elevated)); color:var(--color-text-primary); flex-wrap:wrap; cursor:pointer; transition:background-color 180ms ease, border-color 180ms ease; }
 .ui-file-upload-horizontal__icon { display:grid; place-items:center; width:40px; height:40px; border-radius:8px; color:var(--color-primary); background:color-mix(in srgb,var(--color-primary) 8%,transparent); flex-shrink:0; }
 .ui-file-upload-horizontal:not(.is-disabled):hover, .ui-file-upload-horizontal:not(.is-disabled):focus-within { background:color-mix(in srgb,var(--color-primary) 7%,var(--color-bg-elevated)); }
 .ui-file-upload-horizontal:not(.is-disabled):not(.is-error):hover, .ui-file-upload-horizontal:not(.is-disabled):not(.is-error):focus-within { border-color:var(--color-primary); }
 .ui-file-upload-horizontal.is-disabled { opacity:.6; cursor:not-allowed; }
-.ui-file-upload-horizontal.is-error { border-color:$color-danger; }
+.ui-file-upload-horizontal.is-error { border-color:var(--color-danger); }
 .ui-file-upload-horizontal.is-dragging { border-color:var(--color-primary); }
 .ui-file-upload-horizontal__title { font-size:17px; }
-.ui-file-upload-horizontal__copy { flex:1; min-width:min(160px,100%); overflow-wrap:anywhere; display:grid; gap:2px; font-size:14px; span { color:$color-text-muted; font-size:12px; } }
+.ui-file-upload-horizontal__copy { flex:1; min-width:min(160px,100%); overflow-wrap:anywhere; display:grid; gap:2px; font-size:14px; span { color:var(--color-text-muted); font-size:12px; } }
 .ui-file-upload-field { display: inline-flex; flex-direction: column; gap: 8px; max-width: 100%; }
 .ui-file-upload-field--dropzone { display: flex; width: 100%; }
 .ui-file-upload {
   display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; gap: 8px;
   min-height: 36px; padding: 8px 12px; box-sizing: border-box;
-  border: 1px solid $color-border; border-radius: 8px; background: var(--color-bg-elevated);
-  font-family: inherit; @include typo($body-small); color: $color-text-primary; cursor: pointer;
+  border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-elevated);
+  font-family: inherit; @include typo($body-small); color: var(--color-text-primary); cursor: pointer;
   transition: border-color $transition-fast, background $transition-fast;
-  &:hover:not(:disabled) { border-color: var(--color-primary); background: $color-background; }
+  &:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-background); }
   &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
   &--dropzone {
     width: 100%; min-height: 190px; flex-direction: column; gap: 12px; padding: 24px 16px;
-    border-style: dashed; background: #f8fbff; border-color: #bfdbfe;
-    .ui-file-upload__icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 10px; background: #eaf2ff; color: var(--color-primary); }
+    border-style: dashed; background: var(--file-dropzone, #f8fbff); border-color: var(--file-border, #bfdbfe);
+    .ui-file-upload__icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 10px; background: var(--file-icon-bg, #eaf2ff); color: var(--color-primary); }
   }
-  &--dragging:not(:disabled) { border-color: var(--color-primary); background: #eff6ff; }
-  &--error { border-color: $color-danger; }
-  &--disabled { background: $color-background; color: $color-text-muted; opacity: .6; cursor: not-allowed; }
+  &--dragging:not(:disabled) { border-color: var(--color-primary); background: var(--file-highlight, #eff6ff); }
+  &--error { border-color: var(--color-danger); }
+  &--disabled { background: var(--color-background); color: var(--color-text-muted); opacity: .6; cursor: not-allowed; }
 }
 .ui-file-upload__icon { display: inline-flex; flex-shrink: 0; }
 .ui-file-upload__prompt { font-weight: 500; span { color: var(--color-primary); } }
-.ui-file-upload__hint { color: $color-text-muted; font-size: 12px; font-weight: 400; }
-.ui-file-upload__error { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: $color-danger; font-size: 12px; line-height: 20px; }
+.ui-file-upload__hint { color: var(--color-text-muted); font-size: 12px; font-weight: 400; }
+.ui-file-upload__error { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--color-danger); font-size: 12px; line-height: 20px; }
 .ui-file-upload__spinner { animation: ui-upload-spin 1s linear infinite; }
 @keyframes ui-upload-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ui-file-upload-horizontal { transition:none; } .ui-file-upload__spinner { animation: none; } }

@@ -16,7 +16,9 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `
+        component: `외부 aria-describedby를 전달할 수 있습니다. 자체 오류 메시지와 설명이 우선합니다.
+
+
 ## 핵심 props
 
 - **\`modelValue\`** — v-model 양방향 바인딩

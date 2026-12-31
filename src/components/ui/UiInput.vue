@@ -62,8 +62,8 @@
         :autocomplete="autocomplete"
         :name="name"
         :maxlength="maxLength"
-        :aria-describedby="ariaDescribedby"
-        :aria-invalid="ariaInvalid"
+        :aria-describedby="ariaDescribedby()"
+        :aria-invalid="ariaInvalid()"
         @input="onInput"
         @compositionstart="onCompositionStart"
         @compositionend="onCompositionEnd"
@@ -343,11 +343,11 @@ const errorId = computed(() => props.errorMessage ? `${resolvedId.value}-error` 
 const isError = computed(() => props.error || !!props.errorMessage)
 
 // aria-describedby 우선순위: errorMessage > desc
-const ariaDescribedby = computed(() => errorId.value || descId.value)
+const ariaDescribedby = () => errorId.value || descId.value || (attrs['aria-describedby'] as string | undefined)
 // aria-invalid: error 상태에서만 'true'. 외부에서 attrs로 명시한 값도 존중.
 // HTML attr 타입에 맞춰 Booleanish | 'grammar' | 'spelling' | undefined로 좁힘.
 type AriaInvalid = boolean | 'true' | 'false' | 'grammar' | 'spelling' | undefined
-const ariaInvalid = computed<AriaInvalid>(() => {
+const ariaInvalid = (): AriaInvalid => {
   if (isError.value) return 'true'
   const fromAttrs = attrs['aria-invalid']
   if (fromAttrs === undefined || fromAttrs === null) return undefined
@@ -357,7 +357,7 @@ const ariaInvalid = computed<AriaInvalid>(() => {
     return fromAttrs
   }
   return fromAttrs ? 'true' : 'false'
-})
+}
 
 // inputmode — numberOnly + allow* 조합에 따라 모바일 키보드 결정
 const inputMode = computed<'numeric' | 'decimal' | undefined>(() => {

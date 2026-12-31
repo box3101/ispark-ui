@@ -10,7 +10,9 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `
+        component: `범위 입력과 달력은 html의 data-theme을 따릅니다.
+
+
 radix-vue \`DateRangePicker\` + \`@internationalized/date\` 기반. 시작일~종료일 범위 선택.
 
 ## API

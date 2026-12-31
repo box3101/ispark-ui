@@ -133,3 +133,15 @@ it('danger variant adds a warning icon and keeps custom confirmation behavior', 
   button.click()
   expect(await result).toBe(true)
 })
+
+it('answers overlapping requests in order and cancels pending requests on unmount', async () => {
+  const { unmount } = render(UiConfirm)
+  const first = openConfirm({ message: 'First' })
+  const second = openConfirm({ message: 'Second' })
+  const third = openConfirm({ message: 'Third' })
+  expect(await screen.findByText('First')).toBeTruthy()
+  resolveConfirm(true)
+  expect(await screen.findByText('Second')).toBeTruthy()
+  unmount()
+  expect(await Promise.all([first, second, third])).toEqual([true, false, false])
+})

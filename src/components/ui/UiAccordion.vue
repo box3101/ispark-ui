@@ -210,14 +210,14 @@ const onUpdate = (val: string | string[] | undefined) => {
 <style lang="scss" scoped>
 .ui-accordion {
   width: 100%;
-  border-top: 1px solid $color-border;
+  border-top: 1px solid var(--color-border);
   &.variant-card {
     display: flex;
     flex-direction: column;
     gap: 8px;
     border-top: 0;
     > .ui-accordion-item {
-      border: 1px solid $color-border;
+      border: 1px solid var(--color-border);
       border-radius: 8px;
       overflow: hidden;
       background: var(--color-bg-elevated);
@@ -226,7 +226,7 @@ const onUpdate = (val: string | string[] | undefined) => {
 }
 
 .ui-accordion-item {
-  border-bottom: 1px solid $color-border;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .ui-accordion-header {
@@ -247,7 +247,7 @@ const onUpdate = (val: string | string[] | undefined) => {
   background: transparent;
   text-align: left;
   cursor: pointer;
-  color: $color-text-dark;
+  color: var(--color-text-dark);
   transition: color $transition-fast, background $transition-fast;
   outline: none;
 
@@ -268,7 +268,7 @@ const onUpdate = (val: string | string[] | undefined) => {
   }
 
   &:hover:not(:disabled) {
-    background: $color-background;
+    background: var(--color-background);
   }
 
   &:focus-visible {
@@ -278,7 +278,7 @@ const onUpdate = (val: string | string[] | undefined) => {
   }
 
   &[data-state='open'] {
-    background: $color-background;
+    background: var(--color-background);
 
     .ui-accordion-chevron {
       transform: rotate(180deg);
@@ -301,18 +301,18 @@ const onUpdate = (val: string | string[] | undefined) => {
 
 .ui-accordion-chevron {
   flex-shrink: 0;
-  color: $color-text-muted;
+  color: var(--color-text-muted);
   transition: transform $transition-base;
 
   .ui-accordion-trigger[data-state='open'] & {
-    color: $color-text-dark;
+    color: var(--color-text-dark);
   }
 }
 
 // radix-vue가 콘텐츠 높이를 --radix-accordion-content-height에 주입
 .ui-accordion-content {
   overflow: hidden;
-  color: $color-text-secondary;
+  color: var(--color-text-secondary);
 
   &[data-state='open'] {
     animation: ui-accordion-slide-down $transition-base ease-out;

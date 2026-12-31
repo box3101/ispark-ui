@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/vue'
+import { render, screen, fireEvent } from '@testing-library/vue'
 import { describe, it, expect } from 'vitest'
 import { ref, defineComponent, h, nextTick } from 'vue'
 import UiMultiSelect from './UiMultiSelect.vue'
@@ -78,4 +78,35 @@ describe('UiMultiSelect', () => {
     })
     expect(screen.getByRole('button').textContent).toContain('화')
   })
+})
+
+it('submits one entry per selected value unless disabled', async () => {
+  const form = document.createElement('form')
+  document.body.append(form)
+  const { rerender, unmount } = render(UiMultiSelect, { container: form, props: {
+    name: 'roles', modelValue: [0, 'b'], options: [{ value: 0, label: 'A' }, { value: 'b', label: 'B' }],
+  } })
+  expect(new FormData(form).getAll('roles')).toEqual(['0', 'b'])
+  await rerender({ disabled: true })
+  expect(new FormData(form).getAll('roles')).toEqual([])
+  unmount()
+  form.remove()
+})
+
+it('moves focus through the list without selecting on arrow keys', async () => {
+  const { container, emitted } = render(UiMultiSelect, { props: {
+    options: ['A', 'B', 'C'].map(value => ({ value, label: value })),
+  } })
+  await fireEvent.click(container.querySelector('button')!)
+  const options = await screen.findAllByRole('option')
+  options[0].focus()
+  await fireEvent.keyDown(options[0], { key: 'ArrowDown' })
+  expect(document.activeElement).toBe(options[1])
+  await fireEvent.keyDown(options[1], { key: 'End' })
+  expect(document.activeElement).toBe(options[2])
+  await fireEvent.keyDown(options[2], { key: 'Home' })
+  expect(document.activeElement).toBe(options[0])
+  expect(emitted()['update:modelValue']).toBeUndefined()
+  await fireEvent.keyDown(options[0], { key: ' ' })
+  expect(emitted()['update:modelValue']).toEqual([[['A']]])
 })

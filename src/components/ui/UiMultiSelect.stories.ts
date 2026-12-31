@@ -362,3 +362,26 @@ export const Disabled: Story = {
     await expect(trigger.hasAttribute('disabled')).toBe(true)
   },
 }
+
+export const NativeForm: Story = {
+  name: '키보드 선택과 폼 제출',
+  args: { options: [{ value: 'read', label: '조회' }, { value: 'edit', label: '수정' }, { value: 'export', label: '내보내기' }] },
+  parameters: { docs: { description: { story: '방향키와 Home, End로 이동하고 Space로 선택합니다. name을 지정하면 선택값마다 같은 이름의 폼 필드가 생성됩니다.' } } },
+  render: args => ({
+    components: { UiMultiSelect },
+    setup() {
+      const values = ref(['read'])
+      const result = ref('')
+      function submit(event: SubmitEvent) {
+        result.value = new FormData(event.currentTarget as HTMLFormElement).getAll('roles').join(', ') || '선택 없음'
+      }
+      return { args, values, result, submit }
+    },
+    template: `
+      <form @submit.prevent="submit">
+        <UiMultiSelect name="roles" v-model="values" :options="args.options" placeholder="권한" />
+        <button type="submit">제출값 확인</button>
+        <output>{{ result }}</output>
+      </form>`,
+  }),
+}

@@ -1,5 +1,8 @@
 <template>
   <div class="ui-multi-select-outer">
+    <template v-if="name && !disabled">
+      <input v-for="(value, index) in modelValue" :key="index" type="hidden" :name="name" :value="value" />
+    </template>
     <PopoverRoot v-model:open="isOpen">
       <PopoverTrigger as-child>
         <!-- as-child → Radix가 data-state="open|closed" 주입 -->
@@ -44,13 +47,16 @@
           align="start"
           role="listbox"
           aria-multiselectable="true"
+          :aria-label="placeholder || '다중 선택'"
+          @keydown="moveFocus"
         >
           <div
-            v-for="opt in options"
+            v-for="(opt, index) in options"
             :key="opt.value"
             class="ui-multi-select-item"
             :class="{ 'is-checked': isSelected(opt.value) }"
-            tabindex="0"
+            :tabindex="index === activeIndex ? 0 : -1"
+            @focus="activeIndex = index"
             role="option"
             :aria-selected="isSelected(opt.value)"
             @click="toggleOption(opt.value)"
@@ -85,7 +91,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useId } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'radix-vue'
 import type { SelectSize } from '@/design-tokens'
 
@@ -132,6 +138,28 @@ const uid = useId()
 const resolvedId = computed(() => props.id || `ui-multi-select-${uid}`)
 
 const isOpen = ref(false)
+
+const activeIndex = ref(0)
+watch([isOpen, () => props.options.length], () => {
+  if (!isOpen.value || activeIndex.value >= props.options.length) activeIndex.value = 0
+})
+
+function moveFocus(event: KeyboardEvent) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
+  const last = props.options.length - 1
+  if (last < 0) return
+  let index = activeIndex.value
+  switch (event.key) {
+    case 'ArrowDown': index = Math.min(index + 1, last); break
+    case 'ArrowUp': index = Math.max(index - 1, 0); break
+    case 'Home': index = 0; break
+    case 'End': index = last; break
+    default: return
+  }
+  event.preventDefault()
+  const list = event.currentTarget as HTMLElement
+  list.querySelectorAll<HTMLElement>('[role="option"]')[index]?.focus()
+}
 
 const isSelected = (value: string | number) =>
   props.modelValue.some((v) => String(v) === String(value))

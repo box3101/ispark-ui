@@ -86,7 +86,7 @@ function onConfirm() {
   overflow-y: auto;
   background: var(--color-bg-elevated);
   border-radius: 12px;
-  border: 1px solid $color-border-light;
+  border: 1px solid var(--color-border-light);
   box-shadow: 0 16px 48px rgba(15, 23, 42, 0.16);
   padding: 24px;
   animation: confirm-scale-in 150ms ease-out;
@@ -104,14 +104,14 @@ function onConfirm() {
   font-size: 18px;
   line-height: 1.5;
   font-weight: 600;
-  color: $color-text-heading;
+  color: var(--color-text-heading);
 }
 
 .ui-confirm-message {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
-  color: $color-text-muted;
+  color: var(--color-text-muted);
   white-space: pre-line;
 }
 
@@ -141,11 +141,11 @@ function onConfirm() {
 
   &--cancel {
     background: var(--color-bg-elevated);
-    border-color: $color-border;
-    color: $color-text-primary;
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
 
     &:hover {
-      background: $color-border-light;
+      background: var(--color-border-light);
     }
   }
 

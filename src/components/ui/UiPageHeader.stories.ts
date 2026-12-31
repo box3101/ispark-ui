@@ -7,7 +7,7 @@ import UiIcon from './UiIcon.vue'
 
 const meta = {
   title: 'Components/Display/UiPageHeader', component: UiPageHeader, tags: ['autodocs'],
-  parameters: { layout: 'padded', docs: { description: { component: '페이지 제목과 설명, 개수, 액션을 구성합니다. title·description·count·heading props, description·meta·badge·actions 슬롯을 지원합니다. 제목 계층은 heading으로 지정하고, 안내 배너는 UiAlert를 별도로 조합합니다.' } } },
+  parameters: { layout: 'padded', docs: { description: { component: '제목과 부가 정보는 현재 테마의 글자색을 사용합니다. 페이지 제목과 설명, 개수, 액션을 구성합니다. title·description·count·heading props, description·meta·badge·actions 슬롯을 지원합니다. 제목 계층은 heading으로 지정하고, 안내 배너는 UiAlert를 별도로 조합합니다.' } } },
   args: { title: '통과 목록', description: '조건을 충족한 종목을 확인합니다.', count: 5, heading: 'h1' },
 } satisfies Meta<typeof UiPageHeader>
 export default meta

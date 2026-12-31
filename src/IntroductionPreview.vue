@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent } from 'vue'
 import { parseDate } from '@internationalized/date'
+import UiFilterBar from './components/ui/UiFilterBar.vue'
+import UiTableToolbar from './components/ui/UiTableToolbar.vue'
+import UiFormField from './components/ui/UiFormField.vue'
+import UiSkeleton from './components/ui/UiSkeleton.vue'
 import UiAccordion from './components/ui/UiAccordion.vue'
 import UiAlert from './components/ui/UiAlert.vue'
 import UiAvatar from './components/ui/UiAvatar.vue'
@@ -36,6 +40,7 @@ const props = defineProps<{ name: string; fallback: string }>()
 
 // 여기 없는 컴포넌트는 기존처럼 스토리 iframe으로 보여준다.
 const drawn = new Set([
+  'UiFilterBar', 'UiFormField', 'UiTableToolbar', 'UiSkeleton',
   'UiButton', 'UiInput', 'UiSelect', 'UiMultiSelect', 'UiTextarea', 'UiToggle', 'UiCheckbox', 'UiRadio',
   'UiDatePicker', 'UiDateRangePicker', 'UiMarkdownEditor', 'UiRate', 'UiAvatar', 'UiBadge', 'UiBadgeGroup',
   'UiTable', 'UiPagination', 'UiAccordion', 'UiPageHeader', 'UiEmpty', 'UiLoading', 'UiToast', 'UiProgress',
@@ -74,7 +79,17 @@ const chart = {
 <template>
   <!-- 카드 전체가 링크라, 안의 컴포넌트는 보여주기만 한다. -->
   <div v-if="hasPreview" class="ispark-pv" :class="`is-${name}`" inert aria-hidden="true">
-    <template v-if="name === 'UiButton'">
+    <UiFilterBar v-if="name === 'UiFilterBar'" style="width: 100%">
+      <UiInput aria-label="검색어" placeholder="대학명 검색" />
+    </UiFilterBar>
+    <UiTableToolbar v-else-if="name === 'UiTableToolbar'" title="대학 목록" :total="128" :selected="3" style="width: 100%">
+      <UiButton variant="outline">선택 다운로드</UiButton>
+    </UiTableToolbar>
+    <UiSkeleton v-else-if="name === 'UiSkeleton'" :lines="3" width="80%" />
+    <UiFormField v-else-if="name === 'UiFormField'" v-slot="{ field }" label="담당자" hint="실명을 입력하세요." required>
+      <UiInput v-bind="field" placeholder="이름" />
+    </UiFormField>
+    <template v-else-if="name === 'UiButton'">
       <UiButton>저장</UiButton>
       <UiButton variant="outline">취소</UiButton>
       <UiButton variant="secondary">

@@ -134,3 +134,16 @@ describe('UiPagination', () => {
     expect(after.textContent?.trim()).toBe('5')
   })
 })
+
+it('keeps ranges and controls consistent when the result count shrinks', async () => {
+  const { container, rerender } = render(UiPagination, { props: { totalCount: 100, modelValue: 4 } })
+  const numbers = () => Array.from(container.querySelectorAll('.ui-pagination-page'), b => b.textContent)
+  expect(numbers()).toEqual(['1', '2', '3', '4', '5', '10'])
+  await rerender({ modelValue: 7 })
+  expect(numbers()).toEqual(['1', '6', '7', '8', '9', '10'])
+  await rerender({ totalCount: 3 })
+  expect(container.querySelector('.ui-pagination-range')?.textContent).toBe('1-3 / 3')
+  expect(container.querySelector('[aria-current]')?.textContent).toBe('1')
+  await rerender({ totalCount: 0, pageSize: 0 })
+  expect(container.querySelector('.ui-pagination-range')?.textContent).toBe('0-0 / 0')
+})

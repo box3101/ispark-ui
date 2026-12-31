@@ -27,6 +27,7 @@ const order = [
   'UiChart', 'UiFileUpload', 'UiFileList',
 ]
 const wide = new Set([
+  'UiTableToolbar', 'UiFilterBar',
   'UiButton', 'UiDateRangePicker', 'UiMultiSelect', 'UiTextarea', 'UiMarkdownEditor', 'UiTable', 'UiAccordion',
   'UiPageHeader', 'UiPagination', 'UiBadgeGroup', 'UiAlert', 'UiToast', 'UiProgress', 'UiChart',
 ])

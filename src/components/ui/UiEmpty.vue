@@ -67,7 +67,7 @@ withDefaults(defineProps<Props>(), {
 }
 
 .ui-empty-icon {
-  color: $color-text-disabled;
+  color: var(--color-text-disabled);
   opacity: 0.5;
 }
 
@@ -76,18 +76,18 @@ withDefaults(defineProps<Props>(), {
   유일한 내용이다. 전에는 title 이 $body-small(12px), desc 가
   $body-xsmall(10px) 이라 본문($font-size-base 14px)보다 작았고,
   두 줄 모두 색이 #6f7a93 으로 같아 제목과 설명이 구분되지 않았다.
-  ($color-text-disabled 와 $color-text-muted 는 현재 같은 값이다)
+  ($color-text-disabled 와 $color-text-muted) 는 현재 같은 값이다)
 
   크기로 위계를, 색으로 주/보조를 나눈다.
 */
 .ui-empty-title {
   @include typo($body-large-bold);
-  color: $color-text-primary;
+  color: var(--color-text-primary);
 }
 
 .ui-empty-desc {
   @include typo($body-medium);
-  color: $color-text-secondary;
+  color: var(--color-text-secondary);
 }
 
 .ui-empty-action {

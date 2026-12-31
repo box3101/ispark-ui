@@ -13,7 +13,9 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `
+        component: `outline 버튼은 다크 모드에서 밝은 글자색을 사용합니다.
+
+
 ## 핵심 props
 
 - **\`variant\`** \`primary\` | \`primary-line\` | \`secondary\` | \`ghost\` | \`danger\` — 시멘틱 variant

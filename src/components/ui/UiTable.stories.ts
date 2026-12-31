@@ -17,7 +17,9 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: `
+        component: `헤더와 본문, 고정 셀의 경계선에 테마 색을 적용합니다.
+
+
 ispark-ui 표준 데이터 테이블. 컬럼 정의 + 행 데이터를 받아 정렬·고정 헤더·스크롤·행 클릭·선택 강조를 지원한다.
 
 ## 언제 사용하나
@@ -866,5 +868,33 @@ export const Draggable: Story = {
         </template>
       </UiTable>
     `,
+  }),
+}
+
+export const EditableRows: Story = {
+  name: '행 순서와 셀 내부 동작',
+  args: {
+    columns: [{ key: 'name', label: '담당자' }, { key: 'memo', label: '메모' }],
+    data: [{ id: 1, name: '김담당' }, { id: 2, name: '이담당' }],
+  },
+  parameters: { docs: { description: { story: '메모를 입력하고 순서를 바꿔 보세요. 일반 행도 itemKey(기본 id)를 사용합니다. 고유키가 없으면 동일한 행 객체를 재사용할 때만 편집 상태가 유지됩니다.' } } },
+  render: args => ({
+    components: { UiTable, UiButton },
+    setup() {
+      const rows = ref([...args.data])
+      const action = ref('행 또는 셀 버튼을 선택하세요.')
+      return { args, rows, action }
+    },
+    template: `
+      <div>
+        <UiButton @click="rows.reverse()">순서 바꾸기</UiButton>
+        <UiTable :columns="args.columns" :data="rows" clickable @row-click="action = $event.name + ' 행 선택'">
+          <template #cell-memo="{ row }">
+            <input :aria-label="row.name + ' 메모'" placeholder="메모 입력" />
+            <UiButton @click="action = row.name + ' 상세 보기'">상세</UiButton>
+          </template>
+        </UiTable>
+        <output>{{ action }}</output>
+      </div>`,
   }),
 }
