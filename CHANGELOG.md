@@ -3,6 +3,11 @@
 본 프로젝트는 [Keep a Changelog](https://keepachangelog.com/ko/) 형식과 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
 
+## [0.15.8] - 2026-12-31
+
+### Changed
+- Storybook 첫 화면 개편 및 테마 연동 로고·컴포넌트 미리보기 추가
+
 ## [0.15.7] - 2026-12-30
 
 ### Changed
