@@ -3,6 +3,19 @@
 본 프로젝트는 [Keep a Changelog](https://keepachangelog.com/ko/) 형식과 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
 
+## [0.15.9] - 2026-12-31
+
+### Added
+- UiFilterBar, UiFormField, UiTableToolbar, UiSkeleton 및 대학 목록 조회 예제 추가
+
+### Changed
+- 표·입력·날짜·파일 등 컴포넌트의 다크 테마 개선 및 Storybook 캔버스 테마 전환 지원
+
+### Fixed
+- 표 재정렬 시 입력값 유지 및 셀 내부 버튼의 행 클릭 방지
+- 페이지 번호와 표시 범위 보정, 다중 선택 키보드 조작 및 폼 제출 지원
+- 연속 확인 요청 순차 처리 및 외부 입력 안내 연결
+
 ## [0.15.8] - 2026-12-31
 
 ### Changed

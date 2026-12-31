@@ -12,36 +12,56 @@ import { ShallowUnwrapRef } from 'vue';
 import { VNode } from 'vue';
 import { VNodeProps } from 'vue';
 
-declare const __VLS_component: DefineComponent<Props, {
-focus: () => void | undefined;
-blur: () => void | undefined;
-el: Ref<HTMLButtonElement | HTMLAnchorElement | null, HTMLButtonElement | HTMLAnchorElement | null>;
-}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
-click: (event: MouseEvent) => any;
-}, string, PublicProps, Readonly<Props> & Readonly<{
-onClick?: ((event: MouseEvent) => any) | undefined;
+declare const __VLS_component: DefineComponent<__VLS_Props, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+search: () => any;
+reset: () => any;
+}, string, PublicProps, Readonly<__VLS_Props> & Readonly<{
+onSearch?: (() => any) | undefined;
+onReset?: (() => any) | undefined;
 }>, {
-variant: "primary" | "primary-line" | "secondary" | "outline" | "ghost" | "danger" | "danger-line" | "dark" | "solid-muted" | "line-secondary";
-size: Size;
-shape: Shape;
-as: "button" | "a";
-type: "button" | "submit";
-disabled: boolean;
-loading: boolean;
-fullWidth: boolean;
-iconOnly: boolean;
-}, {}, {}, {}, string, ComponentProvideOptions, false, {
-rootEl: unknown;
-}, any>;
+label: string;
+resettable: boolean;
+submitLabel: string;
+}, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLFormElement>;
 
-declare const __VLS_component_10: DefineComponent<Props_10, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_10> & Readonly<{}>, {
+declare const __VLS_component_10: DefineComponent<__VLS_PublicProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+"update:modelValue": (value: boolean) => any;
+close: () => any;
+}, string, PublicProps, Readonly<__VLS_PublicProps> & Readonly<{
+"onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
+onClose?: (() => any) | undefined;
+}>, {
+variant: AlertVariant;
+role: "status" | "alert";
+dismissible: boolean;
+actionsPlacement: "end" | "bottom";
+elevated: boolean;
+closeTone: "accent" | "neutral";
+}, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
+
+declare const __VLS_component_11: DefineComponent<Props_8, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_8> & Readonly<{}>, {
+size: Size | number;
+overlap: number;
+}, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
+
+declare const __VLS_component_12: DefineComponent<Props_9, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_9> & Readonly<{}>, {
+variant: BadgeVariant;
+size: BadgeSize;
+shape: "rounded" | "pill";
+iconOnly: boolean;
+dot: boolean;
+colorHex: string;
+bgAlpha: number;
+}, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLSpanElement>;
+
+declare const __VLS_component_13: DefineComponent<Props_10, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_10> & Readonly<{}>, {
 ariaLabel: string;
 wrap: boolean;
 gap: number | string;
 direction: "row" | "column";
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
-declare const __VLS_component_11: DefineComponent<Props_13, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_14: DefineComponent<Props_13, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:modelValue": (value: boolean) => any;
 change: (value: boolean) => any;
 }, string, PublicProps, Readonly<Props_13> & Readonly<{
@@ -50,14 +70,14 @@ onChange?: ((value: boolean) => any) | undefined;
 }>, {
 disabled: boolean;
 label: string;
+id: string;
 labelHidden: boolean;
 indeterminate: boolean;
-id: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {
 inputRef: HTMLInputElement;
 }, HTMLLabelElement>;
 
-declare const __VLS_component_12: DefineComponent<Props_14, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_15: DefineComponent<Props_14, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:modelValue": (value: RadioValue) => any;
 change: (value: RadioValue) => any;
 }, string, PublicProps, Readonly<Props_14> & Readonly<{
@@ -66,12 +86,12 @@ onChange?: ((value: RadioValue) => any) | undefined;
 }>, {
 disabled: boolean;
 label: string;
-labelHidden: boolean;
 id: string;
+labelHidden: boolean;
 name: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLLabelElement>;
 
-declare const __VLS_component_13: DefineComponent<Props_15, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_16: DefineComponent<Props_15, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:modelValue": (value: number) => any;
 change: (value: number) => any;
 }, string, PublicProps, Readonly<Props_15> & Readonly<{
@@ -91,7 +111,7 @@ showValue: boolean;
 control: HTMLDivElement;
 }, HTMLDivElement>;
 
-declare const __VLS_component_14: DefineComponent<Props_17, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_17> & Readonly<{}>, {
+declare const __VLS_component_17: DefineComponent<Props_17, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_17> & Readonly<{}>, {
 content: string;
 contentClass: string;
 fontSize: string;
@@ -105,7 +125,7 @@ arrowHeight: number;
 defaultOpen: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
-declare const __VLS_component_15: DefineComponent<Props_19, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_18: DefineComponent<Props_19, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 select: (value: string) => any;
 "update:open": (value: boolean) => any;
 }, string, PublicProps, Readonly<Props_19> & Readonly<{
@@ -126,7 +146,7 @@ openOnHover: boolean;
 hoverCloseDelay: number;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
-declare const __VLS_component_16: DefineComponent<Props_21, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_19: DefineComponent<Props_21, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:modelValue": (value: DateValue | undefined) => any;
 }, string, PublicProps, Readonly<Props_21> & Readonly<{
 "onUpdate:modelValue"?: ((value: DateValue | undefined) => any) | undefined;
@@ -144,7 +164,9 @@ maxValue: DateValue;
 monthCellRefs: HTMLButtonElement[];
 }, HTMLDivElement>;
 
-declare const __VLS_component_17: DefineComponent<Props_22, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_2: DefineComponent<__VLS_Props_2, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_2> & Readonly<{}>, {}, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
+
+declare const __VLS_component_20: DefineComponent<Props_22, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:modelValue": (value: string | string[] | undefined) => any;
 change: (value: string | string[] | undefined) => any;
 }, string, PublicProps, Readonly<Props_22> & Readonly<{
@@ -161,7 +183,7 @@ defaultValue: string | string[];
 collapsible: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
-declare const __VLS_component_18: DefineComponent<Props_23, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_21: DefineComponent<Props_23, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:open": (value: boolean) => any;
 }, string, PublicProps, Readonly<Props_23> & Readonly<{
 "onUpdate:open"?: ((value: boolean) => any) | undefined;
@@ -183,7 +205,7 @@ confirmBeforeClose: boolean;
 drawerRef: HTMLElement;
 }, any>;
 
-declare const __VLS_component_19: DefineComponent<Props_26, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_26> & Readonly<{}>, {
+declare const __VLS_component_22: DefineComponent<Props_26, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_26> & Readonly<{}>, {
 variant: ProgressVariant;
 size: ProgressSize;
 label: string;
@@ -191,10 +213,34 @@ max: number;
 showValue: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
-declare const __VLS_component_2: DefineComponent<__VLS_Props, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_3: DefineComponent<__VLS_Props_3, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_3> & Readonly<{}>, {}, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
+
+declare const __VLS_component_4: DefineComponent<Props, {
+focus: () => void | undefined;
+blur: () => void | undefined;
+el: Ref<HTMLButtonElement | HTMLAnchorElement | null, HTMLButtonElement | HTMLAnchorElement | null>;
+}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+click: (event: MouseEvent) => any;
+}, string, PublicProps, Readonly<Props> & Readonly<{
+onClick?: ((event: MouseEvent) => any) | undefined;
+}>, {
+variant: "primary" | "primary-line" | "secondary" | "outline" | "ghost" | "danger" | "danger-line" | "dark" | "solid-muted" | "line-secondary";
+size: Size;
+shape: Shape;
+as: "button" | "a";
+type: "button" | "submit";
+disabled: boolean;
+loading: boolean;
+fullWidth: boolean;
+iconOnly: boolean;
+}, {}, {}, {}, string, ComponentProvideOptions, false, {
+rootEl: unknown;
+}, any>;
+
+declare const __VLS_component_5: DefineComponent<__VLS_Props_5, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:modelValue": (ids: string[]) => any;
 change: (ids: string[], direction: "add" | "remove", movedIds: string[]) => any;
-}, string, PublicProps, Readonly<__VLS_Props> & Readonly<{
+}, string, PublicProps, Readonly<__VLS_Props_5> & Readonly<{
 "onUpdate:modelValue"?: ((ids: string[]) => any) | undefined;
 onChange?: ((ids: string[], direction: "add" | "remove", movedIds: string[]) => any) | undefined;
 }>, {
@@ -206,7 +252,7 @@ showAllControls: boolean;
 listHeight: number;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
-declare const __VLS_component_3: DefineComponent<Props_2, {
+declare const __VLS_component_6: DefineComponent<Props_2, {
 focus: () => void | undefined;
 blur: () => void | undefined;
 el: Ref<HTMLInputElement | undefined, HTMLInputElement | undefined>;
@@ -227,13 +273,13 @@ type: "text" | "search" | "password" | "email" | "tel" | "url";
 disabled: boolean;
 label: string;
 desc: string;
+placeholder: string;
+id: string;
+error: boolean;
+required: boolean;
 modelValue: string | number;
 labelHidden: boolean;
-id: string;
-required: boolean;
-error: boolean;
 errorMessage: string;
-placeholder: string;
 readonly: boolean;
 autocomplete: string;
 name: string;
@@ -253,7 +299,7 @@ searchAriaLabel: string;
 inputRef: HTMLInputElement;
 }, any>;
 
-declare const __VLS_component_4: DefineComponent<Props_5, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+declare const __VLS_component_7: DefineComponent<Props_5, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:open": (value: boolean) => any;
 close: () => any;
 }, string, PublicProps, Readonly<Props_5> & Readonly<{
@@ -274,53 +320,102 @@ customClass: string;
 maxWidth: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
-declare const __VLS_component_5: DefineComponent<Props_6, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_6> & Readonly<{}>, {
+declare const __VLS_component_8: DefineComponent<Props_6, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_6> & Readonly<{}>, {
 title: string;
 icon: string;
 description: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
-declare const __VLS_component_6: DefineComponent<__VLS_Props_3, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_3> & Readonly<{}>, {
+declare const __VLS_component_9: DefineComponent<__VLS_Props_7, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_7> & Readonly<{}>, {
 size: "md" | "sm";
 layout: "stacked" | "inline";
 heading: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
-
-declare const __VLS_component_7: DefineComponent<__VLS_PublicProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
-"update:modelValue": (value: boolean) => any;
-close: () => any;
-}, string, PublicProps, Readonly<__VLS_PublicProps> & Readonly<{
-"onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
-onClose?: (() => any) | undefined;
-}>, {
-variant: AlertVariant;
-role: "status" | "alert";
-dismissible: boolean;
-actionsPlacement: "end" | "bottom";
-elevated: boolean;
-closeTone: "accent" | "neutral";
-}, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
-
-declare const __VLS_component_8: DefineComponent<Props_8, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_8> & Readonly<{}>, {
-size: Size | number;
-overlap: number;
-}, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
-
-declare const __VLS_component_9: DefineComponent<Props_9, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_9> & Readonly<{}>, {
-variant: BadgeVariant;
-size: BadgeSize;
-shape: "rounded" | "pill";
-iconOnly: boolean;
-dot: boolean;
-colorHex: string;
-bgAlpha: number;
-}, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLSpanElement>;
 
 declare type __VLS_PrettifyLocal<T> = {
     [K in keyof T]: T[K];
 } & {};
 
 declare type __VLS_Props = {
+    label?: string;
+    loading?: boolean;
+    resettable?: boolean;
+    submitLabel?: string;
+};
+
+declare type __VLS_Props_10 = {
+    /** Lucide 아이콘 이름 (kebab-case) */
+    name: string;
+    /** 토큰('xs'|'sm'|'md'|'lg') 또는 숫자(px) */
+    size?: string | number;
+    /** 색상 프리셋 */
+    color?: IconColor;
+    /** Lucide 선 두께 (1~3) */
+    strokeWidth?: number;
+};
+
+declare type __VLS_Props_11 = {
+    modelValue?: DateRange;
+    /** 기본: 시작일/종료일 독립 달력. range는 기존 두 달 달력 */
+    mode?: 'separate' | 'range';
+    size?: 'xs' | 'sm' | 'md' | 'lg';
+    disabled?: boolean;
+    clearable?: boolean;
+    locale?: string;
+    minValue?: DateValue;
+    maxValue?: DateValue;
+    /** 팝오버 상단에 표시할 빠른 선택 프리셋 */
+    presets?: DateRangePreset[];
+};
+
+declare type __VLS_Props_12 = {
+    files: FileItem[];
+    getUrl: (path: string) => string;
+    deletable?: boolean;
+    layout?: 'list' | 'grid';
+};
+
+declare type __VLS_Props_13 = {
+    loading?: boolean;
+    accept?: string;
+    label?: string;
+    disabled?: boolean;
+    variant?: 'button' | 'dropzone' | 'horizontal';
+    /** Opt in to per-file upload events; rejected files do not block valid siblings. */
+    multiple?: boolean;
+    /** Horizontal heading; label remains the picker button text. */
+    title?: string;
+    /** 파일당 최대 bytes. 생략하면 제한 없음 */
+    maxSize?: number;
+    /** 드래그 영역 보조 문구 */
+    hint?: string;
+    /** 서버 업로드 실패 등 외부 오류 메시지 */
+    error?: string;
+};
+
+declare type __VLS_Props_2 = {
+    title: string;
+    total?: number;
+    selected?: number;
+};
+
+declare type __VLS_Props_3 = {
+    id?: string;
+    label: string;
+    hint?: string;
+    error?: string;
+    required?: boolean;
+};
+
+declare type __VLS_Props_4 = {
+    lines?: number;
+    width?: string;
+    height?: string;
+    shape?: 'text' | 'block' | 'circle';
+    label?: string;
+};
+
+declare type __VLS_Props_5 = {
     items: TransferItem[];
     modelValue: string[];
     sourceTitle?: string;
@@ -333,7 +428,7 @@ declare type __VLS_Props = {
     sourceFilter?: (item: TransferItem) => boolean;
 };
 
-declare type __VLS_Props_2 = {
+declare type __VLS_Props_6 = {
     items: TreeMenuItem[];
     modelValue?: string;
     title?: string;
@@ -343,7 +438,7 @@ declare type __VLS_Props_2 = {
     defaultExpandedIds?: string[];
 };
 
-declare type __VLS_Props_3 = {
+declare type __VLS_Props_7 = {
     title: string;
     description?: string;
     count?: number | string;
@@ -353,7 +448,7 @@ declare type __VLS_Props_3 = {
     heading?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 };
 
-declare type __VLS_Props_4 = {
+declare type __VLS_Props_8 = {
     title?: string;
     description?: string;
     variant?: AlertVariant;
@@ -377,7 +472,7 @@ declare type __VLS_Props_4 = {
     closeTone?: 'accent' | 'neutral';
 };
 
-declare type __VLS_Props_5 = {
+declare type __VLS_Props_9 = {
     tone?: CloseButtonTone;
     /** sm 24px(아이콘 16) · md 28px(아이콘 18) */
     size?: CloseButtonSize;
@@ -385,74 +480,30 @@ declare type __VLS_Props_5 = {
     disabled?: boolean;
 };
 
-declare type __VLS_Props_6 = {
-    /** Lucide 아이콘 이름 (kebab-case) */
-    name: string;
-    /** 토큰('xs'|'sm'|'md'|'lg') 또는 숫자(px) */
-    size?: string | number;
-    /** 색상 프리셋 */
-    color?: IconColor;
-    /** Lucide 선 두께 (1~3) */
-    strokeWidth?: number;
-};
-
-declare type __VLS_Props_7 = {
-    modelValue?: DateRange;
-    /** 기본: 시작일/종료일 독립 달력. range는 기존 두 달 달력 */
-    mode?: 'separate' | 'range';
-    size?: 'xs' | 'sm' | 'md' | 'lg';
-    disabled?: boolean;
-    clearable?: boolean;
-    locale?: string;
-    minValue?: DateValue;
-    maxValue?: DateValue;
-    /** 팝오버 상단에 표시할 빠른 선택 프리셋 */
-    presets?: DateRangePreset[];
-};
-
-declare type __VLS_Props_8 = {
-    files: FileItem[];
-    getUrl: (path: string) => string;
-    deletable?: boolean;
-    layout?: 'list' | 'grid';
-};
-
-declare type __VLS_Props_9 = {
-    loading?: boolean;
-    accept?: string;
-    label?: string;
-    disabled?: boolean;
-    variant?: 'button' | 'dropzone' | 'horizontal';
-    /** Opt in to per-file upload events; rejected files do not block valid siblings. */
-    multiple?: boolean;
-    /** Horizontal heading; label remains the picker button text. */
-    title?: string;
-    /** 파일당 최대 bytes. 생략하면 제한 없음 */
-    maxSize?: number;
-    /** 드래그 영역 보조 문구 */
-    hint?: string;
-    /** 서버 업로드 실패 등 외부 오류 메시지 */
-    error?: string;
-};
-
 declare type __VLS_PublicProps = {
     modelValue?: boolean;
-} & __VLS_Props_4;
+} & __VLS_Props_8;
 
 declare function __VLS_template(): {
     attrs: Partial<{}>;
     slots: {
-        'icon-left'?(_: {}): any;
         default?(_: {}): any;
-        'icon-right'?(_: {}): any;
     };
-    refs: {
-        rootEl: unknown;
-    };
-    rootEl: any;
+    refs: {};
+    rootEl: HTMLFormElement;
 };
 
 declare function __VLS_template_10(): {
+    attrs: Partial<{}>;
+    slots: {
+        default?(_: {}): any;
+        actions?(_: {}): any;
+    };
+    refs: {};
+    rootEl: any;
+};
+
+declare function __VLS_template_11(): {
     attrs: Partial<{}>;
     slots: {
         default?(_: {}): any;
@@ -461,7 +512,27 @@ declare function __VLS_template_10(): {
     rootEl: HTMLDivElement;
 };
 
-declare function __VLS_template_11(): {
+declare function __VLS_template_12(): {
+    attrs: Partial<{}>;
+    slots: {
+        'icon-left'?(_: {}): any;
+        default?(_: {}): any;
+        'icon-right'?(_: {}): any;
+    };
+    refs: {};
+    rootEl: HTMLSpanElement;
+};
+
+declare function __VLS_template_13(): {
+    attrs: Partial<{}>;
+    slots: {
+        default?(_: {}): any;
+    };
+    refs: {};
+    rootEl: HTMLDivElement;
+};
+
+declare function __VLS_template_14(): {
     attrs: Partial<{}>;
     slots: {
         default?(_: {}): any;
@@ -472,7 +543,7 @@ declare function __VLS_template_11(): {
     rootEl: HTMLLabelElement;
 };
 
-declare function __VLS_template_12(): {
+declare function __VLS_template_15(): {
     attrs: Partial<{}>;
     slots: {
         default?(_: {}): any;
@@ -481,7 +552,7 @@ declare function __VLS_template_12(): {
     rootEl: HTMLLabelElement;
 };
 
-declare function __VLS_template_13(): {
+declare function __VLS_template_16(): {
     attrs: Partial<{}>;
     slots: {
         default?(_: {}): any;
@@ -492,7 +563,7 @@ declare function __VLS_template_13(): {
     rootEl: HTMLDivElement;
 };
 
-declare function __VLS_template_14(): {
+declare function __VLS_template_17(): {
     attrs: Partial<{}>;
     slots: {
         default?(_: {}): any;
@@ -502,7 +573,7 @@ declare function __VLS_template_14(): {
     rootEl: any;
 };
 
-declare function __VLS_template_15(): {
+declare function __VLS_template_18(): {
     attrs: Partial<{}>;
     slots: {
         trigger?(_: {}): any;
@@ -512,7 +583,7 @@ declare function __VLS_template_15(): {
     rootEl: any;
 };
 
-declare function __VLS_template_16(): {
+declare function __VLS_template_19(): {
     attrs: Partial<{}>;
     slots: {
         header?(_: {
@@ -529,7 +600,18 @@ declare function __VLS_template_16(): {
     rootEl: HTMLDivElement;
 };
 
-declare function __VLS_template_17(): {
+declare function __VLS_template_2(): {
+    attrs: Partial<{}>;
+    slots: {
+        default?(_: {
+            selected: number;
+        }): any;
+    };
+    refs: {};
+    rootEl: HTMLDivElement;
+};
+
+declare function __VLS_template_20(): {
     attrs: Partial<{}>;
     slots: {
         default?(_: {}): any;
@@ -551,7 +633,7 @@ declare function __VLS_template_17(): {
     rootEl: any;
 };
 
-declare function __VLS_template_18(): {
+declare function __VLS_template_21(): {
     attrs: Partial<{}>;
     slots: {
         header?(_: {}): any;
@@ -564,7 +646,7 @@ declare function __VLS_template_18(): {
     rootEl: any;
 };
 
-declare function __VLS_template_19(): {
+declare function __VLS_template_22(): {
     attrs: Partial<{}>;
     slots: {
         label?(_: {}): any;
@@ -574,7 +656,36 @@ declare function __VLS_template_19(): {
     rootEl: HTMLDivElement;
 };
 
-declare function __VLS_template_2(): {
+declare function __VLS_template_3(): {
+    attrs: Partial<{}>;
+    slots: {
+        default?(_: {
+            field: {
+                id: string;
+                required: boolean | undefined;
+                'aria-invalid': string | undefined;
+                'aria-describedby': string | undefined;
+            };
+        }): any;
+    };
+    refs: {};
+    rootEl: HTMLDivElement;
+};
+
+declare function __VLS_template_4(): {
+    attrs: Partial<{}>;
+    slots: {
+        'icon-left'?(_: {}): any;
+        default?(_: {}): any;
+        'icon-right'?(_: {}): any;
+    };
+    refs: {
+        rootEl: unknown;
+    };
+    rootEl: any;
+};
+
+declare function __VLS_template_5(): {
     attrs: Partial<{}>;
     slots: {
         item?(_: {
@@ -586,7 +697,7 @@ declare function __VLS_template_2(): {
     rootEl: HTMLDivElement;
 };
 
-declare function __VLS_template_3(): {
+declare function __VLS_template_6(): {
     attrs: Partial<{}>;
     slots: {
         label?(_: {}): any;
@@ -599,43 +710,12 @@ declare function __VLS_template_3(): {
     rootEl: any;
 };
 
-declare function __VLS_template_4(): {
+declare function __VLS_template_7(): {
     attrs: Partial<{}>;
     slots: {
         header?(_: {}): any;
         default?(_: {}): any;
         footer?(_: {}): any;
-    };
-    refs: {};
-    rootEl: any;
-};
-
-declare function __VLS_template_5(): {
-    attrs: Partial<{}>;
-    slots: {
-        default?(_: {}): any;
-    };
-    refs: {};
-    rootEl: any;
-};
-
-declare function __VLS_template_6(): {
-    attrs: Partial<{}>;
-    slots: {
-        badge?(_: {}): any;
-        description?(_: {}): any;
-        meta?(_: {}): any;
-        actions?(_: {}): any;
-    };
-    refs: {};
-    rootEl: HTMLDivElement;
-};
-
-declare function __VLS_template_7(): {
-    attrs: Partial<{}>;
-    slots: {
-        default?(_: {}): any;
-        actions?(_: {}): any;
     };
     refs: {};
     rootEl: any;
@@ -647,18 +727,19 @@ declare function __VLS_template_8(): {
         default?(_: {}): any;
     };
     refs: {};
-    rootEl: HTMLDivElement;
+    rootEl: any;
 };
 
 declare function __VLS_template_9(): {
     attrs: Partial<{}>;
     slots: {
-        'icon-left'?(_: {}): any;
-        default?(_: {}): any;
-        'icon-right'?(_: {}): any;
+        badge?(_: {}): any;
+        description?(_: {}): any;
+        meta?(_: {}): any;
+        actions?(_: {}): any;
     };
     refs: {};
-    rootEl: HTMLSpanElement;
+    rootEl: HTMLDivElement;
 };
 
 declare type __VLS_TemplateResult = ReturnType<typeof __VLS_template>;
@@ -684,6 +765,12 @@ declare type __VLS_TemplateResult_18 = ReturnType<typeof __VLS_template_18>;
 declare type __VLS_TemplateResult_19 = ReturnType<typeof __VLS_template_19>;
 
 declare type __VLS_TemplateResult_2 = ReturnType<typeof __VLS_template_2>;
+
+declare type __VLS_TemplateResult_20 = ReturnType<typeof __VLS_template_20>;
+
+declare type __VLS_TemplateResult_21 = ReturnType<typeof __VLS_template_21>;
+
+declare type __VLS_TemplateResult_22 = ReturnType<typeof __VLS_template_22>;
 
 declare type __VLS_TemplateResult_3 = ReturnType<typeof __VLS_template_3>;
 
@@ -772,6 +859,24 @@ declare type __VLS_WithTemplateSlots_2<T, S> = T & {
 };
 
 declare type __VLS_WithTemplateSlots_20<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+declare type __VLS_WithTemplateSlots_21<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+declare type __VLS_WithTemplateSlots_22<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+declare type __VLS_WithTemplateSlots_23<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -1661,24 +1766,24 @@ export declare interface TreeMenuItem {
 
 export declare type TreeMenuVariant = 'basic' | 'minimal' | 'hierarchy';
 
-export declare const UiAccordion: __VLS_WithTemplateSlots_17<typeof __VLS_component_17, __VLS_TemplateResult_17["slots"]>;
+export declare const UiAccordion: __VLS_WithTemplateSlots_20<typeof __VLS_component_20, __VLS_TemplateResult_20["slots"]>;
 
-export declare const UiAlert: __VLS_WithTemplateSlots_7<typeof __VLS_component_7, __VLS_TemplateResult_7["slots"]>;
+export declare const UiAlert: __VLS_WithTemplateSlots_10<typeof __VLS_component_10, __VLS_TemplateResult_10["slots"]>;
 
 export declare const UiAvatar: DefineComponent<Props_7, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_7> & Readonly<{}>, {
 size: Size | number;
 shape: AvatarShape;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLSpanElement>;
 
-export declare const UiAvatarGroup: __VLS_WithTemplateSlots_8<typeof __VLS_component_8, __VLS_TemplateResult_8["slots"]>;
+export declare const UiAvatarGroup: __VLS_WithTemplateSlots_11<typeof __VLS_component_11, __VLS_TemplateResult_11["slots"]>;
 
-export declare const UiBadge: __VLS_WithTemplateSlots_9<typeof __VLS_component_9, __VLS_TemplateResult_9["slots"]>;
+export declare const UiBadge: __VLS_WithTemplateSlots_12<typeof __VLS_component_12, __VLS_TemplateResult_12["slots"]>;
 
-export declare const UiBadgeGroup: __VLS_WithTemplateSlots_10<typeof __VLS_component_10, __VLS_TemplateResult_10["slots"]>;
+export declare const UiBadgeGroup: __VLS_WithTemplateSlots_13<typeof __VLS_component_13, __VLS_TemplateResult_13["slots"]>;
 
-export declare const UiButton: __VLS_WithTemplateSlots<typeof __VLS_component, __VLS_TemplateResult["slots"]>;
+export declare const UiButton: __VLS_WithTemplateSlots_4<typeof __VLS_component_4, __VLS_TemplateResult_4["slots"]>;
 
-export declare const UiCalendarMonth: __VLS_WithTemplateSlots_19<DefineComponent<    {
+export declare const UiCalendarMonth: __VLS_WithTemplateSlots_22<DefineComponent<    {
 /** 표시할 연도 */
 year: number;
 /** 표시할 월 (1-12) */
@@ -1749,11 +1854,11 @@ showLegend: boolean;
 legendPosition: "top" | "bottom" | "left" | "right";
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
-export declare const UiCheckbox: __VLS_WithTemplateSlots_11<typeof __VLS_component_11, __VLS_TemplateResult_11["slots"]>;
+export declare const UiCheckbox: __VLS_WithTemplateSlots_14<typeof __VLS_component_14, __VLS_TemplateResult_14["slots"]>;
 
-export declare const UiCloseButton: DefineComponent<__VLS_Props_5, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+export declare const UiCloseButton: DefineComponent<__VLS_Props_9, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 click: (event: MouseEvent) => any;
-}, string, PublicProps, Readonly<__VLS_Props_5> & Readonly<{
+}, string, PublicProps, Readonly<__VLS_Props_9> & Readonly<{
 onClick?: ((event: MouseEvent) => any) | undefined;
 }>, {
 size: CloseButtonSize;
@@ -1764,11 +1869,11 @@ tone: CloseButtonTone;
 
 export declare const UiConfirm: DefineComponent<    {}, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, ComponentProvideOptions, true, {}, any>;
 
-export declare const UiDatePicker: __VLS_WithTemplateSlots_16<typeof __VLS_component_16, __VLS_TemplateResult_16["slots"]>;
+export declare const UiDatePicker: __VLS_WithTemplateSlots_19<typeof __VLS_component_19, __VLS_TemplateResult_19["slots"]>;
 
-export declare const UiDateRangePicker: DefineComponent<__VLS_Props_7, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+export declare const UiDateRangePicker: DefineComponent<__VLS_Props_11, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:modelValue": (value: DateRange) => any;
-}, string, PublicProps, Readonly<__VLS_Props_7> & Readonly<{
+}, string, PublicProps, Readonly<__VLS_Props_11> & Readonly<{
 "onUpdate:modelValue"?: ((value: DateRange) => any) | undefined;
 }>, {
 size: "xs" | "sm" | "md" | "lg";
@@ -1781,25 +1886,25 @@ minValue: DateValue;
 maxValue: DateValue;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
-export declare const UiDrawer: __VLS_WithTemplateSlots_18<typeof __VLS_component_18, __VLS_TemplateResult_18["slots"]>;
+export declare const UiDrawer: __VLS_WithTemplateSlots_21<typeof __VLS_component_21, __VLS_TemplateResult_21["slots"]>;
 
-export declare const UiDropdownMenu: __VLS_WithTemplateSlots_15<typeof __VLS_component_15, __VLS_TemplateResult_15["slots"]>;
+export declare const UiDropdownMenu: __VLS_WithTemplateSlots_18<typeof __VLS_component_18, __VLS_TemplateResult_18["slots"]>;
 
-export declare const UiEmpty: __VLS_WithTemplateSlots_5<typeof __VLS_component_5, __VLS_TemplateResult_5["slots"]>;
+export declare const UiEmpty: __VLS_WithTemplateSlots_8<typeof __VLS_component_8, __VLS_TemplateResult_8["slots"]>;
 
-export declare const UiFileList: DefineComponent<__VLS_Props_8, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+export declare const UiFileList: DefineComponent<__VLS_Props_12, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 delete: (file: FileItem) => any;
-}, string, PublicProps, Readonly<__VLS_Props_8> & Readonly<{
+}, string, PublicProps, Readonly<__VLS_Props_12> & Readonly<{
 onDelete?: ((file: FileItem) => any) | undefined;
 }>, {
 layout: "list" | "grid";
 deletable: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
-export declare const UiFileUpload: DefineComponent<__VLS_Props_9, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+export declare const UiFileUpload: DefineComponent<__VLS_Props_13, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 upload: (file: File) => any;
 reject: (message: string) => any;
-}, string, PublicProps, Readonly<__VLS_Props_9> & Readonly<{
+}, string, PublicProps, Readonly<__VLS_Props_13> & Readonly<{
 onUpload?: ((file: File) => any) | undefined;
 onReject?: ((message: string) => any) | undefined;
 }>, {
@@ -1811,12 +1916,16 @@ label: string;
 input: HTMLInputElement;
 }, HTMLDivElement>;
 
-export declare const UiIcon: DefineComponent<__VLS_Props_6, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_6> & Readonly<{}>, {
+export declare const UiFilterBar: __VLS_WithTemplateSlots<typeof __VLS_component, __VLS_TemplateResult["slots"]>;
+
+export declare const UiFormField: __VLS_WithTemplateSlots_3<typeof __VLS_component_3, __VLS_TemplateResult_3["slots"]>;
+
+export declare const UiIcon: DefineComponent<__VLS_Props_10, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_10> & Readonly<{}>, {
 size: string | number;
 strokeWidth: number;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
-export declare const UiInput: __VLS_WithTemplateSlots_3<typeof __VLS_component_3, __VLS_TemplateResult_3["slots"]>;
+export declare const UiInput: __VLS_WithTemplateSlots_6<typeof __VLS_component_6, __VLS_TemplateResult_6["slots"]>;
 
 export declare const UiLoading: DefineComponent<Props_11, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<Props_11> & Readonly<{}>, {
 variant: "ring" | "bars";
@@ -1830,14 +1939,14 @@ export declare const UiMarkdownEditor: DefineComponent<Props_24, {}, {}, {}, {},
 }, string, PublicProps, Readonly<Props_24> & Readonly<{
 "onUpdate:modelValue"?: ((value: string) => any) | undefined;
 }>, {
-modelValue: string;
 placeholder: string;
+modelValue: string;
 editable: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {
 sourceRef: HTMLTextAreaElement;
 }, HTMLDivElement>;
 
-export declare const UiModal: __VLS_WithTemplateSlots_4<typeof __VLS_component_4, __VLS_TemplateResult_4["slots"]>;
+export declare const UiModal: __VLS_WithTemplateSlots_7<typeof __VLS_component_7, __VLS_TemplateResult_7["slots"]>;
 
 export declare const UiMultiSelect: DefineComponent<Props_4, {
 focus: () => void;
@@ -1851,14 +1960,14 @@ onChange?: ((value: (string | number)[]) => any) | undefined;
 size: SelectSize;
 shape: "rounded" | "pill";
 disabled: boolean;
-modelValue: Array<string | number>;
-id: string;
 placeholder: string;
+id: string;
+modelValue: Array<string | number>;
 name: string;
 maxLabels: number;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
-export declare const UiPageHeader: __VLS_WithTemplateSlots_6<typeof __VLS_component_6, __VLS_TemplateResult_6["slots"]>;
+export declare const UiPageHeader: __VLS_WithTemplateSlots_9<typeof __VLS_component_9, __VLS_TemplateResult_9["slots"]>;
 
 export declare const UiPagination: DefineComponent<Props_18, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 "update:modelValue": (page: number) => any;
@@ -1877,11 +1986,11 @@ showRange: boolean;
 showFirstLast: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
-export declare const UiProgress: __VLS_WithTemplateSlots_20<typeof __VLS_component_19, __VLS_TemplateResult_19["slots"]>;
+export declare const UiProgress: __VLS_WithTemplateSlots_23<typeof __VLS_component_22, __VLS_TemplateResult_22["slots"]>;
 
-export declare const UiRadio: __VLS_WithTemplateSlots_12<typeof __VLS_component_12, __VLS_TemplateResult_12["slots"]>;
+export declare const UiRadio: __VLS_WithTemplateSlots_15<typeof __VLS_component_15, __VLS_TemplateResult_15["slots"]>;
 
-export declare const UiRate: __VLS_WithTemplateSlots_13<typeof __VLS_component_13, __VLS_TemplateResult_13["slots"]>;
+export declare const UiRate: __VLS_WithTemplateSlots_16<typeof __VLS_component_16, __VLS_TemplateResult_16["slots"]>;
 
 export declare const UiSelect: DefineComponent<Props_3, {
 focus: () => void;
@@ -1897,13 +2006,20 @@ shape: "rounded" | "pill";
 disabled: boolean;
 label: string;
 desc: string;
+placeholder: string;
+id: string;
+error: boolean;
+required: boolean;
 modelValue: string | number;
 labelHidden: boolean;
-id: string;
-required: boolean;
-error: boolean;
 errorMessage: string;
-placeholder: string;
+}, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
+
+export declare const UiSkeleton: DefineComponent<__VLS_Props_4, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_4> & Readonly<{}>, {
+shape: "text" | "block" | "circle";
+label: string;
+lines: number;
+width: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
 export declare const UiTab: DefineComponent<Props_20, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
@@ -1988,13 +2104,15 @@ declare interface UiTableProps<TRow extends Record<string, unknown> = Record<str
      * (vuedraggable 지연 로드 — 이 모드일 때만 번들 로드)
      */
     draggable?: boolean;
-    /** draggable 모드 행 고유키 (기본 'id') */
+    /** 행 고유키 (일반·드래그 공통) (기본 'id') */
     itemKey?: string;
     /** draggable 핸들 셀렉터 (예: '.drag-handle') — 미지정 시 행 전체 드래그 */
     dragHandle?: string;
     /** draggable 애니메이션 ms (기본 200) */
     dragAnimation?: number;
 }
+
+export declare const UiTableToolbar: __VLS_WithTemplateSlots_2<typeof __VLS_component_2, __VLS_TemplateResult_2["slots"]>;
 
 export declare const UiTextarea: DefineComponent<Props_16, {
 focus: () => void | undefined;
@@ -2009,13 +2127,13 @@ size: "sm" | "md" | "lg";
 disabled: boolean;
 label: string;
 desc: string;
+placeholder: string;
+id: string;
+error: boolean;
+required: boolean;
 modelValue: string;
 labelHidden: boolean;
-id: string;
-required: boolean;
-error: boolean;
 errorMessage: string;
-placeholder: string;
 readonly: boolean;
 maxLength: number;
 border: boolean;
@@ -2044,18 +2162,18 @@ onChange?: ((value: boolean) => any) | undefined;
 }>, {
 disabled: boolean;
 label: string;
-labelHidden: boolean;
 id: string;
+labelHidden: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLDivElement>;
 
-export declare const UiTooltip: __VLS_WithTemplateSlots_14<typeof __VLS_component_14, __VLS_TemplateResult_14["slots"]>;
+export declare const UiTooltip: __VLS_WithTemplateSlots_17<typeof __VLS_component_17, __VLS_TemplateResult_17["slots"]>;
 
-export declare const UiTransfer: __VLS_WithTemplateSlots_2<typeof __VLS_component_2, __VLS_TemplateResult_2["slots"]>;
+export declare const UiTransfer: __VLS_WithTemplateSlots_5<typeof __VLS_component_5, __VLS_TemplateResult_5["slots"]>;
 
-export declare const UiTreeMenu: DefineComponent<__VLS_Props_2, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
+export declare const UiTreeMenu: DefineComponent<__VLS_Props_6, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {
 select: (item: TreeMenuItem) => any;
 "update:modelValue": (id: string) => any;
-}, string, PublicProps, Readonly<__VLS_Props_2> & Readonly<{
+}, string, PublicProps, Readonly<__VLS_Props_6> & Readonly<{
 onSelect?: ((item: TreeMenuItem) => any) | undefined;
 "onUpdate:modelValue"?: ((id: string) => any) | undefined;
 }>, {
