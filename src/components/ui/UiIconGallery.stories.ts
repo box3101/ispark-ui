@@ -107,7 +107,7 @@ export const Category: Story = {
               v-for="icon in icons"
               :key="icon"
               style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; width: 78px; border: 1px solid #2a2c33; border-radius: 6px; cursor: default; transition: all 0.15s;"
-              @mouseenter="$event.currentTarget.style.borderColor = '#d97757'; $event.currentTarget.style.background = 'rgba(217,119,87,0.08)'"
+              @mouseenter="$event.currentTarget.style.borderColor = '#3c69db'; $event.currentTarget.style.background = 'rgba(60,105,219,0.08)'"
               @mouseleave="$event.currentTarget.style.borderColor = '#2a2c33'; $event.currentTarget.style.background = 'transparent'"
             >
               <UiIcon :name="icon" :size="20" />
@@ -146,7 +146,7 @@ export const All: Story = {
                 type="text"
                 placeholder="아이콘 검색..."
                 style="width: 100%; padding: 8px 12px 8px 34px; border: 1px solid #33363f; border-radius: 8px; font-size: 13px; outline: none; background: #26282f; color: #eaeae3; transition: border-color 0.15s;"
-                @focus="$event.target.style.borderColor = '#d97757'"
+                @focus="$event.target.style.borderColor = '#3c69db'"
                 @blur="$event.target.style.borderColor = '#33363f'"
               />
             </div>
@@ -168,7 +168,7 @@ export const All: Story = {
             v-for="icon in filtered"
             :key="icon"
             style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 2px; width: 72px; height: 72px; border: 1px solid #2a2c33; border-radius: 6px; cursor: default; transition: all 0.15s;"
-            @mouseenter="$event.currentTarget.style.borderColor = '#d97757'; $event.currentTarget.style.background = 'rgba(217,119,87,0.08)'"
+            @mouseenter="$event.currentTarget.style.borderColor = '#3c69db'; $event.currentTarget.style.background = 'rgba(60,105,219,0.08)'"
             @mouseleave="$event.currentTarget.style.borderColor = '#2a2c33'; $event.currentTarget.style.background = 'transparent'"
           >
             <UiIcon :name="icon" :size="20" />

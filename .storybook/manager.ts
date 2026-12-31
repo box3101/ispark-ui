@@ -1,7 +1,7 @@
 import { addons } from '@storybook/manager-api'
 import { create } from '@storybook/theming/create'
 
-// Storybook manager(사이드바/툴바) — warm light 테마
+// Storybook manager(사이드바/툴바) — light 테마
 const theme = create({
   base: 'light',
 
@@ -10,9 +10,9 @@ const theme = create({
   brandUrl: './?path=/docs/get-started-introduction--docs',
   brandTarget: '_self',
 
-  // 컬러 토큰 — warm orange accent
-  colorPrimary: '#d97757',
-  colorSecondary: '#d97757',
+  // 컬러 토큰 — primary accent
+  colorPrimary: '#3c69db',
+  colorSecondary: '#3c69db',
 
   // 앱 배경 — 깨끗한 라이트
   appBg: '#f8f9fa',
@@ -33,8 +33,8 @@ const theme = create({
 
   // 상단 탭바 (Canvas/Docs 탭)
   barTextColor: '#6b7280',
-  barHoverColor: '#d97757',
-  barSelectedColor: '#d97757',
+  barHoverColor: '#3c69db',
+  barSelectedColor: '#3c69db',
   barBg: '#ffffff',
 
   // 입력(검색바 포함)

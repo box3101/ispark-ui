@@ -1,85 +1,159 @@
-/* Layout only; controls use the library's own component styles. */
-html body .sbdocs .ispark-catalog-header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 24px;
+/* 첫 화면 전용. 컴포넌트 모양은 라이브러리 스타일을 그대로 쓰고, 여기서는 배치만 정한다. */
+html body .sbdocs.sbdocs-content:has(.ispark-intro) { max-width: 1160px !important; }
+html body .sbdocs.sbdocs-wrapper:has(.ispark-intro) { padding: 28px 32px 80px !important; }
+html body .sbdocs .ispark-intro,
+html body .sbdocs .ispark-intro :not(i, code, code *, svg, svg *) {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
-html body .sbdocs .ispark-catalog-brand {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-html body .sbdocs .ispark-catalog-brand h1 {
-  font-size: 24px !important;
-  font-weight: 700 !important;
-  line-height: 1.3 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  letter-spacing: -0.03em;
-}
-html body .sbdocs .ispark-catalog-brand p {
-  color: #64748b;
-  font-size: 13px;
-  margin: 0;
-}
-html body .sbdocs .ispark-catalog-actions { display: flex; gap: 8px; }
-html body .sbdocs .ispark-catalog-actions a.ui-button { text-decoration: none; }
-html body .sbdocs .ispark-catalog-actions a.ui-button.variant-primary { color: #fff !important; }
-html body .sbdocs .ispark-catalog-actions a.ui-button.variant-outline { color: #475569 !important; }
-html body .sbdocs .ispark-catalog-tabs { margin-bottom: 26px; }
-html body .sbdocs .ispark-intro a:focus-visible { outline: 2px solid #3e63dd; outline-offset: 3px; }
-html body .sbdocs .ispark-intro .ispark-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-html body .sbdocs .ispark-catalog-heading h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 6px;
-  padding: 0;
-  border: 0;
-  font-size: 22px;
-}
+html body .sbdocs .ispark-pv i { font-family: inherit; font-style: normal; }
+html body .sbdocs .ispark-intro a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 
-html body .sbdocs .ispark-catalog-heading p {
-  margin: 0 0 20px;
-  color: #64748b;
-  font-size: 13px;
+/* 스토리북 문서 스타일이 안쪽 글자를 모두 16px로 바꿔 컴포넌트가 실제보다 크게 보인다. 원래 크기로 돌린다. */
+div.ispark-page :where(span, div, a, label) { font-size: inherit; }
+
+/* ── 맨 위 ───────────────────────────────────────── */
+html body .sbdocs .ispark-top__bar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html body .sbdocs .ispark-mark { width: 1.5em; height: 1.4em; color: var(--color-primary); }
+html body .sbdocs .ispark-top__bar > strong { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: var(--color-text-heading); }
+html body .sbdocs .ispark-top__bar nav { display: flex; gap: 4px; margin-left: auto; }
+html body .sbdocs .ispark-top__bar a.ui-button { text-decoration: none !important; }
+html body .sbdocs .ispark-top__bar a.ui-button.variant-primary { color: #fff !important; }
+html body .sbdocs .ispark-top__bar a.ui-button.variant-ghost { color: var(--color-text-heading) !important; }
+html body .sbdocs .ispark-top h1 {
+  margin: 64px 0 0 !important;
+  padding: 0 !important;
+  border: 0;
+  font-size: clamp(36px, 6.5vw, 78px) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.045em !important;
+  word-break: keep-all;
+  color: var(--color-text-heading) !important;
 }
-html body .sbdocs .ispark-intro .ispark-card__demo {
-  min-height: 176px;
-  border-bottom: 0;
-  background: #fafbfd;
+/* 스토리북이 span을 16px로 되돌려서 제목 크기를 다시 물려준다. */
+html body .sbdocs .ispark-top h1 :is(.ispark-line, .ispark-inline.is-button) { font-size: inherit; line-height: inherit; }
+html body .sbdocs .ispark-line { display: block; }
+/* 본문 크기로 만든 컴포넌트를 제목 글자 높이에 맞춰 키운다. */
+html body .sbdocs .ispark-inline { display: inline-block; vertical-align: middle; letter-spacing: 0; line-height: 1 !important; }
+html body .sbdocs .ispark-top h1 .ispark-inline:is(.is-toggle, .is-check) { font-size: 16px; translate: 0 -1.5px; }
+html body .sbdocs .ispark-top h1 .ispark-inline.is-button { translate: 0 -0.06em; }
+html body .sbdocs .ispark-top h1 .ispark-inline > * { vertical-align: middle; }
+html body .sbdocs .ispark-inline.is-button .ui-button { height: 1.16em; padding: 0 .42em; border-radius: .2em; font-size: 1em; font-weight: 700; letter-spacing: -0.045em; }
+html body .sbdocs .ispark-inline.is-button .ui-button * { font-size: inherit; }
+html body .sbdocs .ispark-inline.is-toggle { zoom: var(--ispark-inline-toggle, 2.9); }
+html body .sbdocs .ispark-inline.is-check { zoom: var(--ispark-inline-check, 3.3); margin-left: 2px; }
+html body .sbdocs .ispark-top__lead { margin: 28px 0 0; font-size: 18px; line-height: 1.6; color: var(--color-text-primary); }
+html body .sbdocs .ispark-top__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 36px; }
+html body .sbdocs .ispark-command { position: relative; display: flex; align-items: center; min-width: 0; border: 1px solid var(--color-border); border-radius: 10px; }
+html body .sbdocs .ispark-command code { padding: 12px 0 12px 18px; border: 0 !important; background: none !important; color: var(--color-text-heading) !important; font-size: 14px; line-height: 24px; white-space: nowrap; overflow-x: auto; }
+html body .sbdocs .ispark-command button { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border: 0; border-radius: 10px; background: none; color: var(--color-text-secondary); cursor: pointer; }
+html body .sbdocs .ispark-command button:hover { color: var(--color-primary); }
+html body .sbdocs .ispark-command button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+html body .sbdocs .ispark-command [role="status"] { position: absolute; top: calc(100% + 6px); left: 0; font-size: 13px; white-space: nowrap; color: var(--color-text-secondary); }
+html body .sbdocs .ispark-colors { display: flex; align-items: center; gap: 14px; margin: 0; padding: 0; border: 0; }
+html body .sbdocs .ispark-colors legend { float: left; padding: 0; font-size: 15px; font-weight: 600; line-height: 32px; color: var(--color-text-heading); }
+html body .sbdocs .ispark-colors label { position: relative; display: block; width: 32px; height: 32px; cursor: pointer; }
+html body .sbdocs .ispark-colors input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+html body .sbdocs .ispark-colors span { display: block; width: 100%; height: 100%; border-radius: 50%; }
+html body .sbdocs .ispark-colors input:checked + span { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--color-primary); }
+html body .sbdocs .ispark-colors input:focus-visible + span { outline: 2px solid var(--color-text-heading); outline-offset: 7px; }
+html body .sbdocs .ispark-colors a { margin-left: 4px; font-size: 14px; color: var(--color-primary) !important; text-decoration: underline !important; text-underline-offset: 4px; }
+
+/* ── 컴포넌트 표 ─────────────────────────────────── */
+html body .sbdocs .ispark-catalog-tabs { margin: 72px 0 0; }
+html body .sbdocs .ispark-group { margin-top: 48px; }
+html body .sbdocs .ispark-intro .ispark-group h2 { margin: 0 0 18px; padding: 0; border: 0; font-size: 28px; font-weight: 700; line-height: 1.3; letter-spacing: -0.035em; color: var(--color-text-heading); }
+html body .sbdocs .ispark-intro .ispark-group h2 span { margin-left: 4px; font-weight: 400; color: var(--color-text-muted); }
+/* 카드 대신 선으로 나눈 한 장짜리 표. 칸 사이 1px 틈으로 바탕색이 비쳐 선이 된다. */
+html body .sbdocs .ispark-sheet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 232px; gap: 1px; border: 1px solid var(--color-border); border-radius: 14px; overflow: hidden; background: var(--color-border); }
+html body .sbdocs .ispark-intro a.ispark-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 0; border-radius: 0; background: var(--color-bg-elevated); box-shadow: none; transform: none; text-decoration: none !important; transition: background 150ms ease; }
+html body .sbdocs .ispark-intro a.ispark-card.is-wide { grid-column: span 2; }
+html body .sbdocs .ispark-intro a.ispark-card.is-tall { grid-row: span 2; }
+html body .sbdocs .ispark-intro a.ispark-card.is-full { grid-column: 1 / -1; }
+html body .sbdocs .ispark-intro a.ispark-card:hover { background: color-mix(in srgb, var(--color-primary) 6%, #fff); }
+html body .sbdocs .ispark-intro a.ispark-card:focus-visible { outline-offset: -3px; }
+html body .sbdocs .ispark-intro .ispark-card__meta { display: flex; flex-direction: row; align-items: baseline; gap: 8px; padding: 18px 20px 0; min-width: 0; }
+html body .sbdocs .ispark-intro .ispark-card__meta strong { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--color-text-heading); }
+html body .sbdocs .ispark-intro .ispark-card__meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+html body .sbdocs .ispark-intro .ispark-card:hover .ispark-card__meta strong { color: var(--color-primary); }
+html body .sbdocs .ispark-intro .ispark-card__demo { flex: 1; min-height: 0; border: 0; background: none; overflow: hidden; }
+
+/* ── 미리보기 ────────────────────────────────────── */
+html body .sbdocs .ispark-pv { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 10px; min-width: 0; height: 100%; padding: 14px 20px 22px; box-sizing: border-box; pointer-events: none; }
+html body .sbdocs .ispark-pv-frame { width: 100%; height: 100%; border: 0; pointer-events: none; }
+html body .sbdocs .ispark-pv:is(.is-UiInput, .is-UiSelect, .is-UiMultiSelect, .is-UiTextarea, .is-UiTable, .is-UiAccordion, .is-UiAlert, .is-UiProgress, .is-UiPageHeader, .is-UiChart, .is-UiFileUpload, .is-UiFileList, .is-UiMarkdownEditor) > * { width: 100%; min-width: 0; }
+html body .sbdocs .ispark-pv:is(.is-UiToggle, .is-UiCheckbox, .is-UiRadio) { flex-flow: column nowrap; align-items: flex-start; width: max-content; margin: 0 auto; gap: 14px; }
+html body .sbdocs .ispark-pv.is-UiTab { gap: 24px 48px; }
+html body .sbdocs .ispark-pv.is-UiTab > * { width: auto; }
+html body .sbdocs .ispark-pv p { margin: 0; }
+html body .sbdocs .ispark-pv.is-UiChart { padding: 14px 24px 10px; }
+html body .sbdocs .ispark-pv.is-UiChart > * { height: 152px; min-height: 0; }
+html body .sbdocs .ispark-pv.is-UiChart * { min-height: 0; }
+html body .sbdocs .ispark-pv.is-UiTable { padding-block: 12px; }
+html body .sbdocs .ispark-pv.is-UiMarkdownEditor { align-content: start; padding-top: 14px; overflow: hidden; border-radius: 10px; }
+html body .sbdocs .ispark-pv.is-UiFileUpload > * { zoom: .8; }
+html body .sbdocs .ispark-pv:is(.is-UiModal, .is-UiDrawer) { padding: 14px 20px 20px; }
+html body .sbdocs .ispark-pv-stage { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: #a9b3c1; box-shadow: 0 0 0 1px var(--color-border); }
+html body .sbdocs .ispark-pv-modal { width: 172px; padding: 12px 14px; box-sizing: border-box; border-radius: 8px; background: var(--color-bg-elevated); font-size: 13px; }
+html body .sbdocs .ispark-pv-modal b, html body .sbdocs .ispark-pv-drawer b { font-size: 14px; color: var(--color-text-heading); }
+html body .sbdocs .ispark-pv-modal p { margin: 2px 0 10px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+html body .sbdocs .ispark-pv-modal div { display: flex; justify-content: flex-end; gap: 6px; }
+html body .sbdocs .ispark-pv-drawer { position: absolute; inset: 0 0 0 auto; width: 66%; padding: 14px 16px; box-sizing: border-box; background: var(--color-bg-elevated); }
+html body .sbdocs .ispark-pv-drawer dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 10px 0 0; font-size: 13px; line-height: 1.5; }
+html body .sbdocs .ispark-pv-drawer dt { margin: 0; padding: 0; font: inherit; color: var(--color-text-secondary); }
+html body .sbdocs .ispark-pv-drawer dd { margin: 0; padding: 0; font: inherit; color: var(--color-text-primary); }
+html body .sbdocs .ispark-pv-tooltip { display: grid; justify-items: center; gap: 12px; }
+html body .sbdocs .ispark-pv-tooltip > span { position: relative; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-bg-elevated); font-size: 13px; color: var(--color-text-heading); }
+html body .sbdocs .ispark-pv-tooltip > span::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; border: solid var(--color-border); border-width: 0 1px 1px 0; background: inherit; transform: translateX(-50%) rotate(45deg); }
+html body .sbdocs .ispark-pv-menu { width: 168px; padding: 6px; border: 1px solid var(--color-border-light); border-radius: 8px; background: var(--color-bg-elevated); box-shadow: 0 8px 24px rgba(15, 23, 42, .08); }
+html body .sbdocs .ispark-pv-menu span { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border-radius: 6px; font-size: 14px; color: var(--color-text-primary); }
+html body .sbdocs .ispark-pv-menu .is-active { background: var(--color-background); }
+html body .sbdocs .ispark-pv-menu .is-danger { color: var(--color-danger-hover); }
+html body .sbdocs .ispark-pv-toast { display: flex; align-items: center; gap: 12px; width: min(340px, 100%); min-height: 60px; padding: 10px 14px; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-elevated); font-size: 14px; color: var(--color-text-heading); }
+html body .sbdocs .ispark-pv-toast > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(34, 197, 94, .1); color: var(--color-success-hover); }
+html body .sbdocs .ispark-pv-toast > :last-child { margin-left: auto; }
+
+html body .sbdocs .ispark-pv:is(.is-UiSelect, .is-UiDateRangePicker) { align-content: flex-start; padding-top: 30px; gap: 8px; }
+html body .sbdocs .ispark-pv-options { padding: 6px; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-elevated); box-shadow: 0 10px 28px rgba(15, 23, 42, .09); }
+html body .sbdocs .ispark-pv-options span { display: block; padding: 10px 12px; border-radius: 5px; font-size: 14px; line-height: 1.4; color: var(--color-text-primary); }
+html body .sbdocs .ispark-pv-options .is-on { background: color-mix(in srgb, var(--color-primary) 10%, #fff); font-weight: 600; color: var(--color-primary); }
+html body .sbdocs .ispark-pv-calendar { display: grid; grid-template-columns: repeat(7, 1fr); width: 400px; max-width: 100%; padding: 16px 20px 18px; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-elevated); box-shadow: 0 10px 28px rgba(15, 23, 42, .09); font-size: 13px; text-align: center; color: var(--color-text-primary); }
+html body .sbdocs .ispark-pv-calendar b { grid-column: 1 / -1; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--color-text-heading); }
+html body .sbdocs .ispark-pv-calendar span { display: grid; place-items: center; height: 34px; margin: 1px 0; }
+html body .sbdocs .ispark-pv-calendar .is-head { height: 28px; color: var(--color-text-secondary); }
+html body .sbdocs .ispark-pv-calendar .is-in { background: color-mix(in srgb, var(--color-primary) 12%, #fff); color: var(--color-primary); }
+html body .sbdocs .ispark-pv-calendar .is-first { border-radius: 17px 0 0 17px; }
+html body .sbdocs .ispark-pv-calendar .is-last { border-radius: 0 17px 17px 0; }
+html body .sbdocs .ispark-pv-calendar .is-edge i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-primary); color: #fff; font-weight: 600; }
+
+/* ── 아래 링크 ───────────────────────────────────── */
+html body .sbdocs .ispark-intro .ispark-foot { margin-top: 64px; padding: 24px 0 0; border-top: 1px solid var(--color-border); }
+html body .sbdocs .ispark-intro .ispark-foot__lead { margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--color-text-heading); }
+html body .sbdocs .ispark-intro .ispark-foot__links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+html body .sbdocs .ispark-intro .ispark-foot__links li { margin: 0; }
+html body .sbdocs .ispark-intro .ispark-foot__links a { color: var(--color-primary) !important; }
+
+@media (max-width: 1080px) {
+  html body .sbdocs .ispark-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  html body .sbdocs .ispark-top h1 { margin-top: 60px !important; }
+  html body .sbdocs .ispark-inline.is-toggle { --ispark-inline-toggle: 2.2; }
+  html body .sbdocs .ispark-inline.is-check { --ispark-inline-check: 2.5; }
 }
-html body .sbdocs .ispark-intro .ispark-card__frame { height: 176px; }
-html body .sbdocs .ispark-intro .ispark-card__meta { padding: 14px 16px 17px; gap: 5px; }
-html body .sbdocs .ispark-intro .ispark-card {
-  border-color: #e2e8f0;
-  border-radius: 6px;
-  transition: border-color 150ms ease;
-}
-html body .sbdocs .ispark-intro .ispark-card:hover {
-  border-color: #94a3b8;
-  box-shadow: none;
-  transform: none;
-}
-html body .sbdocs .ispark-intro .ispark-foot {
-  margin-top: 40px;
-  padding: 24px 0 0;
-}
-html body .sbdocs .ispark-intro .ispark-foot__links a { color: #475569; }
-@media (max-width: 760px) {
-  html body .sbdocs .ispark-intro .ispark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html body .sbdocs .ispark-intro .ispark-hero__cta { margin-left: 0; }
-}
-@media (max-width: 460px) {
-  html body .sbdocs .ispark-intro .ispark-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 640px) {
+  html body .sbdocs.sbdocs-wrapper:has(.ispark-intro) { padding: 20px 16px 48px !important; }
+  html body .sbdocs .ispark-top h1 { margin-top: 44px !important; }
+  html body .sbdocs .ispark-top__bar { gap: 6px; }
+  html body .sbdocs .ispark-top__bar nav { gap: 0; }
+  html body .sbdocs .ispark-top__bar a.ui-button { padding: 0 10px; }
+  html body .sbdocs .ispark-inline.is-toggle { --ispark-inline-toggle: 1.45; }
+  html body .sbdocs .ispark-inline.is-check { --ispark-inline-check: 1.6; }
+  html body .sbdocs .ispark-top__lead { margin-top: 20px; font-size: 16px; }
+  html body .sbdocs .ispark-command code { padding-left: 14px; font-size: 13px; }
+  html body .sbdocs .ispark-catalog-tabs { margin-top: 56px; }
+  html body .sbdocs .ispark-sheet { grid-template-columns: minmax(0, 1fr); }
+  html body .sbdocs .ispark-intro a.ispark-card.is-wide { grid-column: auto; }
+  html body .sbdocs .ispark-pv.is-UiTab { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html body .sbdocs .ispark-intro a { transition: none; }
+  html body .sbdocs .ispark-intro a.ispark-card { transition: none; }
 }

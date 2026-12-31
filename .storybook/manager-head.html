@@ -1,4 +1,4 @@
-<!-- Manager UI (사이드바/툴바) 전용 폰트 + 디테일 폴리시 — warm light -->
+<!-- Manager UI (사이드바/툴바) 전용 폰트 + 디테일 폴리시 — light -->
 <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
 
@@ -21,13 +21,13 @@
     font-size: 11px;
   }
 
-  /* ── 선택 상태: warm orange tint + 좌측 인디케이터 ─── */
+  /* ── 선택 상태: primary tint + 좌측 인디케이터 ─── */
   .sidebar-container a[data-selected="true"],
   .sidebar-container button[data-selected="true"],
   [id^="storybook-explorer-tree"] a[data-selected="true"],
   [id^="storybook-explorer-tree"] button[data-selected="true"] {
-    background: rgba(217, 119, 87, 0.08) !important;
-    color: #c4633e !important;
+    background: rgba(60, 105, 219, 0.08) !important;
+    color: #2b43a2 !important;
     font-weight: 600 !important;
     position: relative;
   }
@@ -41,15 +41,15 @@
     top: 4px;
     bottom: 4px;
     width: 2px;
-    background: #d97757;
+    background: #3c69db;
     border-radius: 0 2px 2px 0;
   }
-  /* 선택 상태 내부 텍스트(span 포함)도 warm orange로 통일 */
+  /* 선택 상태 내부 텍스트(span 포함)도 primary로 통일 */
   .sidebar-container a[data-selected="true"] *,
   .sidebar-container button[data-selected="true"] *,
   [id^="storybook-explorer-tree"] a[data-selected="true"] *,
   [id^="storybook-explorer-tree"] button[data-selected="true"] * {
-    color: #c4633e !important;
+    color: #2b43a2 !important;
   }
 
   /* ── 호버 상태 ──────────────────────────── */
@@ -70,7 +70,7 @@
   .sidebar-container a[data-selected="true"] svg,
   [id^="storybook-explorer-tree"] a[data-selected="true"] svg {
     opacity: 1;
-    color: #c4633e !important;
+    color: #2b43a2 !important;
   }
 
   /* ── 폴더/컴포넌트/문서 아이콘 ─── */
@@ -80,12 +80,12 @@
   .sidebar-container svg[type="story"] {
     color: #9ca3af !important;
   }
-  /* 선택 상태의 아이콘은 warm orange */
+  /* 선택 상태의 아이콘은 primary */
   .sidebar-container a[data-selected="true"] svg[type="document"],
   .sidebar-container a[data-selected="true"] svg[type="story"],
   .sidebar-container button[data-selected="true"] svg[type="group"],
   .sidebar-container button[data-selected="true"] svg[type="component"] {
-    color: #c4633e !important;
+    color: #2b43a2 !important;
   }
 
   /* ── 검색바 ─────────────────── */
@@ -102,5 +102,11 @@
   .sidebar-container [class*="Heading"],
   .sidebar-container [class*="brand"] {
     letter-spacing: -0.01em;
+  }
+
+  /* ── 선택된 줄은 파란 바탕이라 아이콘도 흰색으로 ── */
+  .sidebar-container .sidebar-item[data-selected="true"] svg {
+    color: #fff !important;
+    opacity: 1 !important;
   }
 </style>
